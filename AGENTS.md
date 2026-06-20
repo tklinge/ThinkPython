@@ -8,7 +8,7 @@ This repo contains notebook content and helper modules for *Think Python, 3rd ed
 
 Primary areas:
 - Root notebooks: `chap00.ipynb` through `chap19.ipynb`, plus `jupyter_intro.ipynb`.
-- `helpers/`: packaged helper modules used by notebooks.
+- `thinkpython/`: packaged helper modules used by notebooks.
 - `data/`: local data assets used by notebooks (for example `words.txt`, `photos.zip`, and bundled image/text resources).
 
 See also: [README.md](README.md).
@@ -21,8 +21,7 @@ No packaging/build command is currently maintained in this local-learning branch
 
 - The canonical notebooks are in the repository root; do not recreate duplicate notebook folders.
 - Prefer local files in `data/` over remote `download(...)` calls when notebook assets are already bundled.
-- `helpers/Turtle.py` requires an IPython/Jupyter display context and `make_turtle()` before movement calls.
-- `helpers/thinkpython.py` cell magics are only active in IPython/Jupyter.
+- Importing `thinkpython` registers IPython/Jupyter cell magics; this behavior depends on an active IPython kernel.
 
 Before changing build logic, verify referenced paths/scripts still exist.
 
@@ -42,5 +41,6 @@ For changes:
 
 ## Useful File References
 
-- Notebook magics/helpers: [helpers/thinkpython.py](helpers/thinkpython.py)
-- Turtle notebook renderer: [helpers/Turtle.py](helpers/Turtle.py)
+- Notebook magics/helpers: [thinkpython/__init__.py](thinkpython/__init__.py)
+- Diagram helpers: [thinkpython/diagram.py](thinkpython/diagram.py)
+- Struct shape helpers: [thinkpython/structshape.py](thinkpython/structshape.py)

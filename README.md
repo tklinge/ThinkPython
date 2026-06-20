@@ -9,7 +9,7 @@ by Allen B. Downey
 This branch is configured for local use in VS Code (no website publishing workflow).
 
 - Canonical notebooks live in the repository root (`chap00.ipynb` through `chap19.ipynb`, plus `jupyter_intro.ipynb`).
-- Helper modules are packaged in `helpers/`.
+- Helper modules are packaged in `thinkpython/`.
 - Shared data files used by notebooks live in `data/`.
 
 If you are learning with an AI pair-programming assistant, use `chapXX.ipynb` as the single source of truth for each chapter.
