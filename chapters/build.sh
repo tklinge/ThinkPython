@@ -1,17 +1,6 @@
 # Build the notebook folder and zip file
 
-# copy notebooks from soln
-
-cp ../ThinkPythonSolutions/soln/chap[01][0-9]*.ipynb .
-cp ../ThinkPythonSolutions/soln/jupyter_intro.ipynb .
-cp ../ThinkPythonSolutions/soln/thinkpython.py .
-cp ../ThinkPythonSolutions/soln/diagram.py .
-cp ../ThinkPythonSolutions/soln/structshape.py .
-cp ../ThinkPythonSolutions/soln/words.txt .
-cp ../ThinkPythonSolutions/soln/photos.zip .
-
-# remove the solutions
-python prep_notebooks.py
+# run this in chapters/ to build a local notebook zip from canonical notebooks
 
 # pip install pytest nbmake
 
