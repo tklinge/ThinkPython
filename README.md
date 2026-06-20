@@ -4,6 +4,27 @@ Jupyter notebooks and other material for the 3rd edition of *Think Python: How t
 
 by Allen B. Downey
 
+## Local Adaptation Notice
+
+This repository contains local adaptations by Titus Klinge.
+
+- Adapter: [Titus Klinge](https://titusklinge.com)
+- Upstream source: [AllenDowney/ThinkPython](https://github.com/AllenDowney/ThinkPython)
+- Original work: *Think Python, 3rd edition* by Allen B. Downey
+- Attribution: Original author and license notices are preserved in adapted notebooks.
+- Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- Code license: Follow the code-license notice in each file or notebook (for example, MIT where indicated).
+- Note: Adaptations do not imply endorsement by the original author.
+
+## Adaptation Log
+
+Use this section to record substantial notebook changes.
+
+| Date | Notebook | Summary |
+| --- | --- | --- |
+| 2026-06-20 | `chap00.ipynb`, `jupyter_intro.ipynb` | Added local adaptation notices and standardized attribution footers. |
+| 2026-06-20 | `chap01.ipynb` through `chap19.ipynb` | Standardized chapter footer attribution blocks and added placeholder adaptation notes for future chapter-specific updates. |
+
 ## Local Learning Workflow
 
 This branch is configured for local use in VS Code (no website publishing workflow).

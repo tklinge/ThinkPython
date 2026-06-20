@@ -6,6 +6,16 @@ Instructions for AI coding agents working in this repository.
 
 This repo contains notebook content and helper modules for *Think Python, 3rd edition*.
 
+## Attribution and Licensing
+
+- This repository is an adaptation of *Think Python, 3rd edition* by Allen B. Downey.
+- Preserve upstream attribution, copyright, and license notices in notebooks and docs.
+- For chapter notebooks, keep original footer notices and append local adaptation notices.
+- Current chapter footer adaptation notes may be placeholders; replace them with chapter-specific change summaries as substantial edits are made.
+- Text content is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International unless a file states otherwise.
+- Code in this repository follows the code-license notice in each file or notebook (for example, MIT where indicated).
+- For substantial edits, add a dated summary to the adaptation log in `README.md`.
+
 Primary areas:
 - Root notebooks: `chap00.ipynb` through `chap19.ipynb`, plus `jupyter_intro.ipynb`.
 - `thinkpython/`: packaged helper modules used by notebooks.
