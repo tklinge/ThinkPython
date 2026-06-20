@@ -8,16 +8,15 @@ by Allen B. Downey
 
 This branch is configured for local use in VS Code (no website publishing workflow).
 
-- Canonical notebooks live in `chapters/`.
-- Helper modules used by notebooks are in the repository root (`thinkpython.py`, `diagram.py`, `structshape.py`, `Turtle.py`).
+- Canonical notebooks live in the repository root (`chap00.ipynb` through `chap19.ipynb`, plus `jupyter_intro.ipynb`).
+- Helper modules are packaged in `helpers/`.
+- Shared data files used by notebooks live in `data/`.
 
-If you are learning with an AI pair-programming assistant, use `chapters/chapXX.ipynb` as the single source of truth for each chapter.
+If you are learning with an AI pair-programming assistant, use `chapXX.ipynb` as the single source of truth for each chapter.
 
 ## Common Commands
 
-From `chapters/`:
-
-- `bash build.sh`
+No packaging/build command is currently maintained in this local-learning branch.
 
 You can order print and electronic versions of *Think Python 3e* from 
 [Bookshop.org](https://bookshop.org/a/98697/9781098155438) and

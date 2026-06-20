@@ -7,23 +7,22 @@ Instructions for AI coding agents working in this repository.
 This repo contains notebook content and helper modules for *Think Python, 3rd edition*.
 
 Primary areas:
-- `chapters/`: the canonical chapter notebooks for local learning in VS Code.
-- Root Python helpers used by notebooks: `thinkpython.py`, `diagram.py`, `structshape.py`, `Turtle.py`.
+- Root notebooks: `chap00.ipynb` through `chap19.ipynb`, plus `jupyter_intro.ipynb`.
+- `helpers/`: packaged helper modules used by notebooks.
+- `data/`: local data assets used by notebooks (for example `words.txt`, `photos.zip`, and bundled image/text resources).
 
 See also: [README.md](README.md).
 
 ## High-Value Commands
 
-Run commands from the correct directory.
-
-From `chapters/`:
-- `bash build.sh`: builds notebook zip.
+No packaging/build command is currently maintained in this local-learning branch.
 
 ## Known Assumptions / Pitfalls
 
-- The canonical notebooks are in `chapters/`; do not recreate a duplicate student copy folder.
-- `Turtle.py` requires an IPython/Jupyter display context and `make_turtle()` before movement calls.
-- `thinkpython.py` cell magics are only active in IPython/Jupyter.
+- The canonical notebooks are in the repository root; do not recreate duplicate notebook folders.
+- Prefer local files in `data/` over remote `download(...)` calls when notebook assets are already bundled.
+- `helpers/Turtle.py` requires an IPython/Jupyter display context and `make_turtle()` before movement calls.
+- `helpers/thinkpython.py` cell magics are only active in IPython/Jupyter.
 
 Before changing build logic, verify referenced paths/scripts still exist.
 
@@ -43,6 +42,5 @@ For changes:
 
 ## Useful File References
 
-- Chapter packaging script: [chapters/build.sh](chapters/build.sh)
-- Notebook magics/helpers: [thinkpython.py](thinkpython.py)
-- Turtle notebook renderer: [Turtle.py](Turtle.py)
+- Notebook magics/helpers: [helpers/thinkpython.py](helpers/thinkpython.py)
+- Turtle notebook renderer: [helpers/Turtle.py](helpers/Turtle.py)
