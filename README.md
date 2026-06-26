@@ -25,6 +25,7 @@ Use this section to record substantial notebook changes.
 | 2026-06-20 | `chap00.ipynb`, `jupyter_intro.ipynb` | Added local adaptation notices and standardized attribution footers. |
 | 2026-06-20 | `chap01.ipynb` through `chap19.ipynb` | Standardized chapter footer attribution blocks and added placeholder adaptation notes for future chapter-specific updates. |
 | 2026-06-26 | `chap01.ipynb` -> `chapter02/reading-02-programming-as-a-way-of-thinking.md` | Migrated Chapter 1 notebook content into the new chapter-folder markdown layout and renumbered it as Chapter 2 after adding the setup chapter. |
+| 2026-06-26 | `chap02.ipynb` -> `chapter03/reading-03-variables-and-statements.md` | Migrated notebook content into chapter-folder markdown and added chapter-specific Copilot guidance at `.github/instructions/chapter03.instructions.md`. |
 
 ## Local Learning Workflow
 
