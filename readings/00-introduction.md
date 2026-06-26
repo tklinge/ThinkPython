@@ -56,7 +56,7 @@ To begin your journey:
 - **Chapter content:** Detailed explanations and exercises are provided in the `readings/` directory
 - **Data files:** Sample data sets are included in the `data/` directory
 - **Helper modules:** Python utilities are available in the `thinkpython/` directory
-- **Original work:** For reference, the original *Think Python* by Allen B. Downey remains available
+- **Original work:** For reference, the original *Think Python* by Allen B. Downey remains available at [https://github.com/AllenDowney/ThinkPython](https://github.com/AllenDowney/ThinkPython)
 
 ## Learning Tips
 
