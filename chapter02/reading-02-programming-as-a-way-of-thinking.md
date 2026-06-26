@@ -10,6 +10,24 @@ Programming is not just about writing code. It is also a way of thinking that co
 
 In this chapter, you will learn how Python represents numbers and strings, how arithmetic expressions work, and how to reason about values and types.
 
+## What is a program?
+
+A program is a sequence of instructions that tells a computer how to perform a computation.
+
+Some computations are numeric (like solving equations), and some are symbolic (like searching text or processing images).
+
+Most programs are built from a small set of ingredients:
+
+- Basic values (numbers, text, and other data)
+- Basic operations (arithmetic, comparisons, and transformations)
+- Variables (names that refer to values)
+- Conditionals (choices based on conditions)
+- Repetition (repeating steps)
+- Functions (named subroutines you can reuse)
+- Inputs and outputs (data going in and results coming out)
+
+Programming is often the process of breaking a complex task into smaller steps until each step is simple and precise.
+
 ## Viewing this file in VS Code
 
 If you are reading this file in VS Code, you can render it as formatted text by clicking the **Open Preview** button in the upper-right corner of the editor (it looks like a document with text). This makes headings, code blocks, and lists much easier to read.
@@ -25,25 +43,42 @@ To return to the markdown source, click the **Reopen as Source File** button (al
 3. **Print** — it prints the result.
 4. **Loop** — it waits for your next input.
 
-This is different from running code in a file. When you run a `.py` file, Python executes every line from top to bottom all at once, and you only see output where you explicitly use `print()`. In the REPL, every expression you type is evaluated immediately and its value is shown — no `print()` needed. This makes it ideal for experimenting with one small idea at a time.
+This is different from running code in a file. When you run a `.py` file, Python executes every line from top to bottom all at once, and you only see output where you explicitly use `print()`. In the REPL, every expression you type is evaluated immediately and its value is shown, usually without `print()`. This makes it ideal for experimenting with one small idea at a time.
 
 To open the Native REPL in VS Code:
 
 1. Press `Ctrl + Shift + P` to open the Command Palette.
-2. Type **Native REPL** and select **Python: Start Native REPL**.
+2. Type **Terminal REPL** and select **Python: Start Terminal REPL**.
 3. Type each example expression and press Enter to evaluate it.
 
 Most examples in this chapter do not require any imports.
+
+## Hello, world!
+
+Traditionally, the first program in a new language displays a short message.
+
+In the REPL, try:
+
+```text
+>>> print('Hello, world!')
+Hello, world!
+```
+
+The quotes mark where the string begins and ends in your code. They are not part of the output.
 
 ## Arithmetic operators
 
 An arithmetic operator is a symbol that represents a computation.
 
-```python
-30 + 12
-43 - 1
-6 * 7
-84 / 2
+```text
+>>> 30 + 12
+42
+>>> 43 - 1
+42
+>>> 6 * 7
+42
+>>> 84 / 2
+42.0
 ```
 
 Division with `/` produces a floating-point result, even when the mathematical result is a whole number.
@@ -53,31 +88,38 @@ Division with `/` produces a floating-point result, even when the mathematical r
 
 Use `//` for integer (floor) division:
 
-```python
-84 // 2
-85 // 2
+```text
+>>> 84 // 2
+42
+>>> 85 // 2
+42
 ```
 
 Use `**` for exponentiation:
 
-```python
-7 ** 2
+```text
+>>> 7 ** 2
+49
 ```
 
 In Python, `^` is bitwise XOR, not exponentiation:
 
-```python
-7 ^ 2
+```text
+>>> 7 ^ 2
+5
 ```
 
 ## Expressions
 
 A collection of values and operators is called an expression.
 
-```python
-6 + 6 ** 2
-12 + 5 * 6
-(12 + 5) * 6
+```text
+>>> 6 + 6 ** 2
+42
+>>> 12 + 5 * 6
+42
+>>> (12 + 5) * 6
+102
 ```
 
 Python follows standard order of operations:
@@ -92,54 +134,67 @@ Every expression has a value.
 
 Python also provides useful numeric functions.
 
-```python
-round(42.4)
-round(42.6)
-abs(42)
-abs(-42)
+```text
+>>> round(42.4)
+42
+>>> round(42.6)
+43
+>>> abs(42)
+42
+>>> abs(-42)
+42
 ```
 
 A function call requires parentheses:
 
-```python
-abs(42)
+```text
+>>> abs(42)
+42
 ```
 
 If you omit required parentheses in a function call, Python raises a syntax error.
 
 A function name by itself is still a legal expression:
 
-```python
-abs
+```text
+>>> abs
+<built-in function abs>
 ```
 
 ## Strings
 
 Strings are sequences of characters.
 
-```python
+```text
+>>> 'Hello'
 'Hello'
-"world"
+>>> "world"
+'world'
+>>> "it's a small "
 "it's a small "
+>>> 'Well, '
 'Well, '
 ```
 
 You can concatenate strings with `+`:
 
-```python
-'Well, ' + "it's a small " + 'world.'
+```text
+>>> 'Well, ' + "it's a small " + 'world.'
+"Well, it's a small world."
 ```
 
 You can repeat strings with `*`:
 
-```python
-'Spam, ' * 4
+```text
+>>> 'Spam, ' * 4
+'Spam, Spam, Spam, Spam, '
 ```
 
 Use `len` to get string length:
 
-```python
-len('Spam')
+```text
+>>> len('Spam')
+4
 ```
 
 Use straight quotes for strings. Backticks and curly quotes are invalid syntax in Python code.
@@ -154,40 +209,51 @@ So far we have seen three kinds of values:
 
 Use `type` to inspect a value:
 
-```python
-type(2)
-type(42.0)
-type('Hello, World!')
+```text
+>>> type(2)
+<class 'int'>
+>>> type(42.0)
+<class 'float'>
+>>> type('Hello, World!')
+<class 'str'>
 ```
 
 You can convert values between types:
 
-```python
-int(42.9)
-float(42)
-int('126') / 3
-float('12.6')
+```text
+>>> int(42.9)
+42
+>>> float(42)
+42.0
+>>> int('126') / 3
+42.0
+>>> float('12.6')
+12.6
 ```
 
 A quoted number is still a string:
 
-```python
+```text
+>>> '126'
 '126'
-type('126')
+>>> type('126')
+<class 'str'>
 ```
 
 Trying to use a string as a number without conversion can raise a type error.
 
 Commas inside numeric literals do not produce a single integer in Python:
 
-```python
-1,000,000
+```text
+>>> 1,000,000
+(1, 0, 0)
 ```
 
 Use underscores for readability in large integer literals:
 
-```python
-1_000_000
+```text
+>>> 1_000_000
+1000000
 ```
 
 ## Formal and natural languages
@@ -270,6 +336,8 @@ The process of finding and correcting errors.
 
 Complete Chapter 2 exercises with a coding agent as your learning partner.
 
+If you prefer, you can first try each prompt on your own in the VS Code Native REPL, then use the agent to check your reasoning.
+
 Suggested workflow:
 
 1. Ask the agent to start "Chapter 2 exercise mode".
@@ -281,7 +349,41 @@ Starter prompt you can paste into chat:
 
 "Let's do the Chapter 2 end-of-chapter exercises. Please guide me one step at a time in the REPL, ask me prediction questions first, and use hints before full solutions."
 
-The complete exercise set is intentionally hosted in the chapter instructions so your agent can run it as an interactive coaching flow.
+### Exercise 1: Syntax and error-reading warm-up
+
+Try each of these in the REPL and describe what Python does:
+
+1. In `print('Hello, world!')`, what happens if you remove one parenthesis? What if you remove both?
+2. What happens if you remove one quote from a string literal? What if you remove both?
+3. What does Python do with `+2` and with `2++2`?
+4. What happens with leading zeros like `09` or `011`?
+5. What happens if you put two values next to each other with no operator, like `4 2`?
+
+### Exercise 2: Calculator and unit conversion
+
+Use Python as a calculator:
+
+1. How many seconds are there in 42 minutes 42 seconds?
+2. How many miles are there in 10 kilometers? (Use 1.61 km per mile.)
+3. If you run 10 km in 42:42, what is your average pace (minutes and seconds per mile)?
+4. What is your average speed in miles per hour?
+
+### Exercise 3: Explore a complete program (`chaos.py`)
+
+In this exercise, you will run and explore a complete Python program in [chapter02/chaos.py](chaos.py).
+
+Run it in VS Code and explore the following prompts:
+
+1. Run the program with `0.1415`, then run it again with a different value between 0 and 1. What changed?
+2. What do you think `def main():` does? What does `main()` at the bottom do?
+3. What role do these pieces play: `input(...)`, `float(...)`, `for i in range(10):`, and `x = ...`?
+4. Predict what will happen if you enter a number outside 0 to 1. Then test.
+5. Predict what will happen if you enter something that is not a number. Then test.
+6. Modify one part of the program (for example, change `range(10)` to `range(20)`) and describe what changed.
+
+You are not expected to fully understand every line yet. The goal is to practice reading, running, predicting, and discussing code.
+
+The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 
 ## Attribution
 

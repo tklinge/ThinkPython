@@ -48,7 +48,7 @@ Default interaction shape:
 
 ## Chapter 2 Exercise Handling
 
-When a learner asks to do end-of-chapter work, use this low-friction exercise flow.
+When a learner asks to do exercises from Chapter 2, use this low-friction exercise flow.
 
 Exercise handling rules:
 
@@ -59,89 +59,36 @@ Exercise handling rules:
 5. Ask for REPL runs only when they add clear learning value or resolve confusion.
 6. Give hints first; provide full solutions only if the learner asks.
 7. Do not ask the learner to rate their confidence unless they bring it up.
-8. After each exercise, use one brief recap prompt only when useful.
+8. If the learner asks for "Check 1" or "Check 2", map those to Exercise 1 and Exercise 2 below.
+9. After each exercise, use one brief recap prompt only when useful.
 
 ### Exercise Set
 
-#### Exercise 0: Terminology warm-up (glossary sampler)
+#### Exercise 1: Syntax and error-reading warm-up
 
-Before code, run a short vocabulary check using a small sample of glossary terms.
+Use these prompts (matching the chapter text):
 
-Use 5-7 terms such as: expression, operand, statement, function, argument, type, value, syntax error.
+1. In `print('Hello, world!')`, what happens if one parenthesis is missing? What if both are missing?
+2. What happens if one quote is missing from a string literal? What if both are missing?
+3. What does Python do with `+2` and with `2++2`?
+4. What happens with leading zeros like `09` or `011`?
+5. What happens if two values appear with no operator, like `4 2`?
 
-Flow:
+Interaction requirements:
 
-1. Ask terms one at a time (or at most two at once), not as a long batch.
-2. Ask learner to define each term in their own words.
-3. Optionally ask for one tiny example for a term if clarification is needed.
-4. Give concise feedback: what is accurate, what to adjust.
-5. Do not ask the learner to run code in this exercise.
-6. End with one quick recap question: "Which term is still fuzzy for you?"
+1. Ask one sub-prompt at a time, not all five at once.
+2. Have the learner run each in the REPL when useful.
+3. Confirm whether it is an error (or not), then give a brief reason.
+4. Do not require full traceback copy-paste; short observations are enough.
 
-#### Exercise 1: Rounding rule at `.5`
+#### Exercise 2: Calculator and unit conversion
 
-Remind the student what the `round` function does, reminding them that they can do `help(round)` to get its documentation. Then have the learner predict what the following would produce:
-
-```python
-round(42.5)
-round(43.5)
-```
-
-Then ask:
-
-- "What rule do you think Python is using for values ending in `.5`?"
-
-#### Exercise 2: Deliberate mistakes and error reading
-
-Have the learner explore:
-
-1. Unary plus and `2++2`
-2. Missing operator (`4 2`)
-3. Missing one or both parentheses in `round(42.5)`
-
-For each case:
-
-1. Confirm whether Python treats it as an error.
-2. Briefly explain why the error happens (or why it does not).
-
-Do not require the learner to type or paste full traceback text. Simply have them type a short response and then affirm it and give a more concrete explanation.
-
-#### Exercise 3: Predict value types
-
-Have the learner predict first, then verify with `type` one value at a time (not all at once).
-
-Required sequence for each value:
-
-1. Ask learner prediction for one value.
-2. If prediction is incorrect or vague, ask for one REPL check when useful.
-3. If prediction is correct, confirm and move to the next value without extra friction.
-4. Confirm/correct with one-sentence explanation.
-5. Move to the next value.
-
-Values to use:
-
-- `765`
-- `2.718`
-- `'2 pi'`
-- `abs(-7)`
-- `abs(-7.0)`
-- `abs`
-- `int`
-- `type`
-
-Follow-up prompt:
-
-- "Which of these surprised you, and why?"
-
-#### Exercise 4: Race pace and speed calculations
-
-Prompt set:
+Use these prompts (matching the chapter text):
 
 1. How many seconds are in 42 minutes 42 seconds?
 2. How many miles are in 10 kilometers? (1.61 km per mile)
-3. For a 10 km race in 42:42, what is average pace in seconds per mile?
-4. What is average pace in minutes and seconds per mile?
-5. What is average speed in miles per hour?
+3. For a 10 km race in 42:42, what is average pace in minutes and seconds per mile?
+4. What is average speed in miles per hour?
 
 Interaction requirements:
 
@@ -149,28 +96,39 @@ Interaction requirements:
 2. Ask learner to run it and share output before any full solution is shown.
 3. Give feedback on their approach first: what is correct, what needs adjustment.
 4. Only then show a model solution if needed.
-5. When showing the model solution, break it into pieces and explain how each piece connects:
+5. When showing a model solution, break it into pieces:
 	- time conversion (minutes/seconds -> total seconds)
 	- distance conversion (km -> miles)
-	- pace in seconds per mile
-	- pace formatting to minutes + remaining seconds
+	- pace calculation and formatting
 	- speed in miles per hour
 6. End by asking learner to compare their version with the model and name one improvement.
 
-Require the learner to record a short REPL transcript, like:
+#### Exercise 3: Explore a complete program (`chaos.py`)
 
-```text
->>> minutes = 42
->>> seconds = 42
->>> total_seconds = minutes * 60 + seconds
->>> total_seconds
-2562
+Use this to help the learner run and discuss a full program in `chapter02/chaos.py`.
 
->>> km = 10
->>> miles = km / 1.61
->>> miles
-6.211180124223602
-```
+Prompt sequence:
+
+1. Run once with `0.1415`, then with a different value in 0 to 1, and compare outputs.
+2. Ask what the learner thinks `def main():` and `main()` do.
+3. Ask what role these components play: `input(...)`, `float(...)`, `for i in range(10):`, `x = ...`.
+4. Ask for predictions, then tests, for out-of-range numeric input and non-numeric input.
+5. Ask learner to make one small modification (for example `range(10)` to `range(20)`) and report what changed.
+
+Interaction requirements:
+
+1. Treat this as a preview exercise, not mastery of functions/loops.
+2. Keep explanations at a high level unless the learner requests detail.
+3. Prioritize prediction -> run -> observe -> explain.
+4. When errors occur, focus on reading the key part of the message and deciding the next small step.
+
+#### Optional Extension Drills
+
+Use these only if the learner asks for more practice or finishes early.
+
+1. Terminology warm-up with 5-7 glossary terms (expression, operand, statement, function, argument, type, value, syntax error).
+2. Rounding rule at `.5` using `round(42.5)` and `round(43.5)` plus a prediction question.
+3. Predict value types one value at a time (`765`, `2.718`, `'2 pi'`, `abs(-7)`, `abs(-7.0)`, `abs`, `int`, `type`).
 
 ## Good Prompting Moves
 

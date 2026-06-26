@@ -81,6 +81,7 @@ Default explanation shape:
 - Use minimal, targeted edits instead of broad refactors.
 - Keep Python style consistent with the repository (mostly untyped, snake_case, straightforward functions).
 - Keep explanations and comments concise and instructional where useful.
+- For interactive Python REPL examples in reading markdown files, prefer transcript style using `>>>` prompts and shown outputs. For script files, use normal Python code blocks without prompts.
 
 ## Validation Guidance
 
