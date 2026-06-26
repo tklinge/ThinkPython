@@ -29,6 +29,8 @@ The recommended extensions include:
 - Pylance for fast IntelliSense
 - GitHub Copilot for AI assistance
 
+Note: In current VS Code builds, GitHub Copilot Chat is bundled, so you usually do not need to install it separately.
+
 ## Step 3: Set Up GitHub Copilot
 
 ### Sign Up for GitHub Copilot
@@ -43,29 +45,25 @@ Follow the official [VS Code Copilot setup guide](https://code.visualstudio.com/
 - Installing the GitHub Copilot extension
 - Signing in with your GitHub account
 
+If your VS Code version already includes GitHub Copilot Chat, focus on signing in and enabling features rather than installing Chat separately.
+
 There are many alternatives to Github Copilot for LLM coding assistance; feel free to use your favorite, but this text assumes the use of Github Copilot.
 
 ## Step 4: Configuring Python in VS Code
 
 Follow the official [VS Code Python Quick Start guide](https://code.visualstudio.com/docs/python/python-quick-start) for detailed instructions on setting up Python on your machine and surveying the relevant features in VS Code.
 
-## Step 5: Test Your Setup
+## Step 5: Test Your Python Setup
 
-1. Open the test script in VS Code: [thinkpython/test_turtle.py](../thinkpython/test_turtle.py)
+1. Open the test script in VS Code: [chapter01/test_setup.py](test_setup.py)
 2. Run the script by clicking the run button in the upper right corner
-3. Choose a test (square, spiral, or both)
-4. A turtle graphics window should appear with the drawing
-5. Close the turtle window when done
+3. A turtle graphics window should appear with the drawing
+4. Close the turtle window when done
 
-**Note:** Turtle graphics require a GUI window. If you're using a remote server or headless environment, this test may not work properly.
+## Step 6: Test Your Copilot Setup
 
-## Next Steps
-
-Once your setup is complete and tested:
-
-1. **Review the Introduction** - Read [Chapter 0](00-introduction.md) to understand the learning approach
-2. **Start with Chapter 1** - Begin working through the first chapter
-3. **Explore the Repository** - Familiarize yourself with the notebook structure and helper modules
+1. Reopen the test script in VS Code: [chapter01/test_setup.py](test_setup.py)
+2. Open the 
 
 ## Additional Resources
 
