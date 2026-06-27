@@ -10,40 +10,45 @@ In this chapter, you'll learn about variables and statements, the `import` state
 
 A **variable** is a name that refers to a value. To create a variable, we write an **assignment statement** like this:
 
-```python
-n = 17
+```text
+>>> n = 17
 ```
 
 An assignment statement has three parts: the name of the variable on the left, the equals operator `=`, and an expression on the right. In this example, the expression is an integer. In the following example, the expression is a floating-point number:
 
-```python
-pi = 3.141592653589793
+```text
+>>> pi = 3.141592653589793
 ```
 
 And in this example, the expression is a string:
 
-```python
-message = 'And now for something completely different'
+```text
+>>> message = 'And now for something completely different'
 ```
 
 When you run an assignment statement, there is no output. Python creates the variable and gives it a value, but the statement itself has no visible effect. However, after creating a variable, you can use it as an expression:
 
-```python
-message
+```text
+>>> message
+'And now for something completely different'
 ```
 
 You can also use a variable as part of an expression with arithmetic operators:
 
-```python
-n + 25
-2 * pi
+```text
+>>> n + 25
+42
+>>> 2 * pi
+6.283185307179586
 ```
 
 And you can use a variable when you call a function:
 
-```python
-round(pi)
-len(message)
+```text
+>>> round(pi)
+3
+>>> len(message)
+38
 ```
 
 ## State diagrams
@@ -69,20 +74,23 @@ The only punctuation that can appear in a variable name is the underscore charac
 
 If you give a variable an illegal name, you get a syntax error. The name `million!` is illegal because it contains punctuation:
 
-```python
-million! = 1000000   # SyntaxError
+```text
+>>> million! = 1000000
+SyntaxError: invalid syntax
 ```
 
 `76trombones` is illegal because it starts with a number:
 
-```python
-76trombones = 'big parade'   # SyntaxError
+```text
+>>> 76trombones = 'big parade'
+SyntaxError: invalid syntax
 ```
 
 `class` is also illegal, but it might not be obvious why:
 
-```python
-class = 'Self-Defence Against Fresh Fruit'   # SyntaxError
+```text
+>>> class = 'Self-Defence Against Fresh Fruit'
+SyntaxError: invalid syntax
 ```
 
 It turns out that `class` is a **keyword** — a special word used to specify the structure of a program. Keywords can't be used as variable names.
@@ -105,28 +113,31 @@ You don't have to memorize this list. In most development environments, keywords
 
 In order to use some Python features, you have to **import** them. For example, the following statement imports the `math` module:
 
-```python
-import math
+```text
+>>> import math
 ```
 
 A **module** is a collection of variables and functions. The math module provides a variable called `pi` that contains the value of the mathematical constant $\pi$. We can display its value like this:
 
-```python
-math.pi
+```text
+>>> math.pi
+3.141592653589793
 ```
 
 To use a variable in a module, you have to use the **dot operator** (`.`) between the name of the module and the name of the variable.
 
 The math module also contains functions. For example, `sqrt` computes square roots:
 
-```python
-math.sqrt(25)
+```text
+>>> math.sqrt(25)
+5.0
 ```
 
 And `pow` raises one number to the power of a second number:
 
-```python
-math.pow(5, 2)
+```text
+>>> math.pow(5, 2)
+25.0
 ```
 
 At this point we've seen two ways to raise a number to a power: we can use the `math.pow` function or the exponentiation operator `**`. Either one is fine, but the operator is used more often than the function.
@@ -135,8 +146,9 @@ At this point we've seen two ways to raise a number to a power: we can use the `
 
 So far, we've seen a few kinds of expressions. An expression can be a single value, like an integer, floating-point number, or string. It can also be a collection of values and operators. And it can include variable names and function calls. Here's an expression that includes several of these elements:
 
-```python
-19 + n + round(math.pi) * 2
+```text
+>>> 19 + n + round(math.pi) * 2
+42
 ```
 
 We have also seen a few kinds of statements. A **statement** is a unit of code that has an effect, but no value. For example, an assignment statement creates a variable and gives it a value, but the statement itself has no value:
@@ -157,35 +169,42 @@ Computing the value of an expression is called **evaluation**. Running a stateme
 
 When you evaluate an expression, the result is displayed:
 
-```python
-n + 1
+```text
+>>> n + 1
+18
 ```
 
 But if you evaluate more than one expression in the same code block, only the value of the last one is displayed:
 
-```python
-n + 2
-n + 3
+```text
+>>> n + 2
+>>> n + 3
+20
 ```
 
 To display more than one value, you can use the `print` function:
 
-```python
-print(n + 2)
-print(n + 3)
+```text
+>>> print(n + 2)
+19
+>>> print(n + 3)
+20
 ```
 
 It also works with floating-point numbers and strings:
 
-```python
-print('The value of pi is approximately')
-print(math.pi)
+```text
+>>> print('The value of pi is approximately')
+The value of pi is approximately
+>>> print(math.pi)
+3.141592653589793
 ```
 
 You can also use a sequence of expressions separated by commas:
 
-```python
-print('The value of pi is approximately', math.pi)
+```text
+>>> print('The value of pi is approximately', math.pi)
+The value of pi is approximately 3.141592653589793
 ```
 
 Notice that the `print` function puts a space between the values.
@@ -194,34 +213,39 @@ Notice that the `print` function puts a space between the values.
 
 When you call a function, the expression in parentheses is called an **argument**. Some of the functions we've seen so far take only one argument, like `int`:
 
-```python
-int('101')
+```text
+>>> int('101')
+101
 ```
 
 Some take two, like `math.pow`:
 
-```python
-math.pow(5, 2)
+```text
+>>> math.pow(5, 2)
+25.0
 ```
 
 Some can take additional arguments that are optional. For example, `int` can take a second argument that specifies the base of the number:
 
-```python
-int('101', 2)
+```text
+>>> int('101', 2)
+5
 ```
 
 The sequence of digits `101` in base 2 represents the number 5 in base 10.
 
 `round` also takes an optional second argument, which is the number of decimal places to round off to:
 
-```python
-round(math.pi, 3)
+```text
+>>> round(math.pi, 3)
+3.142
 ```
 
 Some functions can take any number of arguments, like `print`:
 
-```python
-print('Any', 'number', 'of', 'arguments')
+```text
+>>> print('Any', 'number', 'of', 'arguments')
+Any number of arguments
 ```
 
 If you call a function and provide too many arguments, that's a `TypeError`:
@@ -303,8 +327,9 @@ If you use an operator with a type it doesn't support, that's a runtime error:
 
 Finally, here's an example of a semantic error. Suppose we want to compute the average of `1` and `3`, but we forget about the order of operations and write this:
 
-```python
-1 + 3 / 2
+```text
+>>> 1 + 3 / 2
+2.5
 ```
 
 When this expression is evaluated, it does not produce an error message, so there is no syntax error or runtime error. But the result is `2.5`, not the average of `1` and `3` (which is `2`). This is a semantic error because the program runs but it doesn't do what's intended.
@@ -343,11 +368,72 @@ When this expression is evaluated, it does not produce an error message, so ther
 
 ## Exercises
 
-This chapter's exercises are designed to be worked through interactively with GitHub Copilot. Open the Copilot Chat panel and say:
+Complete Chapter 3 exercises with a coding agent as your learning partner.
+
+If you prefer, you can first try each prompt on your own in the VS Code Python REPL, then use the agent to check your reasoning.
+
+Suggested workflow:
+
+1. Ask the agent to start "Chapter 3 exercise mode".
+2. Work one exercise at a time in the VS Code Python REPL.
+3. Ask for hints first, then request a full solution only if needed.
+4. For every error, explain what you observed before asking for the fix.
+
+Starter prompt you can paste into chat:
 
 > **"Let's do the Chapter 3 exercises."**
 
-Copilot will guide you through them one step at a time, starting with some experiments to try in the REPL and then a set of calculator practice problems using variables and the `math` module.
+### Exercise 1: Assignment and variable experiments
+
+Try each of these in the REPL and describe what Python does:
+
+1. We know `n = 42` is legal. What happens with `42 = n`?
+2. What does `x = y = 1` do?
+3. What happens if a statement ends with `;`?
+4. What happens if a statement ends with `.`?
+5. What happens if you use a variable name that does not exist yet?
+6. What happens if you assign to a built-in name like `print` and then try calling `print(...)`?
+
+### Exercise 2: Expression, type, and conversion checks
+
+For each prompt, predict first, then test in the REPL:
+
+1. Evaluate `5 * 4 + 3`, `5 * (4 + 3)`, `2 ** 4 - 1`, and `((15 // 2) + 2) * 3`.
+2. Evaluate `"Fall" + "Winter" + "Spring"`.
+3. Try `num = 4` and then `"The number is " + num`. What error do you get, and why?
+4. Fix the previous expression using `str(...)`.
+5. Compare results and types for:
+    - `5 + 4`
+    - `3.14 + 2.7`
+    - `4 + 2.7`
+    - `15 // 3`
+    - `15.0 // 3`
+    - `0.1 + 0.2`
+
+### Exercise 3: Script mode and `print` behavior
+
+Open and run [chapter03/print_test.py](print_test.py).
+
+Then complete these prompts:
+
+1. Why does script mode show output only for `print(...)` calls?
+2. Modify the script so the arithmetic expression is displayed.
+3. Compare output from `print("This", "print", "has", "multiple", "values")` and string concatenation with `+`.
+4. Add one comment that explains *why* a line exists, not just *what* it does.
+
+### Exercise 4: `input`, types, and fixing a bug
+
+Open and run [chapter03/input_test.py](input_test.py).
+
+Then complete these prompts:
+
+1. Enter two numbers. Why does the current program concatenate instead of adding numerically?
+2. Explain what type `input(...)` returns.
+3. Fix the program by converting inputs to numbers before addition.
+4. Test with a non-numeric input and describe the error.
+5. Add a small improvement: either clearer prompt text or a comment explaining your conversion step.
+
+The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 
 ---
 

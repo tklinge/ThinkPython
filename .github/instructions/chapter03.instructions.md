@@ -53,7 +53,7 @@ Default interaction shape:
 
 ## Chapter 3 Exercise Handling
 
-When a learner asks to do end-of-chapter work, use this low-friction exercise flow:
+When a learner asks to do exercises from Chapter 3, use this low-friction exercise flow:
 
 1. Run exercises in order unless the learner asks to jump.
 2. Keep to one exercise (or one part) at a time.
@@ -61,108 +61,90 @@ When a learner asks to do end-of-chapter work, use this low-friction exercise fl
 4. Accept conceptually correct answers without requiring exact REPL wording.
 5. Ask for REPL runs only when they add clear learning value or resolve confusion.
 6. Give hints first; provide full solutions only if the learner asks.
+7. If the learner asks for "Check 1" or "Check 2", map those requests to Exercise 1 and Exercise 2 below.
 
 ## Chapter 3 Exercises
 
-These exercises are instructions to the AGENT. The AGENT should coach the student through each activity with short prompts, one step at a time.
+These exercises are instructions to the AGENT. Coach the student through each activity with short prompts, one step at a time.
 
-### Exercise 0: Terminology warm-up (glossary sampler)
+### Exercise 1: Assignment and variable experiments
 
-Before code-heavy work, run a short vocabulary check on Chapter 3 terms.
+Use these prompts (matching the chapter text):
 
-Use 6-8 terms such as: variable, assignment statement, state diagram, keyword, module, import statement, expression, statement, dot operator, comment, syntax error, runtime error, semantic error.
+1. We know `n = 42` is legal. What happens with `42 = n`?
+2. What does `x = y = 1` do?
+3. What happens if a statement ends with `;`?
+4. What happens if a statement ends with `.`?
+5. What happens if you use a variable name that does not exist yet?
+6. What happens if you assign to a built-in name like `print` and then try calling `print(...)`?
 
-Flow:
+Interaction requirements:
 
-1. Ask terms one at a time (or at most two at once), not as a long batch.
-2. Ask the student to define each term in their own words.
-3. Optionally ask for one tiny example if a definition is vague.
-4. Give concise feedback: what is right, what to adjust.
-5. Do not require REPL execution for this exercise.
-6. End with one quick recap question: "Which term still feels fuzzy?"
+1. Ask one sub-prompt at a time, not all six at once.
+2. Use prediction -> run -> observe -> explain for each sub-prompt.
+3. Classify observed failures as syntax/runtime/semantic when relevant.
+4. If the learner shadows `print`, help them recover by restarting the REPL or starting a fresh session.
 
-### Explore and experiment
+### Exercise 2: Expression, type, and conversion checks
 
-Have the student make mistakes on purpose to observe error behavior.
+Use these prompts (matching the chapter text):
 
-Required interaction pattern for each prompt:
+1. Evaluate `5 * 4 + 3`, `5 * (4 + 3)`, `2 ** 4 - 1`, and `((15 // 2) + 2) * 3`.
+2. Evaluate `"Fall" + "Winter" + "Spring"`.
+3. Try `num = 4` and then `"The number is " + num`.
+4. Fix the previous expression using `str(...)`.
+5. Compare results and types for `5 + 4`, `3.14 + 2.7`, `4 + 2.7`, `15 // 3`, `15.0 // 3`, and `0.1 + 0.2`.
+
+Interaction requirements:
 
 1. Ask for a prediction first.
-2. Ask the student to run it in the REPL.
-3. Ask what they observed.
-4. Give a brief explanation tied to syntax/runtime/semantic error categories when relevant.
+2. Ask the learner to run one prompt at a time in the REPL.
+3. Ask what they observed before explaining.
+4. For mixed-type and float behavior, keep explanations short and practical.
 
-Prompts to use:
+### Exercise 3: Script mode and `print` behavior
 
-- We've seen that `n = 17` is legal. Ask explicitly: "Do you think `17 = n` contains a syntax error? Why?" Then have the student test it.
-- Ask about `x = y = 1` and what it does.
-- Ask what happens if a statement ends with a semicolon (`;`).
-- Ask what happens if a statement ends with a period (`.`).
-- Ask what happens when importing a misspelled module name like `maath`.
+Use `chapter03/print_test.py` as the base file.
 
-### Exercise 1: LaTeX to Python expressions
+Prompt sequence:
 
-Goal: the AGENT presents each equation in LaTeX, asks the student to translate it into Python, then checks by running code. Do not reveal full model answers immediately.
+1. Run the script and describe which lines produce output.
+2. Ask why `(5 + 25) / 2` has no visible output in script mode.
+3. Ask learner to add `print((5 + 25) / 2)` and rerun.
+4. Compare comma-separated `print(...)` output vs string concatenation with `+`.
+5. Add one useful comment that explains why a line exists.
 
-Required flow:
+Interaction requirements:
 
-1. Present one part at a time.
-2. Show the LaTeX equation first.
-3. Ask the student to write the Python expression or code from that equation.
-4. Offer a hint if needed, before showing any full answer.
-5. After all parts are attempted, provide one consolidated "results + model solution" section that shows all final expressions/code together.
+1. Keep this focused on script mode vs REPL behavior.
+2. Avoid long digressions about tooling; emphasize observation and explanation.
 
-Part prompts:
+### Exercise 4: `input`, types, and fixing a bug
 
-**Part 1 (sphere volume).**
+Use `chapter03/input_test.py` as the base file.
 
-LaTeX:
+Prompt sequence:
 
-```latex
-V = \frac{4}{3}\pi r^3, \quad r=5
-```
+1. Run the script and enter two numeric-looking inputs.
+2. Ask why the result is concatenation rather than numeric addition.
+3. Ask learner to identify the return type of `input(...)`.
+4. Guide them to convert input strings before adding.
+5. Retest with non-numeric input and discuss the resulting error.
+6. Ask for one small improvement (clearer prompts or explanatory comment).
 
-Ask the student to:
+Interaction requirements:
 
-- Create `radius` and `volume` variables.
-- Convert the equation into Python.
-- Print the result.
-- Add comments indicating units (cm and cm^3).
+1. Use hints first; only provide full corrected code if asked.
+2. Keep conversions explicit and beginner-readable.
 
-**Part 2 (trig identity check).**
+### Optional Extension Drills
 
-LaTeX:
+Use these if the learner finishes early or asks for more challenge:
 
-```latex
-(\cos x)^2 + (\sin x)^2 = 1, \quad x=42
-```
-
-Ask the student to:
-
-- Set `x = 42`.
-- Compute cosine and sine terms with `math.cos` and `math.sin`.
-- Compute the sum of squares and compare to 1.
-- Briefly explain why the result may be close to, but not exactly, 1.
-
-**Part 3 (three ways to compute $e^2$).**
-
-LaTeX:
-
-```latex
-e^2
-```
-
-Ask the student to compute it three ways:
-
-- `math.e ** 2`
-- `math.pow(math.e, 2)`
-- `math.exp(2)`
-
-Then ask which result they think is most accurate and why.
-
-End-of-exercise reveal requirement:
-
-- After all three parts, the AGENT should show a single combined answer section containing:
-	- A compact model solution code block for all parts.
-	- The expected numerical outputs (or representative outputs) for all parts.
-	- A one-paragraph explanation of floating-point differences.
+1. Terminology warm-up with 6-8 glossary terms (variable, assignment statement, state diagram, keyword, module, import statement, expression, statement, comment, syntax/runtime/semantic error).
+2. Misspelled import experiment (for example `import maath`) and error interpretation.
+3. Calculator challenge set:
+   - sphere volume with radius 5
+   - wholesale book cost with discount/shipping
+   - breakfast run return time problem
+4. Optional math extension: compare `math.e ** 2`, `math.pow(math.e, 2)`, and `math.exp(2)` and explain any tiny differences.

@@ -1,6 +1,6 @@
 # A simple program illustrating chaotic behavior
 #
-# Source:
+# Author:
 #   John Zelle, Python Programming, Third Edition
 #   https://mcsp.wartburg.edu/zelle/python/ppics3/
 #

@@ -27,6 +27,7 @@ Use this section to record substantial notebook changes.
 | 2026-06-26 | `chap01.ipynb` -> `chapter02/reading-02-programming-as-a-way-of-thinking.md` | Migrated Chapter 1 notebook content into the new chapter-folder markdown layout and renumbered it as Chapter 2 after adding the setup chapter. |
 | 2026-06-26 | `chap02.ipynb` -> `chapter03/reading-03-variables-and-statements.md` | Migrated notebook content into chapter-folder markdown and added chapter-specific Copilot guidance at `.github/instructions/chapter03.instructions.md`. |
 | 2026-06-26 | `chapter02/reading-02-programming-as-a-way-of-thinking.md`, `chapter02/chaos.py`, `.github/instructions/chapter02.instructions.md` | Expanded Chapter 2 with a conceptual intro, REPL transcript-style examples, integrated exercises, and a new `chaos.py` full-program exploration with aligned Copilot exercise guidance. |
+| 2026-06-26 | `chapter03/reading-03-variables-and-statements.md`, `.github/instructions/chapter03.instructions.md`, `chapter03/print_test.py`, `chapter03/input_test.py` | Aligned Chapter 3 with lab-informed exercises, added runnable script-mode/input examples, and synchronized chapter-specific Copilot coaching flow with the visible exercise set. |
 
 ## Local Learning Workflow
 
