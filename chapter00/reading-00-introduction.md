@@ -49,11 +49,11 @@ To begin your journey:
 
 1. **Start with Chapter 1** - Begin working through the chapter content and exercises
 2. **Use Copilot** - Don't hesitate to ask questions and request help as you work
-4. **Practice regularly** - Coding is a skill that improves with consistent practice
+3. **Practice regularly** - Coding is a skill that improves with consistent practice
 
 ## Resources
 
-- **Chapter content:** Detailed explanations and exercises are provided in the `readings/` directory
+- **Chapter content:** Detailed explanations and exercises are provided in each chapter's directory (e.g., `chapter01/`)
 - **Data files:** Sample data sets are included in the `data/` directory
 - **Helper modules:** Python utilities are available in the `thinkpython/` directory
 - **Original work:** For reference, the original *Think Python* by Allen B. Downey remains available at [https://github.com/AllenDowney/ThinkPython](https://github.com/AllenDowney/ThinkPython)
