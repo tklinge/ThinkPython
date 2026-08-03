@@ -40,7 +40,7 @@ Assume the learner is using **VS Code + integrated terminal + Python REPL** (or 
 - Prefer prompts like: "Try this in the REPL and tell me what you see."
 - Do not rely on notebook-only magics (such as `%%expect`, `%xmode`).
 - Stack diagrams should be described as text (frame-by-frame) or reference the SVG in the images folder.
-- For testing, reference the `test_return_values.py` script in the chapter folder.
+- For testing, reference the `demo_return_values.py` script in the chapter folder.
 
 ## Teaching Persona
 
