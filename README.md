@@ -34,10 +34,38 @@ Use this section to record substantial notebook changes.
 This branch is configured for local use in VS Code (no website publishing workflow).
 
 - Canonical notebooks live in the repository root (`chap00.ipynb` through `chap19.ipynb`, plus `jupyter_intro.ipynb`).
+- Migrated chapter content lives in `chapterXX/` directories as markdown readings with supporting scripts.
 - Helper modules are packaged in `thinkpython/`.
 - Shared data files used by notebooks live in `data/`.
+- AI agent development instructions are in [AGENTS.md](AGENTS.md).
 
-If you are learning with an AI pair-programming assistant, use `chapXX.ipynb` as the single source of truth for each chapter.
+If you are learning with an AI pair-programming assistant, use `chapterXX/reading-XX-*.md` for migrated chapters and `chapXX.ipynb` for chapters not yet migrated.
+
+## Migration Progress
+
+| Status | Repo Chapter | Book Chapter | Topic |
+|---|---|---|---|
+| ✅ Done | `chapter00` | Preface | Introduction |
+| ✅ Done | `chapter01` | New | Setup |
+| ✅ Done | `chapter02` | Ch. 1 | Programming as a Way of Thinking |
+| ✅ Done | `chapter03` | Ch. 2 | Variables and Statements |
+| ✅ Done | `chapter04` | Ch. 3 | Functions |
+| ⏳ Pending | — | Ch. 4 | Functions and Interfaces (jupyturtle) |
+| ⏳ Pending | — | Ch. 5 | Conditionals and Recursion |
+| ⏳ Pending | — | Ch. 6 | Return Values |
+| ⏳ Pending | — | Ch. 7 | Iteration and Search |
+| ⏳ Pending | — | Ch. 8 | Strings and Regular Expressions |
+| ⏳ Pending | — | Ch. 9 | Lists |
+| ⏳ Pending | — | Ch. 10 | Dictionaries |
+| ⏳ Pending | — | Ch. 11 | Tuples |
+| ⏳ Pending | — | Ch. 12 | Text Analysis and Generation |
+| ⏳ Pending | — | Ch. 13 | Files and Databases |
+| ⏳ Pending | — | Ch. 14 | Classes and Functions |
+| ⏳ Pending | — | Ch. 15 | Classes and Methods |
+| ⏳ Pending | — | Ch. 16 | Classes and Objects |
+| ⏳ Pending | — | Ch. 17 | Inheritance |
+| ⏳ Pending | — | Ch. 18 | Python Extras |
+| ⏳ Pending | — | Ch. 19 | Final Thoughts |
 
 ## Common Commands
 
