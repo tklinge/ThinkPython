@@ -31,6 +31,7 @@ Use this section to record substantial notebook changes.
 | 2026-08-03 | `chap04.ipynb` -> `chapter05/reading-05-functions-and-interfaces.md` | Migrated Chapter 4 notebook (Functions and Interfaces/jupyturtle) to chapter-folder markdown; converted jupyturtle to standard turtle module; replaced Jupyter diagram magics with static SVG; added `draw_square.py`, `draw_shapes.py`, `draw_snail.py`; created chapter05 Copilot exercise instructions. |
 | 2026-07-10 | `chap05.ipynb` -> `chapter06/reading-06-conditionals-and-recursion.md` | Migrated Chapter 5 notebook (Conditionals and Recursion) to chapter-folder markdown; replaced `%%expect`, `%%expect_error`, and `%xmode` magics with transcript examples; replaced `thinkpython.diagram` stack diagrams with text-based diagrams; converted `jupyturtle` references to standard `turtle` module; added `countdown.py` and `draw_tree.py` supporting scripts. |
 | 2026-07-10 | `chap06.ipynb` -> `chapter07/reading-07-return-values.md` | Migrated Chapter 6 notebook (Return Values) to chapter-folder markdown; replaced `%%expect` magics with transcript error examples; replaced `thinkpython.diagram` stack diagram with static SVG; removed `%xmode` magic and solution placeholder cells; added `test_return_values.py` supporting script; created chapter07 Copilot exercise instructions. |
+| 2026-07-21 | `chap07.ipynb` -> `chapter08/reading-08-iteration-and-search.md` | Migrated Chapter 7 notebook (Iteration and Search) to chapter-folder markdown; removed `%%expect` and `%xmode` magics; replaced `thinkpython.diagram` state diagram with static SVG; removed solution placeholder cells; added `demo_iteration_search.py` with all exercise functions and doctests; created chapter08 Copilot exercise instructions. |
 
 ## Local Learning Workflow
 
@@ -56,7 +57,7 @@ If you are learning with an AI pair-programming assistant, use `chapterXX/readin
 | ✅ Done | `chapter05` | Ch. 4 | Functions and Interfaces (turtle) |
 | ✅ Done | `chapter06` | Ch. 5 | Conditionals and Recursion |
 | ✅ Done | `chapter07` | Ch. 6 | Return Values |
-| ⏳ Pending | — | Ch. 7 | Iteration and Search |
+| ✅ Done | `chapter08` | Ch. 7 | Iteration and Search |
 | ⏳ Pending | — | Ch. 8 | Strings and Regular Expressions |
 | ⏳ Pending | — | Ch. 9 | Lists |
 | ⏳ Pending | — | Ch. 10 | Dictionaries |

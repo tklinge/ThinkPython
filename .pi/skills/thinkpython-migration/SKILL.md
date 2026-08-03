@@ -16,7 +16,7 @@ This skill guides the migration of Think Python Jupyter notebooks (`chapXX.ipynb
 
 ## Chapter Numbering
 
-**Important:** Repo chapter numbers are offset by 2 from book chapter numbers (due to added setup chapter).
+**Important:** Repo chapter numbers are offset by 1 from book chapter numbers (due to added setup chapter as `chapter01`).
 
 | Book Chapter | Repo Chapter | Naming |
 |---|---|---|
@@ -27,7 +27,7 @@ This skill guides the migration of Think Python Jupyter notebooks (`chapXX.ipynb
 | Book Ch. 3 | `chapter04` | `reading-04-*.md` |
 | Book Ch. 4 | `chapter05` | `reading-05-*.md` |
 
-**Formula:** `repo_chapter = book_chapter + 2`
+**Formula:** `repo_chapter = book_chapter + 1`
 
 ## Migration Steps
 
@@ -291,7 +291,7 @@ Update migration progress table: change `⏳ Pending` → `✅ Done` and add `ch
 
 ## Common Pitfalls
 
-1. **Numbering offset**: Always remember `repo_chapter = book_chapter + 2`. The first notebook to migrate is `chap04.ipynb` (book Ch. 4) → `chapter05/`.
+1. **Numbering offset**: Always remember `repo_chapter = book_chapter + 1`. The next notebook to migrate is `chap08.ipynb` (book Ch. 8) → `chapter09/`.
 
 2. **jupyturtle vs turtle**: `jupyturtle` renders inline in Jupyter. Standard `turtle` opens a window. Always convert to `turtle` and add `turtle.screen.exitonclick()` to scripts.
 

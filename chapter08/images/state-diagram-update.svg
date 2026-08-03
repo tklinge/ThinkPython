@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <style>
+    text { font-family: monospace; font-size: 14px; }
+    .frame-label { font-weight: bold; }
+    .var-name { font-weight: bold; }
+  </style>
+
+  <!-- x variable -->
+  <text x="20" y="30" class="var-name">x</text>
+
+  <!-- Value 5 (old, dotted arrow) -->
+  <rect x="120" y="10" width="50" height="30" rx="3"
+        fill="#f0f0f0" stroke="#333" stroke-width="1"/>
+  <text x="135" y="30">5</text>
+
+  <!-- Dotted arrow from x to 5 (old binding) -->
+  <line x1="35" y1="25" x2="115" y2="25"
+        stroke="#888" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Value 7 (current, solid arrow) -->
+  <rect x="120" y="55" width="50" height="30" rx="3"
+        fill="#e0e8f0" stroke="#333" stroke-width="1.5"/>
+  <text x="135" y="75">7</text>
+
+  <!-- Solid arrow from x to 7 (current binding) -->
+  <line x1="35" y1="25" x2="115" y2="68"
+        stroke="#333" stroke-width="1.5"/>
+</svg>
