@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" width="420" height="380">
+  <style>
+    text { font-family: monospace; font-size: 14px; }
+    .frame-label { font-weight: bold; }
+    .arrow { stroke: #333; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .return-arrow { stroke: #b00; stroke-width: 1.5; stroke-dasharray: 4,2; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- __main__ frame -->
+  <rect x="10" y="10" width="130" height="50" rx="3" fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+  <text x="15" y="30" class="frame-label">__main__</text>
+  <text x="15" y="50" />
+
+  <!-- factorial(n=3) frame -->
+  <rect x="160" y="10" width="130" height="70" rx="3" fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+  <text x="165" y="30" class="frame-label">factorial</text>
+  <text x="175" y="50">n: 3</text>
+  <text x="175" y="68">recurse: 2</text>
+
+  <!-- Call arrow from main to factorial(3) -->
+  <line x1="140" y1="35" x2="155" y2="35" class="arrow"/>
+
+  <!-- factorial(n=2) frame -->
+  <rect x="310" y="10" width="130" height="70" rx="3" fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+  <text x="315" y="30" class="frame-label">factorial</text>
+  <text x="325" y="50">n: 2</text>
+  <text x="325" y="68">recurse: 1</text>
+
+  <!-- Call arrow from factorial(3) to factorial(2) -->
+  <line x1="290" y1="35" x2="305" y2="35" class="arrow"/>
+
+  <!-- factorial(n=1) frame -->
+  <rect x="310" y="100" width="130" height="70" rx="3" fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+  <text x="315" y="120" class="frame-label">factorial</text>
+  <text x="325" y="140">n: 1</text>
+  <text x="325" y="158">recurse: 1</text>
+
+  <!-- Call arrow from factorial(2) to factorial(1) -->
+  <line x1="375" y1="80" x2="375" y2="95" class="arrow"/>
+
+  <!-- factorial(n=0) frame -->
+  <rect x="310" y="190" width="130" height="50" rx="3" fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+  <text x="315" y="210" class="frame-label">factorial</text>
+  <text x="325" y="230">n: 0</text>
+
+  <!-- Call arrow from factorial(1) to factorial(0) -->
+  <line x1="375" y1="170" x2="375" y2="185" class="arrow"/>
+
+  <!-- Return arrows (red, dashed, going back up) -->
+  <!-- 1 returning from factorial(0) -->
+  <line x1="430" y1="215" x2="430" y2="155" class="return-arrow"/>
+  <text x="436" y="188" fill="#b00" font-size="12">1</text>
+
+  <!-- 1 returning from factorial(1) -->
+  <line x1="430" y1="125" x2="430" y2="65" class="return-arrow"/>
+  <text x="436" y="98" fill="#b00" font-size="12">1</text>
+
+  <!-- 2 returning from factorial(2) -->
+  <line x1="290" y1="55" x2="295" y2="55" class="return-arrow"/>
+  <text x="262" y="50" fill="#b00" font-size="12">2</text>
+
+  <!-- 6 returning from factorial(3) -->
+  <line x1="140" y1="55" x2="145" y2="55" class="return-arrow"/>
+  <text x="100" y="50" fill="#b00" font-size="12">6</text>
+</svg>

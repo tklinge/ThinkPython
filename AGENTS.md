@@ -17,6 +17,9 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chapter02` | Book Ch. 1 | Programming as a Way of Thinking | `reading-02-programming-as-a-way-of-thinking.md` | `chapter02.instructions.md` | `chaos.py` |
 | `chapter03` | Book Ch. 2 | Variables and Statements | `reading-03-variables-and-statements.md` | `chapter03.instructions.md` | `print_test.py`, `input_test.py` |
 | `chapter04` | Book Ch. 3 | Functions | `reading-04-functions.md` | `chapter04.instructions.md` | `test_functions.py`, `images/stack-diagram.png` |
+| `chapter05` | Book Ch. 4 | Functions and Interfaces (turtle) | `reading-05-functions-and-interfaces.md` | `chapter05.instructions.md` | `draw_square.py`, `draw_shapes.py`, `draw_snail.py` |
+| `chapter06` | Book Ch. 5 | Conditionals and Recursion | `reading-06-conditionals-and-recursion.md` | `chapter06.instructions.md` | `countdown.py`, `draw_tree.py` |
+| `chapter07` | Book Ch. 6 | Return Values | `reading-07-return-values.md` | `chapter07.instructions.md` | `test_return_values.py`, `images/stack-diagram.svg` |
 
 ### Remaining notebooks (pending migration)
 
@@ -24,7 +27,6 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 |---|---|---|---|---|
 | `chap04.ipynb` | Ch. 4 | Functions and Interfaces (jupyturtle) | 49/53 | Turtle graphics module needed |
 | `chap05.ipynb` | Ch. 5 | Conditionals and Recursion | 80/69 | `if`, `bool`, logical operators, recursion |
-| `chap06.ipynb` | Ch. 6 | Return Values | 87/80 | Fruitful functions, incremental development |
 | `chap07.ipynb` | Ch. 7 | Iteration and Search | 72/65 | `while` loops, `break`, `continue`, linear search |
 | `chap08.ipynb` | Ch. 8 | Strings and Regular Expressions | 85/85 | Sequences, string methods, `re` module |
 | `chap09.ipynb` | Ch. 9 | Lists | 88/89 | Lists, mutability, aliasing, list methods |
