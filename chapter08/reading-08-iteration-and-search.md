@@ -12,7 +12,7 @@ As an exercise, you'll use these tools to solve a word puzzle called "Spelling B
 
 ## Loops and strings
 
-In Chapter 3 we saw a `for` loop that uses the `range` function to display a sequence of numbers.
+In Chapter 4 we saw a `for` loop that uses the `range` function to display a sequence of numbers.
 
 ```python
 for i in range(3):
@@ -293,7 +293,7 @@ count
 ```
 
 ```text
-74936
+76162
 ```
 
 As a percentage of `total`, about two-thirds of the words use the letter "e".
@@ -303,7 +303,7 @@ count / total * 100
 ```
 
 ```text
-65.85
+66.94
 ```
 
 So you can understand why it's difficult to craft a book without using any such words.
@@ -436,7 +436,7 @@ In the exercises at the end of this chapter, you'll write more functions that us
 
 ## Doctest
 
-In Chapter 4 we used a docstring to document a function -- that is, to explain what it does.
+In Chapter 5 we used a docstring to document a function -- that is, to explain what it does.
 It is also possible to use a docstring to *test* a function.
 Here's a version of `uses_any` with a docstring that includes tests.
 

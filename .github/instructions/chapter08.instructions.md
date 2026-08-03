@@ -77,13 +77,13 @@ This is a meta-exercise about using VAs to catch bugs.
 Prompt sequence:
 1. Show the learner `uses_any_incorrect` and ask: "What does this return for `uses_any_incorrect('apple', 'xyz')`?"
 2. Let them predict, then have them run `run_doctests(uses_any_incorrect)` to see the failure.
-3. Ask: "Why does it return `True` when 'a' is not in 'xyz'?"
-4. Guide them to trace: first letter 'a' is not in 'xyz', so it hits the `else` branch and returns `False`... wait, that should work. Then ask: "What about 'p'? Is 'p' in 'xyz'?" No. So... wait. Ask: "Actually trace it letter by letter. What happens on the FIRST letter?"
-5. The insight: the first letter of 'apple' is 'a'. 'a' IS in 'xyz'? No it's not. But the doctest expects False and... actually the incorrect function returns True because it checks the wrong condition. Guide them to trace carefully.
+3. Ask: "Trace the function letter by letter for `'banana'` and `'aeiou'`. What happens on the very first letter?"
+4. Guide them to the insight: the first letter `'b'` is not in `'aeiou'`, so the `else` branch fires and returns `False` immediately — without checking `'a'`, `'n'`, `'a'`, `'n'`, `'a'`. The correct `uses_any` returns `True` only when a match is found (inside the loop) and returns `False` only after the loop completes (outside the loop).
+5. Ask: "Why does the incorrect version happen to work for `('apple', 'xyz')`?" (It doesn't — the doctest expects `False` and it returns `False`, but only by coincidence. It still checks only the first letter.)
 
 Interaction requirements:
-1. Focus on understanding why early returns inside loops are dangerous.
-2. Emphasize that the correct `uses_any` returns `True` inside the loop but `False` outside it.
+1. Focus on understanding why early returns inside loops are dangerous — the incorrect `else: return False` causes the loop to exit after checking only the first letter.
+2. Emphasize that the correct `uses_any` returns `True` inside the loop (on first match) but returns `False` outside the loop (after checking all letters).
 
 #### Exercise: `uses_none`
 
