@@ -4,7 +4,7 @@ Instructions for AI coding agents working in this repository.
 
 ## Refactor Direction (Current Priority)
 
-This repository is in an active transition from notebook-first content to chapter-folder markdown content. Migration is ~30% complete (chapters 0–5 migrated, chapters 5–19 remaining in notebook form).
+This repository is in an active transition from notebook-first content to chapter-folder markdown content. Migration is ~35% complete (chapters 0–6 migrated, chapters 6–19 remaining in notebook form).
 
 - Notebook references are temporary. Over time, chapter content currently in Jupyter notebooks should be migrated to markdown-based chapter materials.
 - The target structure is chapter-per-directory (for example, `chapter01/`) with related reading, exercises, and chapter assets grouped together.

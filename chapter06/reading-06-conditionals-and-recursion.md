@@ -340,7 +340,7 @@ If `n` is `0` or negative, the condition is false and `print_n_times` does nothi
 Here's how it works.
 
 ```python
->>> print_n_times('Spam ', 4)
+>>> print_n_times('Spam', 4)
 Spam
 Spam
 Spam
@@ -403,8 +403,9 @@ Traceback (most recent call last):
   File "example.py", line 2, in recurse
     recurse()
   ...
-RecursionError: maximum recursion depth exceeded
 ```
+
+*(traceback truncated for brevity)*
 
 The traceback indicates that there were almost 3000 frames on the stack when the error occurred.
 
@@ -698,7 +699,7 @@ Adjust the values of `length`, `angle` and `factor` and see what effect they hav
 If you are not sure you understand how it works, try asking a virtual assistant.
 
 ```python
-from turtle import forward, left, right, back, Turtle
+from turtle import forward, left, right, back
 
 def draw(length):
     angle = 50
