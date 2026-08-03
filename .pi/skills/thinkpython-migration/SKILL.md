@@ -1,0 +1,256 @@
+---
+name: thinkpython-migration
+description: Migrates Think Python Jupyter notebooks to markdown chapter folders with Copilot instructions. Use when migrating chapXX.ipynb notebooks to chapterNN/ markdown format for self-directed AI-assisted learning.
+---
+
+# Think Python Notebook-to-Chapter Migration
+
+This skill guides the migration of Think Python Jupyter notebooks (`chapXX.ipynb`) to the chapter-folder markdown format (`chapterNN/`) used in this repository.
+
+## Repository Context
+
+- **Project:** Think Python 3rd Edition adaptation for Copilot-assisted learning
+- **Author:** Titus Klinge (adapted from Allen B. Downey)
+- **Main agent instructions:** [AGENTS.md](../../AGENTS.md)
+- **Copilot global instructions:** [.github/copilot-instructions.md](../../.github/copilot-instructions.md)
+
+## Chapter Numbering
+
+**Important:** Repo chapter numbers are offset by 2 from book chapter numbers (due to added setup chapter).
+
+| Book Chapter | Repo Chapter | Naming |
+|---|---|---|
+| Preface | `chapter00` | `reading-00-*.md` |
+| New: Setup | `chapter01` | `reading-01-*.md` |
+| Book Ch. 1 | `chapter02` | `reading-02-*.md` |
+| Book Ch. 2 | `chapter03` | `reading-03-*.md` |
+| Book Ch. 3 | `chapter04` | `reading-04-*.md` |
+| Book Ch. 4 | `chapter05` | `reading-05-*.md` |
+
+**Formula:** `repo_chapter = book_chapter + 2`
+
+## Migration Steps
+
+### Step 1: Analyze the source notebook
+
+```python
+import json
+with open('chapNN.ipynb') as f:
+    nb = json.load(f)
+# Count cells, identify key sections
+for cell in nb['cells']:
+    text = ''.join(cell['source'])
+    # Identify: headings, code cells, magics, imports, image references
+```
+
+Key things to identify:
+- Chapter title and sections (markdown cells starting with `#`)
+- Code cells using Jupyter magics (`%%expect`, `%%expect_error`, `%xmode`)
+- Imports from `jupyturtle`, `thinkpython.diagram`, `thinkpython.structshape`
+- Image references (`![](data/...)` or `![](images/...)`)
+- Exercise sections
+- Glossary section
+- Attribution footer
+
+### Step 2: Create the chapter directory
+
+```bash
+mkdir -p chapterNN/images
+```
+
+### Step 3: Write the reading file
+
+Create `chapterNN/reading-NN-TOPIC.md` with this structure:
+
+```markdown
+# Chapter NN: Chapter Title
+
+[Opening paragraph matching the original notebook]
+
+## Section Headings
+[Content converted from notebook markdown cells]
+
+## Glossary
+[Preserved from original, formatted as bold terms with colon definitions]
+
+## Exercises
+[Adapted for Copilot-assisted practice]
+
+---
+[Attribution footer]
+```
+
+### Step 4: Apply content conversion rules
+
+| Original (Notebook) | Converted (Markdown) | Notes |
+|---|---|---|
+| `from jupyturtle import ...` | `from turtle import ...` | Use standard turtle module |
+| `jupyturtle.make_turtle()` | `turtle = Turtle()` | Create Turtle instance |
+| `make_turtle(delay=0.02)` | `turtle = Turtle()` + `turtle.speed(N)` | Map speed: 0→fast, 1→slow |
+| `%%expect TypeError` | Show code + expected error in text block | No magics |
+| `%xmode Verbose` | Omit entirely | Not relevant outside Jupyter |
+| `%%expect_error` | Omit, show error in text block | |
+| `thinkpython.diagram` | Static SVG/PNG image | Create in `images/` |
+| `thinkpython.structshape(...)` | Describe output as text | |
+| `# Solution goes here` | Exercise description only | No placeholder cells |
+| `![](data/jupyturtle_*.png)` | `![](images/jupyturtle_*.png)` | Copy to chapter images |
+| `>>> ` REPL examples | Keep `>>>` in ` ```text ` blocks | Standard style |
+| Notebook attribution footer | Standardized footer block | See template below |
+
+### Step 5: Create supporting scripts
+
+For turtle graphics chapters, create standalone `.py` scripts:
+
+**Template for turtle scripts:**
+```python
+"""Description of what this script draws.
+
+Run this script in VS Code to see the turtle draw [shape].
+Close the turtle window when done.
+"""
+from turtle import forward, left, Turtle
+
+
+def function_name(param):
+    """Brief docstring."""
+    # implementation
+
+
+turtle = Turtle()
+turtle.speed(1)  # Adjust speed: 0=fast, 1=normal, visible
+
+# Drawing code
+function_name(value)
+
+# Keep window open
+turtle.screen.exitonclick()
+```
+
+### Step 6: Create the Copilot instruction file
+
+Create `.github/instructions/chapterNN.instructions.md`:
+
+```markdown
+---
+applyTo: "chapterNN/**"
+---
+
+Instructions for AI coding agents working in this chapter.
+
+## Chapter Purpose
+
+This is **Chapter NN: Topic**. The purpose is to:
+
+1. [List 6-8 learning objectives]
+
+## Core Response Style (Required)
+
+[Standard response style block]
+
+## Environment Defaults
+
+Assume the learner is using **VS Code + Python REPL** (or turtle scripts), not Jupyter notebooks.
+
+## Teaching Persona
+
+Tone: patient, practical, and encouraging.
+
+## Anti-Spoiler Policy for Exercises
+
+- For exercises, prefer hints before full solutions.
+
+## Chapter NN Exercise Handling
+
+[List each exercise with prompt sequence]
+
+### Exercise N: Name
+
+Guide the learner to [goal].
+
+Prompt sequence:
+1. Ask: "[Socratic question]"
+2. Guide them to [action]
+3. Ask them to test with [example]
+4. Ask: "[Follow-up]"
+
+## Good Prompting Moves
+
+[4-5 short prompt examples]
+
+## Out-of-Scope Handling
+
+[Standard out-of-scope guidance]
+```
+
+### Step 7: Copy or create images
+
+- Copy exercise images from `data/` to `chapterNN/images/`
+- Create stack diagrams as SVG files in `chapterNN/images/`
+- For simple diagrams, consider mermaid syntax in the markdown
+
+### Step 8: Write the attribution footer
+
+```markdown
+---
+
+*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
+
+Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+
+Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+
+Code license: [MIT License](https://mit-license.org/)
+
+Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
+Adaptation notes: [specific changes for this chapter]
+Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+Updated: [date]
+```
+
+### Step 9: Update README.md
+
+Add to adaptation log table:
+```markdown
+| YYYY-MM-DD | `chapNN.ipynb` -> `chapterXX/reading-XX-TOPIC.md` | [Summary of changes] |
+```
+
+Update migration progress table: change `⏳ Pending` → `✅ Done` and add `chapterXX` reference.
+
+### Step 10: Verify
+
+- [ ] All code blocks use ` ```python ` (not ` ```text `) for runnable code
+- [ ] REPL transcript examples use `>>>` in ` ```text ` blocks
+- [ ] No Jupyter magics remain (`%%`, `%xmode`, `%load_ext`)
+- [ ] No `jupyturtle` references (converted to `turtle`)
+- [ ] No `thinkpython.diagram` or `thinkpython.structshape` calls
+- [ ] All image references resolve to `images/` subdirectory
+- [ ] Exercises reference Copilot coaching flow
+- [ ] Attribution footer is present
+- [ ] Copilot instruction file has `applyTo` frontmatter
+
+## Common Pitfalls
+
+1. **Numbering offset**: Always remember `repo_chapter = book_chapter + 2`. The first notebook to migrate is `chap04.ipynb` (book Ch. 4) → `chapter05/`.
+
+2. **jupyturtle vs turtle**: `jupyturtle` renders inline in Jupyter. Standard `turtle` opens a window. Always convert to `turtle` and add `turtle.screen.exitonclick()` to scripts.
+
+3. **Cell magic `%%expect`**: This is Jupyter-specific for showing expected errors. Convert to: show the code in a `python` block, then show the expected error in a `text` block with a comment.
+
+4. **Stack diagrams**: `thinkpython.diagram` creates visual diagrams in Jupyter. Create static SVG files or use text-based arrow diagrams.
+
+5. **Exercise placeholder cells**: Notebook cells with `# Solution goes here` should be removed — exercises are described in markdown, not left as code placeholders.
+
+6. **Glossary format**: Keep the `**term**:\ndefinition` format. Do not convert to lists or other formats.
+
+## Deliverables Checklist
+
+Each migration produces:
+- [ ] `chapterNN/` directory
+- [ ] `chapterNN/reading-NN-TOPIC.md` (main reading)
+- [ ] `chapterNN/*.py` (supporting scripts, if applicable)
+- [ ] `chapterNN/images/` (diagrams, exercise images)
+- [ ] `.github/instructions/chapterNN.instructions.md` (Copilot coaching)
+- [ ] README.md adaptation log entry
+- [ ] README.md migration progress update
