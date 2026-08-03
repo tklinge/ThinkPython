@@ -51,7 +51,7 @@ Run these commands to find leaked artifacts:
 grep -n '%xmode\|%%expect\|%%expect_error\|%load_ext\|jupyturtle\|thinkpython\.diagram\|thinkpython\.structshape' chapterNN/reading-NN-*.md
 ```
 
-Any hits are bugs — they reference Jupyter/IPython features unavailable in VS Code REPL.
+Any hits **outside the attribution footer** are bugs — they reference Jupyter/IPython features unavailable in VS Code REPL. Hits in the adaptation notes footer are metadata (e.g. "converted `jupyturtle` references") and are expected.
 
 ### Content conversion rules
 
@@ -71,6 +71,7 @@ Any hits are bugs — they reference Jupyter/IPython features unavailable in VS 
 - [ ] All glossary terms from the original notebook are present
 - [ ] Key examples and code snippets are preserved (not just described)
 - [ ] Attribution footer is present with specific adaptation notes (not "pending")
+- [ ] Forward references to future chapters (e.g. "you'll learn `for` loops later") explicitly say the concept comes later, not that it exists in the current chapter
 
 ---
 
@@ -94,6 +95,7 @@ Assess the teaching flow, not just the content.
 ### Clarity
 
 - [ ] Code examples use ` ```python ` for runnable code, ` ```text ` for REPL transcripts
+- [ ] All code fences are balanced (even number of ` ``` ` markers — use a script or grep count to verify)
 - [ ] REPL transcripts show `>>>` prompts and expected output
 - [ ] Error examples show the code that causes the error AND the error output
 - [ ] Diagrams (mermaid, SVG, PNG) are referenced with alt text
@@ -156,6 +158,12 @@ Review `.py` scripts and images.
 - [ ] Scripts use consistent naming (`demo_*.py` for demonstrations, not `test_*.py` which implies pytest)
 - [ ] Scripts are referenced from the reading file
 
+### Script-reading consistency
+
+- [ ] Example calls in the reading (e.g. `countdown(3)`, `print_n_times('Spam', 4)`) match the calls in the supporting script
+- [ ] String literals, numeric arguments, and function names are identical between reading transcripts and runnable scripts
+- [ ] Imports in inline code blocks are used (no unused imports like importing `Turtle` but never calling it)
+
 ### Turtle script consistency
 
 - [ ] All turtle scripts in the chapter use the same speed pattern
@@ -193,16 +201,18 @@ Check issues that span multiple chapters.
 Run this to find broken links:
 
 ```bash
-# Find all markdown links in readings
-grep -r '\]\(' chapterNN/ --include="*.md" | grep -v 'http' | while read line; do
+# Find all local markdown links in the reading and instructions
+grep -rn '\]\(' chapterNN/ .github/instructions/chapterNN.instructions.md --include="*.md" 2>/dev/null | grep -v 'http' | while IFS= read -r line; do
     file=$(echo "$line" | cut -d: -f1)
-    link=$(echo "$line" | grep -oP '(?<=\().+?(?=\))')
+    link=$(echo "$line" | sed 's/.*](\([^)]*\)).*/\1/')
     dir=$(dirname "$file")
-    if [ ! -f "$dir/$link" ]; then
+    if [ -n "$link" ] && [ ! -f "$dir/$link" ]; then
         echo "BROKEN: $link (from $file)"
     fi
 done
 ```
+
+**Note:** If `grep -oP` (Perl regex) is unavailable, use the `sed` fallback above. The broken link check covers both the reading and its Copilot instructions file.
 
 ### Global config sync
 
@@ -210,6 +220,12 @@ done
 - [ ] AGENTS.md "Current Migration Status" table matches README.md
 - [ ] `.vscode/extensions.json` lists required extensions
 - [ ] `.gitignore` includes `__pycache__/`
+
+### Cross-chapter references
+
+- [ ] References like "described in Chapter N" resolve to the correct migrated chapter (check numbering offset: repo chapter = book chapter + 1 for setup)
+- [ ] "Recall" and "see Chapter N" references point to already-migrated chapters, not pending ones
+- [ ] Section structure (glossary, exercises, code exploration) is consistent with prior chapters or differences are intentional
 
 ---
 
