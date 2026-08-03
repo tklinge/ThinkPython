@@ -76,6 +76,18 @@ LaTeX math (`$$...$$` and `$...$`) is preserved from the notebook when present. 
 - [ ] Attribution footer is present with specific adaptation notes (not "pending")
 - [ ] Forward references to future chapters (e.g. "you'll learn `for` loops later") explicitly say the concept comes later, not that it exists in the current chapter
 
+### Cross-chapter reference conversion (common migration leak)
+
+Notebooks naturally use **book chapter numbers** ("In Chapter 3 we saw..."). Migrated readings **must use repo chapter numbers** (book Ch 3 = repo Ch 4). This is the most common numbering bug — always check.
+
+Run this to find book-style chapter references, then verify each against the completed-chapters table in AGENTS.md:
+
+```bash
+grep -n 'In Chapter [0-9]\|Chapter [0-9]' chapterNN/reading-NN-*.md | grep -v 'Chapter NN\|Adaptation notes\|^# Chapter'
+```
+
+**Red flag:** Any "Chapter N" reference that doesn't match the repo chapter number for that concept.
+
 ---
 
 ## Phase 3: Pedagogical Quality
@@ -139,11 +151,13 @@ Compare against chapters 02, 03, and 05 (which are well-developed benchmarks). E
 - [ ] A goal statement ("Guide the learner to write a `rectangle()` function")
 - [ ] A prompt sequence (numbered steps: Ask → Guide → Test → Follow-up)
 - [ ] Interaction requirements (how the agent should behave)
+- [ ] **Accurate trace guidance** — step-by-step reasoning in prompt sequences must be factually correct (no self-correcting confusion like "...wait, that should work. Then... wait")
 
 **Red flags:**
 - "Do not provide solutions" with no coaching framework (useless)
 - Generic instructions that could apply to any chapter
 - Exercises in the reading that have no corresponding coaching entry
+- Trace steps that contradict themselves or misidentify the bug
 
 ### Consistency with reading
 
@@ -169,6 +183,7 @@ Review `.py` scripts and images.
 
 - [ ] Example calls in the reading (e.g. `countdown(3)`, `print_n_times('Spam', 4)`) match the calls in the supporting script
 - [ ] String literals, numeric arguments, and function names are identical between reading transcripts and runnable scripts
+- [ ] **Numeric output values** in the reading match what the code actually produces (run the script and compare counts, percentages, etc. — stale notebook output is a common migration artifact)
 - [ ] Imports in inline code blocks are used (no unused imports like importing `Turtle` but never calling it)
 
 ### Turtle script consistency
