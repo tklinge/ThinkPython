@@ -52,6 +52,11 @@ Key things to identify:
 - Glossary section
 - Attribution footer
 
+**Stack diagram extraction:** When `thinkpython.diagram` is used, parse the notebook code to extract:
+- Each `Frame`'s `name`, its `make_binding` entries (variable → value), and its `value` (return value)
+- Frame order from the `Stack` (first frame = top of stack / caller)
+- Use this to build the SVG: one `<rect>` + `<text>` blocks per frame, with call arrows between frames and dashed return arrows for return values
+
 ### Step 2: Create the chapter directory
 
 ```bash
@@ -80,6 +85,8 @@ Create `chapterNN/reading-NN-TOPIC.md` with this structure:
 [Attribution footer]
 ```
 
+**Cell merging:** Notebooks often alternate short markdown/code cells (1–3 lines each). Merge these into coherent flows within each section rather than treating every cell as a standalone block. A code cell followed by its output should appear as a ` ```python ` block immediately followed by a ` ```text ` output block.
+
 ### Step 4: Apply content conversion rules
 
 | Original (Notebook) | Converted (Markdown) | Notes |
@@ -95,11 +102,12 @@ Create `chapterNN/reading-NN-TOPIC.md` with this structure:
 | `# Solution goes here` | Exercise description only | No placeholder cells |
 | `![](data/jupyturtle_*.png)` | `![](images/jupyturtle_*.png)` | Copy to chapter images |
 | `>>> ` REPL examples | Keep `>>>` in ` ```text ` blocks | Standard style |
+| Book chapter references (e.g. "see Chapter 5") | Leave as book chapter numbers | They match the original text; do not convert to repo chapter numbers |
 | Notebook attribution footer | Standardized footer block | See template below |
 
 ### Step 5: Create supporting scripts
 
-For turtle graphics chapters, create standalone `.py` scripts:
+For turtle graphics chapters, create standalone `.py` scripts.
 
 **Template for turtle scripts:**
 ```python
@@ -125,6 +133,35 @@ function_name(value)
 # Keep window open
 turtle.screen.exitonclick()
 ```
+
+For non-turtle chapters, create a **demo script** that exercises the chapter's key functions:
+
+**Template for demo scripts:**
+```python
+"""Demonstrate key concepts from Chapter NN: Topic.
+
+Run this script in VS Code to see examples of [concepts].
+"""
+import math
+
+
+def function_one(...):
+    """Brief docstring."""
+    # implementation
+
+
+def function_two(...):
+    """Brief docstring."""
+    # implementation
+
+
+if __name__ == '__main__':
+    # Demonstrate each function with representative inputs
+    print('=== Chapter NN Demo ===')
+    # ... calls and output
+```
+
+Include all functions from the chapter that are non-trivial (more than one line). The script should run without errors and produce output that matches the reading file's examples.
 
 ### Step 6: Create the Copilot instruction file
 
@@ -185,8 +222,24 @@ Prompt sequence:
 ### Step 7: Copy or create images
 
 - Copy exercise images from `data/` to `chapterNN/images/`
-- Create stack diagrams as SVG files in `chapterNN/images/`
+- **Prefer `.svg`** for diagrams the agent creates (scalable, inline-editable)
+- **Use `.png`** only when copying images from `data/` that are already raster
 - For simple diagrams, consider mermaid syntax in the markdown
+
+**SVG frame template for stack diagrams:**
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">
+  <style>
+    text { font-family: monospace; font-size: 14px; }
+    .frame-label { font-weight: bold; }
+  </style>
+  <!-- Per frame: -->
+  <rect x="{x}" y="{y}" width="130" height="{h}" rx="3"
+        fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+  <text x="{x+5}" y="{y+20}" class="frame-label">{frame_name}</text>
+  <text x="{x+15}" y="{y+40}">{var_name}: {value}</text>
+</svg>
+```
 
 ### Step 8: Write the attribution footer
 
@@ -209,14 +262,18 @@ Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 I
 Updated: [date]
 ```
 
-### Step 9: Update README.md
+**Date rule:** Use today's date for the `Updated:` field. If multiple chapters are migrated in the same commit, use the same date across all of them.
 
-Add to adaptation log table:
+### Step 9: Update README.md and AGENTS.md
+
+**README.md** — add to adaptation log table:
 ```markdown
 | YYYY-MM-DD | `chapNN.ipynb` -> `chapterXX/reading-XX-TOPIC.md` | [Summary of changes] |
 ```
 
 Update migration progress table: change `⏳ Pending` → `✅ Done` and add `chapterXX` reference.
+
+**AGENTS.md** — move the chapter from the "Remaining notebooks (pending migration)" table to the "Completed chapters" table. Add the reading file, Copilot instruction file, and supporting files to the completed chapters row.
 
 ### Step 10: Verify
 
@@ -229,6 +286,8 @@ Update migration progress table: change `⏳ Pending` → `✅ Done` and add `ch
 - [ ] Exercises reference Copilot coaching flow
 - [ ] Attribution footer is present
 - [ ] Copilot instruction file has `applyTo` frontmatter
+- [ ] **Run the supporting script** (`chapterNN/test_*.py`) in a clean REPL and verify it produces output matching the reading file
+- [ ] **Run each "expected error" code snippet** and verify the error type matches what's shown in the reading
 
 ## Common Pitfalls
 
@@ -254,3 +313,4 @@ Each migration produces:
 - [ ] `.github/instructions/chapterNN.instructions.md` (Copilot coaching)
 - [ ] README.md adaptation log entry
 - [ ] README.md migration progress update
+- [ ] AGENTS.md completed/pending tables updated
