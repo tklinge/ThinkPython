@@ -117,7 +117,7 @@ In order to use some Python features, you have to **import** them. For example, 
 >>> import math
 ```
 
-A **module** is a collection of variables and functions. The math module provides a variable called `pi` that contains the value of the mathematical constant $\pi$. We can display its value like this:
+A **module** is a collection of variables and functions. The math module provides a variable called `pi` that contains the value of the mathematical constant π. We can display its value like this:
 
 ```text
 >>> math.pi
@@ -412,7 +412,7 @@ For each prompt, predict first, then test in the REPL:
 
 ### Exercise 3: Script mode and `print` behavior
 
-Open and run [chapter03/print_test.py](print_test.py).
+Open and run [chapter03/demo_print.py](demo_print.py).
 
 Then complete these prompts:
 
@@ -423,7 +423,9 @@ Then complete these prompts:
 
 ### Exercise 4: `input`, types, and fixing a bug
 
-Open and run [chapter03/input_test.py](input_test.py).
+The built-in `input(...)` function pauses the program, shows a prompt, and returns whatever the user types **as a string**. You'll learn more about `input` in Chapter 4 — for now, just know that it always returns a string.
+
+Open and run [chapter03/demo_input.py](demo_input.py).
 
 Then complete these prompts:
 

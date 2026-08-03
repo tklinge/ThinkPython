@@ -2,6 +2,9 @@
 #
 # Author:
 #   Titus Klinge
+#
+# This file demonstrates all Chapter 4 concepts in one runnable script.
+# See the "Code Exploration" section in reading-04-functions.md.
 
 import math
 

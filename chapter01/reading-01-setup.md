@@ -63,7 +63,11 @@ Follow the official [VS Code Python Quick Start guide](https://code.visualstudio
 ## Step 6: Test Your Copilot Setup
 
 1. Reopen the test script in VS Code: [chapter01/test_setup.py](test_setup.py)
-2. Open the 
+2. Open the Copilot Chat panel (press `Ctrl + Alt + I` or click the Chat icon in the Activity Bar).
+3. Type a question like: "What does this file do?" and press Enter.
+4. If Copilot responds with an explanation of the script, your setup is working.
+
+If Copilot does not respond, check that you are signed in to your GitHub account in VS Code and that the Copilot extension is enabled. 
 
 ## Additional Resources
 

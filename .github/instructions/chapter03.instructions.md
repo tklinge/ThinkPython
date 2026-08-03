@@ -104,7 +104,7 @@ Interaction requirements:
 
 ### Exercise 3: Script mode and `print` behavior
 
-Use `chapter03/print_test.py` as the base file.
+Use `chapter03/demo_print.py` as the base file.
 
 Prompt sequence:
 
@@ -121,7 +121,7 @@ Interaction requirements:
 
 ### Exercise 4: `input`, types, and fixing a bug
 
-Use `chapter03/input_test.py` as the base file.
+Use `chapter03/demo_input.py` as the base file.
 
 Prompt sequence:
 

@@ -1,5 +1,8 @@
 *.py[co]
 
+# Byte-compiled / optimized
+__pycache__/
+
 # Packages
 *.egg
 *.egg-info

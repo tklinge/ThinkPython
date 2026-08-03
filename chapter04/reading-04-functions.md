@@ -75,7 +75,7 @@ line = 'Dennis Moore, '
 print_twice(line)
 ```
 
-In this example, the value of `line` gets assigned to the parameter `text`.
+In this example, the value of `line` gets assigned to the parameter `string`.
 
 ## Calling functions
 
@@ -261,12 +261,18 @@ def print_twice(string):
 Now here's what happens when we run `cat_twice`.
 
 ```python
-# Enable verbose error reporting
-%xmode Verbose
+cat_twice(line1, line2)
 ```
 
-```python
-cat_twice(line1, line2)
+```
+Traceback (most recent call last):
+  File "example.py", line 1, in <module>
+    cat_twice(line1, line2)
+  File "example.py", line 5, in cat_twice
+    print_twice(cat)
+  File "example.py", line 2, in print_twice
+    print(cat)
+NameError: name 'cat' is not defined
 ```
 
 The error message includes a **traceback**, which shows the function that was running when the error occurred, the function that called it, and so on.
@@ -397,6 +403,8 @@ The functions we have written so far are all void. We will start writing fruitfu
 
 ## The input function
 
+You may have already seen `input(...)` in Chapter 3 exercises. Here is the formal introduction.
+
 Python provides a built-in function called `input` that stops the program and waits for the user to type something. When the user presses `Return` or `Enter`, the program resumes and input returns what the user typed as a string.
 
 ```python
@@ -443,7 +451,7 @@ We will see how to handle this kind of error later.
 
 ## Floor division and modulus
 
-The floor division operator, `//`, divides two numbers and rounds down to an integer. For example, suppose the run time of a movie is 105 minutes. You might want to know how long that is in hours. Conventional division returns a floating-point number:
+Recall the floor division operator, `//`, from Chapter 2: it divides two numbers and rounds down to an integer. For example, suppose the run time of a movie is 105 minutes. You might want to know how long that is in hours. Conventional division returns a floating-point number:
 
 ```python
 >>> minutes = 105
@@ -531,6 +539,10 @@ An operator, denoted `//`, that divides two numbers and rounds down (toward nega
 
 **modulus operator:**
 An operator, denoted with a percent sign (`%`), that works on integers and returns the remainder when one number is divided by another.
+
+## Code Exploration
+
+If you want to see all the concepts from this chapter in one place, run the file [chapter04/demo_functions.py](demo_functions.py). It demonstrates function definitions, parameters, `for` loops, type conversion, fruitful vs. void functions, and floor division. You don't need to understand every line yet — the goal is to see how the pieces fit together.
 
 ## Exercises
 
