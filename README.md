@@ -29,6 +29,7 @@ Use this section to record substantial notebook changes.
 | 2026-06-26 | `chapter02/reading-02-programming-as-a-way-of-thinking.md`, `chapter02/chaos.py`, `.github/instructions/chapter02.instructions.md` | Expanded Chapter 2 with a conceptual intro, REPL transcript-style examples, integrated exercises, and a new `chaos.py` full-program exploration with aligned Copilot exercise guidance. |
 | 2026-06-26 | `chapter03/reading-03-variables-and-statements.md`, `.github/instructions/chapter03.instructions.md`, `chapter03/print_test.py`, `chapter03/input_test.py` | Aligned Chapter 3 with lab-informed exercises, added runnable script-mode/input examples, and synchronized chapter-specific Copilot coaching flow with the visible exercise set. |
 | 2026-08-03 | `chap04.ipynb` -> `chapter05/reading-05-functions-and-interfaces.md` | Migrated Chapter 4 notebook (Functions and Interfaces/jupyturtle) to chapter-folder markdown; converted jupyturtle to standard turtle module; replaced Jupyter diagram magics with static SVG; added `draw_square.py`, `draw_shapes.py`, `draw_snail.py`; created chapter05 Copilot exercise instructions. |
+| 2026-07-10 | `chap05.ipynb` -> `chapter06/reading-06-conditionals-and-recursion.md` | Migrated Chapter 5 notebook (Conditionals and Recursion) to chapter-folder markdown; replaced `%%expect`, `%%expect_error`, and `%xmode` magics with transcript examples; replaced `thinkpython.diagram` stack diagrams with text-based diagrams; converted `jupyturtle` references to standard `turtle` module; added `countdown.py` and `draw_tree.py` supporting scripts. |
 
 ## Local Learning Workflow
 
@@ -52,7 +53,7 @@ If you are learning with an AI pair-programming assistant, use `chapterXX/readin
 | ✅ Done | `chapter03` | Ch. 2 | Variables and Statements |
 | ✅ Done | `chapter04` | Ch. 3 | Functions |
 | ✅ Done | `chapter05` | Ch. 4 | Functions and Interfaces (turtle) |
-| ⏳ Pending | — | Ch. 5 | Conditionals and Recursion |
+| ✅ Done | `chapter06` | Ch. 5 | Conditionals and Recursion |
 | ⏳ Pending | — | Ch. 6 | Return Values |
 | ⏳ Pending | — | Ch. 7 | Iteration and Search |
 | ⏳ Pending | — | Ch. 8 | Strings and Regular Expressions |
