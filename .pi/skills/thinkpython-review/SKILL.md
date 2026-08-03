@@ -62,8 +62,11 @@ Any hits **outside the attribution footer** are bugs — they reference Jupyter/
 | `jupyturtle` | Standard `turtle` module | Add `exitonclick()` |
 | `thinkpython.diagram` | Static SVG/PNG or text diagram | No IPython dependency |
 | `thinkpython.structshape(...)` | Inline text description | |
-| `$\pi$` (LaTeX math) | Unicode `π` or plain text | VS Code preview supports LaTeX; generic viewers don't |
 | `# Solution goes here` | Exercise description only | No code placeholders |
+
+### LaTeX math note
+
+LaTeX math (`$$...$$` and `$...$`) is preserved from the notebook when present. VS Code's markdown preview renders it, so it is acceptable in the reading. However, check **consistency across chapters** — if other migrated chapters use plain text/Unicode instead, flag the discrepancy (Medium) so the repo settles on one convention.
 
 ### Content loss check
 
@@ -95,7 +98,11 @@ Assess the teaching flow, not just the content.
 ### Clarity
 
 - [ ] Code examples use ` ```python ` for runnable code, ` ```text ` for REPL transcripts
-- [ ] All code fences are balanced (even number of ` ``` ` markers — use a script or grep count to verify)
+- [ ] All code fences are balanced (even number of ` ``` ` markers — verify with the command below)
+
+```bash
+count=$(grep -c '```' chapterNN/reading-NN-*.md); echo "Code fence markers: $count (should be even)"
+```
 - [ ] REPL transcripts show `>>>` prompts and expected output
 - [ ] Error examples show the code that causes the error AND the error output
 - [ ] Diagrams (mermaid, SVG, PNG) are referenced with alt text
@@ -212,7 +219,7 @@ grep -rn '\]\(' chapterNN/ .github/instructions/chapterNN.instructions.md --incl
 done
 ```
 
-**Note:** If `grep -oP` (Perl regex) is unavailable, use the `sed` fallback above. The broken link check covers both the reading and its Copilot instructions file.
+**Note:** The `\]\(` pattern uses escaped brackets and parenthesis for POSIX `grep`. If your shell still errors on the parenthesis, wrap it in single quotes: `'\]\('`.
 
 ### Global config sync
 
@@ -223,7 +230,9 @@ done
 
 ### Cross-chapter references
 
-- [ ] References like "described in Chapter N" resolve to the correct migrated chapter (check numbering offset: repo chapter = book chapter + 1 for setup)
+**Convention:** Readings use **repo chapter numbers**, not book chapter numbers. The offset is +1 for the added setup chapter (e.g., book Chapter 3 = repo Chapter 4, book Chapter 5 = repo Chapter 6). Verify references against the completed-chapters table in AGENTS.md.
+
+- [ ] References like "described in Chapter N" resolve to the correct migrated chapter using repo numbering
 - [ ] "Recall" and "see Chapter N" references point to already-migrated chapters, not pending ones
 - [ ] Section structure (glossary, exercises, code exploration) is consistent with prior chapters or differences are intentional
 
