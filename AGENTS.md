@@ -21,12 +21,12 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chapter06` | Book Ch. 5 | Conditionals and Recursion | `reading-06-conditionals-and-recursion.md` | `chapter06.instructions.md` | `countdown.py`, `draw_tree.py` |
 | `chapter07` | Book Ch. 6 | Return Values | `reading-07-return-values.md` | `chapter07.instructions.md` | `test_return_values.py`, `images/stack-diagram.svg` |
 | `chapter08` | Book Ch. 7 | Iteration and Search | `reading-08-iteration-and-search.md` | `chapter08.instructions.md` | `demo_iteration_search.py`, `images/state-diagram-update.svg` |
+| `chapter09` | Book Ch. 8 | Strings and Regular Expressions | `reading-09-strings-and-regular-expressions.md` | `chapter09.instructions.md` | `demo_strings_re.py`, `images/string-slice-diagram.svg` |
 
 ### Remaining notebooks (pending migration)
 
 | Notebook | Book chapter | Topic | Cells (code/markdown) | Notes |
 |---|---|---|---|---|
-| `chap08.ipynb` | Ch. 8 | Strings and Regular Expressions | 85/85 | Sequences, string methods, `re` module |
 | `chap09.ipynb` | Ch. 9 | Lists | 88/89 | Lists, mutability, aliasing, list methods |
 | `chap10.ipynb` | Ch. 10 | Dictionaries | 71/81 | Dicts, word histograms, counting |
 | `chap11.ipynb` | Ch. 11 | Tuples | 105/106 | Tuples, packing/unpacking, dict/list/tuple combos |
@@ -39,7 +39,7 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chap18.ipynb` | Ch. 18 | Python Extras | 118/102 | List comprehensions, generators, `any`/`all`, etc. |
 | `chap19.ipynb` | Ch. 19 | Final Thoughts | 1/11 | Wrap-up, short chapter |
 
-**Numbering note:** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter08` = book Ch. 7). The **next** chapter to migrate is `chap08.ipynb` (book Ch. 8) → `chapter09/`.
+**Numbering note:** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter09` = book Ch. 8). The **next** chapter to migrate is `chap09.ipynb` (book Ch. 9) → `chapter10/`.
 
 ## Migration Pattern (per chapter)
 

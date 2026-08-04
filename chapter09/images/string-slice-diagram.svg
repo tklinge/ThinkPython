@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120">
+  <style>
+    text { font-family: monospace; font-size: 14px; }
+    .char { font-weight: bold; }
+    .index { font-size: 12px; fill: #666; }
+    .slice-label { font-size: 13px; fill: #c00; font-weight: bold; }
+    line { stroke: #333; stroke-width: 1; }
+    .dashed { stroke-dasharray: 4; stroke: #999; }
+  </style>
+
+  <!-- String box with characters -->
+  <rect x="40" y="15" width="340" height="45" rx="3" fill="#f0f0f0" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Characters spaced evenly -->
+  <text x="55" y="45" class="char">b</text>
+  <text x="105" y="45" class="char">a</text>
+  <text x="155" y="45" class="char">n</text>
+  <text x="205" y="45" class="char">a</text>
+  <text x="255" y="45" class="char">n</text>
+  <text x="305" y="45" class="char">a</text>
+
+  <!-- Index markers below the string -->
+  <line x1="40" y1="60" x2="40" y2="75" class="dashed"/>
+  <text x="33" y="90" class="index">0</text>
+
+  <line x1="90" y1="60" x2="90" y2="75" class="dashed"/>
+  <text x="83" y="90" class="index">1</text>
+
+  <line x1="140" y1="60" x2="140" y2="75" class="dashed"/>
+  <text x="133" y="90" class="index">2</text>
+
+  <line x1="190" y1="60" x2="190" y2="75" class="dashed"/>
+  <text x="183" y="90" class="index">3</text>
+
+  <line x1="240" y1="60" x2="240" y2="75" class="dashed"/>
+  <text x="233" y="90" class="index">4</text>
+
+  <line x1="290" y1="60" x2="290" y2="75" class="dashed"/>
+  <text x="283" y="90" class="index">5</text>
+
+  <line x1="340" y1="60" x2="340" y2="75" class="dashed"/>
+  <text x="333" y="90" class="index">6</text>
+
+  <!-- Variable label -->
+  <text x="155" y="115" font-style="italic">fruit</text>
+</svg>

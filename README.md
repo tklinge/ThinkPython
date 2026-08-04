@@ -32,6 +32,7 @@ Use this section to record substantial notebook changes.
 | 2026-07-10 | `chap05.ipynb` -> `chapter06/reading-06-conditionals-and-recursion.md` | Migrated Chapter 5 notebook (Conditionals and Recursion) to chapter-folder markdown; replaced `%%expect`, `%%expect_error`, and `%xmode` magics with transcript examples; replaced `thinkpython.diagram` stack diagrams with text-based diagrams; converted `jupyturtle` references to standard `turtle` module; added `countdown.py` and `draw_tree.py` supporting scripts. |
 | 2026-07-10 | `chap06.ipynb` -> `chapter07/reading-07-return-values.md` | Migrated Chapter 6 notebook (Return Values) to chapter-folder markdown; replaced `%%expect` magics with transcript error examples; replaced `thinkpython.diagram` stack diagram with static SVG; removed `%xmode` magic and solution placeholder cells; added `test_return_values.py` supporting script; created chapter07 Copilot exercise instructions. |
 | 2026-07-21 | `chap07.ipynb` -> `chapter08/reading-08-iteration-and-search.md` | Migrated Chapter 7 notebook (Iteration and Search) to chapter-folder markdown; removed `%%expect` and `%xmode` magics; replaced `thinkpython.diagram` state diagram with static SVG; removed solution placeholder cells; added `demo_iteration_search.py` with all exercise functions and doctests; created chapter08 Copilot exercise instructions. |
+| 2026-07-23 | `chap08.ipynb` -> `chapter09/reading-09-strings-and-regular-expressions.md` | Migrated Chapter 8 notebook (Strings and Regular Expressions) to chapter-folder markdown; removed `%%expect`, `%%expect_error`, `%xmode` magics; replaced `thinkpython.diagram` slice diagram with static SVG; converted shell commands (`!head`, `!tail`) to terminal examples; removed solution placeholder cells; added `demo_strings_re.py` supporting script; created chapter09 Copilot exercise instructions. |
 
 ## Local Learning Workflow
 
@@ -58,7 +59,7 @@ If you are learning with an AI pair-programming assistant, use `chapterXX/readin
 | ✅ Done | `chapter06` | Ch. 5 | Conditionals and Recursion |
 | ✅ Done | `chapter07` | Ch. 6 | Return Values |
 | ✅ Done | `chapter08` | Ch. 7 | Iteration and Search |
-| ⏳ Pending | — | Ch. 8 | Strings and Regular Expressions |
+| ✅ Done | `chapter09` | Ch. 8 | Strings and Regular Expressions |
 | ⏳ Pending | — | Ch. 9 | Lists |
 | ⏳ Pending | — | Ch. 10 | Dictionaries |
 | ⏳ Pending | — | Ch. 11 | Tuples |
