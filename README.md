@@ -37,6 +37,7 @@ Use this section to record substantial notebook changes.
 | 2026-07-27 | `chap10.ipynb` -> `chapter11/reading-11-dictionaries.md` | Migrated Chapter 10 notebook (Dictionaries) to chapter-folder markdown; removed `%%expect`, `%%expect_error`, `%xmode`, `%time` magics; replaced `thinkpython.diagram` state diagram and call graph with static SVGs; removed solution placeholder cells; added `demo_dictionaries.py` with all exercise functions and doctests; created chapter11 Copilot exercise instructions. |
 | 2026-08-04 | `chap11.ipynb` -> `chapter12/reading-12-tuples.md` | Migrated Chapter 11 notebook (Tuples) to chapter-folder markdown; removed `%%expect`, `%xmode` magics; replaced `thinkpython.structshape` with inline description; removed solution placeholder cells; added `demo_tuples.py` with all exercise functions and doctests; created chapter12 Copilot exercise instructions. |
 | 2026-06-27 | `chap12.ipynb` -> `chapter13/reading-13-text-analysis-and-generation.md` | Migrated Chapter 12 notebook (Text Analysis and Generation) to chapter-folder markdown; removed `%%expect` magics (SyntaxError for bad parameter order, KeyError for `random.choice` on dict) and `%xmode Verbose` magic; removed solution placeholder cells; added `demo_text_analysis.py` with all chapter functions and exercise solutions (trigram counting, bigram-keyed Markov, text generation); created chapter13 Copilot exercise instructions. |
+| 2026-07-28 | `chap13.ipynb` -> `chapter14/reading-14-files-and-databases.md` | Migrated Chapter 13 notebook (Files and Databases) to chapter-folder markdown; removed `%%expect`, `%xmode` magics and Jupyter shell commands (`!unzip`, `!rm`); removed fake `os.getcwd` monkeypatch and `pip install` cell magic; removed solution placeholder cells; added `demo_files_and_databases.py` with all chapter functions and exercise solutions (replace_all, add_word, duplicate finder); created chapter14 Copilot exercise instructions. |
 
 ## Local Learning Workflow
 
@@ -68,7 +69,7 @@ If you are learning with an AI pair-programming assistant, use `chapterXX/readin
 | ✅ Done | `chapter11` | Ch. 10 | Dictionaries |
 | ✅ Done | `chapter12` | Ch. 11 | Tuples |
 | ✅ Done | `chapter13` | Ch. 12 | Text Analysis and Generation |
-| ⏳ Pending | — | Ch. 13 | Files and Databases |
+| ✅ Done | `chapter14` | Ch. 13 | Files and Databases |
 | ⏳ Pending | — | Ch. 14 | Classes and Functions |
 | ⏳ Pending | — | Ch. 15 | Classes and Methods |
 | ⏳ Pending | — | Ch. 16 | Classes and Objects |

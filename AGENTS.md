@@ -26,12 +26,12 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chapter11` | Book Ch. 10 | Dictionaries | `reading-11-dictionaries.md` | `chapter11.instructions.md` | `demo_dictionaries.py`, `images/state-diagram-dict.svg`, `images/call-graph-fibonacci.svg` |
 | `chapter12` | Book Ch. 11 | Tuples | `reading-12-tuples.md` | `chapter12.instructions.md` | `demo_tuples.py` |
 | `chapter13` | Book Ch. 12 | Text Analysis and Generation | `reading-13-text-analysis-and-generation.md` | `chapter13.instructions.md` | `demo_text_analysis.py` |
+| `chapter14` | Book Ch. 13 | Files and Databases | `reading-14-files-and-databases.md` | `chapter14.instructions.md` | `demo_files_and_databases.py` |
 
 ### Remaining notebooks (pending migration)
 
 | Notebook | Book chapter | Topic | Cells (code/markdown) | Notes |
 |---|---|---|---|---|
-| `chap13.ipynb` | Ch. 13 | Files and Databases | 85/84 | File I/O, JSON, SQLite, `shelve` |
 | `chap14.ipynb` | Ch. 14 | Classes and Functions | 72/75 | OOP intro, programmer-defined types |
 | `chap15.ipynb` | Ch. 15 | Classes and Methods | 43/48 | Methods, operators, operator overloading |
 | `chap16.ipynb` | Ch. 16 | Classes and Objects | 79/77 | Geometric objects, identity, copying, polymorphism |
@@ -39,7 +39,7 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chap18.ipynb` | Ch. 18 | Python Extras | 118/102 | List comprehensions, generators, `any`/`all`, etc. |
 | `chap19.ipynb` | Ch. 19 | Final Thoughts | 1/11 | Wrap-up, short chapter |
 
-**Numbering note:** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter09` = book Ch. 8, `chapter11` = book Ch. 10, `chapter13` = book Ch. 12). The **next** chapter to migrate is `chap13.ipynb` (book Ch. 13) → `chapter14/`.
+**Numbering note:** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter09` = book Ch. 8, `chapter11` = book Ch. 10, `chapter13` = book Ch. 12). The **next** chapter to migrate is `chap14.ipynb` (book Ch. 14) → `chapter15/`.
 
 ## Migration Pattern (per chapter)
 
