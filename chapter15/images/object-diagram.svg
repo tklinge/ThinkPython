@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100">
+  <style>
+    text { font-family: monospace; font-size: 14px; }
+    .var-name { font-weight: bold; fill: #333; }
+    .class-name { font-style: italic; fill: #666; font-size: 12px; }
+    .attr-name { fill: #333; }
+    .attr-val { fill: #006; font-weight: bold; }
+    line { stroke: #555; stroke-width: 1.5; }
+    rect { fill: #f9f9f9; stroke: #aaa; stroke-width: 1; rx: 3; }
+    .class-header { fill: #e8e8e8; stroke: #888; stroke-width: 1; rx: 3; }
+  </style>
+
+  <!-- Variable label -->
+  <text x="20" y="55" class="var-name">lunch</text>
+
+  <!-- Arrow from variable to object -->
+  <line x1="70" y1="51" x2="140" y2="51"/>
+
+  <!-- Time object box -->
+  <rect x="140" y="10" width="120" height="80" class="class-header"/>
+  <text x="148" y="28" class="class-name">Time</text>
+
+  <!-- Attributes -->
+  <line x1="145" y1="35" x2="255" y2="35" stroke="#ccc" stroke-width="0.5"/>
+  <text x="155" y="53" class="attr-name">hour</text>
+  <text x="220" y="53" class="attr-val">11</text>
+  <text x="155" y="73" class="attr-name">minute</text>
+  <text x="220" y="73" class="attr-val">59</text>
+  <text x="155" y="93" class="attr-name">second</text>
+  <text x="220" y="93" class="attr-val">1</text>
+
+  <!-- Labels -->
+  <text x="280" y="55" fill="#888" font-size="12">lunch refers to a Time object</text>
+  <text x="280" y="72" fill="#888" font-size="12">with attributes hour, minute, second</text>
+</svg>

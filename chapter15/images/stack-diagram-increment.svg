@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200">
+  <style>
+    text { font-family: monospace; font-size: 13px; fill: #333; }
+    .frame-label { font-weight: bold; }
+    .class-name { font-style: italic; fill: #666; font-size: 12px; }
+    .attr-name { fill: #333; }
+    .attr-val { fill: #006; font-weight: bold; }
+    rect { fill: #f0f0f0; stroke: #aaa; stroke-width: 1; rx: 3; }
+    .class-header { fill: #f9f9f9; stroke: #888; stroke-width: 1; rx: 3; }
+    .call-arrow { stroke: #555; stroke-width: 1.5; fill: none; }
+    .call-arrow-head { fill: #555; }
+    line { stroke: #555; stroke-width: 1.5; }
+  </style>
+
+  <!-- __main__ frame -->
+  <rect x="10" y="10" width="130" height="50"/>
+  <text x="18" y="28" class="frame-label">__main__</text>
+  <text x="28" y="48">start</text>
+
+  <!-- increment_time frame -->
+  <rect x="10" y="90" width="130" height="110"/>
+  <text x="18" y="108" class="frame-label">increment_time</text>
+  <text x="28" y="128">time</text>
+  <text x="28" y="148">hours: 1</text>
+  <text x="28" y="168">minutes: 32</text>
+  <text x="28" y="188">seconds: 0</text>
+
+  <!-- Arrow: __main__ calls increment_time -->
+  <line x1="75" y1="60" x2="75" y2="85" class="call-arrow"/>
+  <polygon points="75,85 70,77 80,77" class="call-arrow-head"/>
+
+  <!-- Time object box (shared) -->
+  <rect x="200" y="10" width="120" height="110" class="class-header"/>
+  <text x="208" y="28" class="class-name">Time</text>
+  <line x1="205" y1="35" x2="315" y2="35" stroke="#ccc" stroke-width="0.5"/>
+  <text x="218" y="53" class="attr-name">hour</text>
+  <text x="280" y="53" class="attr-val">9</text>
+  <text x="218" y="73" class="attr-name">minute</text>
+  <text x="280" y="73" class="attr-val">20</text>
+  <text x="218" y="93" class="attr-name">second</text>
+  <text x="280" y="93" class="attr-val">0</text>
+
+  <!-- Arrow: start -> Time object -->
+  <line x1="140" y1="30" x2="195" y2="55"/>
+
+  <!-- Arrow: time -> Time object (alias) -->
+  <line x1="140" y1="118" x2="195" y2="100"/>
+
+  <!-- Alias label -->
+  <text x="350" y="55" fill="#888" font-size="12">Both start and time</text>
+  <text x="350" y="72" fill="#888" font-size="12">refer to the same object</text>
+  <text x="350" y="89" fill="#888" font-size="12">(time is an alias for start)</text>
+
+  <!-- Legend -->
+  <text x="350" y="130" fill="#666" font-size="11" font-weight="bold">Before increment_time modifies the object:</text>
+  <text x="350" y="150" fill="#666" font-size="11">start = Time(hour=9, minute=20, second=0)</text>
+  <text x="350" y="167" fill="#666" font-size="11">Calling: increment_time(start, 1, 32, 0)</text>
+</svg>

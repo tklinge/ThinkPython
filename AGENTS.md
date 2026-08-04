@@ -27,12 +27,12 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chapter12` | Book Ch. 11 | Tuples | `reading-12-tuples.md` | `chapter12.instructions.md` | `demo_tuples.py` |
 | `chapter13` | Book Ch. 12 | Text Analysis and Generation | `reading-13-text-analysis-and-generation.md` | `chapter13.instructions.md` | `demo_text_analysis.py` |
 | `chapter14` | Book Ch. 13 | Files and Databases | `reading-14-files-and-databases.md` | `chapter14.instructions.md` | `demo_files_and_databases.py` |
+| `chapter15` | Book Ch. 14 | Classes and Functions | `reading-15-classes-and-functions.md` | `chapter15.instructions.md` | `demo_classes_and_functions.py`, `images/object-diagram.svg`, `images/stack-diagram-increment.svg` |
 
 ### Remaining notebooks (pending migration)
 
 | Notebook | Book chapter | Topic | Cells (code/markdown) | Notes |
 |---|---|---|---|---|
-| `chap14.ipynb` | Ch. 14 | Classes and Functions | 72/75 | OOP intro, programmer-defined types |
 | `chap15.ipynb` | Ch. 15 | Classes and Methods | 43/48 | Methods, operators, operator overloading |
 | `chap16.ipynb` | Ch. 16 | Classes and Objects | 79/77 | Geometric objects, identity, copying, polymorphism |
 | `chap17.ipynb` | Ch. 17 | Inheritance | 109/110 | Playing cards, poker hands, inheritance |
@@ -129,4 +129,4 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Current Priority
 
-Migrate remaining notebooks (`chap04.ipynb` through `chap19.ipynb`) to the chapter-folder markdown format, following the established pattern. Each migration should produce a reading file, supporting scripts, and a Copilot instruction file.
+Migrate remaining notebooks (`chap05.ipynb` through `chap19.ipynb`) to the chapter-folder markdown format, following the established pattern. Each migration should produce a reading file, supporting scripts, and a Copilot instruction file. The **next** chapter to migrate is `chap15.ipynb` (book Ch. 15) → `chapter16/`.
