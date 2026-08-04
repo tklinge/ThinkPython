@@ -97,6 +97,7 @@ Create `chapterNN/reading-NN-TOPIC.md` with this structure:
 | `%%expect TypeError` | Show code + expected error in text block | No magics |
 | `%xmode Verbose` | Omit entirely | Not relevant outside Jupyter |
 | `%%expect_error` | Omit, show error in text block | |
+| `!command` (Jupyter shell) | Convert to ` ```bash ` block with VS Code terminal context | `!head`, `!tail`, `!ls` → show as terminal commands |
 | `thinkpython.diagram` | Static SVG/PNG image | Create in `images/` |
 | `thinkpython.structshape(...)` | Describe output as text | |
 | `# Solution goes here` | Exercise description only | No placeholder cells |
@@ -162,6 +163,10 @@ if __name__ == '__main__':
 ```
 
 Include all functions from the chapter that are non-trivial (more than one line). The script should run without errors and produce output that matches the reading file's examples.
+
+**Carry-over utility functions:** If exercises depend on utility functions defined in the reading (e.g., `is_special_line`, `clean_file`, `uses_any`), include those in the demo script so exercises can be tested without copying code from the reading.
+
+**Doctest caveat:** Avoid doctests that depend on intermediate files created by running reading code (e.g., `pg345_cleaned.txt` doesn't exist until the reader runs the cleaning code). For such functions, use docstring usage examples (`Usage:`) instead of `>>>` doctests, and document the file prerequisite in the docstring.
 
 ### Step 6: Create the Copilot instruction file
 
@@ -288,10 +293,17 @@ Update migration progress table: change `⏳ Pending` → `✅ Done` and add `ch
 - [ ] Copilot instruction file has `applyTo` frontmatter
 - [ ] **Run the supporting script** (`chapterNN/test_*.py`) in a clean REPL and verify it produces output matching the reading file
 - [ ] **Run each "expected error" code snippet** and verify the error type matches what's shown in the reading
+- [ ] **Verify exercise solution doctests** — run exercise solutions through the stated constraints manually before writing doctests. A word that seems valid (e.g., "BEACH") may fail a constraint you forgot (e.g., eliminated letter 'C').
 
 ## Common Pitfalls
 
-1. **Numbering offset**: Always remember `repo_chapter = book_chapter + 1`. The next notebook to migrate is `chap08.ipynb` (book Ch. 8) → `chapter09/`.
+1. **Numbering offset**: Always remember `repo_chapter = book_chapter + 1`. The next notebook to migrate is `chap09.ipynb` (book Ch. 9) → `chapter10/`.
+
+2. **Demo script doctests**: Doctests run automatically with `python3 -m doctest`. If a function depends on intermediate files (e.g., `pg345_cleaned.txt`), use `Usage:` examples in docstrings instead of `>>>` doctests — the file won't exist until the learner runs reading code first.
+
+3. **Exercise solution correctness**: Before writing doctests for exercise solutions, verify the test inputs satisfy all stated constraints. A seemingly valid word may fail an eliminated-letter check, wrong-position check, etc.
+
+4. **Jupyter shell commands**: Cells with `!head`, `!tail`, `!ls` etc. are Jupyter-specific shell magic. Convert to ` ```bash ` blocks and note they run in VS Code's integrated terminal.
 
 2. **jupyturtle vs turtle**: `jupyturtle` renders inline in Jupyter. Standard `turtle` opens a window. Always convert to `turtle` and add `turtle.screen.exitonclick()` to scripts.
 
