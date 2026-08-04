@@ -105,7 +105,7 @@ Create `chapterNN/reading-NN-TOPIC.md` with this structure:
 | `>>> ` REPL examples | Keep `>>>` in ` ```text ` blocks | Standard style |
 | `<object at 0x...>` output | Show as `<type object at 0x...>` | Memory addresses vary at runtime; use `0x...` placeholder |
 | `%time function()` | Omit or note timing in text | Jupyter-specific timing; keep qualitative comparisons |
-| Book chapter references (e.g. "see Chapter 5") | Leave as book chapter numbers | They match the original text; do not convert to repo chapter numbers |
+| Book chapter references (e.g. "see Chapter 5") | Convert to repo chapter numbers | repo_chapter = book_chapter + 1; verify against AGENTS.md completed-chapters table |
 | Notebook attribution footer | Standardized footer block | See template below |
 
 ### Step 5: Create supporting scripts

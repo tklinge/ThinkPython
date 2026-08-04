@@ -5,6 +5,9 @@ lookup, counting, memoization, and word puzzle exercises.
 """
 
 
+import os
+
+
 def reverse_word(word):
     """Reverse the letters in a word.
 
@@ -127,7 +130,7 @@ def is_interlocking(word, word_set=None):
     True
     """
     if word_set is None:
-        word_set = set()
+        word_set = {}
     first = word[0::2]
     second = word[1::2]
     return first in word_set and second in word_set
@@ -232,7 +235,7 @@ if __name__ == '__main__':
     # is_interlocking
     print('\n--- is_interlocking ---')
     word_dict = {}
-    with open('data/words.txt') as f:
+    with open(os.path.join(os.path.dirname(__file__), '..', 'data', 'words.txt')) as f:
         for line in f:
             word_dict[line.strip()] = 1
     print(f"is_interlocking('schooled') = {is_interlocking('schooled', word_dict)}")
