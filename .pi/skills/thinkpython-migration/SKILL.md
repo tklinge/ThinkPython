@@ -55,6 +55,7 @@ Key things to identify:
 **Diagram extraction:** When `thinkpython.diagram` is used, parse the notebook code to extract:
 - **Stack diagrams** (function calls): Each `Frame`'s `name`, its `make_binding` entries (variable → value), and its `value` (return value). Frame order from the `Stack` (first frame = top of stack / caller). Build SVG with `<rect>` + `<text>` blocks per frame, with call arrows between frames and dashed return arrows for return values.
 - **State diagrams** (variable bindings): `Binding` objects map variable names to `Value` objects or list objects (via `make_list`). Build SVG with variable labels on the left, connecting lines, and list boxes showing indexed elements. See `chapter10/images/state-diagram-lists.svg` for the pattern.
+- **Call graphs** (recursive call trees): Shows every function frame created during execution, with arrows from each caller to each callee. Build SVG with frames arranged in a tree layout (caller above callee), and arrows connecting each call. See `chapter11/images/call-graph-fibonacci.svg` for the pattern.
 
 ### Step 2: Create the chapter directory
 
@@ -103,6 +104,7 @@ Create `chapterNN/reading-NN-TOPIC.md` with this structure:
 | `![](data/jupyturtle_*.png)` | `![](images/jupyturtle_*.png)` | Copy to chapter images |
 | `>>> ` REPL examples | Keep `>>>` in ` ```text ` blocks | Standard style |
 | `<object at 0x...>` output | Show as `<type object at 0x...>` | Memory addresses vary at runtime; use `0x...` placeholder |
+| `%time function()` | Omit or note timing in text | Jupyter-specific timing; keep qualitative comparisons |
 | Book chapter references (e.g. "see Chapter 5") | Leave as book chapter numbers | They match the original text; do not convert to repo chapter numbers |
 | Notebook attribution footer | Standardized footer block | See template below |
 
@@ -320,6 +322,14 @@ Update migration progress table: change `⏳ Pending` → `✅ Done` and add `ch
 9. **Glossary format**: Keep the `**term**:\ndefinition` format. Do not convert to lists or other formats.
 
 10. **Memory addresses**: Notebook output like `<reversed object at 0x7f123abc>` uses runtime memory addresses. In the reading, show `<reversed object at 0x...>` to indicate the address varies.
+
+11. **Verify outputs before writing**: Run code cells that produce collection outputs (lists of palindromes, word counts, etc.) in a Python REPL *before* writing the reading file. Notebook output may differ from standalone Python (different word list versions, dict iteration order, etc.). Hard-coded counts (e.g., palindrome count = 91) and example lists in the reading must match actual output from `data/words.txt`.
+
+12. **Dict iteration order is non-deterministic**: When showing outputs from `for key in dict:` loops or `list(dict.keys())`, note that dictionary iteration order is insertion-based in Python 3.7+. The reading can show representative output, but doctests and scripts should not depend on specific ordering unless explicitly sorted.
+
+13. **Test doctest examples before writing them**: Doctest examples must use inputs that actually produce the stated outputs. For functions involving string slicing (e.g., `word[0::2]`), verify the split values by hand or in a REPL before writing the doctest. A guessed example like `is_interlocking('hello', {'hel': 1})` may fail because `'hello'[0::2]` is `'hlo'`, not `'hel'`.
+
+14. **Cross-chapter function reuse**: When a chapter references functions from earlier chapters (e.g., `reverse_word` from Chapter 9 used in Chapter 11), check the demo script of the earlier chapter for the canonical implementation before re-defining it.
 
 ## Deliverables Checklist
 
