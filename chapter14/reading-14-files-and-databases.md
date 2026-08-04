@@ -140,7 +140,7 @@ num_years = 1.5
 num_camels = 23
 ```
 
-To write this data to a file, you can use the `write` method, which we saw in Chapter 8.
+To write this data to a file, you can use the `write` method, which we saw in Chapter 9.
 The argument of `write` has to be a string, so if we want to put other values in a file, we have to convert them to strings.
 The easiest way to do that is with the built-in function `str`.
 
@@ -802,7 +802,7 @@ The result of a hash function, especially when it is used to check whether two o
 
 ## Exercises
 
-### Ask a virtual assistant
+### Exercise: Ask a virtual assistant
 
 There are several topics that came up in this chapter that weren't explained in detail.
 Here are some questions you can ask a virtual assistant to get more information.
@@ -927,7 +927,11 @@ To start, write a function called `is_image` that takes a path and a list of fil
 def is_image(path, extensions):
     """Check if path ends with one of the given extensions.
 
+    Case-insensitive comparison.
+
     >>> is_image('photos/photo1.jpg', ['jpg'])
+    True
+    >>> is_image('photos/photo1.JPG', ['jpg'])
     True
     >>> is_image('photos/notes.txt', ['jpg'])
     False
@@ -947,7 +951,7 @@ def add_path(path, db):
 Then write a version of `walk` called `walk_images` that takes a directory and walks through the files in the directory and its subdirectories. For each file, it should use `is_image` to check whether it's an image file and `add_path` to add it to the shelf.
 
 ```python
-def walk_images(dirname, db):
+def walk_images(dirname, db, extensions):
     """Walk directory tree, adding image file digests to shelf db."""
 ```
 
@@ -955,7 +959,7 @@ When everything is working, you can use the following program to create the shel
 
 ```python
 db = shelve.open('photos/digests', 'n')
-walk_images('photos', db)
+walk_images('photos', db, config['extensions'])
 
 for digest, paths in db.items():
     if len(paths) > 1:
@@ -988,6 +992,6 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Converted Jupyter notebook to markdown chapter. Replaced Jupyter shell commands (`!unzip`, `!rm`) with terminal notes. Removed fake `os.getcwd` monkeypatch — examples show representative output. Removed `%%expect` magic and `pip install` cell magic, converting to inline notes. Removed `%xmode Verbose` and solution placeholder cells. Updated cross-reference from book Chapter 11 to repo chapter12. Added file structure prerequisites note for learners.
+Adaptation notes: Converted Jupyter notebook to markdown chapter. Replaced Jupyter shell commands (`!unzip`, `!rm`) with terminal notes. Removed fake `os.getcwd` monkeypatch — examples show representative output. Removed `%%expect` magic and `pip install` cell magic, converting to inline notes. Removed `%xmode Verbose` and solution placeholder cells. Updated cross-references from book Chapter 8 → repo Chapter 9, and book Chapter 11 → repo Chapter 12. Added file structure prerequisites note for learners.
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 Updated: 2026-07-28
