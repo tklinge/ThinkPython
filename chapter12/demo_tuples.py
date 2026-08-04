@@ -281,7 +281,10 @@ def get_children(word):
     >>> get_children('cat')
     ['at', 'ct', 'ca']
     """
-    return [word[:i] + word[i+1:] for i in range(len(word))]
+    children = []
+    for i in range(len(word)):
+        children.append(word[:i] + word[i+1:])
+    return children
 
 
 def is_reducible(word, word_dict=None, memo=None):
@@ -312,8 +315,10 @@ def is_reducible(word, word_dict=None, memo=None):
         return True
     if word_dict is None:
         data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+        word_dict = {}
         with open(os.path.join(data_dir, 'words.txt')) as f:
-            word_dict = {w.strip(): True for w in f}
+            for w in f:
+                word_dict[w.strip()] = True
         word_dict['a'] = True
         word_dict['I'] = True
 
@@ -347,8 +352,10 @@ def find_reducible_words(min_length=3, word_list=None):
             word_list = f.read().split()
 
     data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+    word_dict = {}
     with open(os.path.join(data_dir, 'words.txt')) as f:
-        word_dict = {w.strip(): True for w in f}
+        for w in f:
+            word_dict[w.strip()] = True
     word_dict['a'] = True
     word_dict['I'] = True
 
@@ -492,7 +499,10 @@ if __name__ == '__main__':
     print('\n--- Reducible words (top 5 longest) ---')
     reducible = find_reducible_words()
     max_len = len(reducible[0])
-    longest = [w for w in reducible if len(w) == max_len]
+    longest = []
+    for w in reducible:
+        if len(w) == max_len:
+            longest.append(w)
     print(f"  Longest ({max_len} letters): {longest}")
 
     print('\n=== Demo complete ===')

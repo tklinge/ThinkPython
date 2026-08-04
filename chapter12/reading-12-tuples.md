@@ -1083,4 +1083,4 @@ Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Interna
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
 Adaptation notes: Migrated chap11.ipynb to chapter-folder markdown. Removed Jupyter magics (%%expect, %xmode). Replaced thinkpython.structshape with inline description. Added demo_tuples.py with exercise solutions and doctests.
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2025-01-10
+Updated: 2026-08-04
