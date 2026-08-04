@@ -52,10 +52,9 @@ Key things to identify:
 - Glossary section
 - Attribution footer
 
-**Stack diagram extraction:** When `thinkpython.diagram` is used, parse the notebook code to extract:
-- Each `Frame`'s `name`, its `make_binding` entries (variable → value), and its `value` (return value)
-- Frame order from the `Stack` (first frame = top of stack / caller)
-- Use this to build the SVG: one `<rect>` + `<text>` blocks per frame, with call arrows between frames and dashed return arrows for return values
+**Diagram extraction:** When `thinkpython.diagram` is used, parse the notebook code to extract:
+- **Stack diagrams** (function calls): Each `Frame`'s `name`, its `make_binding` entries (variable → value), and its `value` (return value). Frame order from the `Stack` (first frame = top of stack / caller). Build SVG with `<rect>` + `<text>` blocks per frame, with call arrows between frames and dashed return arrows for return values.
+- **State diagrams** (variable bindings): `Binding` objects map variable names to `Value` objects or list objects (via `make_list`). Build SVG with variable labels on the left, connecting lines, and list boxes showing indexed elements. See `chapter10/images/state-diagram-lists.svg` for the pattern.
 
 ### Step 2: Create the chapter directory
 
@@ -103,6 +102,7 @@ Create `chapterNN/reading-NN-TOPIC.md` with this structure:
 | `# Solution goes here` | Exercise description only | No placeholder cells |
 | `![](data/jupyturtle_*.png)` | `![](images/jupyturtle_*.png)` | Copy to chapter images |
 | `>>> ` REPL examples | Keep `>>>` in ` ```text ` blocks | Standard style |
+| `<object at 0x...>` output | Show as `<type object at 0x...>` | Memory addresses vary at runtime; use `0x...` placeholder |
 | Book chapter references (e.g. "see Chapter 5") | Leave as book chapter numbers | They match the original text; do not convert to repo chapter numbers |
 | Notebook attribution footer | Standardized footer block | See template below |
 
@@ -165,6 +165,10 @@ if __name__ == '__main__':
 Include all functions from the chapter that are non-trivial (more than one line). The script should run without errors and produce output that matches the reading file's examples.
 
 **Carry-over utility functions:** If exercises depend on utility functions defined in the reading (e.g., `is_special_line`, `clean_file`, `uses_any`), include those in the demo script so exercises can be tested without copying code from the reading.
+
+**Exercise solutions in demo scripts:** Include complete, working solutions for all exercises alongside their doctests. This gives learners a reference implementation to compare against. Ensure solutions use only concepts covered in the current or prior chapters — do not sneak in features from later chapters (e.g., list comprehensions before Chapter 18).
+
+**Keep demo code clean:** Demo script implementations should be polished, not first drafts. If you generate a messy solution during writing, refactor it before committing. Run `python3 chapterNN/demo_*.py` and verify output matches the reading file.
 
 **Doctest caveat:** Avoid doctests that depend on intermediate files created by running reading code (e.g., `pg345_cleaned.txt` doesn't exist until the reader runs the cleaning code). For such functions, use docstring usage examples (`Usage:`) instead of `>>>` doctests, and document the file prerequisite in the docstring.
 
@@ -291,13 +295,13 @@ Update migration progress table: change `⏳ Pending` → `✅ Done` and add `ch
 - [ ] Exercises reference Copilot coaching flow
 - [ ] Attribution footer is present
 - [ ] Copilot instruction file has `applyTo` frontmatter
-- [ ] **Run the supporting script** (`chapterNN/test_*.py`) in a clean REPL and verify it produces output matching the reading file
+- [ ] **Run the supporting script** (`chapterNN/demo_*.py`) in a clean REPL and verify it produces output matching the reading file
 - [ ] **Run each "expected error" code snippet** and verify the error type matches what's shown in the reading
 - [ ] **Verify exercise solution doctests** — run exercise solutions through the stated constraints manually before writing doctests. A word that seems valid (e.g., "BEACH") may fail a constraint you forgot (e.g., eliminated letter 'C').
 
 ## Common Pitfalls
 
-1. **Numbering offset**: Always remember `repo_chapter = book_chapter + 1`. The next notebook to migrate is `chap09.ipynb` (book Ch. 9) → `chapter10/`.
+1. **Numbering offset**: Always remember `repo_chapter = book_chapter + 1`. Check AGENTS.md for the current next-chapter mapping.
 
 2. **Demo script doctests**: Doctests run automatically with `python3 -m doctest`. If a function depends on intermediate files (e.g., `pg345_cleaned.txt`), use `Usage:` examples in docstrings instead of `>>>` doctests — the file won't exist until the learner runs reading code first.
 
@@ -305,15 +309,17 @@ Update migration progress table: change `⏳ Pending` → `✅ Done` and add `ch
 
 4. **Jupyter shell commands**: Cells with `!head`, `!tail`, `!ls` etc. are Jupyter-specific shell magic. Convert to ` ```bash ` blocks and note they run in VS Code's integrated terminal.
 
-2. **jupyturtle vs turtle**: `jupyturtle` renders inline in Jupyter. Standard `turtle` opens a window. Always convert to `turtle` and add `turtle.screen.exitonclick()` to scripts.
+5. **jupyturtle vs turtle**: `jupyturtle` renders inline in Jupyter. Standard `turtle` opens a window. Always convert to `turtle` and add `turtle.screen.exitonclick()` to scripts.
 
-3. **Cell magic `%%expect`**: This is Jupyter-specific for showing expected errors. Convert to: show the code in a `python` block, then show the expected error in a `text` block with a comment.
+6. **Cell magic `%%expect`**: This is Jupyter-specific for showing expected errors. Convert to: show the code in a `python` block, then show the expected error in a `text` block with a comment.
 
-4. **Stack diagrams**: `thinkpython.diagram` creates visual diagrams in Jupyter. Create static SVG files or use text-based arrow diagrams.
+7. **Diagram types**: `thinkpython.diagram` creates both stack diagrams (function call frames) and state diagrams (variable bindings). Each needs a different SVG layout. The skill's SVG template covers stack diagrams; state diagrams use variable labels with connecting lines to list/variable boxes.
 
-5. **Exercise placeholder cells**: Notebook cells with `# Solution goes here` should be removed — exercises are described in markdown, not left as code placeholders.
+8. **Exercise placeholder cells**: Notebook cells with `# Solution goes here` should be removed — exercises are described in markdown, not left as code placeholders.
 
-6. **Glossary format**: Keep the `**term**:\ndefinition` format. Do not convert to lists or other formats.
+9. **Glossary format**: Keep the `**term**:\ndefinition` format. Do not convert to lists or other formats.
+
+10. **Memory addresses**: Notebook output like `<reversed object at 0x7f123abc>` uses runtime memory addresses. In the reading, show `<reversed object at 0x...>` to indicate the address varies.
 
 ## Deliverables Checklist
 
