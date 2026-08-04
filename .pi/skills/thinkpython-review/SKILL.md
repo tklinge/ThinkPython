@@ -106,6 +106,7 @@ Assess the teaching flow, not just the content.
 - [ ] Exercises progress from simple → complex
 - [ ] Each exercise has a clear success criterion (the learner can tell when they're done)
 - [ ] No exercise requires knowledge from future chapters
+- [ ] **Exercise headings use consistent format** — all exercises use `### Exercise: <name>` (not bare headings like `### Ask a virtual assistant`); headings should match the corresponding Copilot instruction entry
 
 ### Clarity
 
@@ -178,6 +179,8 @@ Review `.py` scripts and images.
 - [ ] Turtle scripts include `turtle.screen.exitonclick()` to keep the window open
 - [ ] Scripts use consistent naming (`demo_*.py` for demonstrations, not `test_*.py` which implies pytest)
 - [ ] Scripts are referenced from the reading file
+- [ ] **Comments match the code** — inline comments that explain function logic (e.g. "E at index 2 from CLERK") are factually correct and match the actual code, not just plausible-sounding
+- [ ] **No redundant dead code** — `return` statements after early-exit guards should be simple (`return True`/`return False`), not duplicated logic that repeats a check already made above (doctests pass on dead code, so this requires visual inspection)
 
 ### Script-reading consistency
 
