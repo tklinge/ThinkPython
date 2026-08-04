@@ -104,9 +104,9 @@ def check_word(word):
     if 'e' not in lowercase:
         return False
 
-    # E cannot be at position 2 (from SPADE) or 3 (from CLERK)
-    # SPADE: S-P-A-D-E, E at index 4
+    # E cannot be at position 2 (from CLERK) or 4 (from SPADE)
     # CLERK: C-L-E-R-K, E at index 2
+    # SPADE: S-P-A-D-E, E at index 4
     if lowercase[2] == 'e' or lowercase[4] == 'e':
         return False
 
@@ -115,7 +115,7 @@ def check_word(word):
     if uses_any(word, eliminated):
         return False
 
-    return False if uses_any(word, eliminated) else True
+    return True
 
 
 def check_word2(word):

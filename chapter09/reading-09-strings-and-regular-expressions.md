@@ -75,7 +75,7 @@ fruit[1.5]
 TypeError: string indices must be integers
 ```
 
-As we saw in Chapter 1, we can use the built-in function `len` to get the length of a string.
+As we saw in Chapter 2, we can use the built-in function `len` to get the length of a string.
 
 ```python
 n = len(fruit)
@@ -784,7 +784,7 @@ A statement in a shell language, which is a language used to interact with an op
 
 ## Exercises
 
-### Ask a virtual assistant
+### Exercise: Ask a Virtual Assistant (regex exploration)
 
 In this chapter, we only scratched the surface of what regular expressions can do.
 To get an idea of what's possible, ask a virtual assistant, "What are the most common special characters used in Python regular expressions?"
