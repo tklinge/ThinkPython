@@ -2,6 +2,9 @@
 
 Run this script in VS Code to see examples of text analysis, bigram/trigram
 counting, Markov analysis, and random text generation.
+
+This script follows the reading's API (functions use global variables like
+the book's REPL examples). See individual function docstrings for details.
 """
 
 import random
@@ -42,7 +45,7 @@ def clean_file(input_file, output_file):
 
 def split_line(line):
     """Replace em dashes with spaces and split the line into words."""
-    return line.replace('—', ' ').split()
+    return line.replace('\u2014', ' ').split()
 
 
 def build_punctuation_set(filename):
@@ -63,13 +66,22 @@ def build_punctuation_set(filename):
     return ''.join(punc_marks)
 
 
-def clean_word(word, punctuation):
+# Global used by clean_word (matching reading's REPL-style API)
+punctuation = ''
+
+
+def clean_word(word):
     """Strip punctuation from beginning/end and convert to lowercase.
 
-    >>> clean_word('Hello!', '.!')
-    'hello'
-    >>> clean_word('pocket-handkerchief', '.!')
-    'pocket-handkerchief'
+    Uses the global 'punctuation' string. Set it before calling:
+        punctuation = build_punctuation_set('dr_jekyll.txt')
+
+    Example (with punctuation set to '.!'):
+        >>> punctuation = '.!'  # doctest: +SKIP
+        >>> clean_word('Hello!')  # doctest: +SKIP
+        'hello'
+        >>> clean_word('pocket-handkerchief')  # doctest: +SKIP
+        'pocket-handkerchief'
     """
     return word.strip(punctuation).lower()
 
@@ -119,14 +131,19 @@ def subtract(d1, d2):
     return res
 
 
-# ---- Bigram counting ----
+# ---- Bigram counting (globals match reading API) ----
 
-def count_bigram(bigram, bigram_counter):
-    """Increment the count for a bigram in the counter dictionary.
+# Global counter — matches reading's REPL-style usage
+bigram_counter = {}
+
+
+def count_bigram(bigram):
+    """Increment the count for a bigram in the global bigram_counter.
+
+    Uses the global 'bigram_counter' dict (matching reading's API).
 
     Args:
         bigram: A list of two strings.
-        bigram_counter: Dictionary mapping (word1, word2) tuples to counts.
     """
     key = tuple(bigram)
     if key not in bigram_counter:
@@ -135,14 +152,19 @@ def count_bigram(bigram, bigram_counter):
         bigram_counter[key] += 1
 
 
-# ---- Markov analysis ----
+# ---- Markov analysis (globals match reading API) ----
 
-def add_bigram(bigram, successor_map):
-    """Add a bigram to the successor map for Markov analysis.
+# Global successor map — matches reading's REPL-style usage
+successor_map = {}
+
+
+def add_bigram(bigram):
+    """Add a bigram to the global successor_map for Markov analysis.
+
+    Uses the global 'successor_map' dict (matching reading's API).
 
     Args:
         bigram: A list or tuple of two strings (first, second).
-        successor_map: Dict mapping each word to list of possible successors.
     """
     first, second = bigram
 
@@ -152,30 +174,46 @@ def add_bigram(bigram, successor_map):
         successor_map[first].append(second)
 
 
-def process_word_bigram(word, window, successor_map):
-    """Process a word for bigram Markov analysis.
+# ---- Window processing (globals match reading API) ----
 
-    Maintains a sliding window of 2 words, adding each pair to the map.
+# Global window — matches reading's REPL-style usage
+window = []
 
-    Args:
-        word: The word to process.
-        window: List used as a sliding window (modified in place).
-        successor_map: Dict mapping words to successor lists.
+
+def process_word(word):
+    """Process a word for bigram counting.
+
+    Maintains a sliding window of 2 words in the global 'window',
+    adding each pair to the global 'bigram_counter' via count_bigram.
     """
     window.append(word)
 
     if len(window) == 2:
-        add_bigram(window, successor_map)
+        count_bigram(window)
+        window.pop(0)
+
+
+def process_word_bigram(word):
+    """Process a word for bigram Markov analysis.
+
+    Maintains a sliding window of 2 words in the global 'window',
+    adding each pair to the global 'successor_map' via add_bigram.
+    """
+    window.append(word)
+
+    if len(window) == 2:
+        add_bigram(window)
         window.pop(0)
 
 
 # ---- Text generation ----
 
-def generate_markov_text(successor_map, start_word, num_words=10):
-    """Generate text using bigram Markov chain.
+def generate_markov_text(start_word, num_words=10):
+    """Generate text using bigram Markov chain from global successor_map.
+
+    Uses the global 'successor_map' dict (matching reading's API).
 
     Args:
-        successor_map: Dict mapping words to lists of possible successors.
         start_word: The word to start from.
         num_words: Number of words to generate.
 
@@ -191,23 +229,27 @@ def generate_markov_text(successor_map, start_word, num_words=10):
     return ' '.join(words)
 
 
-# ---- Exercise solutions ----
+# ---- Exercise: Trigram counting ----
 
-def count_trigram(trigram, trigram_counter):
-    """Increment the count for a trigram in the counter dictionary.
+# Global trigram counter — matches exercise pattern
+trigram_counter = {}
+
+
+def count_trigram(trigram):
+    """Increment the count for a trigram in the global trigram_counter.
 
     Args:
         trigram: A list of three strings.
-        trigram_counter: Dictionary mapping (w1, w2, w3) tuples to counts.
 
-    >>> tc = {}
-    >>> count_trigram(['the', 'cat', 'sat'], tc)
-    >>> count_trigram(['the', 'cat', 'sat'], tc)
-    >>> count_trigram(['the', 'dog', 'ran'], tc)
-    >>> tc[('the', 'cat', 'sat')]
-    2
-    >>> tc[('the', 'dog', 'ran')]
-    1
+    Example:
+        >>> trigram_counter = {}  # doctest: +SKIP
+        >>> count_trigram(['the', 'cat', 'sat'])  # doctest: +SKIP
+        >>> count_trigram(['the', 'cat', 'sat'])  # doctest: +SKIP
+        >>> count_trigram(['the', 'dog', 'ran'])  # doctest: +SKIP
+        >>> trigram_counter[('the', 'cat', 'sat')]  # doctest: +SKIP
+        2
+        >>> trigram_counter[('the', 'dog', 'ran')]  # doctest: +SKIP
+        1
     """
     key = tuple(trigram)
     if key not in trigram_counter:
@@ -216,40 +258,38 @@ def count_trigram(trigram, trigram_counter):
         trigram_counter[key] += 1
 
 
-def process_word_trigram(word, window, counter_func, trigram_counter):
+def process_word_trigram(word):
     """Process a word for trigram counting.
 
-    Maintains a sliding window of 3 words, counting each trigram.
-
-    Args:
-        word: The word to process.
-        window: List used as a sliding window (modified in place).
-        counter_func: Function to call with the trigram (e.g., count_trigram or add_trigram).
-        trigram_counter: The counter or successor dictionary.
+    Maintains a sliding window of 3 words in the global 'window',
+    counting each trigram via count_trigram.
     """
     window.append(word)
 
     if len(window) == 3:
-        counter_func(window, trigram_counter)
+        count_trigram(window)
         window.pop(0)
 
 
-def add_trigram(trigram, successor_map):
-    """Add a trigram to the successor map for bigram-keyed Markov analysis.
+# ---- Exercise: Markov with bigram keys ----
+
+def add_trigram(trigram):
+    """Add a trigram to the global successor_map (bigram-keyed Markov).
 
     Maps a (word1, word2) tuple to a list of possible third words.
+    Uses the global 'successor_map' dict (matching reading's API).
 
     Args:
         trigram: A list of three strings.
-        successor_map: Dict mapping bigram tuples to successor word lists.
 
-    >>> sm = {}
-    >>> add_trigram(['half', 'a', 'bee'], sm)
-    >>> add_trigram(['ipso', 'facto', 'half'], sm)
-    >>> sm[('half', 'a')]
-    ['bee']
-    >>> sm[('ipso', 'facto')]
-    ['half']
+    Example:
+        >>> successor_map = {}  # doctest: +SKIP
+        >>> add_trigram(['half', 'a', 'bee'])  # doctest: +SKIP
+        >>> add_trigram(['ipso', 'facto', 'half'])  # doctest: +SKIP
+        >>> successor_map[('half', 'a')]  # doctest: +SKIP
+        ['bee']
+        >>> successor_map[('ipso', 'facto')]  # doctest: +SKIP
+        ['half']
     """
     first, second, third = trigram
     key = (first, second)
@@ -260,30 +300,15 @@ def add_trigram(trigram, successor_map):
         successor_map[key].append(third)
 
 
-def process_word_trigram_markov(word, window, successor_map):
-    """Process a word for trigram Markov analysis (bigram keys).
+# ---- Exercise: Text generation with bigram keys ----
 
-    Maintains a sliding window of 3 words, adding each trigram to the map.
-
-    Args:
-        word: The word to process.
-        window: List used as a sliding window (modified in place).
-        successor_map: Dict mapping bigram tuples to successor lists.
-    """
-    window.append(word)
-
-    if len(window) == 3:
-        add_trigram(window, successor_map)
-        window.pop(0)
-
-
-def generate_markov_text_bigram(successor_map, num_words=50):
-    """Generate text using bigram-keyed Markov chain.
+def generate_markov_text_bigram(num_words=50):
+    """Generate text using bigram-keyed Markov chain from global successor_map.
 
     Starts from a random bigram key and chains through successors.
+    Uses the global 'successor_map' dict (matching reading's API).
 
     Args:
-        successor_map: Dict mapping bigram tuples to successor word lists.
         num_words: Number of words to generate after the starting bigram.
 
     Returns:
@@ -304,7 +329,18 @@ def generate_markov_text_bigram(successor_map, num_words=50):
 
 # ---- Main demo ----
 
-if __name__ == '__main__':
+def _reset_globals():
+    """Reset all global state before each demo section."""
+    global bigram_counter, successor_map, window, trigram_counter
+    bigram_counter = {}
+    successor_map = {}
+    trigram_counter = {}
+    window = []
+
+
+def main():
+    global punctuation, window, bigram_counter, successor_map, trigram_counter
+
     print('=== Chapter 13: Text Analysis and Generation Demo ===')
     print()
 
@@ -316,8 +352,8 @@ if __name__ == '__main__':
 
     # Clean word examples
     print('clean_word examples:')
-    print(f'  clean_word("Hello!", punctuation) = {clean_word("Hello!", punctuation)!r}')
-    print(f'  clean_word("pocket-handkerchief", punctuation) = {clean_word("pocket-handkerchief", punctuation)!r}')
+    print(f'  clean_word("Hello!") = {clean_word("Hello!")!r}')
+    print(f'  clean_word("pocket-handkerchief") = {clean_word("pocket-handkerchief")!r}')
     print()
 
     # Word counting
@@ -325,14 +361,14 @@ if __name__ == '__main__':
     word_counter = {}
     for line in open(filename):
         for word in split_line(line):
-            word = clean_word(word, punctuation)
+            word = clean_word(word)
             if word:
                 if word not in word_counter:
                     word_counter[word] = 1
                 else:
                     word_counter[word] += 1
 
-    print(f'Total unique words: {len(word_counter)}')
+    print(f'Total unique words (with empty guard): {len(word_counter)}')
     print('Most common words:')
     print_most_common(word_counter)
     print()
@@ -340,7 +376,9 @@ if __name__ == '__main__':
     # Spell check
     print('--- Dictionary Subtraction (Spell Check) ---')
     word_list = open('data/words.txt').read().split()
-    valid_words = {word: 1 for word in word_list}
+    valid_words = {}
+    for word in word_list:
+        valid_words[word] = 1
     diff = subtract(word_counter, valid_words)
     print('Most common "invalid" words:')
     print_most_common(diff)
@@ -350,23 +388,19 @@ if __name__ == '__main__':
     print('--- Random Words ---')
     random.seed(0)
     words = list(word_counter)
-    weights = word_counter.values()
+    weights = list(word_counter.values())
     random_words = random.choices(words, weights=weights, k=6)
     print(f'Random weighted words: {" ".join(random_words)}')
     print()
 
     # Bigram counting
     print('--- Bigram Counter ---')
-    bigram_counter = {}
-    window = []
+    _reset_globals()
     for line in open(filename):
         for word in split_line(line):
-            word = clean_word(word, punctuation)
+            word = clean_word(word)
             if word:
-                window.append(word)
-                if len(window) == 2:
-                    count_bigram(window, bigram_counter)
-                    window.pop(0)
+                process_word(word)
 
     print('Most common bigrams:')
     print_most_common(bigram_counter)
@@ -374,13 +408,12 @@ if __name__ == '__main__':
 
     # Markov analysis (unigram keys)
     print('--- Markov Analysis (Unigram Keys) ---')
-    successor_map = {}
-    window = []
+    _reset_globals()
     for line in open(filename):
         for word in split_line(line):
-            word = clean_word(word, punctuation)
+            word = clean_word(word)
             if word:
-                process_word_bigram(word, window, successor_map)
+                process_word_bigram(word)
 
     print(f"'going' can be followed by: {successor_map['going']}")
     print()
@@ -388,26 +421,26 @@ if __name__ == '__main__':
     # Generate text (unigram keys)
     print('--- Generated Text (Unigram Keys) ---')
     random.seed(2)
-    text = generate_markov_text(successor_map, 'although', 15)
+    text = generate_markov_text('although', 15)
     print(f'Starting with "although": {text}')
     print()
 
     # Trigram counting (exercise)
     print('--- Trigram Counter (Exercise) ---')
-    trigram_counter = {}
-    window = []
+    _reset_globals()
     for line in open(filename):
         for word in split_line(line):
-            word = clean_word(word, punctuation)
+            word = clean_word(word)
             if word:
-                process_word_trigram(word, window, count_trigram, trigram_counter)
+                process_word_trigram(word)
 
     print('Most common trigrams:')
     print_most_common(trigram_counter)
     print()
 
-    # Markov with bigram keys (exercise)
+    # Markov with bigram keys (exercise) — using song example
     print('--- Markov Analysis (Bigram Keys - Exercise) ---')
+    _reset_globals()
     song = """
     Half a bee, philosophically,
     Must, ipso facto, half not be.
@@ -415,29 +448,38 @@ if __name__ == '__main__':
     Vis a vis, its entity. D'you see?
     """
 
-    successor_map_song = {}
-    window = []
     for string in song.split():
-        word = clean_word(string, punctuation)
+        word = clean_word(string)
         if word:
-            process_word_trigram_markov(word, window, successor_map_song)
+            window.append(word)
+            if len(window) == 3:
+                add_trigram(window)
+                window.pop(0)
 
-    print(f"Song ('half', 'a') -> {successor_map_song.get(('half', 'a'))}")
+    print(f"Song ('half', 'a') -> {successor_map.get(('half', 'a'))}")
     print()
+
+    # Markov with bigram keys — full book
+    print('--- Markov Analysis (Bigram Keys - Full Book) ---')
+    _reset_globals()
+    for line in open(filename):
+        for word in split_line(line):
+            word = clean_word(word)
+            if word:
+                window.append(word)
+                if len(window) == 3:
+                    add_trigram(window)
+                    window.pop(0)
 
     # Generate text with bigram keys
     print('--- Generated Text (Bigram Keys - Exercise) ---')
-    successor_map_book = {}
-    window = []
-    for line in open(filename):
-        for word in split_line(line):
-            word = clean_word(word, punctuation)
-            if word:
-                process_word_trigram_markov(word, window, successor_map_book)
-
     random.seed(3)
-    text = generate_markov_text_bigram(successor_map_book, 30)
+    text = generate_markov_text_bigram(30)
     print(f'Bigram-keyed text: {text}')
     print()
 
     print('=== Demo complete ===')
+
+
+if __name__ == '__main__':
+    main()

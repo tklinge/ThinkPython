@@ -205,7 +205,7 @@ len(unique_words2)
 ```
 
 ```text
-4002
+4003
 ```
 
 With this stricter definition of what a word is, there are about 4000 unique words.
@@ -475,7 +475,7 @@ random.choice(word_counter)
 ```
 
 ```text
-KeyError: 0
+KeyError: 422
 ```
 
 To choose a random key, you have to put the keys in a list and then call `choice`.
@@ -922,7 +922,7 @@ In this chapter we implemented Markov chain text analysis and generation.
 If you are curious, you can ask a virtual assistant for more information on the topic.
 One of the things you might learn is that virtual assistants use algorithms that are similar in many ways to what we've done here, but at a much larger scale.
 
-### Exercise
+### Exercise: Trigram counting
 
 Write a function that counts the number of times each trigram (sequence of three words) appears.
 If you test your function with the text of *Dr. Jekyll and Mr. Hyde*, you should find that the most common trigram is "said the lawyer".
@@ -947,7 +947,7 @@ Then use `print_most_common` to find the most common trigrams in the book.
 print_most_common(trigram_counter)
 ```
 
-### Exercise
+### Exercise: Markov with bigram keys
 
 Now let's implement Markov chain text analysis with a mapping from each bigram to a list of possible successors.
 
@@ -981,7 +981,7 @@ for line in open(filename):
 
 In the next exercise, you'll use the results to generate new random text.
 
-### Exercise
+### Exercise: Text generation with bigram keys
 
 For this exercise, we'll assume that `successor_map` is a dictionary that maps from each bigram to the list of words that follow it.
 
@@ -1020,6 +1020,6 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from `chap12.ipynb`. Removed `%%expect` magics (SyntaxError for bad parameter order, KeyError for `random.choice` on dict) and `%xmode Verbose` magic; replaced with transcript-style examples. Removed solution placeholder cells. Converted cross-chapter reference to "Chapter 9" (was "Chapter 8" in book numbering). Added `demo_text_analysis.py` with all chapter functions and exercise solutions.
+Adaptation notes: Migrated from `chap12.ipynb`. Removed `%%expect` magics (SyntaxError for bad parameter order, KeyError for `random.choice` on dict) and `%xmode Verbose` magic; replaced with transcript-style examples. Removed solution placeholder cells. Converted cross-chapter reference to "Chapter 9" (was "Chapter 8" in book numbering). Added `demo_text_analysis.py` with all chapter functions and exercise solutions — demo API uses global variables to match reading's REPL-style functions. Renamed bare "Exercise" headings to match Copilot instruction entries. Fixed numeric outputs: `unique_words2` count (4002→4003), `KeyError` value (0→422) to match current data.
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 Updated: 2026-06-27

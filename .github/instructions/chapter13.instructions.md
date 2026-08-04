@@ -43,7 +43,8 @@ Assume the learner is using **VS Code + integrated terminal + Python REPL** (or 
 - The cleaned book file `dr_jekyll.txt` must be created first by running the reading's code.
 - The word list is at `data/words.txt` (113,783 words).
 - For testing, reference the `demo_text_analysis.py` script in the chapter folder.
-- The `demo_text_analysis.py` script includes helper functions: `clean_file`, `split_line`, `build_punctuation_set`, `clean_word`, `second_element`, `print_most_common`, `subtract`, `count_bigram`, `add_bigram`, `process_word_bigram`, `generate_markov_text`, `count_trigram`, `add_trigram`, `process_word_trigram_markov`, `generate_markov_text_bigram`.
+- The `demo_text_analysis.py` script includes helper functions: `clean_file`, `split_line`, `build_punctuation_set`, `clean_word`, `second_element`, `print_most_common`, `subtract`, `count_bigram`, `add_bigram`, `process_word`, `process_word_bigram`, `generate_markov_text`, `count_trigram`, `add_trigram`, `process_word_trigram`, `generate_markov_text_bigram`.
+- Functions use **global variables** (`punctuation`, `bigram_counter`, `successor_map`, `window`, `trigram_counter`) to match the reading's REPL-style API. Guide learners accordingly.
 
 ## Teaching Persona
 
