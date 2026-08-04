@@ -181,12 +181,14 @@ Review `.py` scripts and images.
 - [ ] Scripts are referenced from the reading file
 - [ ] **Comments match the code** — inline comments that explain function logic (e.g. "E at index 2 from CLERK") are factually correct and match the actual code, not just plausible-sounding
 - [ ] **No redundant dead code** — `return` statements after early-exit guards should be simple (`return True`/`return False`), not duplicated logic that repeats a check already made above (doctests pass on dead code, so this requires visual inspection)
+- [ ] **No premature use of future features** — demo scripts should only use concepts taught up to the current chapter. List comprehensions (Ch. 18), generators, `set`, etc. in a Ch. 10 demo script will confuse learners. Flag any construct not covered in prior chapters.
+- [ ] **No unused advanced syntax** — if the script uses `[x for x in y if z]` where a `for` loop + `append` works, prefer the loop to model what learners know
 
 ### Script-reading consistency
 
 - [ ] Example calls in the reading (e.g. `countdown(3)`, `print_n_times('Spam', 4)`) match the calls in the supporting script
 - [ ] String literals, numeric arguments, and function names are identical between reading transcripts and runnable scripts
-- [ ] **Numeric output values** in the reading match what the code actually produces (run the script and compare counts, percentages, etc. — stale notebook output is a common migration artifact)
+- [ ] **Numeric output values** in the reading match what the code actually produces — **run every inline code block that produces numeric output against the current data files** (not just the demo script). Stale notebook output is the #1 migration artifact: word counts, string lengths, `len()` results, and even `sorted('letters')` output can drift as data files change. Copy-pasted notebook output is never trusted without verification.
 - [ ] Imports in inline code blocks are used (no unused imports like importing `Turtle` but never calling it)
 
 ### Turtle script consistency
@@ -201,6 +203,7 @@ Review `.py` scripts and images.
 - [ ] Images have reasonable filenames (no stale `jupyturtle_` prefix on converted assets)
 - [ ] SVG diagrams are valid XML
 - [ ] Complex diagrams are SVG/PNG, not mermaid (mermaid is for simple state diagrams only)
+- [ ] **Diagram state matches reading position** — state diagrams show the state at the point they appear in the reading, not the final state from the notebook. A diagram shown before `numbers[1] = 17` must show `numbers = [42, 123]`, not `[42, 17]`. Verify by scanning the reading for mutation operations that come AFTER the diagram reference.
 
 ---
 
