@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130">
+  <style>
+    text { font-family: monospace; font-size: 14px; }
+    .var-name { font-weight: bold; fill: #333; }
+    .list-label { font-style: italic; fill: #666; font-size: 12px; }
+    .list-bracket { font-size: 22px; fill: #999; }
+    .elem { fill: #333; }
+    .idx { fill: #999; font-size: 12px; }
+    line { stroke: #555; stroke-width: 1.5; }
+  </style>
+
+  <!-- cheeses list -->
+  <text x="20" y="30" class="var-name">cheeses</text>
+  <line x1="80" y1="26" x2="160" y2="26"/>
+  <text x="160" y="14" class="list-label">list</text>
+  <text x="168" y="36" class="list-bracket">[</text>
+  <text x="180" y="20" class="idx">0</text>
+  <text x="190" y="36" class="elem">'Cheddar'</text>
+  <text x="270" y="20" class="idx">1</text>
+  <text x="280" y="36" class="elem">'Edam'</text>
+  <text x="330" y="20" class="idx">2</text>
+  <text x="340" y="36" class="elem">'Gouda'</text>
+  <text x="400" y="36" class="list-bracket">]</text>
+
+  <!-- numbers list -->
+  <text x="20" y="75" class="var-name">numbers</text>
+  <line x1="80" y1="71" x2="160" y2="71"/>
+  <text x="160" y="59" class="list-label">list</text>
+  <text x="168" y="81" class="list-bracket">[</text>
+  <text x="180" y="65" class="idx">0</text>
+  <text x="190" y="81" class="elem">42</text>
+  <text x="230" y="65" class="idx">1</text>
+  <text x="240" y="81" class="elem">17</text>
+  <text x="275" y="81" class="list-bracket">]</text>
+
+  <!-- empty list -->
+  <text x="20" y="120" class="var-name">empty</text>
+  <line x1="65" y1="116" x2="160" y2="116"/>
+  <text x="160" y="104" class="list-label">list</text>
+  <text x="168" y="126" class="list-bracket">[</text>
+  <text x="178" y="126" class="list-bracket">]</text>
+</svg>
