@@ -35,6 +35,7 @@ Use this section to record substantial notebook changes.
 | 2026-07-23 | `chap08.ipynb` -> `chapter09/reading-09-strings-and-regular-expressions.md` | Migrated Chapter 8 notebook (Strings and Regular Expressions) to chapter-folder markdown; removed `%%expect`, `%%expect_error`, `%xmode` magics; replaced `thinkpython.diagram` slice diagram with static SVG; converted shell commands (`!head`, `!tail`) to terminal examples; removed solution placeholder cells; added `demo_strings_re.py` supporting script; created chapter09 Copilot exercise instructions. |
 | 2026-07-24 | `chap09.ipynb` -> `chapter10/reading-10-lists.md` | Migrated Chapter 9 notebook (Lists) to chapter-folder markdown; removed `%%expect`, `%xmode` magics; replaced `thinkpython.diagram` state diagrams with static SVG; removed solution placeholder cells; added `demo_lists.py` with all exercise functions and doctests; created chapter10 Copilot exercise instructions. |
 | 2026-07-27 | `chap10.ipynb` -> `chapter11/reading-11-dictionaries.md` | Migrated Chapter 10 notebook (Dictionaries) to chapter-folder markdown; removed `%%expect`, `%%expect_error`, `%xmode`, `%time` magics; replaced `thinkpython.diagram` state diagram and call graph with static SVGs; removed solution placeholder cells; added `demo_dictionaries.py` with all exercise functions and doctests; created chapter11 Copilot exercise instructions. |
+| 2025-01-10 | `chap11.ipynb` -> `chapter12/reading-12-tuples.md` | Migrated Chapter 11 notebook (Tuples) to chapter-folder markdown; removed `%%expect`, `%xmode` magics; replaced `thinkpython.structshape` with inline description; removed solution placeholder cells; added `demo_tuples.py` with all exercise functions and doctests; created chapter12 Copilot exercise instructions. |
 
 ## Local Learning Workflow
 
@@ -64,7 +65,7 @@ If you are learning with an AI pair-programming assistant, use `chapterXX/readin
 | ✅ Done | `chapter09` | Ch. 8 | Strings and Regular Expressions |
 | ✅ Done | `chapter10` | Ch. 9 | Lists |
 | ✅ Done | `chapter11` | Ch. 10 | Dictionaries |
-| ⏳ Pending | — | Ch. 11 | Tuples |
+| ✅ Done | `chapter12` | Ch. 11 | Tuples |
 | ⏳ Pending | — | Ch. 12 | Text Analysis and Generation |
 | ⏳ Pending | — | Ch. 13 | Files and Databases |
 | ⏳ Pending | — | Ch. 14 | Classes and Functions |
