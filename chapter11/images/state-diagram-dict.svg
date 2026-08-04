@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80">
+  <style>
+    text { font-family: monospace; font-size: 14px; }
+    .var-name { font-weight: bold; fill: #333; }
+    .dict-label { font-style: italic; fill: #666; font-size: 12px; }
+    .key { fill: #333; }
+    .val { fill: #333; }
+    line { stroke: #555; stroke-width: 1.5; }
+  </style>
+
+  <!-- numbers variable -->
+  <text x="15" y="35" class="var-name">numbers</text>
+  <line x1="80" y1="31" x2="155" y2="31"/>
+
+  <!-- dict box -->
+  <text x="155" y="19" class="dict-label">dict</text>
+  <rect x="155" y="25" width="220" height="45" rx="3" fill="#f9f9f9" stroke="#aaa" stroke-width="1"/>
+
+  <!-- key-value pairs inside dict -->
+  <text x="165" y="42" class="key">'zero'</text>
+  <text x="210" y="42" fill="#999">&#8594;</text>
+  <text x="230" y="42" class="val">0</text>
+
+  <text x="165" y="60" class="key">'one'</text>
+  <text x="210" y="60" fill="#999">&#8594;</text>
+  <text x="230" y="60" class="val">1</text>
+
+  <text x="270" y="42" class="key">'two'</text>
+  <text x="315" y="42" fill="#999">&#8594;</text>
+  <text x="335" y="42" class="val">2</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280">
+  <style>
+    text { font-family: monospace; font-size: 13px; fill: #333; }
+    .frame-label { font-weight: bold; }
+    rect { fill: #f0f0f0; stroke: #aaa; stroke-width: 1; rx: 3; }
+    .call-arrow { stroke: #555; stroke-width: 1.5; fill: none; }
+    .call-arrow-head { fill: #555; }
+  </style>
+
+  <!-- Row 1: fibonacci(4) -->
+  <rect x="280" y="10" width="120" height="45"/>
+  <text x="290" y="27" class="frame-label">fibonacci</text>
+  <text x="295" y="43">n: 4</text>
+
+  <!-- Row 2: fibonacci(3), fibonacci(2) -->
+  <rect x="120" y="90" width="120" height="45"/>
+  <text x="130" y="107" class="frame-label">fibonacci</text>
+  <text x="135" y="123">n: 3</text>
+
+  <rect x="460" y="90" width="120" height="45"/>
+  <text x="470" y="107" class="frame-label">fibonacci</text>
+  <text x="475" y="123">n: 2</text>
+
+  <!-- Arrows from fibonacci(4) -->
+  <line x1="340" y1="55" x2="190" y2="85" class="call-arrow"/>
+  <polygon points="190,85 185,77 195,77" class="call-arrow-head"/>
+  <line x1="400" y1="55" x2="510" y2="85" class="call-arrow"/>
+  <polygon points="510,85 505,77 515,77" class="call-arrow-head"/>
+
+  <!-- Row 3: fibonacci(2), fibonacci(1), fibonacci(1), fibonacci(0) -->
+  <rect x="20" y="170" width="120" height="45"/>
+  <text x="30" y="187" class="frame-label">fibonacci</text>
+  <text x="35" y="203">n: 2</text>
+
+  <rect x="180" y="170" width="120" height="45"/>
+  <text x="190" y="187" class="frame-label">fibonacci</text>
+  <text x="195" y="203">n: 1</text>
+
+  <rect x="380" y="170" width="120" height="45"/>
+  <text x="390" y="187" class="frame-label">fibonacci</text>
+  <text x="395" y="203">n: 1</text>
+
+  <rect x="540" y="170" width="120" height="45"/>
+  <text x="550" y="187" class="frame-label">fibonacci</text>
+  <text x="555" y="203">n: 0</text>
+
+  <!-- Arrows from fibonacci(3) -->
+  <line x1="180" y1="135" x2="85" y2="165" class="call-arrow"/>
+  <polygon points="85,165 80,157 90,157" class="call-arrow-head"/>
+  <line x1="200" y1="135" x2="235" y2="165" class="call-arrow"/>
+  <polygon points="235,165 230,157 240,157" class="call-arrow-head"/>
+
+  <!-- Arrows from fibonacci(2) (the one in row 2) -->
+  <line x1="520" y1="135" x2="440" y2="165" class="call-arrow"/>
+  <polygon points="440,165 435,157 445,157" class="call-arrow-head"/>
+  <line x1="540" y1="135" x2="595" y2="165" class="call-arrow"/>
+  <polygon points="595,165 590,157 600,157" class="call-arrow-head"/>
+
+  <!-- Row 4: fibonacci(1), fibonacci(0) from fibonacci(2) in row 3 -->
+  <rect x="0" y="245" width="120" height="35"/>
+  <text x="10" y="262" class="frame-label">fibonacci</text>
+  <text x="15" y="275">n: 1</text>
+
+  <rect x="100" y="245" width="120" height="35"/>
+  <text x="110" y="262" class="frame-label">fibonacci</text>
+  <text x="115" y="275">n: 0</text>
+
+  <!-- Arrows from fibonacci(2) in row 3 -->
+  <line x1="60" y1="215" x2="40" y2="240" class="call-arrow"/>
+  <polygon points="40,240 35,232 45,232" class="call-arrow-head"/>
+  <line x1="80" y1="215" x2="145" y2="240" class="call-arrow"/>
+  <polygon points="145,240 140,232 150,232" class="call-arrow-head"/>
+</svg>
