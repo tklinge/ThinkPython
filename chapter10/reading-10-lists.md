@@ -62,7 +62,7 @@ len(empty)
 
 The following figure shows the state diagram for `cheeses`, `numbers` and `empty`.
 
-![State diagram showing three variables: cheeses pointing to a list with Cheddar, Edam, Gouda; numbers pointing to a list with 42, 17; and empty pointing to an empty list](images/state-diagram-lists.svg)
+![State diagram showing three variables: cheeses pointing to a list with Cheddar, Edam, Gouda; numbers pointing to a list with 42, 123; and empty pointing to an empty list](images/state-diagram-lists.svg)
 
 Lists are represented by boxes with the word "list" outside and the numbered elements of the list inside.
 
@@ -458,7 +458,7 @@ sorted('letters')
 ```
 
 ```text
-['e', 'e', 'l', 'r', 's', 't']
+['e', 'e', 'l', 'r', 's', 't', 't']
 ```
 
 The result is a list.
@@ -469,7 +469,7 @@ To convert the list to a string, we can use `join`.
 ```
 
 ```text
-'eeelrst'
+'eelrstt'
 ```
 
 With an empty string as the delimiter, the elements of the list are joined with nothing between them.
@@ -617,7 +617,7 @@ len(word_list)
 ```
 
 ```text
-113809
+113783
 ```
 
 Before the loop, `word_list` is initialized with an empty list.
@@ -632,7 +632,7 @@ len(string)
 ```
 
 ```text
-902824
+1016511
 ```
 
 The result is a single string with more than a million characters.
@@ -644,7 +644,7 @@ len(word_list)
 ```
 
 ```text
-113809
+113783
 ```
 
 Now, to check whether a string appears in the list, we can use the `in` operator.
@@ -741,7 +741,7 @@ If there is more than one variable that refers to an object, the object is alias
 
 ## Exercises
 
-### Ask a virtual assistant
+### Exercise: Ask a Virtual Assistant
 
 In this chapter, I used the words "contrafibularities" and "anaspeptic", but they are not actually English words.
 They were used in the British television show *Black Adder*, Season 3, Episode 2, "Ink and Incapability".

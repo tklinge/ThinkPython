@@ -195,14 +195,20 @@ if __name__ == '__main__':
     print('\n--- Anagram exercise ---')
     print(f'is_anagram("tops", "stop"): {is_anagram("tops", "stop")}')
     print(f'is_anagram("skate", "takes"): {is_anagram("skate", "takes")}')
-    takes_anagrams = [w for w in word_list if is_anagram(w, 'takes')]
+    takes_anagrams = []
+    for w in word_list:
+        if is_anagram(w, 'takes'):
+            takes_anagrams.append(w)
     print(f'Anagrams of "takes": {takes_anagrams}')
 
     # Exercise: palindromes
     print('\n--- Palindrome exercise ---')
     print(f'is_palindrome("bob"): {is_palindrome("bob")}')
     print(f'is_palindrome("alice"): {is_palindrome("alice")}')
-    long_palindromes = [w for w in word_list if len(w) >= 7 and is_palindrome(w)]
+    long_palindromes = []
+    for w in word_list:
+        if len(w) >= 7 and is_palindrome(w):
+            long_palindromes.append(w)
     print(f'Palindromes with 7+ letters: {len(long_palindromes)} found')
 
     # Exercise: total length
