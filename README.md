@@ -42,6 +42,7 @@ Use this section to record substantial notebook changes.
 | 2026-08-06 | `chap15.ipynb` -> `chapter16/reading-16-classes-and-methods.md` | Migrated Chapter 15 notebook (Classes and Methods) to chapter-folder markdown; removed `%%add_method_to` Jupyter magic (showing complete class definitions instead); removed `%%expect AssertionError` magic and `%xmode` magic; removed solution placeholder cells; added "Complete Time class" reference section; added `demo_classes_and_methods.py` with all methods and exercise solutions; created chapter16 Copilot exercise instructions. |
 | 2026-08-09 | `chap16.ipynb` -> `chapter17/reading-17-classes-and-objects.md` | Migrated Chapter 16 notebook (Classes and Objects) to chapter-folder markdown; removed `%%add_method_to` Jupyter magic (showing complete class definitions instead); replaced `thinkpython.diagram` state/object diagrams with static SVGs; converted `jupyturtle` references to standard `turtle` module; removed `%xmode` magic and solution placeholder cells; added `demo_classes_and_objects.py` with all chapter classes and exercise solutions; created chapter17 Copilot exercise instructions. |
 | 2026-07-26 | `chap17.ipynb` -> `chapter18/reading-18-inheritance.md` | Migrated Chapter 17 notebook (Inheritance) to chapter-folder markdown; removed `%%add_method_to` Jupyter magic (showing complete class/method definitions instead); removed `%%expect TypeError` magic (showing error as code + text output); removed `%xmode Verbose` magic and solution placeholder cells; replaced `thinkpython.diagram` diagram code with inline descriptions; added `demo_inheritance.py` with all chapter classes and exercise solutions (Card, Deck, Hand, BridgeHand, PokerHand, Trick, Kangaroo); created chapter18 Copilot exercise instructions. |
+| 2026-07-27 | `chap18.ipynb` -> `chapter19/reading-19-python-extras.md` | Migrated Chapter 18 notebook (Python Extras) to chapter-folder markdown; removed `%%expect`, `%%expect_error`, `%%add_method_to`, and `%xmode` magics; converted to transcript-style error examples and complete class definitions; removed solution placeholder cells; added `demo_python_extras.py` with all chapter functions and exercise solutions (set-based uses_none, can_spell, defaultdict partition, fibonacci conditional, memoized binomial_coeff, Deck list comprehension __str__); created chapter19 Copilot exercise instructions. |
 
 ## Local Learning Workflow
 
@@ -78,7 +79,7 @@ If you are learning with an AI pair-programming assistant, use `chapterXX/readin
 | ✅ Done | `chapter16` | Ch. 15 | Classes and Methods |
 | ✅ Done | `chapter17` | Ch. 16 | Classes and Objects |
 | ✅ Done | `chapter18` | Ch. 17 | Inheritance |
-| ⏳ Pending | — | Ch. 18 | Python Extras |
+| ✅ Done | `chapter19` | Ch. 18 | Python Extras |
 | ⏳ Pending | — | Ch. 19 | Final Thoughts |
 
 ## Common Commands
