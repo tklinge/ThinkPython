@@ -144,7 +144,10 @@ def describe_object(obj):
     'Time | hour=11, minute=59, second=1'
     """
     attrs = vars(obj)
-    attrs_str = ', '.join(f'{k}={v}' for k, v in attrs.items())
+    parts = []
+    for k, v in attrs.items():
+        parts.append(f'{k}={v}')
+    attrs_str = ', '.join(parts)
     return f"{type(obj).__name__} | {attrs_str}"
 
 

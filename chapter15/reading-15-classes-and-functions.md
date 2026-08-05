@@ -5,7 +5,7 @@ The next step is **object-oriented programming**, which uses programmer-defined 
 
 Object-oriented programming is a big topic, so we will proceed gradually.
 In this chapter, we'll start with code that is not idiomatic — that is, it is not the kind of code experienced programmers write — but it is a good place to start.
-In the next two chapters, we will use additional features to write more idiomatic code.
+In the next two chapters, we will use additional features (like methods and operator overloading) to write more idiomatic code.
 
 ## Programmer-defined types
 
