@@ -448,6 +448,8 @@ AssertionError: other is not a valid Time
 
 `assert` statements are useful because they distinguish code that deals with normal conditions from code that checks for errors.
 
+> **Note:** The `is_after` method above includes `assert` checks as an example of defensive programming. The version in the "Complete Time class" reference section (below) omits them for brevity. You can add `assert` guards to any method in your own code when you want to catch invalid state early.
+
 ## Complete Time class
 
 For reference, here is the complete `Time` class with all the methods we have defined:
@@ -530,7 +532,7 @@ A condition that should always be true during the execution of a program.
 
 ## Exercises
 
-### Ask a virtual assistant
+### Exercise: Ask a virtual assistant
 
 For more information about static methods, ask a virtual assistant:
 

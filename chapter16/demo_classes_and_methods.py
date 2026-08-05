@@ -5,9 +5,6 @@ special methods (__init__, __str__, __add__), operator overloading,
 and the assert statement for debugging.
 """
 
-from copy import copy
-
-
 # --- Helper function ---
 
 def make_time(hour, minute, second):
