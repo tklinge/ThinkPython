@@ -29,12 +29,12 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chapter14` | Book Ch. 13 | Files and Databases | `reading-14-files-and-databases.md` | `chapter14.instructions.md` | `demo_files_and_databases.py` |
 | `chapter15` | Book Ch. 14 | Classes and Functions | `reading-15-classes-and-functions.md` | `chapter15.instructions.md` | `demo_classes_and_functions.py`, `images/object-diagram.svg`, `images/stack-diagram-increment.svg` |
 | `chapter16` | Book Ch. 15 | Classes and Methods | `reading-16-classes-and-methods.md` | `chapter16.instructions.md` | `demo_classes_and_methods.py` |
+| `chapter17` | Book Ch. 16 | Classes and Objects | `reading-17-classes-and-objects.md` | `chapter17.instructions.md` | `demo_classes_and_objects.py`, `draw_shapes.py`, `images/state-diagram-point.svg`, `images/object-diagram-line.svg`, `images/object-diagram-rectangle.svg`, `images/shallow-copy-diagram.svg` |
 
 ### Remaining notebooks (pending migration)
 
 | Notebook | Book chapter | Topic | Cells (code/markdown) | Notes |
 |---|---|---|---|---|
-| `chap16.ipynb` | Ch. 16 | Classes and Objects | 79/77 | Geometric objects, identity, copying, polymorphism |
 | `chap17.ipynb` | Ch. 17 | Inheritance | 109/110 | Playing cards, poker hands, inheritance |
 | `chap18.ipynb` | Ch. 18 | Python Extras | 118/102 | List comprehensions, generators, `any`/`all`, etc. |
 | `chap19.ipynb` | Ch. 19 | Final Thoughts | 1/11 | Wrap-up, short chapter |
@@ -129,4 +129,4 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Current Priority
 
-Migrate remaining notebooks (`chap05.ipynb` through `chap19.ipynb`) to the chapter-folder markdown format, following the established pattern. Each migration should produce a reading file, supporting scripts, and a Copilot instruction file. The **next** chapter to migrate is `chap16.ipynb` (book Ch. 16) → `chapter17/`.
+Migrate remaining notebooks (`chap05.ipynb` through `chap19.ipynb`) to the chapter-folder markdown format, following the established pattern. Each migration should produce a reading file, supporting scripts, and a Copilot instruction file. The **next** chapter to migrate is `chap17.ipynb` (book Ch. 17) → `chapter18/`.
