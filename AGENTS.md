@@ -30,16 +30,16 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chapter15` | Book Ch. 14 | Classes and Functions | `reading-15-classes-and-functions.md` | `chapter15.instructions.md` | `demo_classes_and_functions.py`, `images/object-diagram.svg`, `images/stack-diagram-increment.svg` |
 | `chapter16` | Book Ch. 15 | Classes and Methods | `reading-16-classes-and-methods.md` | `chapter16.instructions.md` | `demo_classes_and_methods.py` |
 | `chapter17` | Book Ch. 16 | Classes and Objects | `reading-17-classes-and-objects.md` | `chapter17.instructions.md` | `demo_classes_and_objects.py`, `draw_shapes.py`, `images/state-diagram-point.svg`, `images/object-diagram-line.svg`, `images/object-diagram-rectangle.svg`, `images/shallow-copy-diagram.svg` |
+| `chapter18` | Book Ch. 17 | Inheritance | `reading-18-inheritance.md` | `chapter18.instructions.md` | `demo_inheritance.py` |
 
 ### Remaining notebooks (pending migration)
 
 | Notebook | Book chapter | Topic | Cells (code/markdown) | Notes |
 |---|---|---|---|---|
-| `chap17.ipynb` | Ch. 17 | Inheritance | 109/110 | Playing cards, poker hands, inheritance |
 | `chap18.ipynb` | Ch. 18 | Python Extras | 118/102 | List comprehensions, generators, `any`/`all`, etc. |
 | `chap19.ipynb` | Ch. 19 | Final Thoughts | 1/11 | Wrap-up, short chapter |
 
-**Numbering note:** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter09` = book Ch. 8, `chapter11` = book Ch. 10, `chapter13` = book Ch. 12). The **next** chapter to migrate is `chap14.ipynb` (book Ch. 14) → `chapter15/`.
+**Numbering note:** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter09` = book Ch. 8, `chapter11` = book Ch. 10, `chapter13` = book Ch. 12). The **next** chapter to migrate is `chap18.ipynb` (book Ch. 18) → `chapter19/`.
 
 ## Migration Pattern (per chapter)
 
@@ -129,4 +129,4 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Current Priority
 
-Migrate remaining notebooks (`chap05.ipynb` through `chap19.ipynb`) to the chapter-folder markdown format, following the established pattern. Each migration should produce a reading file, supporting scripts, and a Copilot instruction file. The **next** chapter to migrate is `chap17.ipynb` (book Ch. 17) → `chapter18/`.
+Migrate remaining notebooks (`chap05.ipynb` through `chap19.ipynb`) to the chapter-folder markdown format, following the established pattern. Each migration should produce a reading file, supporting scripts, and a Copilot instruction file. The **next** chapter to migrate is `chap18.ipynb` (book Ch. 18) → `chapter19/`.
