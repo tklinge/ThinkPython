@@ -268,6 +268,7 @@ class Deck:
 To create a list that contains the 52 cards in a standard deck, we'll use the following static method.
 
 ```python
+@staticmethod
 def make_cards():
     """Create a list of all 52 playing cards."""
     cards = []
@@ -277,6 +278,8 @@ def make_cards():
             cards.append(card)
     return cards
 ```
+
+The `@staticmethod` decorator tells Python that `make_cards` doesn't need `self` — it works like a regular function, but lives inside the class for organizational clarity. We call it via the class name, `Deck.make_cards()`.
 
 In `make_cards`, the outer loop enumerates the suits from `0` to `3`. The inner loop enumerates the ranks from `2` to `14` — where `14` represents an Ace that outranks a King. Each iteration creates a new `Card` with the current suit and rank, and appends it to `cards`.
 

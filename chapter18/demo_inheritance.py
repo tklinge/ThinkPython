@@ -399,11 +399,15 @@ class PokerHand(Hand):
         False
         """
         counter = self.get_rank_counts()
-        # Handle Ace as both rank 1 and rank 14
+        # Handle Ace as both rank 1 (low) and rank 14 (high).
+        # Ace can be high (10-J-Q-K-A) or low (A-2-3-4-5) but cannot wrap.
         aces = counter.get(1, 0) + counter.get(14, 0)
         if aces:
-            counter[1] = aces
-            counter[14] = aces
+            # Only set the position that isn't already present
+            if 1 not in counter:
+                counter[1] = aces
+            if 14 not in counter:
+                counter[14] = aces
 
         # Get sorted unique ranks that appear in the hand (non-zero counts)
         ranks = sorted(r for r in counter if counter[r] > 0)
