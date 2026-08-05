@@ -607,7 +607,7 @@ print(mid1)
 ```
 
 ```text
-Point(150, 0)
+Point(150.0, 0.0)
 ```
 
 ```python
@@ -616,7 +616,7 @@ print(mid2)
 ```
 
 ```text
-Point(0, 75)
+Point(0.0, 75.0)
 ```
 
 ```python
@@ -645,7 +645,7 @@ print(mid)
 ```
 
 ```text
-Point(80, 60)
+Point(80.0, 60.0)
 ```
 
 ### Exercise: Rectangle.make_cross
@@ -678,7 +678,7 @@ print(lines)
 Write a definition for a class named `Circle` with attributes `center` and `radius`, where `center` is a `Point` object and `radius` is a number.
 Include special methods `__init__` and `__str__`, and a method called `draw` that uses `turtle` functions to draw the circle.
 
-You can use the following function as a guide, which is a version of the `circle` function we wrote in Chapter 4.
+You can use the following function as a guide, which is a version of the `circle` function we wrote in Chapter 5.
 
 ```python
 import math

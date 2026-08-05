@@ -7,6 +7,7 @@ polymorphism. For drawing exercises, run the turtle scripts in chapter17/.
 
 from copy import copy, deepcopy
 import math
+from turtle import Turtle, penup, setpos, pendown, goto, left, forward
 
 
 # --- Chapter classes ---
@@ -92,6 +93,16 @@ class Line:
     def __str__(self):
         return f'Line({self.p1}, {self.p2})'
 
+    def draw(self):
+        """Draw the line using turtle.
+
+        Uses penup/goto so repeated calls don't leave artifacts.
+        """
+        penup()
+        setpos(self.p1.x, self.p1.y)
+        pendown()
+        goto(self.p2.x, self.p2.y)
+
     def __eq__(self, other):
         """Two Lines are equal if their endpoints match, in either order.
 
@@ -144,6 +155,15 @@ class Rectangle:
 
     def __str__(self):
         return f'Rectangle({self.width}, {self.height}, {self.corner})'
+
+    def draw(self):
+        """Draw the four sides of the rectangle using turtle.
+
+        Delegates to each Line's draw method — a polymorphic call.
+        """
+        lines = self.make_lines()
+        for line in lines:
+            line.draw()
 
     def make_points(self):
         """Return four Points representing the four corners, starting from
@@ -252,6 +272,25 @@ class Circle:
 
     def __str__(self):
         return f'Circle({self.center}, {self.radius})'
+
+    def draw(self):
+        """Draw the circle using turtle (exercise solution).
+
+        Approximates the circle as a 30-sided polygon, matching the
+        `draw_circle` helper from the Chapter 17 exercises.
+        """
+        radius = self.radius
+        circumference = 2 * math.pi * radius
+        n = 30
+        length = circumference / n
+        angle = 360 / n
+        penup()
+        setpos(self.center.x, self.center.y - radius)
+        pendown()
+        left(angle / 2)
+        for i in range(n):
+            forward(length)
+            left(angle)
 
 
 # --- Demonstration ---
