@@ -32,14 +32,9 @@ The learner works through markdown readings and exercises in VS Code, guided by 
 | `chapter17` | Book Ch. 16 | Classes and Objects | `reading-17-classes-and-objects.md` | `chapter17.instructions.md` | `demo_classes_and_objects.py`, `draw_shapes.py`, `images/state-diagram-point.svg`, `images/object-diagram-line.svg`, `images/object-diagram-rectangle.svg`, `images/shallow-copy-diagram.svg` |
 | `chapter18` | Book Ch. 17 | Inheritance | `reading-18-inheritance.md` | `chapter18.instructions.md` | `demo_inheritance.py` |
 | `chapter19` | Book Ch. 18 | Python Extras | `reading-19-python-extras.md` | `chapter19.instructions.md` | `demo_python_extras.py` |
+| `chapter20` | Book Ch. 19 | Final Thoughts | `reading-20-final-thoughts.md` | `chapter20.instructions.md` | None |
 
-### Remaining notebooks (pending migration)
-
-| Notebook | Book chapter | Topic | Cells (code/markdown) | Notes |
-|---|---|---|---|---|
-| `chap19.ipynb` | Ch. 19 | Final Thoughts | 1/11 | Wrap-up, short chapter |
-
-**Numbering note:** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter09` = book Ch. 8, `chapter11` = book Ch. 10, `chapter13` = book Ch. 12). The **next** chapter to migrate is `chap19.ipynb` (book Ch. 19) → `chapter20/`.
+**All notebooks migrated.** Repo `chapterXX` corresponds to book chapter `XX - 1` after the setup chapter (e.g., `chapter02` = book Ch. 1, `chapter09` = book Ch. 8, `chapter11` = book Ch. 10, `chapter13` = book Ch. 12). Migration is complete — all chapters from `chap00.ipynb` through `chap19.ipynb` have been converted.
 
 ## Migration Pattern (per chapter)
 
@@ -129,4 +124,4 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Current Priority
 
-Migrate remaining notebooks (`chap05.ipynb` through `chap19.ipynb`) to the chapter-folder markdown format, following the established pattern. Each migration should produce a reading file, supporting scripts, and a Copilot instruction file. The **next** chapter to migrate is `chap18.ipynb` (book Ch. 18) → `chapter19/`.
+**Migration complete.** All chapters (`chap00.ipynb` through `chap19.ipynb`) have been migrated to chapter-folder markdown format. Future work may include reviewing chapters for quality, adding supplementary materials, or adapting additional content.
