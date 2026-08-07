@@ -26,14 +26,14 @@ As a result, it does not include every feature of the Python language.
 For more about Python, and good advice about how to use it, I recommend *Fluent Python: Clear, Concise, and Effective Programming*, second edition by Luciano Ramalho, O'Reilly Media, 2022.
 
 After an introduction to programming, a common next step is to learn about data structures and algorithms.
-There is a work in progress on this topic, called *Data Structures and Information Retrieval in Python*.
+I have a work in progress on this topic, called *Data Structures and Information Retrieval in Python*.
 A free electronic version is available from Green Tea Press at <https://greenteapress.com>.
 
 ## Debugging Reminders
 
 As you work on more complex programs, you will encounter new challenges.
 You might find it helpful to review the sections in this book about debugging.
-In particular, remember the Six R's of debugging: **reading, running, ruminating, rubber-ducking, retreating, and resting.**
+In particular, remember the Six R's of debugging: **reading, running, ruminating, rubber-ducking, retreating, and resting** (Chapter 13).
 
 This book suggests tools to help with debugging, including the `print` and `repr` functions, the `structshape` function in Chapter 12 — and the built-in functions `isinstance`, `hasattr`, and `vars` in Chapter 15.
 
@@ -93,6 +93,6 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from chap19.ipynb (Book Chapter 19). Converted book chapter cross-references to repo chapter numbers (e.g., Book Ch. 6 → Chapter 7, Book Ch. 14 → Chapter 15). Removed Jupyter notebook reference and order-links banner. No code, exercises, or glossary in this wrap-up chapter.
+Adaptation notes: Migrated from chap19.ipynb (Book Chapter 19). Converted book chapter cross-references to repo chapter numbers (Book Ch. 4 → Chapter 4, Book Ch. 6 → Chapter 7, Book Ch. 11 → Chapter 12, Book Ch. 12 → Chapter 13, Book Ch. 14 → Chapter 15). Removed Jupyter notebook reference and order-links banner. No code, exercises, or glossary in this wrap-up chapter.
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 Updated: 2026-08-11
