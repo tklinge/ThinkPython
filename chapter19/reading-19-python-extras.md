@@ -7,7 +7,7 @@ Or sometimes I put the second one into an exercise.
 Now I want to go back for some of the good bits that got left behind.
 Python provides a number of features that are not really necessary — you can write good code without them — but with them you can write code that's more concise, readable, or efficient, and sometimes all three.
 
-Here are versions of the `Card`, `Deck`, and `Hand` classes from Chapter 17, which we will use in some examples in this chapter.
+Here are versions of the `Card`, `Deck`, and `Hand` classes from Chapter 18, which we will use in some examples in this chapter.
 
 ```python
 class Card:
@@ -38,6 +38,7 @@ class Deck:
             res.append(str(card))
         return '\n'.join(res)
 
+    @staticmethod
     def make_cards():
         cards = []
         for suit in range(4):
@@ -62,6 +63,8 @@ class Hand(Deck):
         self.label = label
         self.cards = []
 ```
+
+Note that `Hand` overrides `Deck.__init__` — it doesn't require a `cards` argument and starts with an empty hand.
 
 ## Sets
 
@@ -175,7 +178,7 @@ s1 - s2
 {'b'}
 ```
 
-In [Chapter 12](https://github.com/AllenDowney/ThinkPython/blob/main/chap11.ipynb#dictionary-subtraction) we used dictionaries to find the words that appear in a document but not in a word list.
+In [Chapter 11](https://github.com/AllenDowney/ThinkPython/blob/main/chap10.ipynb#dictionary-subtraction) we used dictionaries to find the words that appear in a document but not in a word list.
 We used the following function, which takes two dictionaries and returns a new dictionary that contains only the keys from the first that don't appear in the second.
 
 ```python
@@ -217,7 +220,7 @@ set('ab') <= set('abc')
 True
 ```
 
-With these operators, we can use sets to do some of the exercises in Chapter 9.
+With these operators, we can use sets to do some of the exercises in Chapter 8.
 For example, here's a version of `uses_only` that uses a loop.
 
 ```python
@@ -538,7 +541,7 @@ The expression inside the brackets specifies the elements of the list, and the `
 The syntax of a list comprehension might seem strange, because the loop variable — `word` in this example — appears in the expression before we get to its definition.
 But you get used to it.
 
-As another example, in [Chapter 9](https://github.com/AllenDowney/ThinkPython/blob/main/chap08.ipynb#word-list) we used this loop to read words from a file and append them to a list.
+As another example, in [Chapter 8](https://github.com/AllenDowney/ThinkPython/blob/main/chap07.ipynb#word-list) we used this loop to read words from a file and append them to a list.
 
 ```python
 word_list = []
@@ -553,7 +556,7 @@ len(word_list)
 ```
 
 ```text
-113837
+113783
 ```
 
 Here's how we can write that as a list comprehension.
@@ -567,7 +570,7 @@ len(word_list)
 ```
 
 ```text
-113837
+113783
 ```
 
 A list comprehension can also have an `if` clause that determines which elements are included in the list.
@@ -664,7 +667,7 @@ True
 ```
 
 That example isn't very useful because it does the same thing as the `in` operator.
-But we could use `any` to write concise solutions to some of the exercises in [Chapter 9](https://github.com/AllenDowney/ThinkPython/blob/main/chap08.ipynb). For example, we can write `uses_none` like this.
+But we could use `any` to write concise solutions to some of the exercises in [Chapter 8](https://github.com/AllenDowney/ThinkPython/blob/main/chap07.ipynb). For example, we can write `uses_none` like this.
 
 ```python
 def uses_none(word, forbidden):
@@ -833,7 +836,7 @@ Or at that point you could switch to a conventional class definition.
 
 ## Packing keyword arguments
 
-In [Chapter 11](https://github.com/AllenDowney/ThinkPython/blob/main/chap10.ipynb#argument-packing), we wrote a function that packs its arguments into a tuple.
+In [Chapter 12](https://github.com/AllenDowney/ThinkPython/blob/main/chap11.ipynb#argument-packing), we wrote a function that packs its arguments into a tuple.
 
 ```python
 def mean(*args):
@@ -1077,7 +1080,7 @@ A process used to find and run tests.
 
 ## Exercises
 
-### Ask a virtual assistant
+### Exercise: Ask a Virtual Assistant
 
 There are a few topics in this chapter you might want to learn about.
 Consider asking a virtual assistant (like Copilot) about them:
@@ -1095,7 +1098,7 @@ For the following exercises, consider asking a virtual assistant for help, but a
 
 ### Exercise: Set-based `uses_none`
 
-One of the exercises in Chapter 9 asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
+One of the exercises in Chapter 8 asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
 
 ```python
 def uses_none(word, forbidden):
