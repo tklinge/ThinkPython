@@ -9,7 +9,7 @@
 | Date | Workstream | What was done |
 |------|-----------|---------------|
 | 2026-08-12 | A: Repository Cleanup | Deleted 15 notebooks, thinkpython/, __pycache__, empty images dirs, dr_jekyll.txt. Rewrote README, AGENTS.md, copilot-instructions. Updated .gitignore. Fixed stale thinkpython refs in chapter00, chapter12. |
-| 2026-08-12 | B: Link Audit (WIP) | Replaced 10 external AllenDowney notebook links in chapter19 with relative links. Added 30 cross-chapter relative links across chapters 03–20. Removed stale structshape reference from chapter20. |
+| 2026-08-12 | B: Link Audit | Replaced 10 external AllenDowney notebook links in chapter19. Added 30 cross-chapter relative links across chapters 03-20. Fixed broken relative link in chapter14. Removed stale structshape ref from chapter20. Verified all links resolve. |
 
 ---
 
