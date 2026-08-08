@@ -52,7 +52,7 @@ radius + math.sqrt(42 / math.pi)
 Here's an example of a function that returns a value.
 
 ```python
-def circle_area(radius):
+def circle_area(radius: float) -> float:
     area = math.pi * radius**2
     return area
 ```
@@ -117,7 +117,7 @@ If a function doesn't have a `return` statement, it returns `None`, which is a s
 For example, here's the `repeat` function from [Chapter 4](../chapter04/reading-04-functions.md).
 
 ```python
-def repeat(word, n):
+def repeat(word: str, n: int) -> str:
     print(word * n)
 ```
 
@@ -164,7 +164,7 @@ The return value from `repeat` is `None`.
 Now here's a function similar to `repeat` except that it has a return value.
 
 ```python
-def repeat_string(word, n):
+def repeat_string(word: str, n: int) -> str:
     return word * n
 ```
 
@@ -194,7 +194,7 @@ A function like this is called a **pure function** because it doesn't display an
 If Python did not provide `abs`, we could write it like this.
 
 ```python
-def absolute_value(x):
+def absolute_value(x: float) -> float:
     if x < 0:
         return -x
     else:
@@ -209,7 +209,7 @@ However, if you put `return` statements in a conditional, you have to make sure 
 For example, here's an incorrect version of `absolute_value`.
 
 ```python
-def absolute_value_wrong(x):
+def absolute_value_wrong(x: float) -> float:
     if x < 0:
         return -x
     if x > 0:
@@ -227,7 +227,7 @@ The result is `None` (not displayed). Here's the problem: when `x` is `0`, neith
 As another example, here's a version of `absolute_value` with an extra `return` statement at the end.
 
 ```python
-def absolute_value_extra_return(x):
+def absolute_value_extra_return(x: float) -> float:
     if x < 0:
         return -x
     else:
@@ -261,7 +261,7 @@ The return value is the distance.
 Immediately you can write an outline of the function:
 
 ```python
-def distance(x1, y1, x2, y2):
+def distance(x1: float, y1: float, x2: float, y2: float) -> float:
     return 0.0
 ```
 
@@ -287,7 +287,7 @@ A good next step is to find the differences `x2 - x1` and `y2 - y1`.
 Here's a version that stores those values in temporary variables and displays them.
 
 ```python
-def distance(x1, y1, x2, y2):
+def distance(x1: float, y1: float, x2: float, y2: float) -> float:
     dx = x2 - x1
     dy = y2 - y1
     print('dx is', dx)
@@ -312,7 +312,7 @@ dy is 4
 Good so far. Next we compute the sum of squares of `dx` and `dy`:
 
 ```python
-def distance(x1, y1, x2, y2):
+def distance(x1: float, y1: float, x2: float, y2: float) -> float:
     dx = x2 - x1
     dy = y2 - y1
     dsquared = dx**2 + dy**2
@@ -333,7 +333,7 @@ dsquared is:  25
 Finally, we can use `math.sqrt` to compute the distance:
 
 ```python
-def distance(x1, y1, x2, y2):
+def distance(x1: float, y1: float, x2: float, y2: float) -> float:
     dx = x2 - x1
     dy = y2 - y1
     dsquared = dx**2 + dy**2
@@ -356,7 +356,7 @@ The result is correct, but this version of the function displays the result rath
 We can fix that by replacing the `print` function with a `return` statement.
 
 ```python
-def distance(x1, y1, x2, y2):
+def distance(x1: float, y1: float, x2: float, y2: float) -> float:
     dx = x2 - x1
     dy = y2 - y1
     dsquared = dx**2 + dy**2
@@ -402,7 +402,7 @@ Functions can return the boolean values `True` and `False`, which is often conve
 For example, `is_divisible` checks whether `x` is divisible by `y` with no remainder.
 
 ```python
-def is_divisible(x, y):
+def is_divisible(x: int, y: int) -> bool:
     if x % y == 0:
         return True
     else:
@@ -431,7 +431,7 @@ Inside the function, the result of the `==` operator is a boolean, so we can wri
 function more concisely by returning it directly.
 
 ```python
-def is_divisible(x, y):
+def is_divisible(x: int, y: int) -> bool:
     return x % y == 0
 ```
 
@@ -478,14 +478,14 @@ If you can write a recursive definition of something, you can write a Python pro
 Following an incremental development process, we'll start with a function that takes `n` as a parameter and always returns `0`.
 
 ```python
-def factorial(n):
+def factorial(n: int) -> int:
     return 0
 ```
 
 Now let's add the first part of the definition -- if the argument happens to be `0`, all we have to do is return `1`:
 
 ```python
-def factorial(n):
+def factorial(n: int) -> int:
     if n == 0:
         return 1
     else:
@@ -496,7 +496,7 @@ Now let's fill in the second part -- if `n` is not `0`, we have to make a recurs
 call to find the factorial of `n-1` and then multiply the result by `n`:
 
 ```python
-def factorial(n):
+def factorial(n: int) -> int:
     if n == 0:
         return 1
     else:
@@ -566,7 +566,7 @@ $$\begin{aligned}
 Translated into Python, it looks like this:
 
 ```python
-def fibonacci(n):
+def fibonacci(n: int) -> int:
     if n == 0:
         return 0
     elif  n == 1:
@@ -628,7 +628,7 @@ False
 Now here's a version of `factorial` with error-checking.
 
 ```python
-def factorial(n):
+def factorial(n: int) -> int:
     if not isinstance(n, int):
         print('factorial is only defined for integers.')
         return None
@@ -689,7 +689,7 @@ Adding `print` statements at the beginning and end of a function can help make t
 For example, here is a version of `factorial` with print statements:
 
 ```python
-def factorial(n):
+def factorial(n: int) -> int:
     space = ' ' * (4 * n)
     print(space, 'factorial', n)
     if n == 0:
@@ -753,7 +753,7 @@ Checking the parameters of a function to make sure they have the correct types a
 In this chapter, we saw an incorrect function that can end without returning a value.
 
 ```python
-def absolute_value_wrong(x):
+def absolute_value_wrong(x: float) -> float:
     if x < 0:
         return -x
     if x > 0:
@@ -763,7 +763,7 @@ def absolute_value_wrong(x):
 And a version of the same function that has dead code at the end.
 
 ```python
-def absolute_value_extra_return(x):
+def absolute_value_extra_return(x: float) -> float:
     if x < 0:
         return -x
     else:
@@ -775,7 +775,7 @@ def absolute_value_extra_return(x):
 And we saw the following example, which is correct but not idiomatic.
 
 ```python
-def is_divisible(x, y):
+def is_divisible(x: int, y: int) -> bool:
     if x % y == 0:
         return True
     else:

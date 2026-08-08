@@ -52,7 +52,7 @@ This produces no output because "Gadsby" has no "e".
 Before we go on, let's encapsulate that loop in a function.
 
 ```python
-def has_e():
+def has_e() -> bool:
     for letter in "Gadsby":
         if letter == 'E' or letter == 'e':
             print('This word has an "e"')
@@ -61,7 +61,7 @@ def has_e():
 And let's make it a pure function that returns `True` if the word contains an "e" and `False` otherwise.
 
 ```python
-def has_e():
+def has_e() -> bool:
     for letter in "Gadsby":
         if letter == 'E' or letter == 'e':
             return True
@@ -71,7 +71,7 @@ def has_e():
 We can generalize it to take the word as a parameter.
 
 ```python
-def has_e(word):
+def has_e(word: str) -> bool:
     for letter in word:
         if letter == 'E' or letter == 'e':
             return True
@@ -325,7 +325,7 @@ False
 So we can rewrite `has_e` like this.
 
 ```python
-def has_e(word):
+def has_e(word: str) -> bool:
     if 'E' in word or 'e' in word:
         return True
     else:
@@ -335,7 +335,7 @@ def has_e(word):
 And because the conditional of the `if` statement has a boolean value, we can eliminate the `if` statement and return the boolean directly.
 
 ```python
-def has_e(word):
+def has_e(word: str) -> bool:
     return 'E' in word or 'e' in word
 ```
 
@@ -363,7 +363,7 @@ word
 Here's how we can use `lower` in `has_e`.
 
 ```python
-def has_e(word):
+def has_e(word: str) -> bool:
     return 'e' in word.lower()
 ```
 
@@ -389,7 +389,7 @@ Based on this simpler version of `has_e`, let's write a more general function ca
 It returns `True` if the word uses any of the letters and `False` otherwise.
 
 ```python
-def uses_any(word, letters):
+def uses_any(word: str, letters: str) -> bool:
     for letter in word.lower():
         if letter in letters.lower():
             return True
@@ -441,7 +441,7 @@ It is also possible to use a docstring to *test* a function.
 Here's a version of `uses_any` with a docstring that includes tests.
 
 ```python
-def uses_any(word, letters):
+def uses_any(word: str, letters: str) -> bool:
     """Checks if a word uses any of a list of letters.
 
     >>> uses_any('banana', 'aeiou')
@@ -469,7 +469,7 @@ To make this function easier to use, we can write a helper function that takes a
 from doctest import run_docstring_examples
 
 
-def run_doctests(func):
+def run_doctests(func: object) -> None:
     run_docstring_examples(func, globals(), name=func.__name__)
 ```
 
@@ -485,7 +485,7 @@ When all tests pass, `run_doctests` produces no output -- in that case, no news 
 To see what happens when a test fails, here's an incorrect version of `uses_any`.
 
 ```python
-def uses_any_incorrect(word, letters):
+def uses_any_incorrect(word: str, letters: str) -> bool:
     """Checks if a word uses any of a list of letters.
 
     >>> uses_any_incorrect('banana', 'aeiou')
@@ -563,7 +563,7 @@ If a test runs and the result is not as expected, the test fails.
 In `uses_any`, you might have noticed that the first `return` statement is inside the loop and the second is outside.
 
 ```python
-def uses_any(word, letters):
+def uses_any(word: str, letters: str) -> bool:
     for letter in word.lower():
         if letter in letters.lower():
             return True
@@ -573,7 +573,7 @@ def uses_any(word, letters):
 When people first write functions like this, it is a common error to put both `return` statements inside the loop, like this.
 
 ```python
-def uses_any_incorrect(word, letters):
+def uses_any_incorrect(word: str, letters: str) -> bool:
     for letter in word.lower():
         if letter in letters.lower():
             return True
@@ -591,7 +591,7 @@ Here's an outline of the function that includes two doctests.
 Fill in the function so it passes these tests, and add at least one more doctest.
 
 ```python
-def uses_none(word, forbidden):
+def uses_none(word: str, forbidden: str) -> bool:
     """Checks whether a word avoids forbidden letters.
 
     >>> uses_none('banana', 'xyz')
@@ -610,7 +610,7 @@ Here's an outline of the function that includes two doctests.
 Fill in the function so it passes these tests, and add at least one more doctest.
 
 ```python
-def uses_only(word, available):
+def uses_only(word: str, available: str) -> bool:
     """Checks whether a word uses only the available letters.
 
     >>> uses_only('banana', 'ban')
@@ -629,7 +629,7 @@ Here's an outline of the function that includes two doctests.
 Fill in the function so it passes these tests, and add at least one more doctest.
 
 ```python
-def uses_all(word, required):
+def uses_all(word: str, required: str) -> bool:
     """Checks whether a word uses all required letters.
 
     >>> uses_all('banana', 'ban')
@@ -657,7 +657,7 @@ Here's an outline of the function that includes doctests.
 Fill in the function and then check that all tests pass.
 
 ```python
-def check_word(word, available, required):
+def check_word(word: str, available: str, required: str) -> bool:
     """Check whether a word is acceptable.
 
     >>> check_word('color', 'ACDLORT', 'R')
@@ -684,7 +684,7 @@ Write a function called `word_score` that takes a word and a string of available
 You can assume that the word is acceptable.
 
 ```python
-def word_score(word, available):
+def word_score(word: str, available: str) -> int:
     """Compute the score for an acceptable word.
 
     >>> word_score('card', 'ACDLORT')
@@ -728,7 +728,7 @@ In fact, they are so similar you can often use one function to write another.
 For example, if a word uses none of a set of forbidden letters, that means it doesn't use any. So we can write a version of `uses_none` like this.
 
 ```python
-def uses_none(word, forbidden):
+def uses_none(word: str, forbidden: str) -> bool:
     """Checks whether a word avoids forbidden letters.
 
     >>> uses_none('banana', 'xyz')

@@ -18,7 +18,7 @@ In the previous chapter we defined a class named `Time` and wrote a function nam
 class Time:
     """Represents the time of day."""
 
-def print_time(time):
+def print_time(time: Time) -> None:
     s = f'{time.hour:02d}:{time.minute:02d}:{time.second:02d}'
     print(s)
 ```
@@ -31,7 +31,7 @@ This change is not necessary, but it is conventional for the first parameter of 
 class Time:
     """Represents the time of day."""
 
-    def print_time(self):
+    def print_time(self) -> None:
         s = f'{self.hour:02d}:{self.minute:02d}:{self.second:02d}'
         print(s)
 ```
@@ -40,7 +40,7 @@ We still need a way to create `Time` objects.
 Here's the `make_time` function from the previous chapter.
 
 ```python
-def make_time(hour, minute, second):
+def make_time(hour: int, minute: int, second: int) -> Time:
     time = Time()
     time.hour = hour
     time.minute = minute
@@ -86,7 +86,7 @@ The receiver is assigned to the first parameter, so inside the method, `self` re
 Here's the `time_to_int` function from the previous chapter.
 
 ```python
-def time_to_int(time):
+def time_to_int(time: Time) -> int:
     minutes = time.hour * 60 + time.minute
     seconds = minutes * 60 + time.second
     return seconds
@@ -98,7 +98,7 @@ And here's a version rewritten as a method:
 class Time:
     """Represents the time of day."""
 
-    def time_to_int(self):
+    def time_to_int(self) -> int:
         minutes = self.hour * 60 + self.minute
         seconds = minutes * 60 + self.second
         return seconds
@@ -125,7 +125,7 @@ As another example, let's consider the `int_to_time` function.
 Here's the version from the previous chapter.
 
 ```python
-def int_to_time(seconds):
+def int_to_time(seconds: int) -> Time:
     minute, second = divmod(seconds, 60)
     hour, minute = divmod(minute, 60)
     return make_time(hour, minute, second)
@@ -142,7 +142,7 @@ Here's how we rewrite this function as a static method.
 class Time:
     """Represents the time of day."""
 
-    def int_to_time(seconds):
+    def int_to_time(seconds: int) -> Time:
         minute, second = divmod(seconds, 60)
         hour, minute = divmod(minute, 60)
         return make_time(hour, minute, second)
@@ -169,7 +169,7 @@ Now that we have `Time.int_to_time`, we can use it to write `add_time` as a meth
 Here's the function from the previous chapter.
 
 ```python
-def add_time(time, hours, minutes, seconds):
+def add_time(time: Time, hours: int, minutes: int, seconds: int) -> Time:
     duration = make_time(hours, minutes, seconds)
     seconds = time_to_int(time) + time_to_int(duration)
     return int_to_time(seconds)
@@ -181,7 +181,7 @@ And here's a version rewritten as a method.
 class Time:
     """Represents the time of day."""
 
-    def add_time(self, hours, minutes, seconds):
+    def add_time(self, hours: int, minutes: int, seconds: int) -> Time:
         duration = make_time(hours, minutes, seconds)
         seconds = Time.time_to_int(self) + Time.time_to_int(duration)
         return Time.int_to_time(seconds)
@@ -206,7 +206,7 @@ As one more example, let's write `is_after` as a method.
 Here's the `is_after` function, which is a solution to an exercise in the previous chapter.
 
 ```python
-def is_after(t1, t2):
+def is_after(t1: Time, t2: Time) -> bool:
     return time_to_int(t1) > time_to_int(t2)
 ```
 
@@ -216,7 +216,7 @@ And here it is as a method.
 class Time:
     """Represents the time of day."""
 
-    def is_after(self, other):
+    def is_after(self, other: Time) -> bool:
         return self.time_to_int() > other.time_to_int()
 ```
 
@@ -244,7 +244,7 @@ For example, here is a `__str__` method for a time object.
 class Time:
     """Represents the time of day."""
 
-    def __str__(self):
+    def __str__(self) -> str:
         s = f'{self.hour:02d}:{self.minute:02d}:{self.second:02d}'
         return s
 ```
@@ -294,7 +294,7 @@ An `__init__` method for the `Time` class might look like this:
 class Time:
     """Represents the time of day."""
 
-    def __init__(self, hour=0, minute=0, second=0):
+    def __init__(self, hour: int =0, minute: int =0, second: int =0) -> None:
         self.hour = hour
         self.minute = minute
         self.second = second
@@ -360,7 +360,7 @@ Here is an `__add__` method.
 class Time:
     """Represents the time of day."""
 
-    def __add__(self, other):
+    def __add__(self, other: Time) -> Time:
         seconds = self.time_to_int() + other.time_to_int()
         return Time.int_to_time(seconds)
 ```
@@ -401,7 +401,7 @@ For example, you might have a method like `is_valid` that takes a `Time` object 
 class Time:
     """Represents the time of day."""
 
-    def is_valid(self):
+    def is_valid(self) -> bool:
         if self.hour < 0 or self.minute < 0 or self.second < 0:
             return False
         if self.minute >= 60 or self.second >= 60:
@@ -419,7 +419,7 @@ Then, at the beginning of each method you can check the arguments to make sure t
 class Time:
     """Represents the time of day."""
 
-    def is_after(self, other):
+    def is_after(self, other: Time) -> bool:
         assert self.is_valid(), 'self is not a valid Time'
         assert other.is_valid(), 'other is not a valid Time'
         return self.time_to_int() > other.time_to_int()
@@ -458,36 +458,36 @@ For reference, here is the complete `Time` class with all the methods we have de
 class Time:
     """Represents the time of day."""
 
-    def __init__(self, hour=0, minute=0, second=0):
+    def __init__(self, hour: int =0, minute: int =0, second: int =0) -> None:
         self.hour = hour
         self.minute = minute
         self.second = second
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'{self.hour:02d}:{self.minute:02d}:{self.second:02d}'
 
-    def print_time(self):
+    def print_time(self) -> None:
         s = f'{self.hour:02d}:{self.minute:02d}:{self.second:02d}'
         print(s)
 
-    def time_to_int(self):
+    def time_to_int(self) -> int:
         minutes = self.hour * 60 + self.minute
         seconds = minutes * 60 + self.second
         return seconds
 
-    def add_time(self, hours, minutes, seconds):
+    def add_time(self, hours: int, minutes: int, seconds: int) -> Time:
         duration = make_time(hours, minutes, seconds)
         seconds = Time.time_to_int(self) + Time.time_to_int(duration)
         return Time.int_to_time(seconds)
 
-    def is_after(self, other):
+    def is_after(self, other: Time) -> bool:
         return self.time_to_int() > other.time_to_int()
 
-    def __add__(self, other):
+    def __add__(self, other: Time) -> Time:
         seconds = self.time_to_int() + other.time_to_int()
         return Time.int_to_time(seconds)
 
-    def is_valid(self):
+    def is_valid(self) -> bool:
         if self.hour < 0 or self.minute < 0 or self.second < 0:
             return False
         if self.minute >= 60 or self.second >= 60:
@@ -498,7 +498,7 @@ class Time:
             return False
         return True
 
-    def int_to_time(seconds):
+    def int_to_time(seconds: int) -> Time:
         minute, second = divmod(seconds, 60)
         hour, minute = divmod(minute, 60)
         return make_time(hour, minute, second)
@@ -547,7 +547,7 @@ Virtual assistants are generally good at this kind of code transformation.
 As an example, paste the following function into a virtual assistant and ask it, "Rewrite this function as a method of the `Time` class."
 
 ```python
-def subtract_time(t1, t2):
+def subtract_time(t1: Time, t2: Time) -> int:
     return time_to_int(t1) - time_to_int(t2)
 ```
 

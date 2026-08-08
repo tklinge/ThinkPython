@@ -104,7 +104,7 @@ You can pass an object as an argument in the usual way.
 For example, the following function takes a `Time` object as an argument.
 
 ```python
-def print_time(time):
+def print_time(time: Time) -> None:
     s = f'{time.hour:02d}:{time.minute:02d}:{time.second:02d}'
     print(s)
 ```
@@ -124,7 +124,7 @@ print_time(lunch)
 Functions can return objects. For example, `make_time` takes parameters called `hour`, `minute`, and `second`, stores them as attributes in a `Time` object, and returns the new object.
 
 ```python
-def make_time(hour, minute, second):
+def make_time(hour: int, minute: int, second: int) -> Time:
     time = Time()
     time.hour = hour
     time.minute = minute
@@ -177,7 +177,7 @@ The movie will be over at 10:52 PM.
 Let's encapsulate this computation in a function and generalize it to take the duration of the movie in three parameters: `hours`, `minutes`, and `seconds`.
 
 ```python
-def increment_time(time, hours, minutes, seconds):
+def increment_time(time: Time, hours: int, minutes: int, seconds: int) -> None:
     time.hour += hours
     time.minute += minutes
     time.second += seconds
@@ -262,7 +262,7 @@ For example, here's a function that takes a `Time` object and a duration in hour
 It makes a copy of the original object, uses `increment_time` to modify the copy, and returns it.
 
 ```python
-def add_time(time, hours, minutes, seconds):
+def add_time(time: Time, hours: int, minutes: int, seconds: int) -> Time:
     total = copy(time)
     increment_time(total, hours, minutes, seconds)
     return total
@@ -322,7 +322,7 @@ The problem is that `increment_time` does not deal with cases where the number o
 Here's an improved version that checks whether `second` exceeds or equals `60` — if so, it increments `minute` — then checks whether `minute` exceeds or equals `60` — if so, it increments `hour`.
 
 ```python
-def increment_time(time, hours, minutes, seconds):
+def increment_time(time: Time, hours: int, minutes: int, seconds: int) -> None:
     time.hour += hours
     time.minute += minutes
     time.second += seconds
@@ -399,7 +399,7 @@ The result is a valid time.
 We can do the same thing with `hour` and `second`, and encapsulate the whole process in a function.
 
 ```python
-def increment_time(time, hours, minutes, seconds):
+def increment_time(time: Time, hours: int, minutes: int, seconds: int) -> None:
     time.hour += hours
     time.minute += minutes
     time.second += seconds
@@ -441,7 +441,7 @@ This observation suggests another approach to the whole problem — we can conve
 Here is a function that converts from a `Time` to an integer.
 
 ```python
-def time_to_int(time):
+def time_to_int(time: Time) -> int:
     minutes = time.hour * 60 + time.minute
     seconds = minutes * 60 + time.second
     return seconds
@@ -464,7 +464,7 @@ time_to_int(time)
 And here's a function that goes in the other direction — converting an integer to a `Time` object — using the `divmod` function.
 
 ```python
-def int_to_time(seconds):
+def int_to_time(seconds: int) -> Time:
     minute, second = divmod(seconds, 60)
     hour, minute = divmod(minute, 60)
     return make_time(hour, minute, second)
@@ -484,7 +484,7 @@ print_time(time)
 Using these functions, we can write a more concise version of `add_time`.
 
 ```python
-def add_time(time, hours, minutes, seconds):
+def add_time(time: Time, hours: int, minutes: int, seconds: int) -> Time:
     duration = make_time(hours, minutes, seconds)
     seconds = time_to_int(time) + time_to_int(duration)
     return int_to_time(seconds)
@@ -619,7 +619,7 @@ Also, in this chapter we saw one example of a format specifier. For more informa
 Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds — assuming that they are two times during the same day.
 
 ```python
-def subtract_time(t1, t2):
+def subtract_time(t1: Time, t2: Time) -> int:
     """Compute the difference between two times in seconds.
 
     >>> subtract_time(make_time(3, 2, 1), make_time(3, 2, 0))
@@ -639,7 +639,7 @@ Hint: You can use `time_to_int` (from the reading) to convert each `Time` to sec
 Write a function called `is_after` that takes two `Time` objects and returns `True` if the first time is later in the day than the second, and `False` otherwise.
 
 ```python
-def is_after(t1, t2):
+def is_after(t1: Time, t2: Time) -> bool:
     """Checks whether `t1` is after `t2`.
 
     >>> is_after(make_time(3, 2, 1), make_time(3, 2, 0))
