@@ -15,6 +15,8 @@ See [AGENTS.md](AGENTS.md) for the current state, content standards, and remaini
 | 2026-08-12 | C: Notation Consistency | Converted 93 ` ```python ` blocks with `>>>` to ` ```text ` across 9 chapters. Restored 7 doctest blocks (>>> in docstrings) back to ` ```python `. Zero violations remain. |
 | 2026-08-12 | D: Type Hints | ~200 function definitions across 22 files annotated with modern Python 3.10+ syntax (`list[str]`, `| None`). chapter04 reading expanded with type hints introduction. |
 | 2026-08-12 | E: Copilot Instructions | Rewrote all 21 instruction files with Bloom's Taxonomy learning outcomes, difficulty markers, prerequisites, solution awareness, and Common Pitfalls sections. Updated global copilot-instructions.md status. |
+| 2026-08-06 | D: Type Hints (cont.) | Added type hints to 244/245 function definitions in reading markdown files (chapters 04–19). 4 batches across 3 commits + 1 fix. See AGENTS.md item 1 for details. |
+| 2026-08-06 | Polish: Glossary cross-links | Added 17 cross-chapter links across 9 reading files: 6 glossary redefinition back-references + 11 body text links to first-introduction chapters. |
 
 ## Design Decisions (resolved)
 
@@ -26,13 +28,13 @@ See [AGENTS.md](AGENTS.md) for the current state, content standards, and remaini
 
 ## Remaining Work
 
-Four deferable polish items. See [AGENTS.md → Remaining Work](AGENTS.md#remaining-work) for details:
+Two deferable polish items. See [AGENTS.md → Remaining Work](AGENTS.md#remaining-work) for details:
 
-| # | Item | Effort |
-|---|------|--------|
-| 1 | Type hints in reading examples (chapters 05–20) | 4–6h |
-| 2 | Glossary cross-links across chapters | 3–5h |
-| 3 | `bash` blocks for shell commands | 1–2h |
-| 4 | Index / TOC file (`LEARNING_PATH.md`) | 2–3h |
+| # | Item | Effort | Status |
+|---|------|--------|--------|
+| ~~1~~ | ~~Type hints in reading examples~~ | ~~4–6h~~ | ~~✅ Done (2026-07-10)~~ |
+| ~~2~~ | ~~Glossary cross-links across chapters~~ | ~~3–5h~~ | ~~✅ Done (2026-08-06)~~ |
+| 3 | `bash` blocks for shell commands | 1–2h | — |
+| 4 | Index / TOC file (`LEARNING_PATH.md`) | 2–3h | — |
 
-**Total remaining: ~10–16 hours**
+**Total remaining: ~3–5 hours**
