@@ -2,6 +2,11 @@
 
 # Byte-compiled / optimized
 __pycache__/
+*.pyc
+*.pyo
+
+# Jupyter notebooks (no longer committed — migrated to chapter folders)
+*.ipynb
 
 # Packages
 *.egg
@@ -23,10 +28,10 @@ pip-log.txt
 .coverage
 .tox
 
-#Translations
+# Translations
 *.mo
 
-#Mr Developer
+# Mr Developer
 .mr.developer.cfg
 
 # Local editor settings
@@ -34,3 +39,7 @@ pip-log.txt
 
 # Generated output files from demos
 dr_jekyll.txt
+
+# OS files
+.DS_Store
+Thumbs.db

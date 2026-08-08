@@ -763,11 +763,7 @@ In this chapter we are starting to see compound data structures, like lists of t
 Compound data structures are useful, but they are prone to errors caused when a data structure has the wrong type, size, or structure.
 For example, if a function expects a list of integers and you give it a plain old integer (not in a list), it probably won't work.
 
-To help debug these kinds of errors, the original Think Python repository includes a module called `structshape` that takes any kind of data structure as an argument and returns a string that summarizes its structure.
-For example, a simple list `[1, 2, 3]` is described as `list of int`.
-A list of tuples like `[(1, 'a'), (2, 'b'), (3, 'c')]` is described as `list of 3 tuple of 2`.
-
-> **Note:** `structshape` is available in the `thinkpython/` directory but requires IPython. It is a debugging aid for notebooks; in this markdown-adapted version you can inspect data structures directly in the VS Code REPL instead.
+To help debug these kinds of errors, it is useful to inspect the structure of data as you go. In the VS Code REPL, use `type()`, `len()`, and direct inspection (just type the variable name) to examine your data structures at each step.
 
 ## Glossary
 

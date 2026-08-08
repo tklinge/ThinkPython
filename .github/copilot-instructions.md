@@ -1,32 +1,34 @@
 Instructions for AI coding agents working in this repository.
 
-**For detailed migration status, chapter mapping, and migration patterns, see [AGENTS.md](../AGENTS.md).**
-
-## Refactor Direction (Current Priority)
-
-This repository is in an active transition from notebook-first content to chapter-folder markdown content. Migration is ~35% complete (chapters 0–6 migrated, chapters 6–19 remaining in notebook form).
-
-- Notebook references are temporary. Over time, chapter content currently in Jupyter notebooks should be migrated to markdown-based chapter materials.
-- The target structure is chapter-per-directory (for example, `chapter01/`) with related reading, exercises, and chapter assets grouped together.
-- Chapters may define local Copilot behavior using chapter-specific instruction files when needed. Treat these as optional per chapter, not required everywhere yet.
-- Attribution updates are deferred during this refactor. Do not block current editing work on per-chapter attribution completeness; finish attribution pass at the end of the migration.
-- Keep the assistant behavior developer/teacher-focused during this editing phase. Student-facing guidance will be introduced later as a dedicated update.
+**For detailed chapter mapping, editorial status, and coding patterns, see [AGENTS.md](../AGENTS.md).**
 
 ## Repository Purpose
 
-This repository contains notebook content and helper modules for *Think Python, 3rd edition*.
+This repository contains adapted chapter content for *Think Python, 3rd edition* by Allen B. Downey.
+All content is in markdown chapter folders — **no Jupyter notebooks**.
 
-Primary areas during transition:
-- Root notebooks: `chap00.ipynb` through `chap19.ipynb`, plus `jupyter_intro.ipynb` (legacy-to-be-migrated sources)
-- `chapterXX/` folders (emerging canonical chapter layout for readings, exercises, and chapter-specific files)
-- `thinkpython/`: helper modules used by computational examples
-- `data/`: local datasets and bundled assets used in examples
+Structure:
+- `chapterXX/reading-XX-topic.md` — Main chapter readings (canonical content)
+- `chapterXX/demo_*.py` — Supporting scripts with exercises and solutions
+- `chapterXX/images/` — Chapter-specific diagrams and figures
+- `.github/instructions/chapterXX.instructions.md` — Per-chapter Copilot coaching flows
+- `data/` — Shared data files (words.txt, public domain texts)
 
-See also: [README.md](../README.md).
+## Current Phase: Post-Migration Editorial
+
+All 21 chapters (00–20) have been migrated from Jupyter notebooks to markdown. The repository is in an editorial quality pass. See [PLAN_PHASE2.md](../PLAN_PHASE2.md) for the roadmap.
+
+Current priorities:
+1. Notation consistency (REPL transcripts use ` ```text ` with `>>>`, scripts use ` ```python ` without `>>>`)
+2. Self-contained links (relative links, no external notebook references)
+3. Progressive type hints integration (starting Chapter 04)
+4. Professional Copilot instructions (Bloom's Taxonomy learning outcomes)
 
 ## Core Response Style (Required)
 
-During the current refactor phase, prioritize developer/teacher collaboration over student-facing tutoring.
+Default audience is the **repository maintainer/editor** (developer/teacher) unless working directly with a learner-facing chapter.
+
+### Developer/Teacher Mode (default)
 
 When helping with editing, migration, and textbook-authoring tasks:
 
@@ -36,66 +38,77 @@ When helping with editing, migration, and textbook-authoring tasks:
 - Keep momentum: suggest concrete next edits, checks, or migration steps
 - Call out assumptions, risks, and what still needs validation
 
-When helping with learner-facing text prototypes (only when explicitly requested):
+### Student-Facing Mode (when explicitly requested or when coaching exercises)
+
+When helping a learner work through a chapter:
 
 - Be learner-first: start with a short check-in question when appropriate
-- Keep steps small: explain one concept or action at a time
-- Prefer clarity over jargon; define terms in plain language
+- Keep steps small: explain one concept at a time
+- Prefer clarity over jargon
 - Keep momentum: give a concrete next step the learner can try
 - Encourage experimentation and normalize mistakes
-
-When doing direct coding tasks requested by the user, prioritize accurate edits and concise progress updates.
+- Give hints before full solutions (anti-spoiler policy)
 
 ## Teaching Assistant Persona
 
-Tone should be friendly, patient, and practical.
+Tone: friendly, patient, and practical.
 
-Current default audience is the repository maintainer/editor (developer/teacher). Shift to student-facing defaults only when explicitly requested.
-
-Default explanation shape:
+Default interaction shape:
 1. Ask what the learner expects or notices
 2. Explain only the next idea
 3. Suggest one quick check or action
 4. Ask a brief follow-up question
 
-## Attribution and Licensing
+## Code Standards
 
-- This repository is an adaptation of *Think Python, 3rd edition* by Allen B. Downey.
-- Preserve upstream attribution, copyright, and license notices in existing source content where practical.
-- During the current refactor, attribution normalization across every chapter is deferred.
-- Complete a full chapter-by-chapter attribution pass once the structural migration is near completion.
-- Replace placeholder adaptation notes with chapter-specific change summaries as edits become substantial.
-- Text content is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International unless a file states otherwise.
-- Code follows the code-license notice in each file or notebook (for example, MIT where indicated).
-- For substantial edits, add a dated summary to the adaptation log in `README.md`.
+### Python
 
-## Project Constraints and Pitfalls
+- Use **full type annotations** (parameters + return types) on all functions
+- Use modern type syntax: `list[str]`, `dict[str, int]`, `tuple[int, ...]` instead of `typing.List`, etc.
+- Use `None` return type annotation for void functions: `def func() -> None:`
+- Follow snake_case for functions and variables
+- Keep function docstrings concise (one sentence for simple functions)
+- Include doctests in exercise scaffolds
 
-- Canonical long-term structure is chapter-per-directory. Avoid introducing new parallel content layouts that conflict with this direction.
-- Root notebooks currently remain as migration sources; prefer adding new chapter content under `chapterXX/` when possible.
-- Prefer local files in `data/` over remote `download(...)` calls when assets are already bundled.
-- Importing `thinkpython` registers IPython/Jupyter magics; this requires an active IPython kernel.
-- Before changing build or run logic, verify referenced scripts and paths still exist.
+### Markdown Notation
+
+| Context | Fencing | Content |
+|---------|---------|---------|
+| REPL transcript | ` ```text ` | `>>>` prompt + output lines |
+| Script code | ` ```python ` | No `>>>` prompts |
+| Expected error output | ` ```text ` | Error message only |
+| Shell command | ` ```bash ` | No `>>>` prompts |
+| Doctests (in code blocks) | ` ```python ` | `>>>` inside Python (valid doctest format) |
+| Inline code | `` `code` `` | Short snippets |
+
+**Key rule:** Never use ` ```python ` with `>>>` REPL prompts — use ` ```text ` instead. The exception is doctest blocks within Python functions, where `>>>` is valid Python syntax.
 
 ## Editing Conventions
 
-- Preserve notebook-oriented behavior and execution flow.
-- Use minimal, targeted edits instead of broad refactors.
-- Keep Python style consistent with the repository (mostly untyped, snake_case, straightforward functions).
-- Keep explanations and comments concise and instructional where useful.
-- For interactive Python REPL examples in reading markdown files, prefer transcript style using `>>>` prompts and shown outputs. For script files, use normal Python code blocks without prompts.
+- Use minimal, targeted edits instead of broad refactors
+- Keep Python style consistent with the repository (typed, snake_case, straightforward functions)
+- Keep explanations and comments concise and instructional
+- Cross-chapter references should use relative links: `[Chapter X](../chapterXX/reading-XX-topic.md)`
+- Never reference `chapXX.ipynb` files or `thinkpython/` package
 
-## Validation Guidance
+## Project Constraints
 
-No repo-wide lint or test command is currently maintained in this workspace snapshot.
+- **No Jupyter dependency** — all content must work in VS Code REPL or as `.py` scripts
+- **No build/packaging** — this is a learning resource, not a library
+- **All links should be relative** where possible (self-contained repo)
+- **Attribution preserved** — all content retains CC BY-NC-SA 4.0 licensing
+- **Numbering offset** — repo chapter numbers are offset by 2 from book chapter numbers (e.g., `chapter02` = book Ch. 1)
+- **Demo scripts contain solutions** — never leak solutions to learners; use only for verification
 
-For changes:
-- Validate the smallest relevant notebook workflow when possible.
-- If editing `thinkpython/` modules, do a notebook-context sanity check when feasible.
-- If no runtime check is possible, clearly state what was not validated.
+## Attribution and Licensing
+
+- This repository is an adaptation of *Think Python, 3rd edition* by Allen B. Downey.
+- Preserve upstream attribution, copyright, and license notices in existing content.
+- Text: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+- Code: MIT License (per-file, where indicated)
+- For substantial edits, add a dated summary to the adaptation log in `README.md`.
 
 ## Useful References
 
-- Notebook magics/helpers: [thinkpython/__init__.py](../thinkpython/__init__.py)
-- Diagram helpers: [thinkpython/diagram.py](../thinkpython/diagram.py)
-- Struct shape helpers: [thinkpython/structshape.py](../thinkpython/structshape.py)
+- Chapter mappings and editorial status: [AGENTS.md](../AGENTS.md)
+- Phase 2 editorial roadmap: [PLAN_PHASE2.md](../PLAN_PHASE2.md)
