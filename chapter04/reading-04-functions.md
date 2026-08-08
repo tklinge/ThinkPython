@@ -323,7 +323,7 @@ If you take smaller steps, you might find that you can move faster.
 
 Python provides functions that convert values from one type to another. The `int` function takes any value and converts it to an integer, if it can, or complains otherwise:
 
-```python
+```text
 >>> int('32')
 32
 >>> int('Hello')
@@ -332,7 +332,7 @@ ValueError: invalid literal for int(): Hello
 
 `int` can convert floating-point values to integers, but it doesn't round off; it chops off the fraction part:
 
-```python
+```text
 >>> int(3.99999)
 3
 >>> int(-2.3)
@@ -341,7 +341,7 @@ ValueError: invalid literal for int(): Hello
 
 `float` converts integers and strings to floating-point numbers:
 
-```python
+```text
 >>> float(32)
 32.0
 >>> float('3.14159')
@@ -350,7 +350,7 @@ ValueError: invalid literal for int(): Hello
 
 Finally, `str` converts its argument to a string:
 
-```python
+```text
 >>> str(32)
 '32'
 >>> str(3.14159)
@@ -370,7 +370,7 @@ golden = (math.sqrt(5) + 1) / 2
 
 When you call a function in interactive mode, Python displays the result:
 
-```python
+```text
 >>> math.sqrt(5)
 2.2360679774997898
 ```
@@ -385,7 +385,7 @@ This script computes the square root of 5, but since it doesn't store or display
 
 Void functions might display something on the screen or have some other effect, but they don't have a return value. If you assign the result to a variable, you get a special value called `None`:
 
-```python
+```text
 >>> result = print('Bing')
 Bing
 >>> print(result)
@@ -394,7 +394,7 @@ None
 
 The value `None` is not the same as the string `'None'`. It is a special value that has its own type:
 
-```python
+```text
 >>> type(None)
 <class 'NoneType'>
 ```
@@ -407,7 +407,7 @@ You may have already seen `input(...)` in [Chapter 3](../chapter03/reading-03-va
 
 Python provides a built-in function called `input` that stops the program and waits for the user to type something. When the user presses `Return` or `Enter`, the program resumes and input returns what the user typed as a string.
 
-```python
+```text
 >>> text = input()
 What are you waiting for?
 >>> text
@@ -416,7 +416,7 @@ What are you waiting for?
 
 Before getting input from the user, it is a good idea to print a prompt telling the user what to type. `input` can take a prompt as an argument:
 
-```python
+```text
 >>> name = input('What...is your name?\n')
 What...is your name?
 Arthur, King of the Britons!
@@ -428,7 +428,7 @@ The sequence `\n` at the end of the prompt represents a newline, which is a spec
 
 If you expect the user to type an integer, you can try to convert the return value to `int`:
 
-```python
+```text
 >>> prompt = 'What is your favorite number?\n'
 >>> num = input(prompt)
 What is your favorite number?
@@ -439,7 +439,7 @@ What is your favorite number?
 
 But if the user types something other than a string of digits, you get an error:
 
-```python
+```text
 >>> num = input(prompt)
 What is your favorite number?
 I need to think about that
@@ -453,7 +453,7 @@ We will see how to handle this kind of error later.
 
 Recall the floor division operator, `//`, from [Chapter 2](../chapter02/reading-02-programming-as-a-way-of-thinking.md): it divides two numbers and rounds down to an integer. For example, suppose the run time of a movie is 105 minutes. You might want to know how long that is in hours. Conventional division returns a floating-point number:
 
-```python
+```text
 >>> minutes = 105
 >>> minutes / 60
 1.75
@@ -461,7 +461,7 @@ Recall the floor division operator, `//`, from [Chapter 2](../chapter02/reading-
 
 But we don't normally write hours with decimal points. Floor division returns the integer number of hours, rounding down:
 
-```python
+```text
 >>> minutes = 105
 >>> hours = minutes // 60
 >>> hours
@@ -470,7 +470,7 @@ But we don't normally write hours with decimal points. Floor division returns th
 
 To get the remainder, you could subtract off one hour in minutes:
 
-```python
+```text
 >>> remainder = minutes - hours * 60
 >>> remainder
 45
@@ -478,7 +478,7 @@ To get the remainder, you could subtract off one hour in minutes:
 
 An alternative is to use the modulus operator, `%`, which divides two numbers and returns the remainder.
 
-```python
+```text
 >>> remainder = minutes % 60
 >>> remainder
 45
@@ -636,7 +636,7 @@ Explore the floor division and modulus operators.
 
 a. Predict what the following expressions will evaluate to:
 
-```python
+```text
 >>> 5 // 3
 >>> 5 % 3
 >>> 10 // 2
@@ -647,7 +647,7 @@ b. Verify your predictions in the REPL.
 
 c. What do you think happens if we use negative numbers?
 
-```python
+```text
 >>> -3 // 2
 >>> -3 % 2
 >>> 3 // -2
@@ -684,7 +684,7 @@ Explore integer and float precision.
 
 a. Try experimenting with large integers by typing expressions like the following into the REPL:
 
-```python
+```text
 >>> 2 ** 100
 >>> 2 ** 1000
 >>> 2 ** 10000
@@ -692,7 +692,7 @@ a. Try experimenting with large integers by typing expressions like the followin
 
 b. Now try doing the same except with floats:
 
-```python
+```text
 >>> 2.0 ** 100
 >>> 2.0 ** 1000
 >>> 2.0 ** 10000
@@ -700,7 +700,7 @@ b. Now try doing the same except with floats:
 
 c. We know that if you take the square root of a number, then square it, we should get the same number back. Try this:
 
-```python
+```text
 >>> import math
 >>> x = math.sqrt(2)
 >>> x * x
@@ -710,7 +710,7 @@ Note: Remember that floats are limited in the numbers they can represent and wil
 
 d. What do you think happens if you take the `sqrt` of a negative number in Python? Try it!
 
-```python
+```text
 >>> x = math.sqrt(-2)
 ```
 
@@ -720,7 +720,7 @@ Explore the `round` function.
 
 a. Play around with the `round` function by executing it on the following inputs:
 
-```python
+```text
 >>> round(5.7)
 >>> round(5)
 >>> round(5.0)

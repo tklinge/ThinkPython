@@ -13,7 +13,7 @@ For example, suppose the run time of a movie is 105 minutes.
 You might want to know how long that is in hours.
 Conventional division returns a floating-point number:
 
-```python
+```text
 >>> minutes = 105
 >>> minutes / 60
 1.75
@@ -22,7 +22,7 @@ Conventional division returns a floating-point number:
 But we don't normally write hours with decimal points.
 Integer division returns the integer number of hours, rounding down:
 
-```python
+```text
 >>> minutes = 105
 >>> hours = minutes // 60
 >>> hours
@@ -31,7 +31,7 @@ Integer division returns the integer number of hours, rounding down:
 
 To get the remainder, you could subtract off one hour in minutes:
 
-```python
+```text
 >>> remainder = minutes - hours * 60
 >>> remainder
 45
@@ -39,7 +39,7 @@ To get the remainder, you could subtract off one hour in minutes:
 
 Or you could use the **modulus operator**, `%`, which divides two numbers and returns the remainder.
 
-```python
+```text
 >>> remainder = minutes % 60
 >>> remainder
 45
@@ -52,7 +52,7 @@ Also, it can extract the right-most digit or digits from a number.
 For example, `x % 10` yields the right-most digit of `x` (in base 10).
 Similarly, `x % 100` yields the last two digits.
 
-```python
+```text
 >>> x = 123
 >>> x % 10
 3
@@ -63,7 +63,7 @@ Similarly, `x % 100` yields the last two digits.
 Finally, the modulus operator can do "clock arithmetic".
 For example, if an event starts at 11 AM and lasts three hours, we can use the modulus operator to figure out what time it ends.
 
-```python
+```text
 >>> start = 11
 >>> duration = 3
 >>> end = (start + duration) % 12
@@ -78,7 +78,7 @@ The event would end at 2 PM.
 A **boolean expression** is an expression that is either true or false.
 For example, the following expressions use the equals operator, `==`, which compares two values and produces `True` if they are equal and `False` otherwise:
 
-```python
+```text
 >>> 5 == 5
 True
 >>> 5 == 7
@@ -88,7 +88,7 @@ False
 A common error is to use a single equal sign (`=`) instead of a double equal sign (`==`).
 Remember that `=` assigns a value to a variable and `==` compares two values.
 
-```python
+```text
 >>> x = 5
 >>> y = 7
 >>> x == y
@@ -98,7 +98,7 @@ False
 `True` and `False` are special values that belong to the type `bool`;
 they are not strings:
 
-```python
+```text
 >>> type(True)
 <class 'bool'>
 >>> type(False)
@@ -107,7 +107,7 @@ they are not strings:
 
 The `==` operator is one of the **relational operators**; the others are:
 
-```python
+```text
 >>> x != y    # x is not equal to y
 True
 >>> x > y     # x is greater than y
@@ -127,21 +127,21 @@ The most common are `and`, `or`, and `not`.
 The meaning of these operators is similar to their meaning in English.
 For example, the value of the following expression is `True` only if `x` is greater than `0` *and* less than `10`.
 
-```python
+```text
 >>> x > 0 and x < 10
 True
 ```
 
 The following expression is `True` if *either or both* of the conditions is true, that is, if the number is divisible by 2 *or* 3:
 
-```python
+```text
 >>> x % 2 == 0 or x % 3 == 0
 False
 ```
 
 Finally, the `not` operator negates a boolean expression, so the following expression is `True` if `x > y` is `False`.
 
-```python
+```text
 >>> not x > y
 True
 ```
@@ -149,7 +149,7 @@ True
 Strictly speaking, the operands of a logical operator should be boolean expressions, but Python is not very strict.
 Any nonzero number is interpreted as `True`:
 
-```python
+```text
 >>> 42 and True
 True
 ```
@@ -297,7 +297,7 @@ outputs `n` and then calls itself, passing `n-1` as an argument.
 
 Here's what happens when we call this function with the argument `3`.
 
-```python
+```text
 >>> countdown(3)
 3
 2
@@ -339,7 +339,7 @@ If `n` is `0` or negative, the condition is false and `print_n_times` does nothi
 
 Here's how it works.
 
-```python
+```text
 >>> print_n_times('Spam', 4)
 Spam
 Spam
@@ -421,7 +421,7 @@ program and waits for the user to type something. When the user presses
 *Return* or *Enter*, the program resumes and `input` returns what the user
 typed as a string.
 
-```python
+```text
 >>> text = input()
 What are you waiting for?
 >>> text
@@ -431,7 +431,7 @@ What are you waiting for?
 Before getting input from the user, you might want to display a prompt
 telling the user what to type. `input` can take a prompt as an argument:
 
-```python
+```text
 >>> name = input('What...is your name?\n')
 What...is your name?
 Arthur, King of the Britons!
@@ -443,7 +443,7 @@ The sequence `\n` at the end of the prompt represents a **newline**, which is a 
 
 If you expect the user to type an integer, you can use the `int` function to convert the return value to `int`.
 
-```python
+```text
 >>> prompt = 'What...is the airspeed velocity of an unladen swallow?\n'
 >>> speed = input(prompt)
 What...is the airspeed velocity of an unladen swallow?
@@ -456,7 +456,7 @@ What...is the airspeed velocity of an unladen swallow?
 
 But if they type something that's not an integer, you'll get a runtime error.
 
-```python
+```text
 >>> speed = 'what?'
 >>> int(speed)
 ValueError: invalid literal for int() with base 10: 'what?'
@@ -620,7 +620,7 @@ def countdown_by_two(n):
 
 It seems to work.
 
-```python
+```text
 >>> countdown_by_two(6)
 6
 4
@@ -636,7 +636,7 @@ Test your fix.
 The `time` module provides a function, also called `time`, that returns
 the number of seconds since the "Unix epoch", which is January 1, 1970, 00:00:00 UTC (Coordinated Universal Time).
 
-```python
+```text
 >>> from time import time
 >>> now = time()
 >>> now

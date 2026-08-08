@@ -772,7 +772,7 @@ Write a function called `is_anagram` that takes two strings and returns `True` i
 
 To get you started, here's an outline of the function with doctests.
 
-```python
+```text
 def is_anagram(word1, word2):
     """Checks whether two words are anagrams.
 
@@ -845,7 +845,7 @@ Write a function called `is_palindrome` that takes a string argument and returns
 
 Here's an outline of the function with doctests you can use to check your function.
 
-```python
+```text
 def is_palindrome(word):
     """Check if a word is a palindrome.
 
@@ -879,7 +879,7 @@ Hint: You can use the `capitalize` and `lower` methods to capitalize the first w
 
 To get you started, here's an outline of the function with doctests.
 
-```python
+```text
 def reverse_sentence(input_string):
     '''Reverse the words in a string and capitalize the first.
 

@@ -871,7 +871,7 @@ Then use `join` to concatenate the letters into a string.
 
 You can use this outline to get started.
 
-```python
+```text
 def shift_word(word, n):
     """Shift the letters of `word` by `n` places.
 
@@ -1004,7 +1004,7 @@ Hint: Use `zip` to loop through the corresponding letters of the words.
 
 Here's an outline of the function with doctests you can use to check your function.
 
-```python
+```text
 def word_distance(word1, word2):
     """Computes the number of places where two words differ.
 
