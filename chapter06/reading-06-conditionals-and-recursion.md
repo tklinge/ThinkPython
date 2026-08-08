@@ -284,7 +284,7 @@ It may not be obvious why that is a good thing, but it turns out to be one of th
 Here's an example.
 
 ```python
-def countdown(n):
+def countdown(n: int) -> None:
     if n <= 0:
         print('Blastoff!')
     else:
@@ -327,7 +327,7 @@ A function that calls itself is **recursive**.
 As another example, we can write a function that prints a string `n` times.
 
 ```python
-def print_n_times(string, n):
+def print_n_times(string: str, n: int) -> None:
     if n > 0:
         print(string)
         print_n_times(string, n-1)
@@ -384,7 +384,7 @@ calls forever, and the program never terminates. This is known as
 Here's a minimal function with an infinite recursion.
 
 ```python
-def recurse():
+def recurse() -> None:
     recurse()
 ```
 
@@ -610,7 +610,7 @@ if not x <= 0 and not x >= 10:
 Here's an attempt at a recursive function that counts down by two.
 
 ```python
-def countdown_by_two(n):
+def countdown_by_two(n: int) -> None:
     if n == 0:
         print('Blastoff!')
     else:
@@ -680,7 +680,7 @@ What is the output of the following program? Draw a stack diagram that
 shows the state of the program when it prints the result.
 
 ```python
-def recurse(n, s):
+def recurse(n: int, s: int) -> None:
     if n == 0:
         print(s)
     else:
@@ -701,7 +701,7 @@ If you are not sure you understand how it works, try asking a virtual assistant.
 ```python
 from turtle import forward, left, right, back
 
-def draw(length):
+def draw(length: float) -> None:
     angle = 50
     factor = 0.6
 

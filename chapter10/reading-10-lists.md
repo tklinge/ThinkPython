@@ -569,7 +569,7 @@ list. If the function modifies the list, the caller sees the change. For
 example, `pop_first` uses the list method `pop` to remove the first element from a list.
 
 ```python
-def pop_first(lst):
+def pop_first(lst: list) -> object:
     return lst.pop(0)
 ```
 
@@ -773,7 +773,7 @@ Write a function called `is_anagram` that takes two strings and returns `True` i
 To get you started, here's an outline of the function with doctests.
 
 ```python
-def is_anagram(word1, word2):
+def is_anagram(word1: str, word2: str) -> bool:
     """Checks whether two words are anagrams.
 
     >>> is_anagram('tops', 'stop')
@@ -793,7 +793,7 @@ You can use `doctest` to test your function.
 ```python
 from doctest import run_docstring_examples
 
-def run_doctests(func):
+def run_doctests(func: object) -> None:
     run_docstring_examples(func, globals(), name=func.__name__)
 
 run_doctests(is_anagram)
@@ -836,7 +836,7 @@ Or if you want them in a string, you can use the `join` method.
 So we can write a function that reverses a word like this.
 
 ```python
-def reverse_word(word):
+def reverse_word(word: str) -> str:
     return ''.join(reversed(word))
 ```
 
@@ -846,7 +846,7 @@ Write a function called `is_palindrome` that takes a string argument and returns
 Here's an outline of the function with doctests you can use to check your function.
 
 ```python
-def is_palindrome(word):
+def is_palindrome(word: str) -> bool:
     """Check if a word is a palindrome.
 
     >>> is_palindrome('bob')
@@ -880,7 +880,7 @@ Hint: You can use the `capitalize` and `lower` methods to capitalize the first w
 To get you started, here's an outline of the function with doctests.
 
 ```python
-def reverse_sentence(input_string):
+def reverse_sentence(input_string: str) -> str:
     '''Reverse the words in a string and capitalize the first.
 
     >>> reverse_sentence('Reverse this sentence')

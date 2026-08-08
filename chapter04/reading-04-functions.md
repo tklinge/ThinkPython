@@ -272,7 +272,7 @@ When a runtime error occurs in a function, Python displays the name of the funct
 To see an example, define a version of `print_twice` that contains an error -- it tries to print `cat`, which is a local variable in another function.
 
 ```python
-def print_twice(string):
+def print_twice(string: str) -> None:
     print(cat)            # NameError
     print(cat)
 ```
@@ -584,7 +584,7 @@ Virtual assistants are also pretty good at debugging functions.
 1. Ask a VA what's wrong with this version of `print_twice`.
 
     ```
-    def print_twice(string):
+    def print_twice(string: str) -> None:
         print(cat)
         print(cat)
     ```

@@ -245,7 +245,7 @@ Other relational operations are useful for putting words in alphabetical
 order:
 
 ```python
-def compare_word(word):
+def compare_word(word: str) -> None:
     if word < 'banana':
         print(word, 'comes before banana.')
     elif word > 'banana':
@@ -318,7 +318,7 @@ The following function takes a line and checks whether it is one of the special 
 It uses the `startswith` method, which checks whether a string starts with a given sequence of characters.
 
 ```python
-def is_special_line(line):
+def is_special_line(line: str) -> bool:
     return line.startswith('*** ')
 ```
 
@@ -579,7 +579,7 @@ True
 Putting all that together, here's a function that loops through the lines in the book until it finds one that matches the given pattern, and returns the `Match` object.
 
 ```python
-def find_first(pattern):
+def find_first(pattern: str) -> re.Match | None:
     for line in open('pg345_cleaned.txt'):
         result = re.search(pattern, line)
         if result != None:
@@ -618,7 +618,7 @@ We can use a pattern like this to see how many times a character is mentioned by
 Here's a function that loops through the book and counts the number of lines that match the given pattern.
 
 ```python
-def count_matches(pattern):
+def count_matches(pattern: str) -> int:
     count = 0
     for line in open('pg345_cleaned.txt'):
         result = re.search(pattern, line)
@@ -837,7 +837,7 @@ Write a function called `check_word` that takes a five-letter word and checks wh
 You can use any of the functions from the previous chapter, like `uses_any`.
 
 ```python
-def uses_any(word, letters):
+def uses_any(word: str, letters: str) -> bool:
     for letter in word.lower():
         if letter in letters.lower():
             return True
@@ -871,7 +871,7 @@ As an additional challenge, make sure that it doesn't match any other words, lik
 The following function reads a Project Gutenberg file and writes a cleaned version that contains only the text of the book (without the header and footer metadata).
 
 ```python
-def clean_file(input_file, output_file):
+def clean_file(input_file: str, output_file: str) -> None:
     reader = open(input_file)
     writer = open(output_file, 'w')
 
