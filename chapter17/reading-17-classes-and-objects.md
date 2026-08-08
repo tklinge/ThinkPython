@@ -27,11 +27,11 @@ To do that, we'll start with a class definition for `Point`.
 class Point:
     """Represents a point in 2-D space."""
 
-    def __init__(self, x, y):
+    def __init__(self, x: float, y: float) -> None:
         self.x = x
         self.y = y
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'Point({self.x}, {self.y})'
 ```
 
@@ -58,7 +58,7 @@ As usual, a programmer-defined type is represented by a box with the name of the
 In general, programmer-defined types are mutable, so we can write a method like `translate` that takes two numbers, `dx` and `dy`, and adds them to the attributes `x` and `y`.
 
 ```python
-def translate(self, dx, dy):
+def translate(self, dx: float, dy: float) -> None:
     self.x += dx
     self.y += dy
 ```
@@ -81,7 +81,7 @@ Point(300, 0)
 We can encapsulate those steps in another method called `translated`.
 
 ```python
-def translated(self, dx=0, dy=0):
+def translated(self, dx: float = 0, dy: float = 0) -> "Point":
     point = copy(self)
     point.translate(dx, dy)
     return point
@@ -109,11 +109,11 @@ As usual, we'll start with an `__init__` method and a `__str__` method.
 
 ```python
 class Line:
-    def __init__(self, p1, p2):
+    def __init__(self, p1: Point, p2: Point) -> None:
         self.p1 = p1
         self.p2 = p2
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'Line({self.p1}, {self.p2})'
 ```
 
@@ -153,7 +153,7 @@ To draw lines, we'll use two new functions from the `turtle` module:
 Here's a method that draws a `Line`.
 
 ```python
-def draw(self):
+def draw(self) -> None:
     penup()
     setpos(self.p1.x, self.p1.y)
     pendown()
@@ -203,7 +203,7 @@ False
 If we want to change that behavior, we can provide a special method called `__eq__` that defines what it means for two `Point` objects to be equal.
 
 ```python
-def __eq__(self, other):
+def __eq__(self, other: object) -> bool:
     return (self.x == other.x) and (self.y == other.y)
 ```
 
@@ -251,7 +251,7 @@ class Rectangle:
         self.height = height
         self.corner = corner
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'Rectangle({self.width}, {self.height}, {self.corner})'
 ```
 
@@ -275,7 +275,7 @@ The following diagram shows the state of this object.
 To draw a rectangle, we'll use the following method to make four `Point` objects to represent the corners.
 
 ```python
-def make_points(self):
+def make_points(self) -> tuple[Point, Point, Point, Point]:
     p1 = self.corner
     p2 = p1.translated(self.width, 0)
     p3 = p2.translated(0, self.height)
@@ -286,7 +286,7 @@ def make_points(self):
 Then we'll make four `Line` objects to represent the sides.
 
 ```python
-def make_lines(self):
+def make_lines(self) -> tuple[Line, Line, Line, Line]:
     p1, p2, p3, p4 = self.make_points()
     return Line(p1, p2), Line(p2, p3), Line(p3, p4), Line(p4, p1)
 ```
@@ -294,7 +294,7 @@ def make_lines(self):
 Then we'll draw the sides.
 
 ```python
-def draw(self):
+def draw(self) -> None:
     lines = self.make_lines()
     for line in lines:
         line.draw()
@@ -322,7 +322,7 @@ See if you can figure it out before I explain.
 `grow` takes two numbers, `dwidth` and `dheight`, and adds them to the `width` and `height` attributes of the rectangle.
 
 ```python
-def grow(self, dwidth, dheight):
+def grow(self, dwidth: float, dheight: float) -> None:
     self.width += dwidth
     self.height += dheight
 ```
@@ -355,7 +355,7 @@ Now let's see about `translate`.
 It takes two numbers, `dx` and `dy`, and moves the rectangle the given distances in the `x` and `y` directions.
 
 ```python
-def translate(self, dx, dy):
+def translate(self, dx: float, dy: float) -> None:
     self.corner.translate(dx, dy)
 ```
 
@@ -504,7 +504,7 @@ To avoid modifying objects, consider replacing impure functions like `translate`
 For example, here's a version of `translated` that creates a new `Point` and never modifies its attributes.
 
 ```python
-def translated(self, dx=0, dy=0):
+def translated(self, dx: float = 0, dy: float = 0) -> "Point":
     x = self.x + dx
     y = self.y + dy
     return Point(x, y)
@@ -541,7 +541,7 @@ Write an `__eq__` method for the `Line` class that returns `True` if the `Line` 
 You can use the following outline to get started.
 
 ```python
-def __eq__(self, other):
+def __eq__(self, other: object) -> bool:
     # Implement equivalence for Line (order-independent)
     return None
 ```
@@ -589,7 +589,7 @@ Write a `Line` method called `midpoint` that computes the midpoint of a line seg
 You can use the following outline to get started.
 
 ```python
-def midpoint(self):
+def midpoint(self) -> Point:
     return Point(0, 0)
 ```
 
@@ -630,7 +630,7 @@ Write a `Rectangle` method called `midpoint` that finds the point in the center 
 You can use the following outline to get started.
 
 ```python
-def midpoint(self):
+def midpoint(self) -> Point:
     return Point(0, 0)
 ```
 
@@ -659,7 +659,7 @@ Write a `Rectangle` method called `make_cross` that:
 You can use this outline to get started.
 
 ```python
-def make_cross(self):
+def make_cross(self) -> tuple[Line, Line]:
     return []
 ```
 
@@ -683,7 +683,7 @@ You can use the following function as a guide, which is a version of the `circle
 ```python
 import math
 
-def draw_circle(radius):
+def draw_circle(radius: float) -> None:
     circumference = 2 * math.pi * radius
     n = 30
     length = circumference / n

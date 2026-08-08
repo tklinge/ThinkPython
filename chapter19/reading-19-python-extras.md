@@ -15,11 +15,11 @@ class Card:
     rank_names = [None, 'Ace', '2', '3', '4', '5', '6', '7',
                   '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace']
 
-    def __init__(self, suit, rank):
+    def __init__(self, suit: int, rank: int) -> None:
         self.suit = suit
         self.rank = rank
 
-    def __str__(self):
+    def __str__(self) -> str:
         rank_name = Card.rank_names[self.rank]
         suit_name = Card.suit_names[self.suit]
         return f'{rank_name} of {suit_name}'
@@ -29,17 +29,17 @@ class Card:
 import random
 
 class Deck:
-    def __init__(self, cards):
+    def __init__(self, cards: list) -> None:
         self.cards = cards
 
-    def __str__(self):
+    def __str__(self) -> str:
         res = []
         for card in self.cards:
             res.append(str(card))
         return '\n'.join(res)
 
     @staticmethod
-    def make_cards():
+    def make_cards() -> list:
         cards = []
         for suit in range(4):
             for rank in range(2, 15):
@@ -47,19 +47,19 @@ class Deck:
                 cards.append(card)
         return cards
 
-    def shuffle(self):
+    def shuffle(self) -> None:
         random.shuffle(self.cards)
 
-    def pop_card(self):
+    def pop_card(self) -> "Card":
         return self.cards.pop()
 
-    def add_card(self, card):
+    def add_card(self, card: "Card") -> None:
         self.cards.append(card)
 ```
 
 ```python
 class Hand(Deck):
-    def __init__(self, label=''):
+    def __init__(self, label: str = '') -> None:
         self.label = label
         self.cards = []
 ```
@@ -129,7 +129,7 @@ Some of the exercises in this book can be done concisely and efficiently with se
 For example, here is a solution to an exercise in Chapter 11 that uses a dictionary to check whether there are any duplicate elements in a sequence.
 
 ```python
-def has_duplicates(t):
+def has_duplicates(t: list) -> bool:
     d = {}
     for x in t:
         d[x] = True
@@ -140,7 +140,7 @@ This version adds the element of `t` as keys in a dictionary, and then checks wh
 Using sets, we can write the same function like this.
 
 ```python
-def has_duplicates(t):
+def has_duplicates(t: list) -> bool:
     s = set(t)
     return len(s) < len(t)
 ```
@@ -182,7 +182,7 @@ In [Chapter 11](../chapter12/reading-12-tuples.md) we used dictionaries to find 
 We used the following function, which takes two dictionaries and returns a new dictionary that contains only the keys from the first that don't appear in the second.
 
 ```python
-def subtract(d1, d2):
+def subtract(d1: dict, d2: dict) -> dict:
     res = {}
     for key in d1:
         if key not in d2:
@@ -224,7 +224,7 @@ With these operators, we can use sets to do some of the exercises in Chapter 8.
 For example, here's a version of `uses_only` that uses a loop.
 
 ```python
-def uses_only(word, available):
+def uses_only(word: str, available: str) -> bool:
     for letter in word:
         if letter not in available:
             return False
@@ -235,7 +235,7 @@ def uses_only(word, available):
 With sets, we can rewrite it like this.
 
 ```python
-def uses_only(word, available):
+def uses_only(word: str, available: str) -> bool:
     return set(word) <= set(available)
 ```
 
@@ -291,7 +291,7 @@ We can use `Counter` objects to solve one of the exercises from Chapter 10, whic
 Here's a solution using `Counter` objects.
 
 ```python
-def is_anagram(word1, word2):
+def is_anagram(word1: str, word2: str) -> bool:
     return Counter(word1) == Counter(word2)
 ```
 
@@ -377,7 +377,7 @@ For example, the string `'opst'` maps to the list `['opts', 'post', 'pots', 'spo
 Here's the original code.
 
 ```python
-def all_anagrams(filename):
+def all_anagrams(filename: str) -> dict:
     d = {}
     for line in open(filename):
         word = line.strip().lower()
@@ -392,7 +392,7 @@ def all_anagrams(filename):
 And here's a simpler version using a `defaultdict`.
 
 ```python
-def all_anagrams(filename):
+def all_anagrams(filename: str) -> dict:
     d = defaultdict(list)
     for line in open(filename):
         word = line.strip().lower()
@@ -464,7 +464,7 @@ Recursive functions can sometimes be written concisely using conditional express
 For example, here is a version of `factorial` with a conditional *statement*.
 
 ```python
-def factorial(n):
+def factorial(n: int) -> int:
     if n == 0:
         return 1
     else:
@@ -474,7 +474,7 @@ def factorial(n):
 And here's a version with a conditional *expression*.
 
 ```python
-def factorial(n):
+def factorial(n: int) -> int:
     return 1 if n == 0 else n * factorial(n-1)
 ```
 
@@ -483,7 +483,7 @@ For example, here is class definition with an `__init__` method that uses a cond
 
 ```python
 class Kangaroo:
-    def __init__(self, name, contents=None):
+    def __init__(self, name: str, contents: list | None = None) -> None:
         self.name = name
         if contents is None:
             contents = []
@@ -493,7 +493,7 @@ class Kangaroo:
 Here's a version that uses a conditional expression.
 
 ```python
-def __init__(self, name, contents=None):
+def __init__(self, name: str, contents: list | None = None) -> None:
     self.name = name
     self.contents = [] if contents is None else contents
 ```
@@ -577,7 +577,7 @@ A list comprehension can also have an `if` clause that determines which elements
 For example, here's a `for` loop we used in [Chapter 10](../chapter11/reading-11-dictionaries.md) to make a list of only the words in `word_list` that are palindromes.
 
 ```python
-def is_palindrome(word):
+def is_palindrome(word: str) -> bool:
     return list(reversed(word)) == list(word)
 ```
 
@@ -670,7 +670,7 @@ That example isn't very useful because it does the same thing as the `in` operat
 But we could use `any` to write concise solutions to some of the exercises in [Chapter 8](../chapter09/reading-09-strings-and-regular-expressions.md). For example, we can write `uses_none` like this.
 
 ```python
-def uses_none(word, forbidden):
+def uses_none(word: str, forbidden: str) -> bool:
     """Checks whether a word avoids forbidden letters."""
     return not any(letter in forbidden for letter in word)
 ```
@@ -698,7 +698,7 @@ Python provides another built-in function, `all`, that returns `True` if every e
 We can use it to write a concise version of `uses_all`.
 
 ```python
-def uses_all(word, required):
+def uses_all(word: str, required: str) -> bool:
     """Check whether a word uses all required letters."""
     return all(letter in word for letter in required)
 ```
@@ -731,11 +731,11 @@ Here's how we defined it.
 class Point:
     """Represents a point in 2-D space."""
 
-    def __init__(self, x, y):
+    def __init__(self, x: float, y: float) -> None:
         self.x = x
         self.y = y
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'({self.x}, {self.y})'
 ```
 
@@ -839,7 +839,7 @@ Or at that point you could switch to a conventional class definition.
 In [Chapter 12](../chapter13/reading-13-text-analysis-and-generation.md), we wrote a function that packs its arguments into a tuple.
 
 ```python
-def mean(*args):
+def mean(*args: float) -> float:
     return sum(args) / len(args)
 ```
 
@@ -867,7 +867,7 @@ TypeError: mean() got an unexpected keyword argument 'start'
 To pack keyword arguments, we can use the `**` operator:
 
 ```python
-def mean(*args, **kwargs):
+def mean(*args: float, **kwargs) -> float:
     print(kwargs)
     return sum(args) / len(args)
 ```
@@ -890,7 +890,7 @@ But the `**` operator can also be used in an argument list to unpack a dictionar
 For example, here's a version of `mean` that packs any keyword arguments it gets and then unpacks them as keyword arguments for `sum`.
 
 ```python
-def mean(*args, **kwargs):
+def mean(*args: float, **kwargs) -> float:
     return sum(args, **kwargs) / len(args)
 ```
 
@@ -930,7 +930,7 @@ TypeError: Point.__new__() missing 1 required positional argument: 'y'
 When you are working with functions that have a large number of keyword arguments, it is often useful to create and pass around dictionaries that specify frequently used options.
 
 ```python
-def pack_and_print(**kwargs):
+def pack_and_print(**kwargs) -> None:
     print(kwargs)
 
 pack_and_print(a=1, b=2)
@@ -947,7 +947,7 @@ For example, here's a function called `add` that takes two numbers and returns t
 It includes a doctest that checks whether `2 + 2` is `4`.
 
 ```python
-def add(a, b):
+def add(a: int, b: int) -> int:
     '''Add two numbers.
 
     >>> add(2, 2)
@@ -961,7 +961,7 @@ This function takes a function object and runs its doctests.
 ```python
 from doctest import run_docstring_examples
 
-def run_doctests(func):
+def run_doctests(func: object) -> None:
     run_docstring_examples(func, globals(), name=func.__name__)
 ```
 
@@ -981,7 +981,7 @@ from unittest import TestCase
 
 class TestExample(TestCase):
 
-    def test_add(self):
+    def test_add(self) -> None:
         result = add(2, 2)
         self.assertEqual(result, 4)
 ```
@@ -999,7 +999,7 @@ The following function shows the details — if you are curious, you can ask a v
 ```python
 import unittest
 
-def run_unittest():
+def run_unittest() -> None:
     unittest.main(argv=[''], verbosity=0, exit=False)
 ```
 
@@ -1028,11 +1028,11 @@ To see what happens when a test fails, we'll add an incorrect test method to `Te
 ```python
 class TestExample(TestCase):
 
-    def test_add(self):
+    def test_add(self) -> None:
         result = add(2, 2)
         self.assertEqual(result, 4)
 
-    def test_add_broken(self):
+    def test_add_broken(self) -> None:
         result = add(2, 2)
         self.assertEqual(result, 100)
 ```
@@ -1101,7 +1101,7 @@ For the following exercises, consider asking a virtual assistant for help, but a
 One of the exercises in Chapter 8 asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
 
 ```python
-def uses_none(word, forbidden):
+def uses_none(word: str, forbidden: str) -> bool:
     for letter in word.lower():
         if letter in forbidden.lower():
             return False
@@ -1114,7 +1114,7 @@ Hint: ask Copilot, "How do I compute the intersection of Python sets?"
 You can use this outline to get started:
 
 ```python
-def uses_none(word, forbidden):
+def uses_none(word: str, forbidden: str) -> bool:
     """Checks whether a word avoids forbidden letters.
 
     >>> uses_none('banana', 'xyz')
@@ -1137,7 +1137,7 @@ Write a function that takes a string of letters and a word, and checks whether t
 You can use the following outline to get started:
 
 ```python
-def can_spell(letters, word):
+def can_spell(letters: str, word: str) -> bool:
     """Check whether the letters can spell the word.
 
     >>> can_spell('table', 'belt')
@@ -1155,7 +1155,7 @@ def can_spell(letters, word):
 In one of the exercises from [Chapter 18](../chapter18/reading-18-inheritance.md), a solution to `has_straightflush` uses the following method, which partitions a `PokerHand` into a list of four hands, where each hand contains cards of the same suit.
 
 ```python
-    def partition(self):
+    def partition(self) -> dict:
         """Make a list of four hands, each containing only one suit."""
         hands = []
         for i in range(4):
@@ -1174,7 +1174,7 @@ Here's an outline of the `PokerHand` class and the `partition` function you can 
 ```python
 class PokerHand(Hand):
 
-    def partition(self):
+    def partition(self) -> dict:
         """Partition cards by suit using defaultdict.
 
         Returns:
@@ -1191,7 +1191,7 @@ If you invoke `partition` and print the results, each hand should contain cards 
 Here's the function from Chapter 11 that computes Fibonacci numbers.
 
 ```python
-def fibonacci(n):
+def fibonacci(n: int) -> int:
     if n == 0:
         return 0
 
@@ -1213,7 +1213,7 @@ fibonacci(20)    # should be 6765
 The following is a function that computes the binomial coefficient recursively.
 
 ```python
-def binomial_coeff(n, k):
+def binomial_coeff(n: int, k: int) -> int:
     """Compute the binomial coefficient "n choose k".
 
     n: number of trials
@@ -1244,7 +1244,7 @@ binomial_coeff(10, 4)    # should be 210
 Here's the `__str__` method from the `Deck` class in [Chapter 17](../chapter18/reading-18-inheritance.md).
 
 ```python
-    def __str__(self):
+    def __str__(self) -> str:
         res = []
         for card in self.cards:
             res.append(str(card))

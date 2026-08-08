@@ -70,7 +70,7 @@ And `rank_names` to look up a rank.
 Here's an `__init__` method for the `Card` class — it takes `suit` and `rank` as parameters and assigns them to attributes with the same names.
 
 ```python
-def __init__(self, suit, rank):
+def __init__(self, suit: int, rank: int) -> None:
     self.suit = suit
     self.rank = rank
 ```
@@ -102,7 +102,7 @@ But if you use the class name, it is clearer that they are class variables, not 
 Here's a `__str__` method for `Card` objects.
 
 ```python
-def __str__(self):
+def __str__(self) -> str:
     rank_name = Card.rank_names[self.rank]
     suit_name = Card.suit_names[self.suit]
     return f'{rank_name} of {suit_name}'
@@ -143,7 +143,7 @@ False
 They don't, so it returns `False`. We can change this behavior by defining the special method `__eq__`.
 
 ```python
-def __eq__(self, other):
+def __eq__(self, other: object) -> bool:
     return self.suit == other.suit and self.rank == other.rank
 ```
 
@@ -199,14 +199,14 @@ To change the behavior of the `<` operator, we can define a special method calle
 To implement this logic, we'll use the following method, which returns a tuple containing a card's suit and rank, in that order.
 
 ```python
-def to_tuple(self):
+def to_tuple(self) -> tuple[int, int]:
     return (self.suit, self.rank)
 ```
 
 We can use this method to write `__lt__`.
 
 ```python
-def __lt__(self, other):
+def __lt__(self, other: object) -> bool:
     return self.to_tuple() < other.to_tuple()
 ```
 
@@ -232,7 +232,7 @@ False
 Finally, if we use the `<=` operator, it invokes a special method called `__le__`.
 
 ```python
-def __le__(self, other):
+def __le__(self, other: object) -> bool:
     return self.to_tuple() <= other.to_tuple()
 ```
 
@@ -261,7 +261,7 @@ Now that we have objects that represent cards, let's define objects that represe
 
 ```python
 class Deck:
-    def __init__(self, cards):
+    def __init__(self, cards: list["Card"]) -> None:
         self.cards = cards
 ```
 
@@ -269,7 +269,7 @@ To create a list that contains the 52 cards in a standard deck, we'll use the fo
 
 ```python
 @staticmethod
-def make_cards():
+def make_cards() -> list["Card"]:
     """Create a list of all 52 playing cards."""
     cards = []
     for suit in range(4):
@@ -302,7 +302,7 @@ It contains 52 cards, as intended.
 Here is a `__str__` method for `Deck`.
 
 ```python
-def __str__(self):
+def __str__(self) -> str:
     res = []
     for card in self.cards:
         res.append(str(card))
@@ -345,7 +345,7 @@ So the cards appear on separate lines.
 To deal cards, we would like a method that removes a card from the deck and returns it. The list method `pop` provides a convenient way to do that.
 
 ```python
-def take_card(self):
+def take_card(self) -> "Card":
     return self.cards.pop()
 ```
 
@@ -370,7 +370,7 @@ We can confirm that there are 51 cards left in the deck.
 To add a card, we can use the list method `append`.
 
 ```python
-def put_card(self, card):
+def put_card(self, card: "Card") -> None:
     self.cards.append(card)
 ```
 
@@ -390,7 +390,7 @@ To shuffle the deck, we can use the `shuffle` function from the `random` module.
 ```python
 import random
 
-def shuffle(self):
+def shuffle(self) -> None:
     random.shuffle(self.cards)
 ```
 
@@ -413,7 +413,7 @@ for card in deck.cards[:4]:
 To sort the cards, we can use the list method `sort`, which sorts the elements "in place" — that is, it modifies the list rather than creating a new list.
 
 ```python
-def sort(self):
+def sort(self) -> None:
     self.cards.sort()
 ```
 
@@ -449,7 +449,7 @@ To define a new class that is based on an existing class, we put the name of the
 class Hand(Deck):
     """Represents a hand of playing cards."""
 
-    def __init__(self, label=''):
+    def __init__(self, label: str = '') -> None:
         self.label = label
         self.cards = []
 ```
@@ -485,7 +485,7 @@ Ace of Spades
 Let's encapsulate this code in a `Deck` method called `move_cards`.
 
 ```python
-def move_cards(self, other, num):
+def move_cards(self, other, num: int) -> None:
     """Move num cards from this deck to another deck or hand."""
     for i in range(num):
         card = self.take_card()
@@ -521,7 +521,7 @@ class BridgeHand(Hand):
         'Jack': 1,
     }
 
-    def high_card_point_count(self):
+    def high_card_point_count(self) -> int:
         count = 0
         for card in self.cards:
             rank_name = Card.rank_names[card.rank]
@@ -579,7 +579,7 @@ Any time you are unsure about the flow of execution through your program, the si
 As an alternative, you could use the following function, which takes an object and a method name (as a string) and returns the class that provides the definition of the method.
 
 ```python
-def find_defining_class(obj, method_name):
+def find_defining_class(obj: object, method_name: str) -> str | type:
     """Find the class where the given method is defined."""
     for typ in type(obj).mro():
         if method_name in vars(typ):
@@ -694,14 +694,14 @@ The next few exercises ask you to write methods that classify poker hands. We'll
 class PokerHand(Hand):
     """Represents a poker hand."""
 
-    def get_suit_counts(self):
+    def get_suit_counts(self) -> dict[int, int]:
         counter = {}
         for card in self.cards:
             key = card.suit
             counter[key] = counter.get(key, 0) + 1
         return counter
 
-    def get_rank_counts(self):
+    def get_rank_counts(self) -> dict[int, int]:
         counter = {}
         for card in self.cards:
             key = card.rank
@@ -777,7 +777,7 @@ An Ace can come before a two or after a King, so `Ace`, `2`, `3`, `4`, `5` is a 
 You can use the following outline to get started. It includes a few lines of code that count the number of Aces — represented with the code `1` or `14` — and store the total in both locations of the counter.
 
 ```python
-def has_straight(self, n=5):
+def has_straight(self, n: int = 5) -> bool:
     """Checks whether this hand has a straight with at least `n` cards."""
     counter = self.get_rank_counts()
     aces = counter.get(1, 0) + counter.get(14, 0)
@@ -814,7 +814,7 @@ False
 A hand has a straight flush if it contains a set of five cards that are both a straight and a flush — that is, five cards of the same suit with consecutive ranks. Write a `PokerHand` method that checks whether a hand has a straight flush.
 
 ```python
-def has_straightflush(self):
+def has_straightflush(self) -> bool:
     """Check whether this hand has a straight flush."""
     return False
 ```
@@ -869,7 +869,7 @@ False
 A poker hand has a pair if it contains two or more cards with the same rank. We'll start by writing a general-purpose method called `check_sets` that checks whether a hand contains sets of cards with specific sizes. Then we'll use it to write `has_pair`.
 
 ```python
-def check_sets(self, *need_list):
+def check_sets(self, *need_list: int) -> bool:
     """Check if the hand has sets of sizes specified in need_list.
 
     For example, check_sets(2) checks for at least one pair.
@@ -883,7 +883,7 @@ def check_sets(self, *need_list):
 Then use `check_sets` to write `has_pair`.
 
 ```python
-def has_pair(self):
+def has_pair(self) -> bool:
     """Check whether this hand contains a pair."""
     return self.check_sets(2)
 ```
@@ -923,7 +923,7 @@ False
 A hand has a full house if it contains three cards of one rank and two cards of another rank. Write a `PokerHand` method that checks whether a hand has a full house.
 
 ```python
-def has_full_house(self):
+def has_full_house(self) -> bool:
     """Check whether this hand has a full house."""
     return False
 ```
@@ -969,7 +969,7 @@ This exercise is a cautionary tale about a common error that can be difficult to
 class Kangaroo:
     """A Kangaroo is a marsupial."""
 
-    def __init__(self, name, contents=[]):
+    def __init__(self, name: str, contents: list | None = None) -> None:
         """Initialize the pouch contents.
 
         name: string
@@ -978,7 +978,7 @@ class Kangaroo:
         self.name = name
         self.contents = contents
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return a string representation of this Kangaroo."""
         t = [self.name + ' has pouch contents:']
         for obj in self.contents:
@@ -986,7 +986,7 @@ class Kangaroo:
             t.append(s)
         return '\n'.join(t)
 
-    def put_in_pouch(self, item):
+    def put_in_pouch(self, item) -> None:
         """Add a new item to the pouch contents."""
         self.contents.append(item)
 ```
