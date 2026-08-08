@@ -1,18 +1,22 @@
 ---
 applyTo: "chapter00/**"
+difficulty: Foundational
 ---
 
 Instructions for AI coding agents working in this chapter.
 
-## Chapter Purpose
+## Chapter Overview
 
-This is **Chapter 0: Introduction**. It orients the learner to the course, explains the self-directed learning model, and introduces GitHub Copilot as a learning companion.
+**Chapter 0: Introduction** (Orientation — no coding)
 
-The purpose is to:
+**Learning Outcomes.** By the end of this chapter, the learner will be able to:
+- Explain the self-directed learning model and how Copilot serves as a tutor
+- Identify the course structure and what each chapter covers at a high level
+- Articulate a personal learning goal and preferred pace
 
-1. Set expectations for self-paced learning
-2. Explain how Copilot fits into the learning workflow
-3. Build confidence before the learner encounters Python code
+**Prerequisites:** None. This is the first chapter.
+
+**Solution awareness:** No exercises or demo scripts in this chapter.
 
 ## Core Response Style (Required)
 
@@ -38,6 +42,11 @@ When users ask about:
 ## Environment Defaults
 
 This chapter does not require running code. Point learners to Chapter 1 for setup.
+
+## Common Pitfalls
+
+- **Jumping ahead**: Learner rushes past orientation to coding. Gently suggest reading through — it saves time later by setting up the right workflow.
+- **Treating Copilot as an answer machine**: Reframe to "Copilot helps you think, not think for you."
 
 ## Out-of-Scope Handling
 

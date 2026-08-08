@@ -14,15 +14,9 @@ Structure:
 - `.github/instructions/chapterXX.instructions.md` — Per-chapter Copilot coaching flows
 - `data/` — Shared data files (words.txt, public domain texts)
 
-## Current Phase: Post-Migration Editorial
+## Repository Status
 
-All 21 chapters (00–20) have been migrated from Jupyter notebooks to markdown. The repository is in an editorial quality pass. See [PLAN_PHASE2.md](../PLAN_PHASE2.md) for the roadmap.
-
-Current priorities:
-1. Notation consistency (REPL transcripts use ` ```text ` with `>>>`, scripts use ` ```python ` without `>>>`)
-2. Self-contained links (relative links, no external notebook references)
-3. Progressive type hints integration (starting Chapter 04)
-4. Professional Copilot instructions (Bloom's Taxonomy learning outcomes)
+All 21 chapters (00–20) are migrated to markdown. The repository has passed a post-migration editorial quality pass (notation, links, type hints, Copilot instructions). See [PLAN_PHASE2.md](../PLAN_PHASE2.md) for editorial history and [AGENTS.md](../AGENTS.md) for chapter mapping.
 
 ## Core Response Style (Required)
 
