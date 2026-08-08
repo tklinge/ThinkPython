@@ -141,7 +141,7 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Remaining Work
 
-Two deferable polish items. Not blockers — the repository is professional and functional without these. Pick any as a focused session.
+One deferable polish item. Not a blocker — the repository is professional and functional without it.
 
 ### 1. ~~Type hints in reading examples (4–6h)~~ ✅ Done (2026-07-10)
 
@@ -171,11 +171,9 @@ The 1 remaining untyped (`print_twice(string: str)` in ch04) is intentional peda
 
 **Not in scope:** Links in glossary entries that reference earlier concepts without being redefinitions (e.g., ch11 **dictionary** references key-value pairs from earlier). Not adding links to every occurrence of foundational terms (function, variable, statement) — only first meaningful cross-chapter references. Could be expanded in a future pass if desired.
 
-### 3. `bash` blocks for shell commands (1–2h)
+### 3. ~~`bash` blocks for shell commands (1–2h)~~ ✅ Done (2026-08-06)
 
-Where readings show shell commands (e.g., `python demo_*.py`, `pip install ...`), use ` ```bash ` instead of ` ```text ` or ` ```sh `.
-
-**Scope:** Spot-check all reading files for shell command blocks. Relatively minor — likely fewer than 20 blocks across all chapters.
+**Complete — zero violations.** Surveyed all 21 reading files (563 ` ```text ` blocks, 0 ` ```sh ` blocks, 4 ` ```bash ` blocks). All shell command blocks (`head`, `tail`, `python3 -c`) already use correct ` ```bash ` fencing from Phase 2 migration. `pip install` references are inline backtick code, not in code blocks. No edits needed.
 
 ### 4. Index / TOC file (2–3h)
 
