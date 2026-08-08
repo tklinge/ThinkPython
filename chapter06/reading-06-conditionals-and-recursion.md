@@ -521,7 +521,7 @@ In general, you should take the time to read error messages carefully, but don't
 ## Glossary
 
 **modulus operator:**
-An operator, `%`, that works on integers and returns the remainder when one number is divided by another.
+An operator, `%`, that works on integers and returns the remainder when one number is divided by another. (first introduced in [Chapter 4](../chapter04/reading-04-functions.md))
 
 **boolean expression:**
 An expression whose value is either `True` or `False`.

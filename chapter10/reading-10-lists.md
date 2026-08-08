@@ -1,11 +1,11 @@
 # Chapter 10: Lists
 
 This chapter presents one of Python's most useful built-in types, lists.
-You will also learn more about objects and what can happen when multiple variables refer to the same object.
+You will also learn more about [objects](../chapter09/reading-09-strings-and-regular-expressions.md) and what can happen when multiple variables refer to the same object.
 
 In the exercises at the end of the chapter, we'll make a word list and use it to search for special words like palindromes and anagrams.
 
-## A list is a sequence
+## A list is a [sequence](../chapter09/reading-09-strings-and-regular-expressions.md)
 
 Like a string, a **list** is a sequence of values. In a string, the
 values are characters; in a list, they can be any type.
@@ -451,7 +451,7 @@ scramble
 ['c', 'a', 'b']
 ```
 
-`sorted` works with any kind of sequence, not just lists. So we can sort the letters in a string like this.
+`sorted` works with any kind of [sequence](../chapter09/reading-09-strings-and-regular-expressions.md), not just lists. So we can sort the letters in a string like this.
 
 ```python
 sorted('letters')

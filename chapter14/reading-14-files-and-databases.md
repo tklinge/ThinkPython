@@ -616,7 +616,7 @@ If we have only two files, this function is a good option.
 But suppose we have a large number of files and we want to know whether any two of them contain the same data.
 It would be inefficient to compare every pair of files.
 
-An alternative is to use a **hash function**, which takes the contents of a file and computes a **digest**, which is usually a large integer.
+An alternative is to use a [**hash function**](../chapter11/reading-11-dictionaries.md), which takes the contents of a file and computes a **digest**, which is usually a large integer.
 If two files contain the same data, they will have the same digest.
 If two files differ, they will *almost always* have different digests.
 
@@ -795,7 +795,7 @@ A database whose contents are organized like a dictionary with keys that corresp
 A way of opening a file so the contents are interpreted as sequence of bytes rather than a sequence of characters.
 
 **hash function:**
-A function that takes an object and computes an integer, which is sometimes called a digest.
+A function that takes an object and computes an integer, which is sometimes called a digest. (first introduced in [Chapter 11](../chapter11/reading-11-dictionaries.md))
 
 **digest:**
 The result of a hash function, especially when it is used to check whether two objects are the same.

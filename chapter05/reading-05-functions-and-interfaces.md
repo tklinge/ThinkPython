@@ -212,7 +212,7 @@ circle(radius=30)
         └── polyline(n=30, length=6.28, angle=12)
 ```
 
-Each level of the diagram represents a function call (a **frame**). The parameters and local variables inside each frame are visible only to that function.
+Each level of the diagram represents a function call (a [**frame**](../chapter04/reading-04-functions.md)). The parameters and local variables inside each frame are visible only to that function.
 
 Notice that the value of `angle` in `polyline` is different from the value of `angle` in `arc`. Parameters are local, which means you can use the same parameter name in different functions — it's a different variable in each function, and it can refer to a different value.
 

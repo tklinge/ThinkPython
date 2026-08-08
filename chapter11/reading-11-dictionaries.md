@@ -584,7 +584,7 @@ As you work with bigger datasets it can become unwieldy to debug by printing and
  An object that appears in a dictionary as the first part of a key-value pair.
 
 **value:**
- An object that appears in a dictionary as the second part of a key-value pair. This is more specific than our previous use of the word "value".
+ An object that appears in a dictionary as the second part of a key-value pair. This is more specific than our previous use of the word "value" (first introduced in [Chapter 2](../chapter02/reading-02-programming-as-a-way-of-thinking.md)).
 
 **mapping:**
  A relationship in which each element of one set corresponds to an element of another set.

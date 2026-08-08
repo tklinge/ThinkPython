@@ -1,6 +1,6 @@
 # Chapter 18: Inheritance
 
-The language feature most often associated with object-oriented programming is **inheritance**. Inheritance is the ability to define a new class that is a modified version of an existing class. In this chapter we demonstrate inheritance using classes that represent playing cards, decks of cards, and poker hands. If you don't play poker, don't worry — we'll tell you what you need to know.
+The language feature most often associated with [object-oriented programming](../chapter15/reading-15-classes-and-functions.md) is **inheritance**. Inheritance is the ability to define a new class that is a modified version of an existing class. In this chapter we demonstrate inheritance using classes that represent playing cards, decks of cards, and poker hands. If you don't play poker, don't worry — we'll tell you what you need to know.
 
 ## Representing cards
 

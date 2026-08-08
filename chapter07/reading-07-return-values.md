@@ -457,7 +457,7 @@ But the comparison is unnecessary.
 
 ## Recursion with return values
 
-Now that we can write functions with return values, we can write recursive functions with return values, and with that capability, we have passed an important threshold -- the subset of Python we have is now **Turing complete**, which means that we can perform any computation that can be described by an algorithm.
+Now that we can write functions with return values, we can write [recursive](../chapter06/reading-06-conditionals-and-recursion.md) functions with return values, and with that capability, we have passed an important threshold -- the subset of Python we have is now **Turing complete**, which means that we can perform any computation that can be described by an algorithm.
 
 To demonstrate recursion with return values, we'll evaluate a few recursively defined mathematical functions.
 A recursive definition is similar to a circular definition, in the sense that the definition refers to the thing being defined. A truly circular definition is not very useful:

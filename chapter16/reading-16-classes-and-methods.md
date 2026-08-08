@@ -1,6 +1,6 @@
 # Chapter 16: Classes and Methods
 
-Python is an **object-oriented language** — that is, it provides features that support object-oriented programming, which has these defining characteristics:
+Python is an **object-oriented language** — that is, it provides features that support [object-oriented programming](../chapter15/reading-15-classes-and-functions.md), which has these defining characteristics:
 
 - Most of the computation is expressed in terms of operations on objects.
 - Objects often represent things in the real world, and methods often correspond to the ways things in the real world interact.
@@ -8,7 +8,7 @@ Python is an **object-oriented language** — that is, it provides features that
 
 For example, in the previous chapter we defined a `Time` class that corresponds to the way people record the time of day, and we defined functions that correspond to the kinds of things people do with times.
 But there was no explicit connection between the definition of the `Time` class and the function definitions that follow.
-We can make the connection explicit by rewriting a function as a **method**, which is defined inside a class definition.
+We can make the connection explicit by rewriting a function as a [**method**](../chapter08/reading-08-iteration-and-search.md), which is defined inside a class definition.
 
 ## Defining methods
 
@@ -510,7 +510,7 @@ class Time:
 A language that provides features to support object-oriented programming, notably user-defined types.
 
 **method:**
-A function that is defined inside a class definition and is invoked on instances of that class.
+A function that is defined inside a class definition and is invoked on instances of that class. (first introduced in [Chapter 8](../chapter08/reading-08-iteration-and-search.md))
 
 **receiver:**
 The object a method is invoked on.

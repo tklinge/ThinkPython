@@ -48,7 +48,7 @@ Creating a new object is called **instantiation**, and the object is an **instan
 
 ## Attributes
 
-An object can contain variables, which are called **attributes** and pronounced with the emphasis on the first syllable, like "AT-trib-ute", rather than the second syllable, like "a-TRIB-ute".
+An object can contain variables, which are called [**attributes**](../chapter10/reading-10-lists.md) and pronounced with the emphasis on the first syllable, like "AT-trib-ute", rather than the second syllable, like "a-TRIB-ute".
 We can create attributes using dot notation.
 
 ```python
@@ -568,7 +568,7 @@ The process of creating an object that belongs to a class.
 An object that belongs to a class.
 
 **attribute:**
-A variable associated with an object, also called an instance variable.
+A variable associated with an object, also called an instance variable. (first introduced in [Chapter 10](../chapter10/reading-10-lists.md))
 
 **object diagram:**
 A graphical representation of an object, its attributes, and their values.
@@ -577,7 +577,7 @@ A graphical representation of an object, its attributes, and their values.
 In an f-string, a format specifier determines how a value is converted to a string.
 
 **pure function:**
-A function that does not modify its parameters or have any effect other than returning a value.
+A function that does not modify its parameters or have any effect other than returning a value. (first introduced in [Chapter 7](../chapter07/reading-07-return-values.md))
 
 **functional programming style:**
 A way of programming that uses pure functions whenever possible.
