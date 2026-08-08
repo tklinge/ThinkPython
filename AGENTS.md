@@ -156,6 +156,12 @@ The 1 remaining untyped (`print_twice(string: str)` in ch04) is intentional peda
 
 **Pattern applied:** All types cross-referenced against demo scripts in same chapters. Modern syntax used throughout (`list[str]`, `dict[str, int]`, `int | None`, etc.). Custom types (`Time`, `Point`, `Card`, etc.) used where appropriate.
 
+**Known patterns a future agent should be aware of:**
+- Exercise scaffolds (e.g., `is_anagram`, `subtract_time`) have `return None` as a placeholder but are typed with their *intended* return type (`-> bool`, `-> int`). Students replace `None` with actual logic.
+- `re.Match | None` in ch09 `find_first` requires `import re` in scope (imported in a separate reading block).
+- `db` parameter left untyped in ch14 (`walk_images(dirname, db, extensions)`) — `shelve.Shelf` has no clean static type; matches demo script.
+- `run_doctests(func: object)` uses `object` where `Callable` would be more precise; `Callable` not introduced until later chapters.
+
 ### 2. Glossary cross-links (3–5h)
 
 Where glossary terms appear in readings (e.g., "A *parameter* is..."), add relative links to the chapter where the term is first introduced. No central glossary exists yet — link to the reading that introduces the term.

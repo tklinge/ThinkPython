@@ -628,7 +628,7 @@ False
 Now here's a version of `factorial` with error-checking.
 
 ```python
-def factorial(n: int) -> int:
+def factorial(n: int) -> int | None:
     if not isinstance(n, int):
         print('factorial is only defined for integers.')
         return None
