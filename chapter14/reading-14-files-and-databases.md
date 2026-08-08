@@ -476,7 +476,7 @@ For example, the key `'opst'` maps to the list `['opts', 'post', 'pots', 'spot',
 We'll use the following function to sort the letters in a word.
 
 ```python
-def sort_word(word):
+def sort_word(word: str) -> str:
     return ''.join(sorted(word))
 ```
 
@@ -606,7 +606,7 @@ These two files are not equivalent.
 Let's encapsulate what we have so far in a function.
 
 ```python
-def same_contents(path1, path2):
+def same_contents(path1: str, path2: str) -> bool:
     data1 = open(path1, 'rb').read()
     data2 = open(path2, 'rb').read()
     return data1 == data2
@@ -654,7 +654,7 @@ digest
 The following function encapsulates these steps.
 
 ```python
-def md5_digest(filename):
+def md5_digest(filename: str) -> str:
     data = open(filename, 'rb').read()
     md5_hash = hashlib.md5()
     md5_hash.update(data)
@@ -684,7 +684,7 @@ When it finds a file, it prints its complete path.
 When it finds a directory, it calls itself recursively to search the subdirectory.
 
 ```python
-def walk(dirname):
+def walk(dirname: str) -> None:
     for name in os.listdir(dirname):
         path = os.path.join(dirname, name)
 
@@ -829,7 +829,7 @@ If the pattern string appears anywhere in the contents, it should be replaced wi
 Here's an outline of the function to get you started.
 
 ```python
-def replace_all(old, new, source_path, dest_path):
+def replace_all(old: str, new: str, source_path: str, dest_path: str) -> None:
     # read the contents of the source file
     reader = open(source_path)
 
@@ -924,7 +924,7 @@ Here's how it will work:
 To start, write a function called `is_image` that takes a path and a list of file extensions, and returns `True` if the path ends with one of the extensions in the list. Hint: Use `os.path.splitext`.
 
 ```python
-def is_image(path, extensions):
+def is_image(path: str, extensions: list[str]) -> bool:
     """Check if path ends with one of the given extensions.
 
     Case-insensitive comparison.
@@ -951,7 +951,7 @@ def add_path(path, db):
 Then write a version of `walk` called `walk_images` that takes a directory and walks through the files in the directory and its subdirectories. For each file, it should use `is_image` to check whether it's an image file and `add_path` to add it to the shelf.
 
 ```python
-def walk_images(dirname, db, extensions):
+def walk_images(dirname: str, db, extensions: list[str]) -> None:
     """Walk directory tree, adding image file digests to shelf db."""
 ```
 

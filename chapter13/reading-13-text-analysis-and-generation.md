@@ -20,11 +20,11 @@ The version available from Project Gutenberg includes information about the book
 We'll use `clean_file` (from [Chapter 9](../chapter09/reading-09-strings-and-regular-expressions.md)) to remove this material and write a "clean" file that contains only the text of the book.
 
 ```python
-def is_special_line(line):
+def is_special_line(line: str) -> bool:
     return line.strip().startswith('*** ')
 
 
-def clean_file(input_file, output_file):
+def clean_file(input_file: str, output_file: str) -> None:
     reader = open(input_file, encoding='utf-8')
     writer = open(output_file, 'w')
 
@@ -99,7 +99,7 @@ To identify the words in the text, we need to deal with two issues:
 To handle the first issue, we can use the following function, which takes a string, replaces em dashes with spaces, splits the string, and returns the resulting list.
 
 ```python
-def split_line(line):
+def split_line(line: str) -> list[str]:
     return line.replace('—', ' ').split()
 ```
 
@@ -168,7 +168,7 @@ print(punctuation)
 Now that we know which characters in the book are punctuation, we can write a function that takes a word, strips punctuation from the beginning and end, and converts it to lower case.
 
 ```python
-def clean_word(word):
+def clean_word(word: str) -> str:
     return word.strip(punctuation).lower()
 ```
 
@@ -243,7 +243,7 @@ To see which words appear most often, we can use `items` to get the key-value pa
 First we'll define a function that selects the second element.
 
 ```python
-def second_element(t):
+def second_element(t: tuple) -> int:
     return t[1]
 ```
 
@@ -292,7 +292,7 @@ But it's not just built-in functions — we can write functions with optional pa
 For example, the following function takes two parameters, `word_counter` and `num`.
 
 ```python
-def print_most_common(word_counter, num=5):
+def print_most_common(word_counter: dict, num: int = 5) -> None:
     items = sorted(word_counter.items(), key=second_element, reverse=True)
 
     for word, freq in items[:num]:
@@ -332,7 +332,7 @@ In that case, we would say the optional argument **overrides** the default value
 If a function has both required and optional parameters, all of the required parameters have to come first, followed by the optional ones.
 
 ```python
-def bad_function(n=5, word_counter):
+def bad_function(n: int = 5, word_counter: dict) -> None:
     return None
 ```
 
@@ -367,7 +367,7 @@ for word in word_list:
 Now, to identify words that appear in the book but not in the word list, we'll use `subtract`, which takes two dictionaries as parameters and returns a new dictionary that contains all the keys from one that are not in the other.
 
 ```python
-def subtract(d1, d2):
+def subtract(d1: dict, d2: dict) -> dict:
     res = {}
     for key in d1:
         if key not in d2:
@@ -555,7 +555,7 @@ First it makes a tuple of the two strings, which can be used as a key in a dicti
 Then it adds the key to `bigram_counter`, if it doesn't exist, or increments the frequency if it does.
 
 ```python
-def count_bigram(bigram):
+def count_bigram(bigram: list[str]) -> None:
     key = tuple(bigram)
     if key not in bigram_counter:
         bigram_counter[key] = 1
@@ -576,7 +576,7 @@ window = []
 We'll use the following function to process the words one at a time.
 
 ```python
-def process_word(word):
+def process_word(word: str) -> None:
     window.append(word)
 
     if len(window) == 2:
@@ -696,7 +696,7 @@ successor_map
 The following function encapsulates these steps.
 
 ```python
-def add_bigram(bigram):
+def add_bigram(bigram: tuple[str, str]) -> None:
     first, second = bigram
 
     if first not in successor_map:
@@ -712,7 +712,7 @@ As we did in the previous section, we'll use a list called `window` to store pai
 And we'll use the following function to process the words one at a time.
 
 ```python
-def process_word_bigram(word):
+def process_word_bigram(word: str) -> None:
     window.append(word)
 
     if len(window) == 2:
@@ -906,7 +906,7 @@ A sequence with some unspecified number of elements.
 In `add_bigram`, the `if` statement creates a new list or appends an element to an existing list, depending on whether the key is already in the dictionary.
 
 ```python
-def add_bigram(bigram):
+def add_bigram(bigram: tuple[str, str]) -> None:
     first, second = bigram
 
     if first not in successor_map:

@@ -200,7 +200,7 @@ len(word_list)
 And here's `reverse_word` from the previous chapter.
 
 ```python
-def reverse_word(word):
+def reverse_word(word: str) -> str:
     return ''.join(reversed(word))
 ```
 
@@ -208,7 +208,7 @@ The following function loops through the words in the list.
 For each one, it reverses the letters and then checks whether the reversed word is in the word list.
 
 ```python
-def too_slow():
+def too_slow() -> None:
     count = 0
     for word in word_list:
         if reverse_word(word) in word_list:
@@ -245,7 +245,7 @@ The values in `word_dict` are all `1`, but they could be anything, because we wo
 Now here's a version of the previous function that replaces `word_list` with `word_dict`.
 
 ```python
-def much_faster():
+def much_faster() -> None:
     count = 0
     for word in word_dict:
         if reverse_word(word) in word_dict:
@@ -295,7 +295,7 @@ counter
 The following function uses these features to count the number of times each letter appears in a string.
 
 ```python
-def value_counts(string):
+def value_counts(string: str) -> dict[str, int]:
     counter = {}
     for letter in string:
         if letter not in counter:
@@ -424,7 +424,7 @@ In the previous chapter, one of the exercises asked you to write a function that
 Here's a solution that uses `reverse_word`.
 
 ```python
-def is_palindrome(word):
+def is_palindrome(word: str) -> bool:
     """Check if a word is a palindrome."""
     return reverse_word(word) == word
 ```
@@ -503,7 +503,7 @@ Looping through a list like this, selecting some elements and omitting others, i
 If you ran the `fibonacci` function from [Chapter 7](../chapter07/reading-07-return-values.md), maybe you noticed that the bigger the argument you provide, the longer the function takes to run.
 
 ```python
-def fibonacci(n):
+def fibonacci(n: int) -> int:
     if n == 0:
         return 0
 
@@ -532,7 +532,7 @@ Here is a "memoized" version of `fibonacci`:
 ```python
 known = {0: 0, 1: 1}
 
-def fibonacci_memo(n):
+def fibonacci_memo(n: int) -> int:
     if n in known:
         return known[n]
 
@@ -664,7 +664,7 @@ Write a function named `has_duplicates` that takes a sequence — like a list or
 To get you started, here's an outline of the function with doctests.
 
 ```python
-def has_duplicates(t):
+def has_duplicates(t: list) -> bool:
     """Check whether any element in a sequence appears more than once.
 
     >>> has_duplicates('banana')
@@ -684,7 +684,7 @@ You can use `doctest` to test your function.
 ```python
 from doctest import run_docstring_examples
 
-def run_doctests(func):
+def run_doctests(func: object) -> None:
     run_docstring_examples(func, globals(), name=func.__name__)
 
 run_doctests(has_duplicates)
@@ -709,7 +709,7 @@ It should loop through the dictionary and return a list of keys that have counts
 You can use the following outline to get started.
 
 ```python
-def find_repeats(counter):
+def find_repeats(counter: dict) -> list:
     """Makes a list of keys with values greater than 1.
 
     counter: dictionary that maps from keys to counts

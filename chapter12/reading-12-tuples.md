@@ -354,7 +354,7 @@ remainder
 Here is an example of a function that returns a tuple.
 
 ```python
-def min_max(t):
+def min_max(t: list) -> tuple:
     return min(t), max(t)
 ```
 
@@ -387,7 +387,7 @@ A parameter name that begins with the `*` operator **packs** arguments into a tu
 For example, the following function takes any number of arguments and computes their arithmetic mean -- that is, their sum divided by the number of arguments.
 
 ```python
-def mean(*args):
+def mean(*args: int) -> float:
     return sum(args) / len(args)
 ```
 
@@ -429,7 +429,7 @@ Packing and unpacking can be useful if you want to adapt the behavior of an exis
 For example, this function takes any number of arguments, removes the lowest and highest, and computes the mean of the rest.
 
 ```python
-def trimmed_mean(*args):
+def trimmed_mean(*args: int) -> float:
     low, high = min_max(args)
     trimmed = list(args)
     trimmed.remove(low)
@@ -611,7 +611,7 @@ As an example, let's find the most common letter in a word.
 In the previous chapter, we wrote `value_counts`, which takes a string and returns a dictionary that maps from each letter to the number of times it appears.
 
 ```python
-def value_counts(string):
+def value_counts(string: str) -> dict[str, int]:
     counter = {}
     for letter in string:
         if letter not in counter:
@@ -662,7 +662,7 @@ However, to find the items with the highest counts, we want to use the second el
 We can do that by writing a function that takes a tuple and returns the second element.
 
 ```python
-def second_element(t):
+def second_element(t: tuple) -> int:
     return t[1]
 ```
 
@@ -727,7 +727,7 @@ If we invert this dictionary, the result should be `{1: ['p', 'a', 'o', 't'], 2:
 The following function takes a dictionary and returns its inverse as a new dictionary.
 
 ```python
-def invert_dict(d):
+def invert_dict(d: dict) -> dict:
     new = {}
     for key, value in d.items():
         if value not in new:
@@ -872,7 +872,7 @@ Then use `join` to concatenate the letters into a string.
 You can use this outline to get started.
 
 ```python
-def shift_word(word, n):
+def shift_word(word: str, n: int) -> str:
     """Shift the letters of `word` by `n` places.
 
     >>> shift_word('cheer', 7)
@@ -899,7 +899,7 @@ To get the items in decreasing order, you can use `reversed` along with `sorted`
 You can use this outline of the function to get started.
 
 ```python
-def most_frequent_letters(string):
+def most_frequent_letters(string: str) -> None:
     # Write your implementation here
     pass
 ```
@@ -962,7 +962,7 @@ word_list = open('data/words.txt').read().split()
 Here's the `sort_word` function we've used before.
 
 ```python
-def sort_word(word):
+def sort_word(word: str) -> str:
     return ''.join(sorted(word))
 ```
 
@@ -970,7 +970,7 @@ To find the longest list of anagrams, you can use the following function, which 
 It returns the length of the list.
 
 ```python
-def value_length(pair):
+def value_length(pair: tuple) -> int:
     key, value = pair
     return len(value)
 ```
@@ -1005,7 +1005,7 @@ Hint: Use `zip` to loop through the corresponding letters of the words.
 Here's an outline of the function with doctests you can use to check your function.
 
 ```python
-def word_distance(word1, word2):
+def word_distance(word1: str, word2: str) -> int:
     """Computes the number of places where two words differ.
 
     >>> word_distance("hello", "hxllo")

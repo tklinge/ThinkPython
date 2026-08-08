@@ -63,7 +63,7 @@ Before you go on, try modifying the program to make a rectangle instead of a squ
 Let's take the square-drawing code from the previous section and put it in a function called `square`:
 
 ```python
-def square():
+def square() -> None:
     for i in range(4):
         forward(50)
         left(90)
@@ -83,7 +83,7 @@ Wrapping a piece of code up in a function is called **encapsulation**. One of th
 In the current version, the size of the square is always `50`. If we want to draw squares with different sizes, we can take the length of the sides as a parameter:
 
 ```python
-def square(length):
+def square(length: int) -> None:
     for i in range(4):
         forward(length)
         left(90)
@@ -102,7 +102,7 @@ Adding a parameter to a function is called **generalization** because it makes t
 If we add another parameter, we can make it even more general. The following function draws regular polygons with a given number of sides:
 
 ```python
-def polygon(n, length):
+def polygon(n: int, length: float) -> None:
     angle = 360 / n
     for i in range(n):
         forward(length)
@@ -129,7 +129,7 @@ Now suppose we want to draw a circle. We can do that, approximately, by drawing 
 ```python
 import math
 
-def circle(radius):
+def circle(radius: float) -> None:
     circumference = 2 * math.pi * radius
     n = 30
     length = circumference / n
@@ -151,7 +151,7 @@ To write `circle`, we were able to reuse `polygon`, because a many-sided polygon
 Instead, we'll create the more general function, `polyline`:
 
 ```python
-def polyline(n, length, angle):
+def polyline(n: int, length: float, angle: float) -> None:
     for i in range(n):
         forward(length)
         left(angle)
@@ -162,7 +162,7 @@ def polyline(n, length, angle):
 Now we can rewrite `polygon` to use `polyline`:
 
 ```python
-def polygon(n, length):
+def polygon(n: int, length: float) -> None:
     angle = 360.0 / n
     polyline(n, length, angle)
 ```
@@ -170,7 +170,7 @@ def polygon(n, length):
 And we can use `polyline` to write `arc`:
 
 ```python
-def arc(radius, angle):
+def arc(radius: float, angle: float) -> None:
     arc_length = 2 * math.pi * radius * angle / 360
     n = 30
     length = arc_length / n
@@ -183,7 +183,7 @@ def arc(radius, angle):
 Finally, we can rewrite `circle` to use `arc`:
 
 ```python
-def circle(radius):
+def circle(radius: float) -> None:
     arc(radius, 360)
 ```
 
@@ -236,7 +236,7 @@ The design of a function has two parts:
 For example, here's the first version of `circle` we wrote, which uses `polygon`:
 
 ```python
-def circle(radius):
+def circle(radius: float) -> None:
     circumference = 2 * math.pi * radius
     n = 30
     length = circumference / n
@@ -246,7 +246,7 @@ def circle(radius):
 And here's the refactored version that uses `arc`:
 
 ```python
-def circle(radius):
+def circle(radius: float) -> None:
     arc(radius, 360)
 ```
 
@@ -257,7 +257,7 @@ These two functions have the same interface — they take the same parameters an
 A **docstring** is a string at the beginning of a function that explains the interface ("doc" is short for "documentation"). Here is an example:
 
 ```python
-def polyline(n, length, angle):
+def polyline(n: int, length: float, angle: float) -> None:
     """Draws line segments with the given length and angle between them.
 
     n: integer number of line segments
@@ -334,7 +334,7 @@ For the exercises below, you'll need a couple more turtle functions:
 The following function uses both to move the turtle without drawing:
 
 ```python
-def jump(length):
+def jump(length: int) -> None:
     """Move forward length units without leaving a trail.
 
     Postcondition: Leaves the pen down.
@@ -428,7 +428,7 @@ The following program uses the Python turtle module to draw a polygon:
 from turtle import forward, left, Turtle
 import math
 
-def polygon(n, length):
+def polygon(n: int, length: float) -> None:
     angle = 360 / n
     for i in range(n):
         forward(length)
