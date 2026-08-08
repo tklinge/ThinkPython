@@ -178,7 +178,7 @@ s1 - s2
 {'b'}
 ```
 
-In [Chapter 11](https://github.com/AllenDowney/ThinkPython/blob/main/chap10.ipynb#dictionary-subtraction) we used dictionaries to find the words that appear in a document but not in a word list.
+In [Chapter 11](../chapter12/reading-12-tuples.md) we used dictionaries to find the words that appear in a document but not in a word list.
 We used the following function, which takes two dictionaries and returns a new dictionary that contains only the keys from the first that don't appear in the second.
 
 ```python
@@ -372,7 +372,7 @@ d['new key']
 
 If you are making a dictionary of lists, you can often write simpler code using `defaultdict`.
 
-In one of the exercises in [Chapter 11](https://github.com/AllenDowney/ThinkPython/blob/main/chap10.ipynb#dictionary-of-lists), I made a dictionary that maps from a sorted string of letters to the list of words that can be spelled with those letters.
+In one of the exercises in [Chapter 11](../chapter12/reading-12-tuples.md), I made a dictionary that maps from a sorted string of letters to the list of words that can be spelled with those letters.
 For example, the string `'opst'` maps to the list `['opts', 'post', 'pots', 'spot', 'stop', 'tops']`.
 Here's the original code.
 
@@ -541,7 +541,7 @@ The expression inside the brackets specifies the elements of the list, and the `
 The syntax of a list comprehension might seem strange, because the loop variable — `word` in this example — appears in the expression before we get to its definition.
 But you get used to it.
 
-As another example, in [Chapter 8](https://github.com/AllenDowney/ThinkPython/blob/main/chap07.ipynb#word-list) we used this loop to read words from a file and append them to a list.
+As another example, in [Chapter 8](../chapter09/reading-09-strings-and-regular-expressions.md) we used this loop to read words from a file and append them to a list.
 
 ```python
 word_list = []
@@ -574,7 +574,7 @@ len(word_list)
 ```
 
 A list comprehension can also have an `if` clause that determines which elements are included in the list.
-For example, here's a `for` loop we used in [Chapter 10](https://github.com/AllenDowney/ThinkPython/blob/main/chap09.ipynb#palindrome-list) to make a list of only the words in `word_list` that are palindromes.
+For example, here's a `for` loop we used in [Chapter 10](../chapter11/reading-11-dictionaries.md) to make a list of only the words in `word_list` that are palindromes.
 
 ```python
 def is_palindrome(word):
@@ -667,7 +667,7 @@ True
 ```
 
 That example isn't very useful because it does the same thing as the `in` operator.
-But we could use `any` to write concise solutions to some of the exercises in [Chapter 8](https://github.com/AllenDowney/ThinkPython/blob/main/chap07.ipynb). For example, we can write `uses_none` like this.
+But we could use `any` to write concise solutions to some of the exercises in [Chapter 8](../chapter09/reading-09-strings-and-regular-expressions.md). For example, we can write `uses_none` like this.
 
 ```python
 def uses_none(word, forbidden):
@@ -724,7 +724,7 @@ Expressions using `any` and `all` can be concise, efficient, and easy to read.
 ## Named tuples
 
 The `collections` module provides a function called `namedtuple` that can be used to create simple classes.
-For example, the `Point` object in [Chapter 16](https://github.com/AllenDowney/ThinkPython/blob/main/chap15.ipynb#create-point) has only two attributes, `x` and `y`.
+For example, the `Point` object in [Chapter 16](../chapter17/reading-17-classes-and-objects.md) has only two attributes, `x` and `y`.
 Here's how we defined it.
 
 ```python
@@ -836,7 +836,7 @@ Or at that point you could switch to a conventional class definition.
 
 ## Packing keyword arguments
 
-In [Chapter 12](https://github.com/AllenDowney/ThinkPython/blob/main/chap11.ipynb#argument-packing), we wrote a function that packs its arguments into a tuple.
+In [Chapter 12](../chapter13/reading-13-text-analysis-and-generation.md), we wrote a function that packs its arguments into a tuple.
 
 ```python
 def mean(*args):
@@ -1152,7 +1152,7 @@ def can_spell(letters, word):
 
 ### Exercise: Partition with `defaultdict`
 
-In one of the exercises from [Chapter 18](https://github.com/AllenDowney/ThinkPython/blob/main/chap17.ipynb), a solution to `has_straightflush` uses the following method, which partitions a `PokerHand` into a list of four hands, where each hand contains cards of the same suit.
+In one of the exercises from [Chapter 18](../chapter18/reading-18-inheritance.md), a solution to `has_straightflush` uses the following method, which partitions a `PokerHand` into a list of four hands, where each hand contains cards of the same suit.
 
 ```python
     def partition(self):
@@ -1233,7 +1233,7 @@ def binomial_coeff(n, k):
 Rewrite the body of the function using nested conditional expressions.
 
 This function is not very efficient because it ends up computing the same values over and over.
-Make it more efficient by memoizing it, as described in [Chapter 10](https://github.com/AllenDowney/ThinkPython/blob/main/chap09.ipynb#memos).
+Make it more efficient by memoizing it, as described in [Chapter 10](../chapter11/reading-11-dictionaries.md).
 
 ```python
 binomial_coeff(10, 4)    # should be 210
@@ -1241,7 +1241,7 @@ binomial_coeff(10, 4)    # should be 210
 
 ### Exercise: Deck `__str__` with list comprehension
 
-Here's the `__str__` method from the `Deck` class in [Chapter 17](https://github.com/AllenDowney/ThinkPython/blob/main/chap16.ipynb#print-deck).
+Here's the `__str__` method from the `Deck` class in [Chapter 17](../chapter18/reading-18-inheritance.md).
 
 ```python
     def __str__(self):

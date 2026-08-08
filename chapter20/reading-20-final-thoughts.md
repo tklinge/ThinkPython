@@ -33,16 +33,16 @@ A free electronic version is available from Green Tea Press at <https://greentea
 
 As you work on more complex programs, you will encounter new challenges.
 You might find it helpful to review the sections in this book about debugging.
-In particular, remember the Six R's of debugging: **reading, running, ruminating, rubber-ducking, retreating, and resting** (Chapter 13).
+In particular, remember the Six R's of debugging: **reading, running, ruminating, rubber-ducking, retreating, and resting** ([Chapter 13](../chapter13/reading-13-text-analysis-and-generation.md)).
 
-This book suggests tools to help with debugging, including the `print` and `repr` functions, the `structshape` function in Chapter 12 — and the built-in functions `isinstance`, `hasattr`, and `vars` in Chapter 15.
+This book suggests tools to help with debugging, including the `print` and `repr` functions, and the built-in functions `isinstance`, `hasattr`, and `vars` in [Chapter 15](../chapter15/reading-15-classes-and-functions.md).
 
 It also suggests tools for testing programs, including the `assert` statement, the `doctest` module, and the `unittest` module.
 Including tests in your programs is one of the best ways to prevent and detect errors, and save time debugging.
 
 But the best kind of debugging is the kind you don't have to do.
-If you use an incremental development process as described in Chapter 7 — and test as you go — you will make fewer errors and find them more quickly when you do.
-Also, remember encapsulation and generalization from Chapter 4, which is particularly useful when you are developing code.
+If you use an incremental development process as described in [Chapter 7](../chapter07/reading-07-return-values.md) — and test as you go — you will make fewer errors and find them more quickly when you do.
+Also, remember encapsulation and generalization from [Chapter 4](../chapter04/reading-04-functions.md), which is particularly useful when you are developing code.
 
 ## AI Tools
 

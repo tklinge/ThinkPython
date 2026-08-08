@@ -140,7 +140,7 @@ num_years = 1.5
 num_camels = 23
 ```
 
-To write this data to a file, you can use the `write` method, which we saw in Chapter 9.
+To write this data to a file, you can use the `write` method, which we saw in [Chapter 9](../chapter09/reading-09-strings-and-regular-expressions.md).
 The argument of `write` has to be a string, so if we want to put other values in a file, we have to convert them to strings.
 The easiest way to do that is with the built-in function `str`.
 
@@ -469,7 +469,7 @@ The suffix `dir` stands for "directory", but it has nothing to do with the direc
 In the previous example, the keys and values in the shelf are strings.
 But we can also use a shelf to contain data structures like lists and dictionaries.
 
-As an example, let's revisit the anagram example from an exercise in [Chapter 12](chapter12/reading-12-tuples.md).
+As an example, let's revisit the anagram example from an exercise in [Chapter 12](../chapter12/reading-12-tuples.md).
 Recall that we made a dictionary that maps from a sorted string of letters to the list of words that can be spelled with those letters.
 For example, the key `'opst'` maps to the list `['opts', 'post', 'pots', 'spot', 'stop', 'tops']`.
 

@@ -17,7 +17,7 @@ As a first step toward text analysis, let's read the book and count the number o
 The file `data/pg43.txt` is a local copy of the book from Project Gutenberg.
 
 The version available from Project Gutenberg includes information about the book at the beginning and license information at the end.
-We'll use `clean_file` (from Chapter 9) to remove this material and write a "clean" file that contains only the text of the book.
+We'll use `clean_file` (from [Chapter 9](../chapter09/reading-09-strings-and-regular-expressions.md)) to remove this material and write a "clean" file that contains only the text of the book.
 
 ```python
 def is_special_line(line):

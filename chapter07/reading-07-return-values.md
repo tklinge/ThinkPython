@@ -114,7 +114,7 @@ NameError: name 'area' is not defined
 ## And some have None
 
 If a function doesn't have a `return` statement, it returns `None`, which is a special value like `True` and `False`.
-For example, here's the `repeat` function from Chapter 4.
+For example, here's the `repeat` function from [Chapter 4](../chapter04/reading-04-functions.md).
 
 ```python
 def repeat(word, n):
@@ -504,7 +504,7 @@ def factorial(n):
         return n * recurse
 ```
 
-The flow of execution for this program is similar to the flow of `countdown` in Chapter 6.
+The flow of execution for this program is similar to the flow of `countdown` in [Chapter 6](../chapter06/reading-06-conditionals-and-recursion.md).
 If we call `factorial` with the value `3`:
 
 Since `3` is not `0`, we take the second branch and calculate the factorial

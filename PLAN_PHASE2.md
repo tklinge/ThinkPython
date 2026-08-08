@@ -4,6 +4,13 @@
 **Author:** Titus Klinge (draft by AI assistant)  
 **Scope:** Post-migration quality pass to make the repository professional, self-contained, and internally consistent.
 
+## Progress Log
+
+| Date | Workstream | What was done |
+|------|-----------|---------------|
+| 2026-08-12 | A: Repository Cleanup | Deleted 15 notebooks, thinkpython/, __pycache__, empty images dirs, dr_jekyll.txt. Rewrote README, AGENTS.md, copilot-instructions. Updated .gitignore. Fixed stale thinkpython refs in chapter00, chapter12. |
+| 2026-08-12 | B: Link Audit (WIP) | Replaced 10 external AllenDowney notebook links in chapter19 with relative links. Added 30 cross-chapter relative links across chapters 03–20. Removed stale structshape reference from chapter20. |
+
 ---
 
 ## Executive Summary
@@ -280,13 +287,13 @@ Bring the Copilot instruction files up to professional educational standards.
 
 ## Execution Order and Timeline
 
-| Phase | Workstream | Effort | Dependencies |
-|-------|-----------|--------|-------------|
-| 1 | A: Repository Cleanup | 2–3h | None |
-| 2 | B: Link Audit | 4–6h | Phase 1 (removes obsolete targets) |
-| 3 | C: Notation Consistency | 8–12h | Independent, but do after B so links are correct |
-| 4 | D: Type Hints | 12–20h | Requires design decision; do after C so notation is stable |
-| 5 | E: Copilot Instructions | 6–8h | Do after C and D so instructions reflect final state |
+| Phase | Workstream | Effort | Status |
+|-------|-----------|--------|--------|
+| 1 | A: Repository Cleanup | 2–3h | ✅ Done |
+| 2 | B: Link Audit | 4–6h | ⬜ In progress |
+| 3 | C: Notation Consistency | 8–12h | ⬜ Not started |
+| 4 | D: Type Hints | 12–20h | ⬜ Not started |
+| 5 | E: Copilot Instructions | 6–8h | ⬜ Not started |
 
 **Total estimated effort: 32–49 hours**
 

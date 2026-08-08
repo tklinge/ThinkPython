@@ -132,7 +132,7 @@ The target learning model is **self-directed with AI assistance**:
 | Workstream | Status | Detail |
 |---|---|---|
 | A: Repository Cleanup | ✅ Done | Notebooks, thinkpython/, __pycache__ deleted; README, .gitignore, copilot-instructions updated |
-| B: Link Audit | ⬜ Not started | 11 external links in chapter19; add cross-chapter relative links |
+| B: Link Audit | ⬜ In progress | 10 external notebook links in chapter19 → relative; 30 cross-chapter relative links added across chapters 03–20; structshape reference removed from chapter20; remaining externals (attribution, setup docs) confirmed OK |
 | C: Notation Consistency | ⬜ Not started | Normalize REPL (` ```text ` with `>>>`) vs script (` ```python ` without `>>>`) |
 | D: Type Hints | ⬜ Not started | Progressive integration starting chapter04; full annotations |
 | E: Copilot Instructions | ⬜ Not started | Bloom's Taxonomy outcomes; prerequisite chains; solution awareness |

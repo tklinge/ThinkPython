@@ -691,7 +691,7 @@ recurse(3, 0)
 
 ### Exercise
 
-The following exercises use the `turtle` module, described in Chapter 5.
+The following exercises use the `turtle` module, described in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
 
 Read the following function and see if you can figure out what it does.
 Then run the script [chapter06/draw_tree.py](draw_tree.py) and see if you got it right.

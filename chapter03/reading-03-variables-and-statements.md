@@ -423,7 +423,7 @@ Then complete these prompts:
 
 ### Exercise 4: `input`, types, and fixing a bug
 
-The built-in `input(...)` function pauses the program, shows a prompt, and returns whatever the user types **as a string**. You'll learn more about `input` in Chapter 4 — for now, just know that it always returns a string.
+The built-in `input(...)` function pauses the program, shows a prompt, and returns whatever the user types **as a string**. You'll learn more about `input` in [Chapter 4](../chapter04/reading-04-functions.md) — for now, just know that it always returns a string.
 
 Open and run [chapter03/demo_input.py](demo_input.py).
 

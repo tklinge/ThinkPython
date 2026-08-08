@@ -500,7 +500,7 @@ Looping through a list like this, selecting some elements and omitting others, i
 
 ## Memos
 
-If you ran the `fibonacci` function from Chapter 7, maybe you noticed that the bigger the argument you provide, the longer the function takes to run.
+If you ran the `fibonacci` function from [Chapter 7](../chapter07/reading-07-return-values.md), maybe you noticed that the bigger the argument you provide, the longer the function takes to run.
 
 ```python
 def fibonacci(n):

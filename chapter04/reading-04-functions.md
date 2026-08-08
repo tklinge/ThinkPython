@@ -403,7 +403,7 @@ The functions we have written so far are all void. We will start writing fruitfu
 
 ## The input function
 
-You may have already seen `input(...)` in Chapter 3 exercises. Here is the formal introduction.
+You may have already seen `input(...)` in [Chapter 3](../chapter03/reading-03-variables-and-statements.md) exercises. Here is the formal introduction.
 
 Python provides a built-in function called `input` that stops the program and waits for the user to type something. When the user presses `Return` or `Enter`, the program resumes and input returns what the user typed as a string.
 
@@ -451,7 +451,7 @@ We will see how to handle this kind of error later.
 
 ## Floor division and modulus
 
-Recall the floor division operator, `//`, from Chapter 2: it divides two numbers and rounds down to an integer. For example, suppose the run time of a movie is 105 minutes. You might want to know how long that is in hours. Conventional division returns a floating-point number:
+Recall the floor division operator, `//`, from [Chapter 2](../chapter02/reading-02-programming-as-a-way-of-thinking.md): it divides two numbers and rounds down to an integer. For example, suppose the run time of a movie is 105 minutes. You might want to know how long that is in hours. Conventional division returns a floating-point number:
 
 ```python
 >>> minutes = 105

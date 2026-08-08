@@ -12,7 +12,7 @@ As an exercise, you'll use these tools to solve a word puzzle called "Spelling B
 
 ## Loops and strings
 
-In Chapter 4 we saw a `for` loop that uses the `range` function to display a sequence of numbers.
+In [Chapter 4](../chapter04/reading-04-functions.md) we saw a `for` loop that uses the `range` function to display a sequence of numbers.
 
 ```python
 for i in range(3):
@@ -436,7 +436,7 @@ In the exercises at the end of this chapter, you'll write more functions that us
 
 ## Doctest
 
-In Chapter 5 we used a docstring to document a function -- that is, to explain what it does.
+In [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md) we used a docstring to document a function -- that is, to explain what it does.
 It is also possible to use a docstring to *test* a function.
 Here's a version of `uses_any` with a docstring that includes tests.
 

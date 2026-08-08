@@ -144,7 +144,7 @@ The following object diagram shows the state of this `Line` object.
 String representations and object diagrams are useful for debugging, but the point of this example is to generate graphics, not text!
 So we'll use the `turtle` module to draw lines on the screen.
 
-As we did in Chapter 5, we'll create a `Turtle` object and a small canvas where it can draw.
+As we did in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md), we'll create a `Turtle` object and a small canvas where it can draw.
 To draw lines, we'll use two new functions from the `turtle` module:
 
 - `setpos`, which takes two coordinates and moves the `Turtle` to the given location without drawing a line, and
@@ -678,7 +678,7 @@ print(lines)
 Write a definition for a class named `Circle` with attributes `center` and `radius`, where `center` is a `Point` object and `radius` is a number.
 Include special methods `__init__` and `__str__`, and a method called `draw` that uses `turtle` functions to draw the circle.
 
-You can use the following function as a guide, which is a version of the `circle` function we wrote in Chapter 5.
+You can use the following function as a guide, which is a version of the `circle` function we wrote in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
 
 ```python
 import math

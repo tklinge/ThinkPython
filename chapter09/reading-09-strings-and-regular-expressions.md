@@ -75,7 +75,7 @@ fruit[1.5]
 TypeError: string indices must be integers
 ```
 
-As we saw in Chapter 2, we can use the built-in function `len` to get the length of a string.
+As we saw in [Chapter 2](../chapter02/reading-02-programming-as-a-way-of-thinking.md), we can use the built-in function `len` to get the length of a string.
 
 ```python
 n = len(fruit)
