@@ -143,13 +143,18 @@ The target learning model is **self-directed with AI assistance**:
 
 Four deferable polish items. Not blockers — the repository is professional and functional without these. Pick any as a focused session.
 
-### 1. Type hints in reading examples (4–6h)
+### 1. ~~Type hints in reading examples (4–6h)~~ ✅ Done (2026-07-10)
 
-Function code blocks in reading markdown files (chapters 05–20) show untyped code. The demo scripts are fully typed. Add type annotations to function definitions in reading examples for consistency.
+**Complete.** 244/245 function definitions across chapters 04–19 now have full type annotations. Applied in 4 batches across 3 commits:
 
-**Scope:** Every ` ```python ` block in `reading-*.md` files that contains a `def` statement without type annotations. Chapter 04 is done (already typed). Chapters 05–20 need a pass.
+- Batch 1 (ch04, ch06, ch09, ch10): 20 functions — commit `24f69dd`
+- Batch 2 (ch05, ch11–ch14): 54 functions — commit `3d4180b`
+- Batch 3 (ch07, ch08, ch15, ch16): 77 functions — commit `7903195`
+- Batch 4 (ch17–ch19): 91 functions — commit `d44073e`
 
-**Pattern:** `def func(x, y):` → `def func(x: int, y: str) -> bool:`. Use modern syntax (`list[str]`, not `typing.List`).
+The 1 remaining untyped (`print_twice(string: str)` in ch04) is intentional pedagogical scaffolding — introduces parameter annotations before return annotations.
+
+**Pattern applied:** All types cross-referenced against demo scripts in same chapters. Modern syntax used throughout (`list[str]`, `dict[str, int]`, `int | None`, etc.). Custom types (`Time`, `Point`, `Card`, etc.) used where appropriate.
 
 ### 2. Glossary cross-links (3–5h)
 
