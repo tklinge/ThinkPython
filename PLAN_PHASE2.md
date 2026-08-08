@@ -10,8 +10,9 @@
 |------|-----------|---------------|
 | 2026-08-12 | A: Repository Cleanup | Deleted 15 notebooks, thinkpython/, __pycache__, empty images dirs, dr_jekyll.txt. Rewrote README, AGENTS.md, copilot-instructions. Updated .gitignore. Fixed stale thinkpython refs in chapter00, chapter12. |
 | 2026-08-12 | B: Link Audit | Replaced 10 external AllenDowney notebook links in chapter19. Added 30 cross-chapter relative links across chapters 03-20. Fixed broken relative link in chapter14. Removed stale structshape ref from chapter20. Verified all links resolve. |
-| 2026-08-12 | C: Notation Consistency | Converted 93 ```python blocks with >>> to ```text across 9 chapters. All ```python blocks now contain only script code (no >>>). Doctests preserved as ```python with >>>. |
-| 2026-08-12 | D: Type Hints (WIP) | ~200 function definitions across 22 files annotated with modern Python 3.10+ syntax (list[str], | None). chapter04 reading expanded with type hints intro. |
+| 2026-08-12 | C: Notation Consistency | Converted 93 ```python blocks with >>> to ```text across 9 chapters. Restored 7 doctest blocks (>>> in docstrings) back to ```python. All ```python blocks now contain only script code (no >>>). |
+| 2026-08-12 | D: Type Hints | ~200 function definitions across 22 files annotated with modern Python 3.10+ syntax (list[str], | None). chapter04 reading expanded with type hints intro. |
+| 2026-08-12 | E: Copilot Instructions | Rewrote all 21 instruction files with Bloom's Taxonomy learning outcomes, difficulty markers, prerequisites, solution awareness, and Common Pitfalls sections. Updated global copilot-instructions.md status. |
 
 ---
 
@@ -311,10 +312,10 @@ Items deferred from Phase 2 for later refinement. Not blockers — the repositor
 | Phase | Workstream | Effort | Status |
 |-------|-----------|--------|--------|
 | 1 | A: Repository Cleanup | 2–3h | ✅ Done |
-| 2 | B: Link Audit | 4–6h | ⬜ In progress |
-| 3 | C: Notation Consistency | 8–12h | ⬜ Not started |
-| 4 | D: Type Hints | 12–20h | ⬜ Not started |
-| 5 | E: Copilot Instructions | 6–8h | ⬜ Not started |
+| 2 | B: Link Audit | 4–6h | ✅ Done |
+| 3 | C: Notation Consistency | 8–12h | ✅ Done |
+| 4 | D: Type Hints | 12–20h | ✅ Done |
+| 5 | E: Copilot Instructions | 6–8h | ✅ Done |
 
 **Total estimated effort: 32–49 hours**
 

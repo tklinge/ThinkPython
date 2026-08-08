@@ -133,8 +133,8 @@ The target learning model is **self-directed with AI assistance**:
 |---|---|---|
 | A: Repository Cleanup | ✅ Done | Notebooks, thinkpython/, __pycache__ deleted; README, .gitignore, copilot-instructions updated |
 | B: Link Audit | ✅ Done | 10 external notebook links → relative; 30 cross-chapter relative links added; all links verified; remaining externals (attribution, setup docs) confirmed OK |
-| C: Notation Consistency | ⬜ In progress | 93 REPL blocks converted from ```python to ```text across 9 chapters; zero ```python blocks with >>> remain; chapters 02, 03, 05, 07, 09-13, 16-20 verified correct |
-| D: Type Hints | ⬜ In progress | ~200 function definitions across 22 files annotated with modern Python 3.10+ syntax; chapter04 reading expanded with type hints introduction; remaining: a few class methods in chapter18/19 readings |
-| E: Copilot Instructions | ⬜ Not started | Bloom's Taxonomy outcomes; prerequisite chains; solution awareness |
+| C: Notation Consistency | ✅ Done | 93 REPL blocks converted; 7 doctest blocks restored; zero violations remain |
+| D: Type Hints | ✅ Done | ~200 function definitions across 22 files annotated; chapter04 reading expanded |
+| E: Copilot Instructions | ✅ Done | All 21 chapters: Bloom's Taxonomy outcomes, difficulty markers, prerequisites, solution awareness, Common Pitfalls |
 
 **Phase 3: Polish.** Deferable refinement items (type hints in reading examples, common pitfalls, glossary links, TOC file, etc.). See [PLAN_PHASE2.md](PLAN_PHASE2.md) → "Phase 3: Polish" section.
