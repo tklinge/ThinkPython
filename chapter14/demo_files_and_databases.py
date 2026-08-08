@@ -17,7 +17,7 @@ except ImportError:
     print("YAML examples will be skipped.")
 
 
-def same_contents(path1, path2):
+def same_contents(path1: str, path2: str) -> bool:
     """Check if two files contain the same data (binary comparison).
 
     >>> same_contents('photos/jan-2023/photo1.jpg', 'photos/mar-2023/photo2.jpg')
@@ -30,7 +30,7 @@ def same_contents(path1, path2):
     return data1 == data2
 
 
-def md5_digest(filename):
+def md5_digest(filename: str) -> str:
     """Compute the MD5 digest of a file's contents.
 
     >>> md5_digest('photos/jan-2023/photo1.jpg')[:8]
@@ -44,7 +44,7 @@ def md5_digest(filename):
     return md5_hash.hexdigest()
 
 
-def walk(dirname):
+def walk(dirname: str) -> None:
     """Walk a directory tree, printing the path of each file.
 
     Recursively visits subdirectories. Order depends on the OS.
@@ -58,7 +58,7 @@ def walk(dirname):
             walk(path)
 
 
-def sort_word(word):
+def sort_word(word: str) -> str:
     """Return the letters of a word sorted alphabetically.
 
     >>> sort_word('pots')
@@ -69,7 +69,7 @@ def sort_word(word):
     return ''.join(sorted(word))
 
 
-def add_word(word, db):
+def add_word(word: str, db) -> None:
     """Add a word to a shelve database that maps sorted letters to anagram lists.
 
     If the key (sorted letters) already exists, appends to the existing list.
@@ -90,7 +90,7 @@ def add_word(word, db):
         db[key] = [word]
 
 
-def replace_all(old, new, source_path, dest_path):
+def replace_all(old: str, new: str, source_path: str, dest_path: str) -> None:
     """Read source_path, replace all occurrences of `old` with `new`, write to dest_path.
 
     >>> # Creates photos/new_notes_demo.txt
@@ -107,7 +107,7 @@ def replace_all(old, new, source_path, dest_path):
     writer.close()
 
 
-def is_image(path, extensions):
+def is_image(path: str, extensions: list[str]) -> bool:
     """Check if path ends with one of the given file extensions.
 
     Case-insensitive comparison.
@@ -125,7 +125,7 @@ def is_image(path, extensions):
     return ext in extensions
 
 
-def add_path(path, db):
+def add_path(path: str, db) -> None:
     """Compute MD5 digest of path and add it to shelf db.
 
     Maps digest -> list of paths with that digest.
@@ -140,7 +140,7 @@ def add_path(path, db):
         db[digest] = [path]
 
 
-def walk_images(dirname, db, extensions):
+def walk_images(dirname: str, db, extensions: list[str]) -> None:
     """Walk directory tree, adding image file digests to shelf db.
 
     Uses is_image to filter files and add_path to store digests.
@@ -191,7 +191,7 @@ if __name__ == '__main__':
     # --- YAML ---
     print('--- YAML ---')
     if 'yaml' in dir():
-        config = {
+        config: dict = {
             'photo_dir': 'photos',
             'data_dir': 'photo_info',
             'extensions': ['jpg', 'jpeg'],

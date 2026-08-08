@@ -5,7 +5,7 @@ mutability, aliasing, string/list conversions, and word list processing.
 """
 
 
-def pop_first(lst):
+def pop_first(lst: list) -> object:
     """Remove and return the first element of a list.
 
     >>> pop_first(['a', 'b', 'c'])
@@ -14,13 +14,13 @@ def pop_first(lst):
     return lst.pop(0)
 
 
-def make_word_list():
+def make_word_list() -> list[str]:
     """Read data/words.txt and return a list of words.
 
     Usage:
         word_list = make_word_list()
     """
-    word_list = []
+    word_list: list[str] = []
     for line in open('data/words.txt'):
         word = line.strip()
         word_list.append(word)
@@ -29,7 +29,7 @@ def make_word_list():
 
 # --- Exercise helper functions (outlines for the learner) ---
 
-def is_anagram(word1, word2):
+def is_anagram(word1: str, word2: str) -> bool:
     """Checks whether two words are anagrams.
 
     Sorts the letters of both words and compares the results.
@@ -46,7 +46,7 @@ def is_anagram(word1, word2):
     return sorted(word1) == sorted(word2)
 
 
-def is_palindrome(word):
+def is_palindrome(word: str) -> bool:
     """Check if a word is a palindrome.
 
     A palindrome reads the same forward and backward.
@@ -63,7 +63,7 @@ def is_palindrome(word):
     return word == ''.join(reversed(word))
 
 
-def reverse_sentence(input_string):
+def reverse_sentence(input_string: str) -> str:
     """Reverse the words in a string and capitalize the first.
 
     >>> reverse_sentence('Reverse this sentence')
@@ -84,7 +84,7 @@ def reverse_sentence(input_string):
     return ' '.join(words)
 
 
-def total_length(str_list):
+def total_length(str_list: list[str]) -> int:
     """Return the total length of all strings in a list.
 
     >>> total_length(['hello', 'world'])
@@ -97,7 +97,7 @@ def total_length(str_list):
     return sum(len(s) for s in str_list)
 
 
-def reverse_word(word):
+def reverse_word(word: str) -> str:
     """Return the reverse of a word.
 
     >>> reverse_word('parrot')
@@ -195,7 +195,7 @@ if __name__ == '__main__':
     print('\n--- Anagram exercise ---')
     print(f'is_anagram("tops", "stop"): {is_anagram("tops", "stop")}')
     print(f'is_anagram("skate", "takes"): {is_anagram("skate", "takes")}')
-    takes_anagrams = []
+    takes_anagrams: list[str] = []
     for w in word_list:
         if is_anagram(w, 'takes'):
             takes_anagrams.append(w)
@@ -205,7 +205,7 @@ if __name__ == '__main__':
     print('\n--- Palindrome exercise ---')
     print(f'is_palindrome("bob"): {is_palindrome("bob")}')
     print(f'is_palindrome("alice"): {is_palindrome("alice")}')
-    long_palindromes = []
+    long_palindromes: list[str] = []
     for w in word_list:
         if len(w) >= 7 and is_palindrome(w):
             long_palindromes.append(w)

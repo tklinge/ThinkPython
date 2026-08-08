@@ -10,7 +10,7 @@ import math
 from turtle import forward, left, Turtle
 
 
-def polyline(n, length, angle):
+def polyline(n: int, length: float, angle: float) -> None:
     """Draws line segments with the given length and angle between them.
 
     n: integer number of line segments
@@ -22,7 +22,7 @@ def polyline(n, length, angle):
         left(angle)
 
 
-def polygon(n, length):
+def polygon(n: int, length: float) -> None:
     """Draw a regular polygon with n sides of the given length.
 
     n: number of sides
@@ -32,7 +32,7 @@ def polygon(n, length):
     polyline(n, length, angle)
 
 
-def arc(radius, angle):
+def arc(radius: float, angle: float) -> None:
     """Draw an arc of a circle with the given radius and angle.
 
     radius: radius of the circle
@@ -45,7 +45,7 @@ def arc(radius, angle):
     polyline(n, length, step_angle)
 
 
-def circle(radius):
+def circle(radius: float) -> None:
     """Draw a circle with the given radius.
 
     radius: radius of the circle

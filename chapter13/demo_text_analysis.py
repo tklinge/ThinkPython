@@ -13,12 +13,12 @@ import unicodedata
 
 # ---- File cleaning ----
 
-def is_special_line(line):
+def is_special_line(line: str) -> bool:
     """Check if a line is a Project Gutenberg special marker."""
     return line.strip().startswith('*** ')
 
 
-def clean_file(input_file, output_file):
+def clean_file(input_file: str, output_file: str) -> None:
     """Remove Gutenberg headers and footers from a text file.
 
     Usage:
@@ -43,12 +43,12 @@ def clean_file(input_file, output_file):
 
 # ---- Word cleaning ----
 
-def split_line(line):
+def split_line(line: str) -> list[str]:
     """Replace em dashes with spaces and split the line into words."""
     return line.replace('\u2014', ' ').split()
 
 
-def build_punctuation_set(filename):
+def build_punctuation_set(filename: str) -> str:
     """Build a string of all punctuation marks found in a file.
 
     Args:
@@ -57,7 +57,7 @@ def build_punctuation_set(filename):
     Returns:
         A string containing all unique punctuation characters found.
     """
-    punc_marks = {}
+    punc_marks: dict[str, int] = {}
     for line in open(filename):
         for char in line:
             category = unicodedata.category(char)
@@ -67,10 +67,10 @@ def build_punctuation_set(filename):
 
 
 # Global used by clean_word (matching reading's REPL-style API)
-punctuation = ''
+punctuation: str = ''
 
 
-def clean_word(word):
+def clean_word(word: str) -> str:
     """Strip punctuation from beginning/end and convert to lowercase.
 
     Uses the global 'punctuation' string. Set it before calling:
@@ -88,7 +88,7 @@ def clean_word(word):
 
 # ---- Counting utilities ----
 
-def second_element(t):
+def second_element(t: tuple) -> int:
     """Select the second element of a tuple (used as sort key).
 
     >>> second_element(('a', 5))
@@ -97,7 +97,7 @@ def second_element(t):
     return t[1]
 
 
-def print_most_common(word_counter, num=5):
+def print_most_common(word_counter: dict, num: int = 5) -> None:
     """Print the most common words in a counter dictionary.
 
     Args:
@@ -118,13 +118,13 @@ def print_most_common(word_counter, num=5):
 
 # ---- Dictionary operations ----
 
-def subtract(d1, d2):
+def subtract(d1: dict, d2: dict) -> dict:
     """Return keys in d1 that are not in d2, with values from d1.
 
     >>> subtract({'a': 1, 'b': 2, 'c': 3}, {'b': 1, 'd': 1})
     {'a': 1, 'c': 3}
     """
-    res = {}
+    res: dict = {}
     for key in d1:
         if key not in d2:
             res[key] = d1[key]
@@ -134,10 +134,10 @@ def subtract(d1, d2):
 # ---- Bigram counting (globals match reading API) ----
 
 # Global counter — matches reading's REPL-style usage
-bigram_counter = {}
+bigram_counter: dict = {}
 
 
-def count_bigram(bigram):
+def count_bigram(bigram: list[str]) -> None:
     """Increment the count for a bigram in the global bigram_counter.
 
     Uses the global 'bigram_counter' dict (matching reading's API).
@@ -155,10 +155,10 @@ def count_bigram(bigram):
 # ---- Markov analysis (globals match reading API) ----
 
 # Global successor map — matches reading's REPL-style usage
-successor_map = {}
+successor_map: dict = {}
 
 
-def add_bigram(bigram):
+def add_bigram(bigram: list[str] | tuple[str, str]) -> None:
     """Add a bigram to the global successor_map for Markov analysis.
 
     Uses the global 'successor_map' dict (matching reading's API).
@@ -177,10 +177,10 @@ def add_bigram(bigram):
 # ---- Window processing (globals match reading API) ----
 
 # Global window — matches reading's REPL-style usage
-window = []
+window: list[str] = []
 
 
-def process_word(word):
+def process_word(word: str) -> None:
     """Process a word for bigram counting.
 
     Maintains a sliding window of 2 words in the global 'window',
@@ -193,7 +193,7 @@ def process_word(word):
         window.pop(0)
 
 
-def process_word_bigram(word):
+def process_word_bigram(word: str) -> None:
     """Process a word for bigram Markov analysis.
 
     Maintains a sliding window of 2 words in the global 'window',
@@ -208,7 +208,7 @@ def process_word_bigram(word):
 
 # ---- Text generation ----
 
-def generate_markov_text(start_word, num_words=10):
+def generate_markov_text(start_word: str, num_words: int = 10) -> str:
     """Generate text using bigram Markov chain from global successor_map.
 
     Uses the global 'successor_map' dict (matching reading's API).
@@ -232,10 +232,10 @@ def generate_markov_text(start_word, num_words=10):
 # ---- Exercise: Trigram counting ----
 
 # Global trigram counter — matches exercise pattern
-trigram_counter = {}
+trigram_counter: dict = {}
 
 
-def count_trigram(trigram):
+def count_trigram(trigram: list[str]) -> None:
     """Increment the count for a trigram in the global trigram_counter.
 
     Args:
@@ -258,7 +258,7 @@ def count_trigram(trigram):
         trigram_counter[key] += 1
 
 
-def process_word_trigram(word):
+def process_word_trigram(word: str) -> None:
     """Process a word for trigram counting.
 
     Maintains a sliding window of 3 words in the global 'window',
@@ -273,7 +273,7 @@ def process_word_trigram(word):
 
 # ---- Exercise: Markov with bigram keys ----
 
-def add_trigram(trigram):
+def add_trigram(trigram: list[str]) -> None:
     """Add a trigram to the global successor_map (bigram-keyed Markov).
 
     Maps a (word1, word2) tuple to a list of possible third words.
@@ -302,7 +302,7 @@ def add_trigram(trigram):
 
 # ---- Exercise: Text generation with bigram keys ----
 
-def generate_markov_text_bigram(num_words=50):
+def generate_markov_text_bigram(num_words: int = 50) -> str:
     """Generate text using bigram-keyed Markov chain from global successor_map.
 
     Starts from a random bigram key and chains through successors.
@@ -329,7 +329,7 @@ def generate_markov_text_bigram(num_words=50):
 
 # ---- Main demo ----
 
-def _reset_globals():
+def _reset_globals() -> None:
     """Reset all global state before each demo section."""
     global bigram_counter, successor_map, window, trigram_counter
     bigram_counter = {}
@@ -338,7 +338,7 @@ def _reset_globals():
     window = []
 
 
-def main():
+def main() -> None:
     global punctuation, window, bigram_counter, successor_map, trigram_counter
 
     print('=== Chapter 13: Text Analysis and Generation Demo ===')
@@ -358,7 +358,7 @@ def main():
 
     # Word counting
     print('--- Word Counter ---')
-    word_counter = {}
+    word_counter: dict[str, int] = {}
     for line in open(filename):
         for word in split_line(line):
             word = clean_word(word)
@@ -376,7 +376,7 @@ def main():
     # Spell check
     print('--- Dictionary Subtraction (Spell Check) ---')
     word_list = open('data/words.txt').read().split()
-    valid_words = {}
+    valid_words: dict[str, int] = {}
     for word in word_list:
         valid_words[word] = 1
     diff = subtract(word_counter, valid_words)

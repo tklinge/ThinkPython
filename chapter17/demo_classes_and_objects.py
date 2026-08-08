@@ -28,14 +28,14 @@ class Point:
     False
     """
 
-    def __init__(self, x, y):
+    def __init__(self, x: float, y: float) -> None:
         self.x = x
         self.y = y
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'Point({self.x}, {self.y})'
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         """Two Points are equal if their coordinates match.
 
         >>> Point(200, 100) == Point(200, 100)
@@ -43,9 +43,11 @@ class Point:
         >>> Point(200, 100) == Point(200, 101)
         False
         """
+        if not isinstance(other, Point):
+            return False
         return (self.x == other.x) and (self.y == other.y)
 
-    def translate(self, dx, dy):
+    def translate(self, dx: float, dy: float) -> None:
         """Modify the Point by adding dx to x and dy to y.
 
         Impure — modifies the object in place.
@@ -58,7 +60,7 @@ class Point:
         self.x += dx
         self.y += dy
 
-    def translated(self, dx=0, dy=0):
+    def translated(self, dx: float = 0, dy: float = 0) -> "Point":
         """Return a new Point translated by dx and dy.
 
         Pure — does not modify self.
@@ -86,14 +88,14 @@ class Line:
     'Line(Point(0, 0), Point(10, 10))'
     """
 
-    def __init__(self, p1, p2):
+    def __init__(self, p1: Point, p2: Point) -> None:
         self.p1 = p1
         self.p2 = p2
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'Line({self.p1}, {self.p2})'
 
-    def draw(self):
+    def draw(self) -> None:
         """Draw the line using turtle.
 
         Uses penup/goto so repeated calls don't leave artifacts.
@@ -103,7 +105,7 @@ class Line:
         pendown()
         goto(self.p2.x, self.p2.y)
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         """Two Lines are equal if their endpoints match, in either order.
 
         >>> l1 = Line(Point(0, 0), Point(10, 10))
@@ -117,10 +119,12 @@ class Line:
         >>> l1 == l4
         False
         """
+        if not isinstance(other, Line):
+            return False
         return (self.p1 == other.p1 and self.p2 == other.p2) or \
                (self.p1 == other.p2 and self.p2 == other.p1)
 
-    def midpoint(self):
+    def midpoint(self) -> Point:
         """Return the midpoint of the line segment as a Point.
 
         >>> line = Line(Point(0, 0), Point(300, 0))
@@ -148,15 +152,15 @@ class Rectangle:
     'Rectangle(100, 50, Point(30, 20))'
     """
 
-    def __init__(self, width, height, corner):
+    def __init__(self, width: float, height: float, corner: Point) -> None:
         self.width = width
         self.height = height
         self.corner = corner
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'Rectangle({self.width}, {self.height}, {self.corner})'
 
-    def draw(self):
+    def draw(self) -> None:
         """Draw the four sides of the rectangle using turtle.
 
         Delegates to each Line's draw method — a polymorphic call.
@@ -165,7 +169,7 @@ class Rectangle:
         for line in lines:
             line.draw()
 
-    def make_points(self):
+    def make_points(self) -> tuple[Point, Point, Point, Point]:
         """Return four Points representing the four corners, starting from
         the upper-left corner and moving clockwise.
 
@@ -186,7 +190,7 @@ class Rectangle:
         p4 = p3.translated(-self.width, 0)
         return p1, p2, p3, p4
 
-    def make_lines(self):
+    def make_lines(self) -> tuple[Line, Line, Line, Line]:
         """Return four Line objects representing the four sides.
 
         >>> r = Rectangle(10, 20, Point(5, 5))
@@ -199,7 +203,7 @@ class Rectangle:
         p1, p2, p3, p4 = self.make_points()
         return Line(p1, p2), Line(p2, p3), Line(p3, p4), Line(p4, p1)
 
-    def grow(self, dwidth, dheight):
+    def grow(self, dwidth: float, dheight: float) -> None:
         """Grow the rectangle by dwidth and dheight.
 
         Impure — modifies the object in place.
@@ -212,7 +216,7 @@ class Rectangle:
         self.width += dwidth
         self.height += dheight
 
-    def translate(self, dx, dy):
+    def translate(self, dx: float, dy: float) -> None:
         """Move the rectangle by dx and dy.
 
         Impure — modifies the corner Point in place.
@@ -225,7 +229,7 @@ class Rectangle:
         """
         self.corner.translate(dx, dy)
 
-    def midpoint(self):
+    def midpoint(self) -> Point:
         """Return the center point of the rectangle.
 
         >>> r = Rectangle(100, 80, Point(30, 20))
@@ -236,7 +240,7 @@ class Rectangle:
         y = self.corner.y + self.height / 2
         return Point(x, y)
 
-    def make_cross(self):
+    def make_cross(self) -> tuple[Line, Line]:
         """Return two Line objects connecting opposite midpoints of the sides,
         forming a cross through the middle of the rectangle.
 
@@ -266,14 +270,14 @@ class Circle:
     'Circle(Point(50, 50), 25)'
     """
 
-    def __init__(self, center, radius):
+    def __init__(self, center: Point, radius: float) -> None:
         self.center = center
         self.radius = radius
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'Circle({self.center}, {self.radius})'
 
-    def draw(self):
+    def draw(self) -> None:
         """Draw the circle using turtle (exercise solution).
 
         Approximates the circle as a 30-sided polygon, matching the
@@ -369,7 +373,7 @@ if __name__ == '__main__':
     corner = Point(20, 20)
     box3 = Rectangle(100, 50, corner)
     box4 = deepcopy(box3)
-    shapes = [line1, line2, box3, box4]
+    shapes: list = [line1, line2, box3, box4]
     for shape in shapes:
         print(f"  {type(shape).__name__}: {shape} — has .draw(): {hasattr(shape, 'draw')}")
 

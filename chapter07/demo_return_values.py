@@ -5,17 +5,17 @@ Run this script in VS Code to see examples of functions that return values.
 import math
 
 
-def circle_area(radius):
+def circle_area(radius: float) -> float:
     """Compute the area of a circle with the given radius."""
     return math.pi * radius**2
 
 
-def repeat_string(word, n):
+def repeat_string(word: str, n: int) -> str:
     """Return the word repeated n times (pure function version)."""
     return word * n
 
 
-def distance(x1, y1, x2, y2):
+def distance(x1: float, y1: float, x2: float, y2: float) -> float:
     """Compute the distance between two points."""
     dx = x2 - x1
     dy = y2 - y1
@@ -23,7 +23,7 @@ def distance(x1, y1, x2, y2):
     return math.sqrt(dsquared)
 
 
-def factorial(n):
+def factorial(n: int) -> int | None:
     """Compute the factorial of n with input validation."""
     if not isinstance(n, int):
         print('factorial is only defined for integers.')
@@ -34,10 +34,10 @@ def factorial(n):
     elif n == 0:
         return 1
     else:
-        return n * factorial(n - 1)
+        return n * factorial(n - 1)  # type: ignore[return-value]
 
 
-def fibonacci(n):
+def fibonacci(n: int) -> int:
     """Compute the nth Fibonacci number."""
     if n == 0:
         return 0
@@ -47,7 +47,7 @@ def fibonacci(n):
         return fibonacci(n - 1) + fibonacci(n - 2)
 
 
-def factorial_verbose(n):
+def factorial_verbose(n: int) -> int:
     """Compute factorial with debug scaffolding showing call depth."""
     space = ' ' * (4 * n)
     print(space, 'factorial', n)
@@ -90,9 +90,9 @@ if __name__ == '__main__':
 
     # factorial with bad input
     print('Bad inputs:')
-    print(f'factorial(1.5) = {factorial(1.5)}')
+    print(f'factorial(1.5) = {factorial(1.5)}')  # type: ignore[arg-type]
     print(f'factorial(-2) = {factorial(-2)}')
-    print(f"factorial('hello') = {factorial('hello')}")
+    print(f"factorial('hello') = {factorial('hello')}")  # type: ignore[arg-type]
     print()
 
     # fibonacci

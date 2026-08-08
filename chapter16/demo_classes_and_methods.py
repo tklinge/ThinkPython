@@ -5,23 +5,6 @@ special methods (__init__, __str__, __add__), operator overloading,
 and the assert statement for debugging.
 """
 
-# --- Helper function ---
-
-def make_time(hour, minute, second):
-    """Create and return a Time object with the given values.
-
-    Kept for backward compatibility — Time.__init__ makes this redundant.
-
-    >>> t = make_time(11, 59, 1)
-    >>> t.hour, t.minute, t.second
-    (11, 59, 1)
-    """
-    time = Time()
-    time.hour = hour
-    time.minute = minute
-    time.second = second
-    return time
-
 
 # --- Time class with all methods ---
 
@@ -34,7 +17,7 @@ class Time:
         second: float or int — seconds (0-59)
     """
 
-    def __init__(self, hour=0, minute=0, second=0):
+    def __init__(self, hour: int = 0, minute: int = 0, second: int = 0) -> None:
         """Initialize a Time object.
 
         >>> t = Time(9, 40, 0)
@@ -48,7 +31,7 @@ class Time:
         self.minute = minute
         self.second = second
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return a string representation in HH:MM:SS format.
 
         >>> str(Time(9, 40, 0))
@@ -58,11 +41,11 @@ class Time:
         """
         return f'{self.hour:02d}:{self.minute:02d}:{self.second:02d}'
 
-    def print_time(self):
+    def print_time(self) -> None:
         """Print the time in HH:MM:SS format."""
         print(str(self))
 
-    def time_to_int(self):
+    def time_to_int(self) -> int:
         """Convert to total seconds since midnight.
 
         >>> Time(1, 1, 1).time_to_int()
@@ -74,7 +57,7 @@ class Time:
         seconds = minutes * 60 + self.second
         return seconds
 
-    def add_time(self, hours, minutes, seconds):
+    def add_time(self, hours: int, minutes: int, seconds: int) -> Time:
         """Return a new Time with the given duration added.
 
         Instance method — called on a Time object.
@@ -86,11 +69,11 @@ class Time:
         >>> str(start)
         '09:40:00'
         """
-        duration = make_time(hours, minutes, seconds)
-        total_seconds = Time.time_to_int(self) + Time.time_to_int(duration)
+        duration = Time(hours, minutes, seconds)
+        total_seconds = self.time_to_int() + duration.time_to_int()
         return Time.int_to_time(total_seconds)
 
-    def is_after(self, other):
+    def is_after(self, other: Time) -> bool:
         """Return True if this time is after other.
 
         >>> Time(11, 12, 0).is_after(Time(9, 40, 0))
@@ -102,7 +85,7 @@ class Time:
         """
         return self.time_to_int() > other.time_to_int()
 
-    def __add__(self, other):
+    def __add__(self, other: Time) -> Time:
         """Add two Time objects using the + operator.
 
         >>> t1 = Time(9, 40, 0)
@@ -113,7 +96,7 @@ class Time:
         total_seconds = self.time_to_int() + other.time_to_int()
         return Time.int_to_time(total_seconds)
 
-    def is_valid(self):
+    def is_valid(self) -> bool:
         """Check invariants: hour >= 0, 0 <= minute < 60, 0 <= second < 60,
         hour and minute are integers.
 
@@ -138,7 +121,8 @@ class Time:
             return False
         return True
 
-    def int_to_time(seconds):
+    @staticmethod
+    def int_to_time(seconds: int) -> Time:
         """Convert total seconds to a new Time object.
 
         Static method — invoked on the class, not an instance.
@@ -152,7 +136,21 @@ class Time:
         """
         minute, second = divmod(seconds, 60)
         hour, minute = divmod(minute, 60)
-        return make_time(hour, minute, second)
+        return Time(hour, minute, second)
+
+
+# --- Helper function (backward compat) ---
+
+def make_time(hour: int, minute: int, second: int) -> Time:
+    """Create and return a Time object with the given values.
+
+    Kept for backward compatibility — Time.__init__ makes this redundant.
+
+    >>> t = make_time(11, 59, 1)
+    >>> t.hour, t.minute, t.second
+    (11, 59, 1)
+    """
+    return Time(hour, minute, second)
 
 
 # --- Date class (exercise solution) ---
@@ -166,7 +164,7 @@ class Date:
         day: int (1-31)
     """
 
-    def __init__(self, year, month, day):
+    def __init__(self, year: int, month: int, day: int) -> None:
         """Initialize a Date object.
 
         >>> d = Date(1933, 6, 22)
@@ -177,7 +175,7 @@ class Date:
         self.month = month
         self.day = day
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return a string representation in YYYY-MM-DD format.
 
         >>> str(Date(1933, 6, 22))
@@ -187,7 +185,7 @@ class Date:
         """
         return f'{self.year:04d}-{self.month:02d}-{self.day:02d}'
 
-    def to_tuple(self):
+    def to_tuple(self) -> tuple[int, int, int]:
         """Return (year, month, day) tuple for comparison.
 
         >>> Date(1933, 6, 22).to_tuple()
@@ -197,7 +195,7 @@ class Date:
         """
         return (self.year, self.month, self.day)
 
-    def is_after(self, other):
+    def is_after(self, other: Date) -> bool:
         """Return True if this date comes after other.
 
         Uses tuple comparison on (year, month, day).

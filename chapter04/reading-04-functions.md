@@ -13,7 +13,7 @@ This chapter also introduces a new statement, the `for` loop, which is used to r
 A **function definition** specifies the name of a new function and the sequence of statements that run when the function is called. Here's an example:
 
 ```python
-def print_lyrics():
+def print_lyrics() -> None:
     print("I'm a lumberjack, and I'm okay.")
     print("I sleep all night and I work all day.")
 ```
@@ -51,7 +51,26 @@ def print_twice(string: str):
     print(string)
 ```
 
-The variable name in parentheses is a **parameter**, in this case, `string`. The `str` after the colon is a **type annotation**, which indicates that the type of `string` is intended to be `str`.
+The variable name in parentheses is a **parameter**, in this case, `string`. The `str` after the colon is a **type annotation** (also called a type hint), which indicates that the type of `string` is intended to be `str`.
+
+Type annotations are optional in Python — the language will not prevent you from passing a different type, and it will not check your annotations at all. They exist for the benefit of humans (including your future self) and tools: they document what types a function expects and returns, making code easier to read and helping IDEs catch mistakes before you run the code. Most professional Python code includes type annotations, and you'll see them throughout this book.
+
+A function that does not return a value uses `-> None` to indicate it is a **void function**:
+
+```python
+def print_twice(string: str) -> None:
+    print(string)
+    print(string)
+```
+
+A function that returns a value uses `->` followed by the return type:
+
+```python
+def square(x: float) -> float:
+    return x * x
+```
+
+These annotations are hints, not constraints. Python won't stop you from calling `print_twice(42)` or `square('hello')` — it's up to you to use them correctly. The annotations primarily help *you* and your tools understand the code.
 
 When the function is called, the value of the argument is assigned to the parameter.
 For example, we can call `print_twice` like this:
@@ -91,7 +110,7 @@ To demonstrate, we'll write functions that print the lyrics of "The Spam Song" (
 We'll start with the following function, which takes two parameters:
 
 ```python
-def repeat(word: str, n: int):
+def repeat(word: str, n: int) -> None:
     print(word * n)
 ```
 
@@ -105,7 +124,7 @@ repeat(spam, 4)
 To display the first two lines, we can define a new function that uses `repeat`:
 
 ```python
-def first_two_lines():
+def first_two_lines() -> None:
     repeat(spam, 4)
     repeat(spam, 4)
 ```
@@ -119,7 +138,7 @@ first_two_lines()
 To display the last three lines, we can define another function, which also uses `repeat`:
 
 ```python
-def last_three_lines():
+def last_three_lines() -> None:
     repeat(spam, 2)
     print('(Lovely Spam, Wonderful Spam!)')
     repeat(spam, 2)
@@ -132,7 +151,7 @@ last_three_lines()
 Finally, we can bring it all together with one function that prints the whole verse.
 
 ```python
-def print_verse():
+def print_verse() -> None:
     first_two_lines()
     last_three_lines()
 ```
@@ -182,7 +201,7 @@ You can put a `for` loop inside a function.
 For example, `print_n_verses` takes a parameter named `n`, which has to be an integer, and displays the given number of verses.
 
 ```python
-def print_n_verses(n):
+def print_n_verses(n: int) -> None:
     for i in range(n):
         print_verse()
         print()
@@ -197,7 +216,7 @@ means that it only exists inside the function.
 For example, the following function takes two arguments, concatenates them, and prints the result twice.
 
 ```python
-def cat_twice(part1: str, part2: str):
+def cat_twice(part1: str, part2: str) -> None:
     cat = part1 + part2
     print_twice(cat)
 ```

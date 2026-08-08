@@ -6,12 +6,12 @@ methods, file processing, and regular expressions.
 import re
 
 
-def is_special_line(line):
+def is_special_line(line: str) -> bool:
     """Check if a line is a Project Gutenberg marker line."""
     return line.startswith('*** ')
 
 
-def compare_word(word):
+def compare_word(word: str) -> None:
     """Compare a word to 'banana' alphabetically."""
     if word < 'banana':
         print(word, 'comes before banana.')
@@ -21,25 +21,26 @@ def compare_word(word):
         print('All right, banana.')
 
 
-def find_first(pattern, filename='pg345_cleaned.txt'):
+def find_first(pattern: str, filename: str = 'pg345_cleaned.txt') -> re.Match | None:
     """Find the first line in a file that matches a regex pattern."""
     for line in open(filename):
         result = re.search(pattern, line)
-        if result != None:
+        if result is not None:
             return result
+    return None
 
 
-def count_matches(pattern, filename='pg345_cleaned.txt'):
+def count_matches(pattern: str, filename: str = 'pg345_cleaned.txt') -> int:
     """Count the number of lines matching a regex pattern."""
     count = 0
     for line in open(filename):
         result = re.search(pattern, line)
-        if result != None:
+        if result is not None:
             count += 1
     return count
 
 
-def head(filename, num_lines, outfilename=None):
+def head(filename: str, num_lines: int, outfilename: str | None = None) -> None:
     """Read the first num_lines from a file. Write to outfilename or print.
 
     Args:
@@ -68,7 +69,7 @@ def head(filename, num_lines, outfilename=None):
         writer.close()
 
 
-def uses_any(word, letters):
+def uses_any(word: str, letters: str) -> bool:
     """Check if word contains any of the letters.
 
     >>> uses_any('apple', 'xyz')
@@ -82,7 +83,7 @@ def uses_any(word, letters):
     return False
 
 
-def check_word(word):
+def check_word(word: str) -> bool:
     """Check if a 5-letter word could be the Wordle target given clues.
 
     Clues: E is in word (not in positions 2,4 from SPADE/CLERK),
@@ -118,7 +119,7 @@ def check_word(word):
     return True
 
 
-def check_word2(word):
+def check_word2(word: str) -> bool:
     """Extended Wordle check: also TOTEM guess.
 
     TOTEM: T-O-T-E-M. E is still not in right place (index 2),

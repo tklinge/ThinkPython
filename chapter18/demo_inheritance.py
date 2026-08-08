@@ -38,11 +38,11 @@ class Card:
     rank_names = [None, 'Ace', '2', '3', '4', '5', '6', '7',
                   '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace']
 
-    def __init__(self, suit, rank):
+    def __init__(self, suit: int, rank: int) -> None:
         self.suit = suit
         self.rank = rank
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return a human-readable card name.
 
         >>> str(Card(0, 2))
@@ -54,7 +54,7 @@ class Card:
         suit_name = Card.suit_names[self.suit]
         return f'{rank_name} of {suit_name}'
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         """Two cards are equal if they have the same suit and rank.
 
         >>> Card(1, 12) == Card(1, 12)
@@ -64,7 +64,7 @@ class Card:
         """
         return self.suit == other.suit and self.rank == other.rank
 
-    def to_tuple(self):
+    def to_tuple(self) -> tuple[int, int]:
         """Return (suit, rank) tuple for comparison.
 
         >>> Card(1, 12).to_tuple()
@@ -72,7 +72,7 @@ class Card:
         """
         return (self.suit, self.rank)
 
-    def __lt__(self, other):
+    def __lt__(self, other: object) -> bool:
         """Compare cards: suit first, then rank.
 
         All Spades outrank all Hearts, which outrank all Diamonds, etc.
@@ -86,7 +86,7 @@ class Card:
         """
         return self.to_tuple() < other.to_tuple()
 
-    def __le__(self, other):
+    def __le__(self, other: object) -> bool:
         """Less than or equal comparison for cards.
 
         >>> Card(1, 12) <= Card(1, 12)
@@ -109,11 +109,12 @@ class Deck:
     52
     """
 
-    def __init__(self, cards):
+    def __init__(self, cards: list["Card"]) -> None:
         self.cards = cards
 
     @staticmethod
-    def make_cards():
+    @staticmethod
+    def make_cards() -> list["Card"]:
         """Create a list of all 52 playing cards (ranks 2-14 for each suit).
 
         >>> cards = Deck.make_cards()
@@ -131,7 +132,7 @@ class Deck:
                 cards.append(card)
         return cards
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return a string with one card per line.
 
         >>> d = Deck([Card(1, 12), Card(1, 6)])
@@ -146,7 +147,7 @@ class Deck:
             res.append(str(card))
         return '\n'.join(res)
 
-    def take_card(self):
+    def take_card(self) -> "Card":
         """Remove and return the last card from the deck.
 
         >>> d = Deck([Card(0, 2), Card(0, 3)])
@@ -158,7 +159,7 @@ class Deck:
         """
         return self.cards.pop()
 
-    def put_card(self, card):
+    def put_card(self, card: "Card") -> None:
         """Add a card to the deck.
 
         >>> d = Deck([Card(0, 2)])
@@ -168,21 +169,21 @@ class Deck:
         """
         self.cards.append(card)
 
-    def shuffle(self):
+    def shuffle(self) -> None:
         """Shuffle the deck randomly.
 
         Uses random.shuffle from the random module.
         """
         random.shuffle(self.cards)
 
-    def sort(self):
+    def sort(self) -> None:
         """Sort the deck in place using Card.__lt__.
 
         After sorting, cards are ordered by suit (Clubs first) then rank.
         """
         self.cards.sort()
 
-    def move_cards(self, other, num):
+    def move_cards(self, other, num: int) -> None:
         """Move num cards from this deck to another deck or hand.
 
         This method is polymorphic — other can be a Deck, Hand, or any
@@ -212,7 +213,7 @@ class Hand(Deck):
     0
     """
 
-    def __init__(self, label=''):
+    def __init__(self, label: str = '') -> None:
         self.label = label
         self.cards = []
 
@@ -240,7 +241,7 @@ class BridgeHand(Hand):
         'Jack': 1,
     }
 
-    def high_card_point_count(self):
+    def high_card_point_count(self) -> int:
         """Return the total high card points in this hand.
 
         Ace=4, King=3, Queen=2, Jack=1, others=0.
@@ -261,7 +262,7 @@ class BridgeHand(Hand):
 
 # --- Debugging helper ---
 
-def find_defining_class(obj, method_name):
+def find_defining_class(obj: object, method_name: str) -> str | type:
     """Find the class where the given method is defined.
 
     Uses the MRO (method resolution order) to search for the method.
@@ -297,7 +298,7 @@ class Trick(Deck):
     2
     """
 
-    def find_winner(self):
+    def find_winner(self) -> int:
         """Return the index of the winning card.
 
         The first card sets the led suit. The highest card in the led
@@ -330,7 +331,7 @@ class PokerHand(Hand):
         cards: list of Card objects
     """
 
-    def get_suit_counts(self):
+    def get_suit_counts(self) -> dict[int, int]:
         """Return a dict mapping suit codes to counts.
 
         >>> ph = PokerHand('test')
@@ -345,7 +346,7 @@ class PokerHand(Hand):
             counter[key] = counter.get(key, 0) + 1
         return counter
 
-    def get_rank_counts(self):
+    def get_rank_counts(self) -> dict[int, int]:
         """Return a dict mapping rank codes to counts.
 
         >>> ph = PokerHand('test')
@@ -361,7 +362,7 @@ class PokerHand(Hand):
             counter[key] = counter.get(key, 0) + 1
         return counter
 
-    def has_flush(self):
+    def has_flush(self) -> bool:
         """Check whether this hand has a flush (5+ cards of the same suit).
 
         >>> ph = PokerHand('flush')
@@ -381,7 +382,7 @@ class PokerHand(Hand):
                 return True
         return False
 
-    def has_straight(self, n=5):
+    def has_straight(self, n: int = 5) -> bool:
         """Check whether this hand has a straight (n consecutive ranks).
 
         An Ace can be high (10-J-Q-K-A) or low (A-2-3-4-5) but a straight
@@ -424,7 +425,7 @@ class PokerHand(Hand):
                 return True
         return False
 
-    def has_straightflush(self):
+    def has_straightflush(self) -> bool:
         """Check whether this hand has a straight flush.
 
         Five+ cards of the same suit with consecutive ranks.
@@ -459,7 +460,7 @@ class PokerHand(Hand):
                 return True
         return False
 
-    def check_sets(self, *need_list):
+    def check_sets(self, *need_list: int) -> bool:
         """Check if the hand has sets of sizes specified in need_list.
 
         For example, check_sets(2) checks for at least one pair.
@@ -502,7 +503,7 @@ class PokerHand(Hand):
                 return False
         return True
 
-    def has_pair(self):
+    def has_pair(self) -> bool:
         """Check whether this hand contains a pair.
 
         >>> ph = PokerHand('pair')
@@ -518,7 +519,7 @@ class PokerHand(Hand):
         """
         return self.check_sets(2)
 
-    def has_full_house(self):
+    def has_full_house(self) -> bool:
         """Check whether this hand has a full house (three-of-a-kind + pair).
 
         >>> ph = PokerHand('full house')
@@ -544,7 +545,7 @@ class Kangaroo:
     instances share the same list. See __init__ for the fix.
     """
 
-    def __init__(self, name, contents=None):
+    def __init__(self, name: str, contents: list | None = None) -> None:
         """Initialize the pouch contents.
 
         name: string
@@ -560,7 +561,7 @@ class Kangaroo:
         else:
             self.contents = contents
 
-    def __str__(self):
+    def __str__(self) -> str:
         """Return a string representation of this Kangaroo."""
         t = [self.name + ' has pouch contents:']
         for obj in self.contents:
@@ -568,7 +569,7 @@ class Kangaroo:
             t.append(s)
         return '\n'.join(t)
 
-    def put_in_pouch(self, item):
+    def put_in_pouch(self, item) -> None:
         """Add a new item to the pouch contents."""
         self.contents.append(item)
 
@@ -733,3 +734,4 @@ if __name__ == '__main__':
     print(f'kanga.contents is roo.contents: {kanga.contents is roo.contents}')
 
     print('\n=== Demo complete ===')
+

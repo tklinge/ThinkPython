@@ -10,16 +10,38 @@ from copy import copy
 # --- Chapter classes ---
 
 class Time:
-    """Represents a time of day."""
+    """Represents a time of day.
+
+    Attributes:
+        hour: int — hours (0-23)
+        minute: int — minutes (0-59)
+        second: int — seconds (0-59)
+    """
+
+    def __init__(self, hour: int = 0, minute: int = 0, second: int = 0) -> None:
+        self.hour = hour
+        self.minute = minute
+        self.second = second
 
 
 class Date:
-    """Represents a year, month, and day."""
+    """Represents a year, month, and day.
+
+    Attributes:
+        year: int
+        month: int (1-12)
+        day: int (1-31)
+    """
+
+    def __init__(self, year: int = 0, month: int = 0, day: int = 0) -> None:
+        self.year = year
+        self.month = month
+        self.day = day
 
 
 # --- Reading functions ---
 
-def print_time(time):
+def print_time(time: Time) -> None:
     """Print a Time object in HH:MM:SS format.
 
     Usage:
@@ -32,7 +54,7 @@ def print_time(time):
     print(s)
 
 
-def make_time(hour, minute, second):
+def make_time(hour: int, minute: int, second: int) -> Time:
     """Create and return a Time object with the given values.
 
     >>> t = make_time(11, 59, 1)
@@ -46,7 +68,7 @@ def make_time(hour, minute, second):
     return time
 
 
-def increment_time(time, hours, minutes, seconds):
+def increment_time(time: Time, hours: int, minutes: int, seconds: int) -> None:
     """Modify a Time object by adding hours, minutes, and seconds.
 
     Uses divmod to handle carry-over correctly. Modifies the object in place.
@@ -65,7 +87,7 @@ def increment_time(time, hours, minutes, seconds):
     carry, time.hour = divmod(time.hour + carry, 24)
 
 
-def add_time(time, hours, minutes, seconds):
+def add_time(time: Time, hours: int, minutes: int, seconds: int) -> Time:
     """Return a new Time object that is the result of adding duration.
 
     Pure function — does not modify the original Time object.
@@ -82,7 +104,7 @@ def add_time(time, hours, minutes, seconds):
     return total
 
 
-def time_to_int(time):
+def time_to_int(time: Time) -> int:
     """Convert a Time object to total seconds since midnight.
 
     >>> time_to_int(make_time(1, 1, 1))
@@ -97,7 +119,7 @@ def time_to_int(time):
     return seconds
 
 
-def int_to_time(seconds):
+def int_to_time(seconds: int) -> Time:
     """Convert total seconds to a Time object.
 
     >>> t = int_to_time(3661)
@@ -114,7 +136,7 @@ def int_to_time(seconds):
 
 # --- Design-first version of add_time ---
 
-def add_time_design_first(time, hours, minutes, seconds):
+def add_time_design_first(time: Time, hours: int, minutes: int, seconds: int) -> Time:
     """Add time using the design-first base-60 conversion approach.
 
     This version converts to seconds, adds, and converts back.
@@ -134,7 +156,7 @@ def add_time_design_first(time, hours, minutes, seconds):
 
 # --- Debugging helpers ---
 
-def describe_object(obj):
+def describe_object(obj: object) -> str:
     """Describe an object's type, attributes, and values.
 
     Useful for debugging. Returns a formatted string.
@@ -144,7 +166,7 @@ def describe_object(obj):
     'Time | hour=11, minute=59, second=1'
     """
     attrs = vars(obj)
-    parts = []
+    parts: list[str] = []
     for k, v in attrs.items():
         parts.append(f'{k}={v}')
     attrs_str = ', '.join(parts)
@@ -153,7 +175,7 @@ def describe_object(obj):
 
 # --- Exercise solutions ---
 
-def subtract_time(t1, t2):
+def subtract_time(t1: Time, t2: Time) -> int:
     """Compute the difference between two times in seconds.
 
     Returns the number of seconds between t1 and t2 (t1 - t2).
@@ -168,7 +190,7 @@ def subtract_time(t1, t2):
     return time_to_int(t1) - time_to_int(t2)
 
 
-def is_after(t1, t2):
+def is_after(t1: Time, t2: Time) -> bool:
     """Check whether t1 is after t2.
 
     >>> is_after(make_time(3, 2, 1), make_time(3, 2, 0))
@@ -183,7 +205,7 @@ def is_after(t1, t2):
 
 # --- Date class functions ---
 
-def make_date(year, month, day):
+def make_date(year: int, month: int, day: int) -> Date:
     """Create and return a Date object with the given values.
 
     >>> d = make_date(1933, 6, 22)
@@ -197,7 +219,7 @@ def make_date(year, month, day):
     return date
 
 
-def print_date(date):
+def print_date(date: Date) -> None:
     """Print a Date object in YYYY-MM-DD format.
 
     >>> print_date(make_date(1933, 6, 22))
@@ -208,7 +230,7 @@ def print_date(date):
     print(f'{date.year:04d}-{date.month:02d}-{date.day:02d}')
 
 
-def date_to_tuple(date):
+def date_to_tuple(date: Date) -> tuple[int, int, int]:
     """Convert a Date object to a (year, month, day) tuple for comparison.
 
     >>> date_to_tuple(make_date(1933, 6, 22))
@@ -219,7 +241,7 @@ def date_to_tuple(date):
     return (date.year, date.month, date.day)
 
 
-def date_is_after(date1, date2):
+def date_is_after(date1: Date, date2: Date) -> bool:
     """Check whether date1 comes after date2.
 
     Uses tuple comparison on (year, month, day).

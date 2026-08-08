@@ -4,11 +4,10 @@ Run this script in VS Code to see examples of dictionary creation,
 lookup, counting, memoization, and word puzzle exercises.
 """
 
-
 import os
 
 
-def reverse_word(word):
+def reverse_word(word: str) -> str:
     """Reverse the letters in a word.
 
     >>> reverse_word('hello')
@@ -19,7 +18,7 @@ def reverse_word(word):
     return ''.join(reversed(word))
 
 
-def value_counts(string):
+def value_counts(string: str) -> dict[str, int]:
     """Count how many times each element appears in a sequence.
 
     >>> value_counts('banana')
@@ -27,7 +26,7 @@ def value_counts(string):
     >>> value_counts([1, 2, 3, 2, 1])
     {1: 2, 2: 2, 3: 1}
     """
-    counter = {}
+    counter: dict[str, int] = {}
     for letter in string:
         if letter not in counter:
             counter[letter] = 1
@@ -36,19 +35,19 @@ def value_counts(string):
     return counter
 
 
-def value_counts_get(string):
+def value_counts_get(string: str) -> dict[str, int]:
     """Count using the dict.get method (more concise version).
 
     >>> value_counts_get('banana')
     {'b': 1, 'a': 3, 'n': 2}
     """
-    counter = {}
+    counter: dict[str, int] = {}
     for letter in string:
         counter[letter] = counter.get(letter, 0) + 1
     return counter
 
 
-def is_palindrome(word):
+def is_palindrome(word: str) -> bool:
     """Check if a word is a palindrome.
 
     >>> is_palindrome('bob')
@@ -61,7 +60,7 @@ def is_palindrome(word):
     return reverse_word(word) == word
 
 
-def has_duplicates(t):
+def has_duplicates(t: list) -> bool:
     """Check whether any element in a sequence appears more than once.
 
     >>> has_duplicates('banana')
@@ -73,7 +72,7 @@ def has_duplicates(t):
     >>> has_duplicates([1, 2, 3])
     False
     """
-    seen = {}
+    seen: dict = {}
     for item in t:
         if item in seen:
             return True
@@ -81,7 +80,7 @@ def has_duplicates(t):
     return False
 
 
-def find_repeats(counter):
+def find_repeats(counter: dict) -> list:
     """Makes a list of keys with values greater than 1.
 
     counter: dictionary that maps from keys to counts
@@ -93,14 +92,14 @@ def find_repeats(counter):
     >>> find_repeats({1: 2, 2: 2, 3: 1})
     [1, 2]
     """
-    repeats = []
+    repeats: list = []
     for key in counter:
         if counter[key] > 1:
             repeats.append(key)
     return repeats
 
 
-def add_counters(counter1, counter2):
+def add_counters(counter1: dict, counter2: dict) -> dict:
     """Add two counter dictionaries together.
 
     Returns a new dictionary with combined counts.
@@ -116,7 +115,7 @@ def add_counters(counter1, counter2):
     return result
 
 
-def is_interlocking(word, word_set=None):
+def is_interlocking(word: str, word_set: dict | None = None) -> bool:
     """Check if a word can be split into two words by alternating letters.
 
     word: string to check
@@ -137,10 +136,10 @@ def is_interlocking(word, word_set=None):
 
 
 # Memoized fibonacci
-known = {0: 0, 1: 1}
+known: dict[int, int] = {0: 0, 1: 1}
 
 
-def fibonacci_memo(n):
+def fibonacci_memo(n: int) -> int:
     """Compute the nth Fibonacci number using memoization.
 
     >>> fibonacci_memo(0)
@@ -234,7 +233,7 @@ if __name__ == '__main__':
 
     # is_interlocking
     print('\n--- is_interlocking ---')
-    word_dict = {}
+    word_dict: dict[str, int] = {}
     with open(os.path.join(os.path.dirname(__file__), '..', 'data', 'words.txt')) as f:
         for line in f:
             word_dict[line.strip()] = 1

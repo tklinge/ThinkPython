@@ -1,51 +1,55 @@
-# Test functions for Chapter 4
-#
-# Author:
-#   Titus Klinge
-#
-# This file demonstrates all Chapter 4 concepts in one runnable script.
-# See the "Code Exploration" section in reading-04-functions.md.
+"""Demonstrate all Chapter 4 concepts in one runnable script.
+
+See the "Code Exploration" section in reading-04-functions.md.
+"""
 
 import math
 
+
 # Test basic function definition and calling
-def greet(name: str):
+def greet(name: str) -> None:
     """Greet someone by name."""
     print(f"Hello, {name}!")
 
-# Test parameter assignment
-def square(x: float):
+
+# Test parameter assignment and return type annotation
+def square(x: float) -> float:
     """Return the square of x."""
     return x * x
 
+
 # Test function calling another function
-def double_and_print(x: float):
+def double_and_print(x: float) -> None:
     """Double x and print the result."""
     result = square(x)
     print(f"The square of {x} is {result}")
 
+
 # Test for loop
-def count_down(n: int):
+def count_down(n: int) -> None:
     """Count down from n to 1."""
     for i in range(n, 0, -1):
         print(i)
 
-# Test local variables
-def add_and_print(a: float, b: float):
+
+# Test local variables and fruitful function
+def add_and_print(a: float, b: float) -> float:
     """Add a and b, then print the result."""
     result = a + b
     print(f"The sum of {a} and {b} is {result}")
     return result
 
+
 # Test with Monty Python references
-def spam_song():
+def spam_song() -> None:
     """Print the first two lines of the Spam Song."""
     spam = 'Spam, '
     print(spam * 4)
     print(spam * 4)
 
+
 # Test type conversion
-def test_type_conversion():
+def test_type_conversion() -> None:
     """Test int, float, and str conversion functions."""
     print("=== Type Conversion Tests ===\n")
 
@@ -63,8 +67,9 @@ def test_type_conversion():
     print(f"str(3.14159) = {str(3.14159)}")
     print()
 
+
 # Test fruitful vs void functions
-def test_fruitful_void():
+def test_fruitful_void() -> None:
     """Test fruitful and void functions."""
     print("=== Fruitful vs Void Tests ===\n")
 
@@ -78,8 +83,9 @@ def test_fruitful_void():
 
     print()
 
+
 # Test input function (interactive)
-def test_input():
+def test_input() -> None:
     """Test the input function."""
     print("=== Input Function Test ===\n")
     try:
@@ -89,8 +95,9 @@ def test_input():
         print("\nInput test completed.")
     print()
 
+
 # Test floor division and modulus
-def test_floor_modulus():
+def test_floor_modulus() -> None:
     """Test floor division and modulus operators."""
     print("=== Floor Division and Modulus Tests ===\n")
 
@@ -111,8 +118,9 @@ def test_floor_modulus():
     print(f"123 % 100 = {123 % 100} (last two digits)")
     print()
 
+
 # Test round function
-def test_round():
+def test_round() -> None:
     """Test the round function."""
     print("=== Round Function Tests ===\n")
 
@@ -124,6 +132,7 @@ def test_round():
     print(f"round(7.91227, 3) = {round(7.91227, 3)}")
     print(f"round(math.pi, 2) = {round(math.pi, 2)}")
     print()
+
 
 # Main test section
 if __name__ == '__main__':

@@ -6,7 +6,7 @@ Close the turtle window when done.
 from turtle import forward, left, right, back, Turtle
 
 
-def draw(length):
+def draw(length: float) -> None:
     """Draw a recursive fractal branch.
 
     At each level, the turtle moves forward, then branches left and right

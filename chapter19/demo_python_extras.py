@@ -21,11 +21,11 @@ class Card:
     rank_names = [None, 'Ace', '2', '3', '4', '5', '6', '7',
                   '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace']
 
-    def __init__(self, suit, rank):
+    def __init__(self, suit: int, rank: int) -> None:
         self.suit = suit
         self.rank = rank
 
-    def __str__(self):
+    def __str__(self) -> str:
         rank_name = Card.rank_names[self.rank]
         suit_name = Card.suit_names[self.suit]
         return f'{rank_name} of {suit_name}'
@@ -34,15 +34,15 @@ class Card:
 class Deck:
     """Represents a deck of cards."""
 
-    def __init__(self, cards):
+    def __init__(self, cards: list) -> None:
         self.cards = cards
 
-    def __str__(self):
+    def __str__(self) -> str:
         # List comprehension version (from Exercise)
         return '\n'.join(str(card) for card in self.cards)
 
     @staticmethod
-    def make_cards():
+    def make_cards() -> list:
         """Create a standard 52-card deck."""
         cards = []
         for suit in range(4):
@@ -51,20 +51,20 @@ class Deck:
                 cards.append(card)
         return cards
 
-    def shuffle(self):
+    def shuffle(self) -> None:
         random.shuffle(self.cards)
 
-    def pop_card(self):
+    def pop_card(self) -> "Card":
         return self.cards.pop()
 
-    def add_card(self, card):
+    def add_card(self, card: "Card") -> None:
         self.cards.append(card)
 
 
 class Hand(Deck):
     """Represents a hand of playing cards."""
 
-    def __init__(self, label=''):
+    def __init__(self, label: str = '') -> None:
         self.label = label
         self.cards = []
 
@@ -72,7 +72,7 @@ class Hand(Deck):
 class PokerHand(Hand):
     """Represents a poker hand, supports partitioning by suit."""
 
-    def partition(self):
+    def partition(self) -> dict:
         """Partition cards by suit using defaultdict.
 
         Returns:
@@ -88,7 +88,7 @@ class PokerHand(Hand):
 # Set operations
 # =============================================================================
 
-def has_duplicates_set(t):
+def has_duplicates_set(t: list) -> bool:
     """Check whether a sequence has duplicate elements, using sets.
 
     >>> has_duplicates_set('abba')
@@ -102,7 +102,7 @@ def has_duplicates_set(t):
     return len(s) < len(t)
 
 
-def uses_only(word, available):
+def uses_only(word: str, available: str) -> bool:
     """Check whether word uses only letters from available, using sets.
 
     >>> uses_only('lattes', 'setal')
@@ -119,7 +119,7 @@ def uses_only(word, available):
 # Counter operations
 # =============================================================================
 
-def is_anagram(word1, word2):
+def is_anagram(word1: str, word2: str) -> bool:
     """Check whether two words are anagrams, using Counter.
 
     >>> is_anagram('table', 'bleat')
@@ -136,7 +136,7 @@ def is_anagram(word1, word2):
 # defaultdict
 # =============================================================================
 
-def all_anagrams(filename):
+def all_anagrams(filename: str) -> dict:
     """Map each sorted-letter signature to list of anagrams, using defaultdict.
 
     Args:
@@ -153,7 +153,7 @@ def all_anagrams(filename):
     return d
 
 
-def signature(word):
+def signature(word: str) -> str:
     """Return the sorted letters of a word (used as anagram key).
 
     >>> signature('table')
@@ -168,7 +168,7 @@ def signature(word):
 # Conditional expressions
 # =============================================================================
 
-def factorial(n):
+def factorial(n: int) -> int:
     """Compute n! using a conditional expression.
 
     >>> factorial(0)
@@ -185,7 +185,7 @@ def factorial(n):
 # List comprehensions / generator expressions
 # =============================================================================
 
-def capitalize_title(title):
+def capitalize_title(title: str) -> str:
     """Capitalize each word in a title using a list comprehension.
 
     >>> capitalize_title('monty python and the holy grail')
@@ -194,7 +194,7 @@ def capitalize_title(title):
     return ' '.join(word.capitalize() for word in title.split())
 
 
-def is_palindrome(word):
+def is_palindrome(word: str) -> bool:
     """Check whether a word is a palindrome.
 
     >>> is_palindrome('racecar')
@@ -207,7 +207,7 @@ def is_palindrome(word):
     return list(reversed(word)) == list(word)
 
 
-def get_palindromes(filename='data/words.txt'):
+def get_palindromes(filename: str = 'data/words.txt') -> list[str]:
     """Return a list of palindromic words from a word list file.
 
     Args:
@@ -224,7 +224,7 @@ def get_palindromes(filename='data/words.txt'):
 # any / all
 # =============================================================================
 
-def uses_none(word, forbidden):
+def uses_none(word: str, forbidden: str) -> bool:
     """Check whether a word avoids forbidden letters, using any().
 
     >>> uses_none('banana', 'xyz')
@@ -237,7 +237,7 @@ def uses_none(word, forbidden):
     return not any(letter in forbidden for letter in word)
 
 
-def uses_all(word, required):
+def uses_all(word: str, required: str) -> bool:
     """Check whether a word uses all required letters, using all().
 
     >>> uses_all('banana', 'ban')
@@ -261,7 +261,7 @@ Point = namedtuple('Point', ['x', 'y'])
 # Packing keyword arguments
 # =============================================================================
 
-def mean(*args, **kwargs):
+def mean(*args: int, **kwargs) -> float:
     """Compute the mean of positional args, forwarding kwargs to sum.
 
     >>> mean(1, 2, 3)
@@ -276,7 +276,7 @@ def mean(*args, **kwargs):
 # Debugging tools
 # =============================================================================
 
-def add(a, b):
+def add(a: float, b: float) -> float:
     """Add two numbers.
 
     >>> add(2, 2)
@@ -287,7 +287,7 @@ def add(a, b):
     return a + b
 
 
-def run_doctests(func):
+def run_doctests(func) -> None:
     """Run doctest examples for a function."""
     run_docstring_examples(func, globals(), name=func.__name__)
 
@@ -308,7 +308,7 @@ class TestExample(unittest.TestCase):
         self.assertAlmostEqual(result, 0.3, places=6)
 
 
-def run_unittest():
+def run_unittest() -> None:
     """Run all unittest tests in this module."""
     unittest.main(argv=[''], verbosity=2, exit=False)
 
@@ -317,7 +317,7 @@ def run_unittest():
 # Exercise solutions
 # =============================================================================
 
-def uses_none_set(word, forbidden):
+def uses_none_set(word: str, forbidden: str) -> bool:
     """Check whether a word avoids forbidden letters, using set operations.
 
     >>> uses_none_set('banana', 'xyz')
@@ -330,7 +330,7 @@ def uses_none_set(word, forbidden):
     return len(set(word) & set(forbidden)) == 0
 
 
-def can_spell(letters, word):
+def can_spell(letters: str, word: str) -> bool:
     """Check whether the letters can spell the word.
 
     Uses Counter to account for letter counts (not just presence).
@@ -352,7 +352,7 @@ def can_spell(letters, word):
     return True
 
 
-def fibonacci(n):
+def fibonacci(n: int) -> int:
     """Compute the nth Fibonacci number using nested conditional expressions.
 
     >>> fibonacci(0)
@@ -367,7 +367,7 @@ def fibonacci(n):
     return 0 if n == 0 else (1 if n == 1 else fibonacci(n - 1) + fibonacci(n - 2))
 
 
-def binomial_coeff(n, k, memo=None):
+def binomial_coeff(n: int, k: int, memo: dict | None = None) -> int:
     """Compute the binomial coefficient "n choose k" with memoization.
 
     Uses nested conditional expressions and a memo dictionary.

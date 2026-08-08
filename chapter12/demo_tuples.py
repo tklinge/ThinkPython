@@ -9,7 +9,7 @@ import os
 
 # --- Reading functions ---
 
-def min_max(t):
+def min_max(t: list) -> tuple:
     """Return the minimum and maximum values in a sequence as a tuple.
 
     >>> min_max([2, 4, 1, 3])
@@ -20,7 +20,7 @@ def min_max(t):
     return min(t), max(t)
 
 
-def mean(*args):
+def mean(*args: int) -> float:
     """Compute the arithmetic mean of any number of arguments.
 
     >>> mean(1, 2, 3)
@@ -31,7 +31,7 @@ def mean(*args):
     return sum(args) / len(args)
 
 
-def trimmed_mean(*args):
+def trimmed_mean(*args: int) -> float:
     """Compute the mean after removing the lowest and highest values.
 
     >>> trimmed_mean(1, 2, 3, 10)
@@ -46,7 +46,7 @@ def trimmed_mean(*args):
     return mean(*trimmed)
 
 
-def value_counts(string):
+def value_counts(string: str) -> dict[str, int]:
     """Count how many times each element appears in a sequence.
 
     >>> value_counts('banana')
@@ -54,7 +54,7 @@ def value_counts(string):
     >>> value_counts('parrot')
     {'p': 1, 'a': 1, 'r': 2, 'o': 1, 't': 1}
     """
-    counter = {}
+    counter: dict[str, int] = {}
     for letter in string:
         if letter not in counter:
             counter[letter] = 1
@@ -63,7 +63,7 @@ def value_counts(string):
     return counter
 
 
-def second_element(t):
+def second_element(t: tuple) -> int:
     """Return the second element of a tuple.
 
     Used as a sort key for tuples where the second element is a count.
@@ -76,7 +76,7 @@ def second_element(t):
     return t[1]
 
 
-def invert_dict(d):
+def invert_dict(d: dict) -> dict:
     """Invert a dictionary, mapping values to lists of keys.
 
     If multiple keys map to the same value, they are collected into a list.
@@ -86,7 +86,7 @@ def invert_dict(d):
     >>> invert_dict({'a': 1, 'b': 2})
     {1: ['a'], 2: ['b']}
     """
-    new = {}
+    new: dict = {}
     for key, value in d.items():
         if value not in new:
             new[value] = [key]
@@ -97,7 +97,7 @@ def invert_dict(d):
 
 # --- Exercise solutions ---
 
-def shift_word(word, n):
+def shift_word(word: str, n: int) -> str:
     """Shift the letters of `word` by `n` places (Caesar cipher).
 
     Letters wrap around from 'z' to 'a'. Non-alphabetic characters
@@ -114,7 +114,7 @@ def shift_word(word, n):
     """
     letters = 'abcdefghijklmnopqrstuvwxyz'
     letter_map = dict(zip(letters, range(26)))
-    result = []
+    result: list[str] = []
     for letter in word:
         if letter in letter_map:
             new_index = (letter_map[letter] + n) % 26
@@ -124,7 +124,7 @@ def shift_word(word, n):
     return ''.join(result)
 
 
-def most_frequent_letters(string):
+def most_frequent_letters(string: str) -> None:
     """Print the letters in `string` in decreasing order of frequency.
 
     Usage:
@@ -139,7 +139,7 @@ def most_frequent_letters(string):
         print(f"{letter} {count}")
 
 
-def sort_word(word):
+def sort_word(word: str) -> str:
     """Sort the letters of a word alphabetically and return as a string.
 
     >>> sort_word('stop')
@@ -150,7 +150,7 @@ def sort_word(word):
     return ''.join(sorted(word))
 
 
-def build_anagram_dict(word_list=None):
+def build_anagram_dict(word_list: list[str] | None = None) -> dict[str, list[str]]:
     """Build a dictionary mapping sorted letters to lists of anagram words.
 
     Args:
@@ -168,7 +168,7 @@ def build_anagram_dict(word_list=None):
         with open(os.path.join(data_dir, 'words.txt')) as f:
             word_list = f.read().split()
 
-    anagram_dict = {}
+    anagram_dict: dict[str, list[str]] = {}
     for word in word_list:
         key = sort_word(word)
         if key not in anagram_dict:
@@ -178,7 +178,7 @@ def build_anagram_dict(word_list=None):
     return anagram_dict
 
 
-def value_length(pair):
+def value_length(pair: tuple) -> int:
     """Return the length of the value in a key-value pair.
 
     Used as a sort key to find the longest lists of anagrams.
@@ -192,7 +192,7 @@ def value_length(pair):
     return len(value)
 
 
-def find_anagram_groups(word_list=None, min_group_size=2):
+def find_anagram_groups(word_list: list[str] | None = None, min_group_size: int = 2) -> list[list[str]]:
     """Find all groups of words that are anagrams of each other.
 
     Args:
@@ -215,14 +215,14 @@ def find_anagram_groups(word_list=None, min_group_size=2):
         key=value_length,
         reverse=True
     )
-    groups = []
+    groups: list[list[str]] = []
     for key, value in anagram_items:
         if len(value) >= min_group_size:
             groups.append(value)
     return groups
 
 
-def word_distance(word1, word2):
+def word_distance(word1: str, word2: str) -> int:
     """Computes the number of places where two words differ.
 
     The words must be the same length. Uses zip to compare
@@ -244,7 +244,7 @@ def word_distance(word1, word2):
     return count
 
 
-def find_metathesis_pairs(word_list=None):
+def find_metathesis_pairs(word_list: list[str] | None = None) -> list[tuple[str, str]]:
     """Find all pairs of words that differ by exactly two letters (a swap).
 
     A metathesis pair consists of two words that are anagrams of each
@@ -263,7 +263,7 @@ def find_metathesis_pairs(word_list=None):
     ['conserve', 'converse']
     """
     anagram_dict = build_anagram_dict(word_list)
-    pairs = []
+    pairs: list[tuple[str, str]] = []
     for key, words in anagram_dict.items():
         if len(words) > 1:
             for i in range(len(words)):
@@ -273,7 +273,7 @@ def find_metathesis_pairs(word_list=None):
     return pairs
 
 
-def get_children(word):
+def get_children(word: str) -> list[str]:
     """Generate all words formed by removing one letter from `word`.
 
     >>> sorted(get_children('sprite'))
@@ -281,13 +281,13 @@ def get_children(word):
     >>> get_children('cat')
     ['at', 'ct', 'ca']
     """
-    children = []
+    children: list[str] = []
     for i in range(len(word)):
         children.append(word[:i] + word[i+1:])
     return children
 
 
-def is_reducible(word, word_dict=None, memo=None):
+def is_reducible(word: str, word_dict: dict | None = None, memo: dict | None = None) -> bool:
     """Check if a word is reducible (can be reduced to single letters by removing one at a time).
 
     A word is reducible if removing any one letter produces another valid
@@ -330,7 +330,7 @@ def is_reducible(word, word_dict=None, memo=None):
     return False
 
 
-def find_reducible_words(min_length=3, word_list=None):
+def find_reducible_words(min_length: int = 3, word_list: list[str] | None = None) -> list[str]:
     """Find all words that can be fully reduced by removing letters one at a time.
 
     Args:
@@ -352,15 +352,15 @@ def find_reducible_words(min_length=3, word_list=None):
             word_list = f.read().split()
 
     data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
-    word_dict = {}
+    word_dict: dict[str, bool] = {}
     with open(os.path.join(data_dir, 'words.txt')) as f:
         for w in f:
             word_dict[w.strip()] = True
     word_dict['a'] = True
     word_dict['I'] = True
 
-    memo = {}
-    reducible = []
+    memo: dict[str, bool] = {}
+    reducible: list[str] = []
     for word in word_list:
         if len(word) >= min_length and is_reducible(word, word_dict, memo):
             reducible.append(word)
@@ -401,7 +401,7 @@ if __name__ == '__main__':
 
     # Tuples as dictionary keys
     print('\n--- Tuples as dictionary keys ---')
-    d = {}
+    d: dict = {}
     d[1, 2] = 3
     d[3, 4] = 7
     print(f"d[(1,2)] = {d[1, 2]}")
@@ -499,7 +499,7 @@ if __name__ == '__main__':
     print('\n--- Reducible words (top 5 longest) ---')
     reducible = find_reducible_words()
     max_len = len(reducible[0])
-    longest = []
+    longest: list[str] = []
     for w in reducible:
         if len(w) == max_len:
             longest.append(w)

@@ -6,12 +6,12 @@ variable updates, counters, the `in` operator, linear search, and doctests.
 from doctest import run_docstring_examples
 
 
-def run_doctests(func):
+def run_doctests(func) -> None:
     """Run the doctests in a function's docstring."""
     run_docstring_examples(func, globals(), name=func.__name__)
 
 
-def has_e(word):
+def has_e(word: str) -> bool:
     """Check if a word contains the letter 'e' (case-insensitive).
 
     >>> has_e('Gadsby')
@@ -24,7 +24,7 @@ def has_e(word):
     return 'e' in word.lower()
 
 
-def uses_any(word, letters):
+def uses_any(word: str, letters: str) -> bool:
     """Check if a word uses any of a list of letters.
 
     >>> uses_any('banana', 'aeiou')
@@ -40,7 +40,7 @@ def uses_any(word, letters):
     return False
 
 
-def uses_any_incorrect(word, letters):
+def uses_any_incorrect(word: str, letters: str) -> bool:
     """Incorrect version: returns too early (only checks first letter).
 
     >>> uses_any_incorrect('banana', 'aeiou')
@@ -55,7 +55,7 @@ def uses_any_incorrect(word, letters):
             return False     # INCORRECT! Only checks first letter
 
 
-def uses_none(word, forbidden):
+def uses_none(word: str, forbidden: str) -> bool:
     """Check whether a word avoids forbidden letters.
 
     >>> uses_none('banana', 'xyz')
@@ -68,7 +68,7 @@ def uses_none(word, forbidden):
     return not uses_any(word, forbidden)
 
 
-def uses_only(word, available):
+def uses_only(word: str, available: str) -> bool:
     """Check whether a word uses only the available letters.
 
     >>> uses_only('banana', 'ban')
@@ -82,7 +82,7 @@ def uses_only(word, available):
     return True
 
 
-def uses_all(word, required):
+def uses_all(word: str, required: str) -> bool:
     """Check whether a word uses all required letters.
 
     >>> uses_all('banana', 'ban')
@@ -96,7 +96,7 @@ def uses_all(word, required):
     return True
 
 
-def check_word(word, available, required):
+def check_word(word: str, available: str, required: str) -> bool:
     """Check whether a word is acceptable for Spelling Bee.
 
     Must be at least 4 letters, use only available letters,
@@ -120,7 +120,7 @@ def check_word(word, available, required):
     return uses_only(word, available)
 
 
-def word_score(word, available):
+def word_score(word: str, available: str) -> int:
     """Compute the score for an acceptable Spelling Bee word.
 
     Four-letter words: 1 point.

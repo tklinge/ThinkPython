@@ -6,7 +6,7 @@ Close the turtle window when done.
 from turtle import forward, left, Turtle
 
 
-def square(length):
+def square(length: int) -> None:
     """Draw a square with the given side length."""
     for i in range(4):
         forward(length)
