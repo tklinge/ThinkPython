@@ -125,16 +125,46 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Current Priority
 
-**Phase 2: Post-Migration Editorial.** See [PLAN_PHASE2.md](PLAN_PHASE2.md) for the full roadmap.
+**Phase 2: Post-Migration Editorial.** All five workstreams complete. See commit history and [PLAN_PHASE2.md](PLAN_PHASE2.md) progress log for details.
 
 ### Phase 2 Status
 
 | Workstream | Status | Detail |
 |---|---|---|
 | A: Repository Cleanup | ✅ Done | Notebooks, thinkpython/, __pycache__ deleted; README, .gitignore, copilot-instructions updated |
-| B: Link Audit | ✅ Done | 10 external notebook links → relative; 30 cross-chapter relative links added; all links verified; remaining externals (attribution, setup docs) confirmed OK |
+| B: Link Audit | ✅ Done | 10 external notebook links → relative; 30 cross-chapter relative links added; all links verified |
 | C: Notation Consistency | ✅ Done | 93 REPL blocks converted; 7 doctest blocks restored; zero violations remain |
 | D: Type Hints | ✅ Done | ~200 function definitions across 22 files annotated; chapter04 reading expanded |
 | E: Copilot Instructions | ✅ Done | All 21 chapters: Bloom's Taxonomy outcomes, difficulty markers, prerequisites, solution awareness, Common Pitfalls |
 
-**Phase 3: Polish.** Deferable refinement items (type hints in reading examples, common pitfalls, glossary links, TOC file, etc.). See [PLAN_PHASE2.md](PLAN_PHASE2.md) → "Phase 3: Polish" section.
+---
+
+## Remaining Work
+
+Four deferable polish items. Not blockers — the repository is professional and functional without these. Pick any as a focused session.
+
+### 1. Type hints in reading examples (4–6h)
+
+Function code blocks in reading markdown files (chapters 05–20) show untyped code. The demo scripts are fully typed. Add type annotations to function definitions in reading examples for consistency.
+
+**Scope:** Every ` ```python ` block in `reading-*.md` files that contains a `def` statement without type annotations. Chapter 04 is done (already typed). Chapters 05–20 need a pass.
+
+**Pattern:** `def func(x, y):` → `def func(x: int, y: str) -> bool:`. Use modern syntax (`list[str]`, not `typing.List`).
+
+### 2. Glossary cross-links (3–5h)
+
+Where glossary terms appear in readings (e.g., "A *parameter* is..."), add relative links to the chapter where the term is first introduced. No central glossary exists yet — link to the reading that introduces the term.
+
+**Scope:** Glossary terms that appear in multiple chapters. Link later uses back to the first introduction. E.g., `[parameter](../chapter04/reading-04-functions.md)`.
+
+### 3. `bash` blocks for shell commands (1–2h)
+
+Where readings show shell commands (e.g., `python demo_*.py`, `pip install ...`), use ` ```bash ` instead of ` ```text ` or ` ```sh `.
+
+**Scope:** Spot-check all reading files for shell command blocks. Relatively minor — likely fewer than 20 blocks across all chapters.
+
+### 4. Index / TOC file (2–3h)
+
+Create a `LEARNING_PATH.md` linking all 21 chapters for learners opening the repo cold. No single file currently serves as an entry point.
+
+**Scope:** A markdown file with a table: `| # | Topic | Reading | Demo Script | Difficulty |`. Each reading links relatively. Place at repo root alongside README.md.
