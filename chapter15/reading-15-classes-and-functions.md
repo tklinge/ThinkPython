@@ -618,7 +618,7 @@ Also, in this chapter we saw one example of a format specifier. For more informa
 
 Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds — assuming that they are two times during the same day.
 
-```text
+```python
 def subtract_time(t1, t2):
     """Compute the difference between two times in seconds.
 
@@ -638,7 +638,7 @@ Hint: You can use `time_to_int` (from the reading) to convert each `Time` to sec
 
 Write a function called `is_after` that takes two `Time` objects and returns `True` if the first time is later in the day than the second, and `False` otherwise.
 
-```text
+```python
 def is_after(t1, t2):
     """Checks whether `t1` is after `t2`.
 

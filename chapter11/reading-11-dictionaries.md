@@ -663,7 +663,7 @@ Write a function named `has_duplicates` that takes a sequence — like a list or
 
 To get you started, here's an outline of the function with doctests.
 
-```text
+```python
 def has_duplicates(t):
     """Check whether any element in a sequence appears more than once.
 

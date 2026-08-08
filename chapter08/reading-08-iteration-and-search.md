@@ -440,7 +440,7 @@ In [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md) we used a do
 It is also possible to use a docstring to *test* a function.
 Here's a version of `uses_any` with a docstring that includes tests.
 
-```text
+```python
 def uses_any(word, letters):
     """Checks if a word uses any of a list of letters.
 
@@ -484,7 +484,7 @@ When all tests pass, `run_doctests` produces no output -- in that case, no news 
 
 To see what happens when a test fails, here's an incorrect version of `uses_any`.
 
-```text
+```python
 def uses_any_incorrect(word, letters):
     """Checks if a word uses any of a list of letters.
 
@@ -590,7 +590,7 @@ Write a function named `uses_none` that takes a word and a string of forbidden l
 Here's an outline of the function that includes two doctests.
 Fill in the function so it passes these tests, and add at least one more doctest.
 
-```text
+```python
 def uses_none(word, forbidden):
     """Checks whether a word avoids forbidden letters.
 
@@ -609,7 +609,7 @@ Write a function called `uses_only` that takes a word and a string of letters, a
 Here's an outline of the function that includes two doctests.
 Fill in the function so it passes these tests, and add at least one more doctest.
 
-```text
+```python
 def uses_only(word, available):
     """Checks whether a word uses only the available letters.
 
@@ -628,7 +628,7 @@ Write a function called `uses_all` that takes a word and a string of letters, an
 Here's an outline of the function that includes two doctests.
 Fill in the function so it passes these tests, and add at least one more doctest.
 
-```text
+```python
 def uses_all(word, required):
     """Checks whether a word uses all required letters.
 
@@ -656,7 +656,7 @@ You can use the functions you wrote in previous exercises.
 Here's an outline of the function that includes doctests.
 Fill in the function and then check that all tests pass.
 
-```text
+```python
 def check_word(word, available, required):
     """Check whether a word is acceptable.
 
@@ -683,7 +683,7 @@ According to the "Spelling Bee" rules,
 Write a function called `word_score` that takes a word and a string of available letters and returns its score.
 You can assume that the word is acceptable.
 
-```text
+```python
 def word_score(word, available):
     """Compute the score for an acceptable word.
 
@@ -727,7 +727,7 @@ In fact, they are so similar you can often use one function to write another.
 
 For example, if a word uses none of a set of forbidden letters, that means it doesn't use any. So we can write a version of `uses_none` like this.
 
-```text
+```python
 def uses_none(word, forbidden):
     """Checks whether a word avoids forbidden letters.
 

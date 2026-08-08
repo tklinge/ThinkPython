@@ -946,7 +946,7 @@ In previous chapters, we used `doctest` to test functions.
 For example, here's a function called `add` that takes two numbers and returns their sum.
 It includes a doctest that checks whether `2 + 2` is `4`.
 
-```text
+```python
 def add(a, b):
     '''Add two numbers.
 
@@ -1113,7 +1113,7 @@ Hint: ask Copilot, "How do I compute the intersection of Python sets?"
 
 You can use this outline to get started:
 
-```text
+```python
 def uses_none(word, forbidden):
     """Checks whether a word avoids forbidden letters.
 
@@ -1136,7 +1136,7 @@ Write a function that takes a string of letters and a word, and checks whether t
 
 You can use the following outline to get started:
 
-```text
+```python
 def can_spell(letters, word):
     """Check whether the letters can spell the word.
 

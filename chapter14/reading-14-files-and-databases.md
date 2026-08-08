@@ -923,7 +923,7 @@ Here's how it will work:
 
 To start, write a function called `is_image` that takes a path and a list of file extensions, and returns `True` if the path ends with one of the extensions in the list. Hint: Use `os.path.splitext`.
 
-```text
+```python
 def is_image(path, extensions):
     """Check if path ends with one of the given extensions.
 
