@@ -136,3 +136,5 @@ The target learning model is **self-directed with AI assistance**:
 | C: Notation Consistency | ⬜ In progress | 93 REPL blocks converted from ```python to ```text across 9 chapters; zero ```python blocks with >>> remain; chapters 02, 03, 05, 07, 09-13, 16-20 verified correct |
 | D: Type Hints | ⬜ In progress | ~200 function definitions across 22 files annotated with modern Python 3.10+ syntax; chapter04 reading expanded with type hints introduction; remaining: a few class methods in chapter18/19 readings |
 | E: Copilot Instructions | ⬜ Not started | Bloom's Taxonomy outcomes; prerequisite chains; solution awareness |
+
+**Phase 3: Polish.** Deferable refinement items (type hints in reading examples, common pitfalls, glossary links, TOC file, etc.). See [PLAN_PHASE2.md](PLAN_PHASE2.md) → "Phase 3: Polish" section.

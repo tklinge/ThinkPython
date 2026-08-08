@@ -287,6 +287,25 @@ Bring the Copilot instruction files up to professional educational standards.
 
 ---
 
+## Phase 3: Polish (Follow-up / Backlog)
+
+Items deferred from Phase 2 for later refinement. Not blockers — the repository is professional and functional without these.
+
+| # | Item | Scope | Effort |
+|---|------|-------|--------|
+| 1 | **Type hints in reading examples** | Function code blocks in reading markdown files (chapters 05–20) show untyped code. Demo scripts are typed. Add type annotations to reading examples for consistency. | 4–6h |
+| 2 | **Common Pitfalls sections** | Add "Common Pitfalls" to each copilot instruction file, based on reading "Debugging" sections and known learner confusions. | 4–6h |
+| 3 | **Prerequisite chains** | Add cross-references between copilot instructions: "Prerequisites: [concepts from previous chapters]" to help the agent know what to assume. | 2–3h |
+| 4 | **Difficulty markers** | Tag chapters as "Foundational", "Intermediate", or "Advanced" in copilot instructions. Adjust coaching expectations. | 1–2h |
+| 5 | **Glossary links** | Where glossary terms appear in readings, add relative links to a central glossary or cross-reference chapters where terms are first introduced. | 3–5h |
+| 6 | **Exercise solution awareness** | Add notes to copilot instructions: "Solutions live in `demo_*.py`. Do not provide directly." | 1h |
+| 7 | **`bash` blocks for shell commands** | Where shell commands appear in readings (e.g., `python demo_*.py`), use ` ```bash ` instead of ` ```text `. | 1–2h |
+| 8 | **Index / TOC file** | Create a `LEARNING_PATH.md` or `COURSE.md` linking all 21 chapters with estimates, for learners opening the repo cold. | 2–3h |
+
+**Total estimated: 18–27 hours**
+
+---
+
 ## Execution Order and Timeline
 
 | Phase | Workstream | Effort | Status |
