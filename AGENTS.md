@@ -141,7 +141,7 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Remaining Work
 
-Four deferable polish items. Not blockers — the repository is professional and functional without these. Pick any as a focused session.
+Two deferable polish items. Not blockers — the repository is professional and functional without these. Pick any as a focused session.
 
 ### 1. ~~Type hints in reading examples (4–6h)~~ ✅ Done (2026-07-10)
 
@@ -162,11 +162,14 @@ The 1 remaining untyped (`print_twice(string: str)` in ch04) is intentional peda
 - `db` parameter left untyped in ch14 (`walk_images(dirname, db, extensions)`) — `shelve.Shelf` has no clean static type; matches demo script.
 - `run_doctests(func: object)` uses `object` where `Callable` would be more precise; `Callable` not introduced until later chapters.
 
-### 2. Glossary cross-links (3–5h)
+### 2. ~~Glossary cross-links (3–5h)~~ ✅ Done (2026-08-06)
 
-Where glossary terms appear in readings (e.g., "A *parameter* is..."), add relative links to the chapter where the term is first introduced. No central glossary exists yet — link to the reading that introduces the term.
+**Complete.** 17 links across 9 reading files — commit `76b839c`. Two types of links applied:
 
-**Scope:** Glossary terms that appear in multiple chapters. Link later uses back to the first introduction. E.g., `[parameter](../chapter04/reading-04-functions.md)`.
+- **6 glossary redefinition links** — back-reference notes in glossary entries that redefine terms from earlier chapters (modulus operator → ch04, value → ch02, hash function → ch11, attribute → ch10, pure function → ch07, method → ch08)
+- **11 body text links** — markdown links on terms first referenced in body text from earlier chapters (frame, recursive, objects, sequence, hash function, attributes, method, object-oriented programming)
+
+**Not in scope:** Links in glossary entries that reference earlier concepts without being redefinitions (e.g., ch11 **dictionary** references key-value pairs from earlier). Not adding links to every occurrence of foundational terms (function, variable, statement) — only first meaningful cross-chapter references. Could be expanded in a future pass if desired.
 
 ### 3. `bash` blocks for shell commands (1–2h)
 
