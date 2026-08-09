@@ -141,7 +141,7 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Remaining Work
 
-One deferable polish item. Not a blocker — the repository is professional and functional without it.
+None. All four polish items complete.
 
 ### 1. ~~Type hints in reading examples (4–6h)~~ ✅ Done (2026-07-10)
 
@@ -175,8 +175,12 @@ The 1 remaining untyped (`print_twice(string: str)` in ch04) is intentional peda
 
 **Complete — zero violations.** Surveyed all 21 reading files (563 ` ```text ` blocks, 0 ` ```sh ` blocks, 4 ` ```bash ` blocks). All shell command blocks (`head`, `tail`, `python3 -c`) already use correct ` ```bash ` fencing from Phase 2 migration. `pip install` references are inline backtick code, not in code blocks. No edits needed.
 
-### 4. Index / TOC file (2–3h)
+### 4. ~~Index / TOC file (2–3h)~~ ✅ Done (2026-08-06)
 
-Create a `LEARNING_PATH.md` linking all 21 chapters for learners opening the repo cold. No single file currently serves as an entry point.
+**Complete.** Created `LEARNING_PATH.md` at repo root — commit `b36b4e9`. 81-line file with:
 
-**Scope:** A markdown file with a table: `| # | Topic | Reading | Demo Script | Difficulty |`. Each reading links relatively. Place at repo root alongside README.md.
+- 21-chapter table (repo #, book chapter, topic, reading link, demo script links, difficulty)
+- Quick-start "How to Use" section
+- "Getting Help" section with Copilot guidance
+- "What Comes Next" section with post-course resources
+- 45 unique relative links, all verified

@@ -28,13 +28,11 @@ See [AGENTS.md](AGENTS.md) for the current state, content standards, and remaini
 
 ## Remaining Work
 
-One deferable polish item. See [AGENTS.md → Remaining Work](AGENTS.md#remaining-work) for details:
+All four deferable polish items complete. See [AGENTS.md → Remaining Work](AGENTS.md#remaining-work) for details.
 
 | # | Item | Effort | Status |
 |---|------|--------|--------|
 | ~~1~~ | ~~Type hints in reading examples~~ | ~~4–6h~~ | ~~✅ Done (2026-07-10)~~ |
 | ~~2~~ | ~~Glossary cross-links across chapters~~ | ~~3–5h~~ | ~~✅ Done (2026-08-06)~~ |
 | ~~3~~ | ~~`bash` blocks for shell commands~~ | ~~1–2h~~ | ~~✅ Done (2026-08-06)~~ |
-| 4 | Index / TOC file (`LEARNING_PATH.md`) | 2–3h | — |
-
-**Total remaining: ~2–3 hours**
+| ~~4~~ | ~~Index / TOC file (`LEARNING_PATH.md`)~~ | ~~2–3h~~ | ~~✅ Done (2026-08-06)~~ |
