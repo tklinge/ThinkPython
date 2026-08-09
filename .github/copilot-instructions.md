@@ -1,7 +1,5 @@
 Instructions for AI coding agents working in this repository.
 
-**For detailed chapter mapping, editorial status, and coding patterns, see [AGENTS.md](../AGENTS.md).**
-
 ## Repository Purpose
 
 This repository contains adapted chapter content for *Think Python, 3rd edition* by Allen B. Downey.
@@ -16,7 +14,7 @@ Structure:
 
 ## Repository Status
 
-All 21 chapters (00–20) are migrated to markdown. The repository has passed a post-migration editorial quality pass (notation, links, type hints, Copilot instructions). See [PLAN_PHASE2.md](../PLAN_PHASE2.md) for editorial history and [AGENTS.md](../AGENTS.md) for chapter mapping.
+All 20 chapters (01–20) are migrated to markdown. The repository has passed a post-migration editorial quality pass (notation, links, type hints, Copilot instructions). See [CHANGELOG.md](../CHANGELOG.md) for adaptation history.
 
 ## Core Response Style (Required)
 
@@ -100,9 +98,4 @@ Default interaction shape:
 - Preserve upstream attribution, copyright, and license notices in existing content.
 - Text: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 - Code: MIT License (per-file, where indicated)
-- For substantial edits, add a dated summary to the adaptation log in `README.md`.
-
-## Useful References
-
-- Chapter mappings and editorial status: [AGENTS.md](../AGENTS.md)
-- Phase 2 editorial roadmap: [PLAN_PHASE2.md](../PLAN_PHASE2.md)
+- For substantial edits, add a dated summary to [CHANGELOG.md](../CHANGELOG.md).
