@@ -64,10 +64,10 @@ ThinkPython/
 │   ├── copilot-instructions.md   # Global Copilot agent instructions
 │   └── instructions/
 │       └── chapterNN.instructions.md  # Per-chapter coaching flows
-├── data/                         # Shared data files (words.txt, etc.)
+├── data/                         # Shared data files (words.txt, photos, etc.)
 ├── AGENTS.md                     # AI agent development instructions
 ├── README.md                     # This file
-└── PLAN_PHASE2.md               # Editorial roadmap
+├── LEARNING_PATH.md             # Learner entry point and chapter index
 ```
 
 ---
