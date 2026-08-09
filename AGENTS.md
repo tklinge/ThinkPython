@@ -52,7 +52,7 @@ Each chapter has a Copilot instruction file at `.github/instructions/chapterXX.i
 
 ```
 ThinkPython/
-├── AGENTS.md                          # This file + Phase 2 tracking
+├── AGENTS.md                          # Repository instructions for AI agents
 ├── README.md                          # Chapter index and adaptation log
 ├── chapter00/ ... chapter20/          # Chapter folders
 │   ├── reading-XX-TOPIC.md            # Main reading
@@ -122,20 +122,6 @@ The target learning model is **self-directed with AI assistance**:
 
 ---
 
-## Current Priority
 
-**Phase 2: Post-Migration Editorial.** All five workstreams complete. See commit history for details.
-
-### Phase 2 Status
-
-| Workstream | Status | Detail |
-|---|---|---|
-| A: Repository Cleanup | ✅ Done | Notebooks, thinkpython/, __pycache__ deleted; README, .gitignore, copilot-instructions updated |
-| B: Link Audit | ✅ Done | 10 external notebook links → relative; 30 cross-chapter relative links added; all links verified |
-| C: Notation Consistency | ✅ Done | 93 REPL blocks converted; 7 doctest blocks restored; zero violations remain |
-| D: Type Hints | ✅ Done | ~200 function definitions across 22 files annotated; chapter04 reading expanded |
-| E: Copilot Instructions | ✅ Done | All 21 chapters: Bloom's Taxonomy outcomes, difficulty markers, prerequisites, solution awareness, Common Pitfalls |
-
----
 
 
