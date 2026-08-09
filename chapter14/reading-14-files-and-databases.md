@@ -941,7 +941,7 @@ def is_image(path: str, extensions: list[str]) -> bool:
 Next, write a function called `add_path` that takes as arguments a path and a shelf. It should use `md5_digest` to compute a digest of the file contents. Then it should update the shelf, either creating a new item that maps from the digest to a list containing the path, or appending the path to the list if it exists.
 
 ```python
-def add_path(path, db):
+def add_path(path: str, db) -> None:
     """Compute MD5 digest of path and add it to shelf db.
 
     Maps digest -> list of paths with that digest.
