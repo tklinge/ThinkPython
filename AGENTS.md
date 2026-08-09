@@ -54,7 +54,6 @@ Each chapter has a Copilot instruction file at `.github/instructions/chapterXX.i
 ThinkPython/
 ├── AGENTS.md                          # This file + Phase 2 tracking
 ├── README.md                          # Chapter index and adaptation log
-├── PLAN_PHASE2.md                     # Editorial roadmap
 ├── chapter00/ ... chapter20/          # Chapter folders
 │   ├── reading-XX-TOPIC.md            # Main reading
 │   ├── demo_*.py                     # Demo scripts with exercises
@@ -125,7 +124,7 @@ The target learning model is **self-directed with AI assistance**:
 
 ## Current Priority
 
-**Phase 2: Post-Migration Editorial.** All five workstreams complete. See commit history and [PLAN_PHASE2.md](PLAN_PHASE2.md) progress log for details.
+**Phase 2: Post-Migration Editorial.** All five workstreams complete. See commit history for details.
 
 ### Phase 2 Status
 
