@@ -4,12 +4,12 @@
 
 ## Current Status
 
-- **Phase:** Complete
+- **Phase:** Complete (all automated items done)
 - **Started:** 2025-07-29
-- **Completed items:** 25 of 27 (27 + 26 deferred to human review)
+- **Completed items:** 26 of 27 (1 deferred)
 - **Blocking issues:** none
 
-**Next Action:** None — automated editing pass complete. Outstanding items are manual read-throughs.
+**Next Action:** None — automated editing pass complete. Only Step 26-27 remain (human read-throughs).
 
 ---
 
@@ -34,7 +34,7 @@
 | 8 | Per-chapter consistency: heading hierarchy | ✅ | h1 → h2 → h3 pattern correct across all chapters. False positives from `#` in code blocks resolved |
 | 9 | Per-chapter consistency: code block language tags | ✅ | All `>>>` REPL transcripts in `text` blocks. Docstring doctests in `python` blocks (per convention). 878 python, 563 text, 4 bash blocks |
 | 10 | Per-chapter consistency: terminology | ✅ | Checked. Minor note: some chapters use bare "### Exercise" without numbers (ch04, ch06, ch07, ch08, ch11) — Copilot instructions have numbered equivalents by position |
-| 11 | Per-chapter consistency: exercise numbering/formatting | ⚠️ | Bare "### Exercise" in ch04 (9), ch06 (6), ch07 (5), ch08 (7), ch11 (5). Not broken but could be improved |
+| 11 | Per-chapter consistency: exercise numbering/formatting | ✅ | Numbered 32 bare exercise headings in ch04 (9), ch06 (6), ch07 (5), ch08 (7), ch11 (5) to match Copilot instructions |
 | 12 | Per-chapter consistency: type hints in examples | ✅ | Already added in prior commits (ch04-ch19). Spotted-checked: present in function examples |
 | 13 | Glossary cross-links still resolve | ✅ | Verified 6 "first introduced in" cross-links — all resolve to correct chapters |
 | 14 | REPL/terminal transcript prompt markers consistent | ✅ | All `>>>` in `text` blocks or docstring doctests. No violations |
@@ -106,6 +106,7 @@
 
 _Add observations, decisions, and context as work progresses. Use date stamps._
 
+- **2025-07-29** — Numbered 32 bare exercise headings across ch04, ch06, ch07, ch08, ch11 to match Copilot instruction exercise numbers. This completes all actionable items.
 - **2025-07-29** — Attribution fix: removed duplicate provenance blocks from 19 chapters. Script's footer standardization left `*Think Python*` + `Original source:` lines above the `## Attribution` section in ch02-ch20. Removed to leave clean single Attribution section in all 20 chapters.
 - **2025-07-29** — Editing pass complete (25/27 items). Changes summary:
   **Content:** Standardized Attribution footers across all 20 chapters; removed adaptation notes/metadata
