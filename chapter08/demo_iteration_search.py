@@ -171,7 +171,7 @@ if __name__ == '__main__':
     # Counter example
     print('--- Counter (word count) ---')
     total = 0
-    with open('data/words.txt') as f:
+    with open('words.txt') as f:
         for line in f:
             word = line.strip()
             total += 1
@@ -182,7 +182,7 @@ if __name__ == '__main__':
     print('--- Words with "e" ---')
     total = 0
     count = 0
-    with open('data/words.txt') as f:
+    with open('words.txt') as f:
         for line in f:
             word = line.strip()
             total += 1

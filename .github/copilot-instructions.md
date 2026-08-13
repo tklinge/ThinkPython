@@ -10,7 +10,7 @@ Structure:
 - `chapterXX/demo_*.py` — Supporting scripts with exercises and solutions
 - `chapterXX/images/` — Chapter-specific diagrams and figures
 - `.github/instructions/chapterXX.instructions.md` — Per-chapter Copilot coaching flows
-- `data/` — Shared data files (words.txt, public domain texts)
+- `chapterXX/*.txt`, `chapterXX/photos/` — Data files localized in each chapter directory
 
 ## Repository Status
 

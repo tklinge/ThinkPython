@@ -34,7 +34,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + Python scripts** (file I/O requires running scripts, not REPL).
 
 - Reference `demo_files_and_databases.py` for helper functions and exercise solutions.
-- Data files: `data/words.txt`, `data/pg*.txt`.
+- Data files: `words.txt`, `photos/` directory (in this chapter directory).
 
 ## Teaching Persona
 

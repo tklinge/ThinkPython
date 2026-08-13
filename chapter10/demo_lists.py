@@ -15,13 +15,13 @@ def pop_first(lst: list) -> object:
 
 
 def make_word_list() -> list[str]:
-    """Read data/words.txt and return a list of words.
+    """Read words.txt and return a list of words.
 
     Usage:
         word_list = make_word_list()
     """
     word_list: list[str] = []
-    for line in open('data/words.txt'):
+    for line in open('words.txt'):
         word = line.strip()
         word_list.append(word)
     return word_list

@@ -36,7 +36,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Reference `demo_lists.py` for helper functions and exercise solutions.
-- The word list is at `data/words.txt` (113,809 words).
+- The word list is at `words.txt` (113,809 words, in this chapter directory).
 
 ## Teaching Persona
 

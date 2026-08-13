@@ -119,7 +119,7 @@ def is_interlocking(word: str, word_set: dict | None = None) -> bool:
     """Check if a word can be split into two words by alternating letters.
 
     word: string to check
-    word_set: set or dict of valid words (loaded from data/words.txt)
+    word_set: set or dict of valid words (loaded from words.txt)
 
     Returns True if both alternating-letter subsequences are valid words.
 
@@ -234,7 +234,7 @@ if __name__ == '__main__':
     # is_interlocking
     print('\n--- is_interlocking ---')
     word_dict: dict[str, int] = {}
-    with open(os.path.join(os.path.dirname(__file__), '..', 'data', 'words.txt')) as f:
+    with open('words.txt') as f:
         for line in f:
             word_dict[line.strip()] = 1
     print(f"is_interlocking('schooled') = {is_interlocking('schooled', word_dict)}")

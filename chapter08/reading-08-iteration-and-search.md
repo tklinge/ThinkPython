@@ -101,11 +101,11 @@ True
 To see how many words contain an "e", we'll need a word list.
 The one we'll use is a list of about 114,000 official crossword words; that is, words that are considered valid in crossword puzzles and other word games.
 
-The word list is in a file called `words.txt`, located in the `data/` directory.
+The word list is in a file called `words.txt`.
 To read it, we'll use the built-in function `open`, which takes the name of the file as a parameter and returns a **file object** we can use to read the file.
 
 ```python
-file_object = open('data/words.txt')
+file_object = open('words.txt')
 ```
 
 The file object provides a function called `readline`, which reads characters from the file until it gets to a newline and returns the result as a string.
@@ -152,7 +152,7 @@ You can also use a file object as part of a `for` loop.
 This program reads `words.txt` and prints each word, one per line:
 
 ```python
-for line in open('data/words.txt'):
+for line in open('words.txt'):
     word = line.strip()
     print(word)
 ```
@@ -254,7 +254,7 @@ The following program counts the number of words in the word list.
 ```python
 total = 0
 
-for line in open('data/words.txt'):
+for line in open('words.txt'):
     word = line.strip()
     total += 1
 ```
@@ -279,7 +279,7 @@ We can add a second counter to the program to keep track of the number of words 
 total = 0
 count = 0
 
-for line in open('data/words.txt'):
+for line in open('words.txt'):
     word = line.strip()
     total = total + 1
     if has_e(word):
@@ -705,7 +705,7 @@ required = 'R'
 
 total = 0
 
-file_object = open('data/words.txt')
+file_object = open('words.txt')
 for line in file_object:
     word = line.strip()
     if check_word(word, available, required):

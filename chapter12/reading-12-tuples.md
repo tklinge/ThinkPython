@@ -927,7 +927,7 @@ Once your function is working, you can use the following code to print the most 
 # In VS Code terminal:
 python3 -c "
 from chapter12.demo_tuples import most_frequent_letters
-string = open('data/pg345.txt').read()
+string = open('pg345.txt').read()
 most_frequent_letters(string)
 "
 ```
@@ -956,7 +956,7 @@ Make a dictionary that maps from this sorted string to a list of words that are 
 The following code reads the word list:
 
 ```python
-word_list = open('data/words.txt').read().split()
+word_list = open('words.txt').read().split()
 ```
 
 Here's the `sort_word` function we've used before.

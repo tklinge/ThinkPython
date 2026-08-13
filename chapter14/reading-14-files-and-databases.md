@@ -871,7 +871,7 @@ It should sort the letters of the word to make a key, then check whether the key
 You can use this loop to test your function.
 
 ```python
-word_list = open('data/words.txt').read().split()
+word_list = open('words.txt').read().split()
 
 db = shelve.open('anagram_map', 'n')
 for word in word_list:

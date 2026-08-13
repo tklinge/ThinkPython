@@ -546,7 +546,7 @@ As another example, in [Chapter 9](../chapter09/reading-09-strings-and-regular-e
 ```python
 word_list = []
 
-for line in open('data/words.txt'):
+for line in open('words.txt'):
     word = line.strip()
     word_list.append(word)
 ```
@@ -562,7 +562,7 @@ len(word_list)
 Here's how we can write that as a list comprehension.
 
 ```python
-word_list = [line.strip() for line in open('data/words.txt')]
+word_list = [line.strip() for line in open('words.txt')]
 ```
 
 ```python

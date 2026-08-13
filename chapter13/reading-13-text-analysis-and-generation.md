@@ -14,7 +14,7 @@ You might recognize this kind of approach: large language models (LLMs) use tech
 ## Unique words
 
 As a first step toward text analysis, let's read the book and count the number of unique words.
-The file `data/pg43.txt` is a local copy of the book from Project Gutenberg.
+The file `pg43.txt` is a local copy of the book from Project Gutenberg.
 
 The version available from Project Gutenberg includes information about the book at the beginning and license information at the end.
 We'll use `clean_file` (from [Chapter 9](../chapter09/reading-09-strings-and-regular-expressions.md)) to remove this material and write a "clean" file that contains only the text of the book.
@@ -45,7 +45,7 @@ Here's how we use it.
 
 ```python
 filename = 'dr_jekyll.txt'
-clean_file('data/pg43.txt', filename)
+clean_file('pg43.txt', filename)
 ```
 
 We'll use a `for` loop to read lines from the file and `split` to divide the lines into words.
@@ -349,11 +349,11 @@ Now we'll use this list to spell-check Robert Louis Stevenson.
 
 We can think of this problem as set subtraction — that is, we want to find all the words from one set (the words in the book) that are not in another set (the valid words).
 
-The word list is at `data/words.txt`.
+The word list is at `words.txt`.
 As we've done before, we can read the contents of `words.txt` and split it into a list of strings.
 
 ```python
-word_list = open('data/words.txt').read().split()
+word_list = open('words.txt').read().split()
 ```
 
 Then we'll store the words as keys in a dictionary so we can use the `in` operator to check quickly whether a word is valid.

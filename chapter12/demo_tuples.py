@@ -154,7 +154,7 @@ def build_anagram_dict(word_list: list[str] | None = None) -> dict[str, list[str
     """Build a dictionary mapping sorted letters to lists of anagram words.
 
     Args:
-        word_list: list of words (defaults to data/words.txt)
+        word_list: list of words (defaults to words.txt)
 
     Returns:
         dict mapping sorted-letter strings to lists of words
@@ -164,8 +164,7 @@ def build_anagram_dict(word_list: list[str] | None = None) -> dict[str, list[str
     ['post', 'pots', 'stop', 'tops']
     """
     if word_list is None:
-        data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
-        with open(os.path.join(data_dir, 'words.txt')) as f:
+        with open('words.txt') as f:
             word_list = f.read().split()
 
     anagram_dict: dict[str, list[str]] = {}
@@ -196,7 +195,7 @@ def find_anagram_groups(word_list: list[str] | None = None, min_group_size: int 
     """Find all groups of words that are anagrams of each other.
 
     Args:
-        word_list: list of words to search (defaults to data/words.txt)
+        word_list: list of words to search (defaults to words.txt)
         min_group_size: minimum number of words in a group (default 2)
 
     Returns:
@@ -251,7 +250,7 @@ def find_metathesis_pairs(word_list: list[str] | None = None) -> list[tuple[str,
     other and differ by exactly two letter positions.
 
     Args:
-        word_list: list of words to search (defaults to data/words.txt)
+        word_list: list of words to search (defaults to words.txt)
 
     Returns:
         list of (word1, word2) tuples, each a metathesis pair
@@ -295,7 +294,7 @@ def is_reducible(word: str, word_dict: dict | None = None, memo: dict | None = N
 
     Args:
         word: string to check
-        word_dict: dict of valid words (defaults to data/words.txt + 'a', 'I')
+        word_dict: dict of valid words (defaults to words.txt + 'a', 'I')
         memo: dict for memoization (created if not provided)
 
     Returns:
@@ -314,9 +313,8 @@ def is_reducible(word: str, word_dict: dict | None = None, memo: dict | None = N
         memo[word] = True
         return True
     if word_dict is None:
-        data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
         word_dict = {}
-        with open(os.path.join(data_dir, 'words.txt')) as f:
+        with open('words.txt') as f:
             for w in f:
                 word_dict[w.strip()] = True
         word_dict['a'] = True
@@ -335,7 +333,7 @@ def find_reducible_words(min_length: int = 3, word_list: list[str] | None = None
 
     Args:
         min_length: minimum word length to include (default 3)
-        word_list: list of words to search (defaults to data/words.txt)
+        word_list: list of words to search (defaults to words.txt)
 
     Returns:
         list of reducible words, sorted by length descending
@@ -347,13 +345,11 @@ def find_reducible_words(min_length: int = 3, word_list: list[str] | None = None
     False
     """
     if word_list is None:
-        data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
-        with open(os.path.join(data_dir, 'words.txt')) as f:
+        with open('words.txt') as f:
             word_list = f.read().split()
 
-    data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     word_dict: dict[str, bool] = {}
-    with open(os.path.join(data_dir, 'words.txt')) as f:
+    with open('words.txt') as f:
         for w in f:
             word_dict[w.strip()] = True
     word_dict['a'] = True

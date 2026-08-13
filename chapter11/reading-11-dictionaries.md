@@ -189,7 +189,7 @@ To demonstrate, we'll compare two algorithms for finding pairs of words where on
 We'll start by reading the word list.
 
 ```python
-word_list = open('data/words.txt').read().split()
+word_list = open('words.txt').read().split()
 len(word_list)
 ```
 

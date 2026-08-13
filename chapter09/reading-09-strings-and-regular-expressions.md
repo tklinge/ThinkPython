@@ -305,10 +305,10 @@ A method call is called an **invocation**; in this case, we would say that we ar
 String operators and methods are useful for reading and writing text files.
 As an example, we'll work with the text of *Dracula*, a novel by Bram Stoker that is available from Project Gutenberg ([https://www.gutenberg.org/ebooks/345](https://www.gutenberg.org/ebooks/345)).
 
-We'll use the bundled plain text file `data/pg345.txt`, which we can open for reading like this:
+We'll use the bundled plain text file `pg345.txt`, which we can open for reading like this:
 
 ```python
-reader = open('data/pg345.txt')
+reader = open('pg345.txt')
 ```
 
 In addition to the text of the book, this file contains a section at the beginning with information about the book and a section at the end with information about the license.
@@ -340,7 +340,7 @@ In order to loop through the book again, we have to open it again for reading.
 And, to write a new file, we can open it for writing.
 
 ```python
-reader = open('data/pg345.txt')
+reader = open('pg345.txt')
 writer = open('pg345_cleaned.txt', 'w')
 ```
 
@@ -847,7 +847,7 @@ def uses_any(word: str, letters: str) -> bool:
 You can use the following loop to test your function.
 
 ```python
-for line in open('data/words.txt'):
+for line in open('words.txt'):
     word = line.strip()
     if len(word) == 5 and check_word(word):
         print(word)
@@ -887,7 +887,7 @@ def clean_file(input_file: str, output_file: str) -> None:
     reader.close()
     writer.close()
 
-clean_file('data/pg1184.txt', 'pg1184_cleaned.txt')
+clean_file('pg1184.txt', 'pg1184_cleaned.txt')
 ```
 
 After cleaning the file, count the number of lines that match your regular expression. By this count, these words appear on `223` lines of the book, so Mr. Eco might have a point.

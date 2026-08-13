@@ -207,7 +207,7 @@ def is_palindrome(word: str) -> bool:
     return list(reversed(word)) == list(word)
 
 
-def get_palindromes(filename: str = 'data/words.txt') -> list[str]:
+def get_palindromes(filename: str = 'words.txt') -> list[str]:
     """Return a list of palindromic words from a word list file.
 
     Args:

@@ -609,7 +609,7 @@ The following loop shows how.
 ```python
 word_list = []
 
-for line in open('data/words.txt'):
+for line in open('words.txt'):
     word = line.strip()
     word_list.append(word)
 
@@ -627,7 +627,7 @@ When the loop is done, there are more than 113,000 words in the list.
 Another way to do the same thing is to use `read` to read the entire file into a string.
 
 ```python
-string = open('data/words.txt').read()
+string = open('words.txt').read()
 len(string)
 ```
 

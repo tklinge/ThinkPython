@@ -34,7 +34,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + Python scripts** (text analysis requires file I/O).
 
 - Reference `demo_text_analysis.py` for helper functions and exercise solutions.
-- Data files: `data/words.txt`, `data/pg*.txt` (public domain texts).
+- Data files: `words.txt`, `pg43.txt` (public domain texts, in this chapter directory).
 
 ## Teaching Persona
 
@@ -74,7 +74,7 @@ Guide the learner to generate text by extending prefixes step by step.
 
 ## Common Pitfalls
 
-- **File path**: `open('words.txt')` fails if not in the correct directory. Use `data/words.txt` from the repo root.
+- **File path**: `open('words.txt')` loads from the chapter directory. If running from outside the chapter, adjust the path.
 - **`read()` vs `readline()` vs iteration**: `read()` loads the entire file into memory. Iterating line by line is more memory-efficient.
 - **`strip()` vs `split()`**: `line.strip()` removes whitespace; `line.split()` splits into words. Both are needed.
 - **Tuple prefix as dict key**: `(word1, word2)` is a valid dict key (tuples are hashable). Single-word prefix needs special handling (can't use a string and tuple interchangeably).

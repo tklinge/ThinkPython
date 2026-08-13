@@ -22,7 +22,7 @@ def clean_file(input_file: str, output_file: str) -> None:
     """Remove Gutenberg headers and footers from a text file.
 
     Usage:
-        clean_file('data/pg43.txt', 'dr_jekyll.txt')
+        clean_file('pg43.txt', 'dr_jekyll.txt')
         # Reads input, writes clean text between first and last '*** ' line.
     """
     reader = open(input_file, encoding='utf-8')
@@ -346,7 +346,7 @@ def main() -> None:
     print()
 
     # Set up — clean the Project Gutenberg file first
-    input_file = 'data/pg43.txt'
+    input_file = 'pg43.txt'
     filename = 'dr_jekyll.txt'
     clean_file(input_file, filename)
     punctuation = build_punctuation_set(filename)
@@ -378,7 +378,7 @@ def main() -> None:
 
     # Spell check
     print('--- Dictionary Subtraction (Spell Check) ---')
-    word_list = open('data/words.txt').read().split()
+    word_list = open('words.txt').read().split()
     valid_words: dict[str, int] = {}
     for word in word_list:
         valid_words[word] = 1
