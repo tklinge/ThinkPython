@@ -621,7 +621,7 @@ In a previous section, we stored a list of words as keys in a dictionary so that
 We could have done the same thing using a `set`, which is another built-in data type.
 Ask a virtual assistant, "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
 
-### Exercise 2: Histogram
+### Exercise 2: value_counts with get
 
 Dictionaries have a method called `get` that takes a key and a default value.
 If the key appears in the dictionary, `get` returns the corresponding value; otherwise it returns the default value.
@@ -654,7 +654,7 @@ counter.get('c', 0)
 Use `get` to write a more concise version of `value_counts`.
 You should be able to eliminate the `if` statement.
 
-### Exercise 3: Anagram groups
+### Exercise 3: Words with no repeated letters
 
 What is the longest word you can think of where each letter appears only once?
 Let's see if we can find one longer than `unpredictably`.
@@ -702,7 +702,7 @@ for word in word_list:
 no_repeats
 ```
 
-### Exercise 4: Dictionary inversion
+### Exercise 4: Find repeats
 
 Write a function called `find_repeats` that takes a dictionary that maps from each key to a counter, like the result from `value_counts`.
 It should loop through the dictionary and return a list of keys that have counts greater than `1`.
@@ -755,7 +755,7 @@ repeats
 [1, 2]
 ```
 
-### Exercise 5: Memoized fibonacci
+### Exercise 5: Add counters
 
 Suppose you run `value_counts` with two different words and save the results in two dictionaries.
 
@@ -770,7 +770,7 @@ Write a function called `add_counters` that takes two dictionaries like this and
 There are many ways to solve this problem.
 Once you have a working solution, consider asking a virtual assistant for different solutions.
 
-### Exercise 6: Global variables
+### Exercise 6: Interlocking words
 
 A word is "interlocking" if we can split it into two words by taking alternating letters.
 For example, "schooled" is an interlocking word because it can be split into "shoe" and "cold".

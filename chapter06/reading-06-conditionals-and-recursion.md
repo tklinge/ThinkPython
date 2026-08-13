@@ -3,7 +3,7 @@
 The main topic of this chapter is the `if` statement, which executes different code depending on the state of the program.
 And with the `if` statement we'll be able to explore one of the most powerful ideas in computing, **recursion**.
 
-But we'll start with three new features: the modulus operator, boolean expressions, and logical operators.
+But we'll start with a review of the modulus operator (from [Chapter 4](../chapter04/reading-04-functions.md)), and two new features: boolean expressions and logical operators.
 
 ## Integer division and modulus
 
@@ -417,7 +417,7 @@ The programs we have written so far accept no input from the user. They
 just do the same thing every time.
 
 Python provides a built-in function called `input` that stops the
-program and waits for the user to type something. When the user presses
+program and waits for the user to type something (first introduced in [Chapter 4](../chapter04/reading-04-functions.md)). When the user presses
 *Return* or *Enter*, the program resumes and `input` returns what the user
 typed as a string.
 

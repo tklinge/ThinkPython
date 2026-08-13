@@ -142,6 +142,7 @@ Here's how we rewrite this function as a static method.
 class Time:
     """Represents the time of day."""
 
+    @staticmethod
     def int_to_time(seconds: int) -> Time:
         minute, second = divmod(seconds, 60)
         hour, minute = divmod(minute, 60)
@@ -498,6 +499,7 @@ class Time:
             return False
         return True
 
+    @staticmethod
     def int_to_time(seconds: int) -> Time:
         minute, second = divmod(seconds, 60)
         hour, minute = divmod(minute, 60)

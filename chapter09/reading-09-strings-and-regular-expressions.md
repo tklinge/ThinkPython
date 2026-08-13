@@ -582,7 +582,7 @@ Putting all that together, here's a function that loops through the lines in the
 def find_first(pattern: str) -> re.Match | None:
     for line in open('pg345_cleaned.txt'):
         result = re.search(pattern, line)
-        if result != None:
+        if result is not None:
             return result
 ```
 
@@ -622,7 +622,7 @@ def count_matches(pattern: str) -> int:
     count = 0
     for line in open('pg345_cleaned.txt'):
         result = re.search(pattern, line)
-        if result != None:
+        if result is not None:
             count += 1
     return count
 ```

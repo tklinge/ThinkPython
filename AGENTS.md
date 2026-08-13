@@ -19,8 +19,8 @@
 
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 1 | Link audit — all internal markdown links resolve | ✅ | All relative links resolve. Internal anchors in ch14 OK. Cross-chapter refs use book numbering but link to correct repo chapters |
-| 2 | Cross-reference audit — book # vs repo # mismatches | ✅ | Verified ch14, ch19 cross-refs: text says book chapter #, links point to correct repo chapter. No mismatches found |
+| 1 | Link audit — all internal markdown links resolve | ✅ | All relative links resolve. Internal anchors in ch14 OK. Cross-chapter refs use repo numbering throughout |
+| 2 | Cross-reference audit — book # vs repo # mismatches | ✅ | All cross-references use repo numbering (text "Chapter N" links to `chapterN`). Verified ch14, ch19, ch20. |
 | 3 | Code audit — `py_compile` + doctests on all .py files | ✅ | 23/23 files compile. 1 doctest fixed: `uses_any_incorrect` in ch08 (intentionally buggy — skipped doctests) |
 | 4 | Frontmatter/footer consistency | ✅ | Issues found: ch01 has NO footer; ch02-03 have "modifications pending" placeholder; footer format inconsistent (some missing copyright line, varying blank lines). Needs Phase 2 fix |
 | 5 | Image audit — all `![alt](images/...)` resolve; alt text quality | ✅ | 16 images, all resolve, all have descriptive alt text |
@@ -81,7 +81,7 @@
 - **Never** use `python` fencing with `>>>` REPL prompts (exception: doctests inside function docstrings)
 - **Type annotations:** full, modern syntax (`list[str]`, not `typing.List`)
 - **Cross-chapter refs:** use relative links `[Chapter X](../chapterXX/reading-XX-topic.md)`
-- **Numbering offset:** repo chapter N+2 = book chapter N (e.g., `chapter02` = book Ch. 1)
+- **Cross-chapter refs:** Use repo numbering — text "Chapter N" links to `chapterN/reading-N-*.md` (self-consistent within this edition).
 
 ## Project Inventory
 
@@ -129,7 +129,7 @@ _Add observations, decisions, and context as work progresses. Use date stamps._
   - Cross-links: all resolve correctly
   - Minor: bare "### Exercise" headings in ch04, ch06, ch07, ch08, ch11 (32 total) — not broken, could improve later
 - **2025-07-29** — Phase 1 complete. All 5 audits passed. Key findings:
-  - Link audit: all internal links resolve, cross-chapter refs correct (book # in text → repo chapter link)
+  - Link audit: all internal links resolve, cross-chapter refs use consistent repo numbering
   - Code audit: fixed 1 doctest (`uses_any_incorrect` in ch08 — intentionally buggy function, added `# doctest: +SKIP`)
   - Footer audit: inconsistencies logged for Phase 2 (ch01 missing footer, ch02-03 placeholder text, format varies)
   - Heading hierarchy: consistent (h1=chapter, h2=sections, h3=exercises)

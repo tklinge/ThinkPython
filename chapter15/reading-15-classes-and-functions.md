@@ -245,6 +245,8 @@ But the `is` operator confirms that they are not the same object.
 False
 ```
 
+The `copy` function creates a **shallow copy** — it duplicates the object, but if the object contains other objects, the copy and the original share those nested objects. For a `Time` object, this is not an issue because its attributes (`hour`, `minute`, `second`) are simple integer values. In [Chapter 17](../chapter17/reading-17-classes-and-objects.md), we'll see a case where shallow copying causes a problem and learn about **deep copying**, which duplicates nested objects as well.
+
 Let's see what the `==` operator does.
 
 ```text
