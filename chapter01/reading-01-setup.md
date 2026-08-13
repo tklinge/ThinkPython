@@ -82,4 +82,14 @@ If Copilot does not respond, check that you are signed in to your GitHub account
 - [ ] Python extension installed in VS Code
 - [ ] GitHub Copilot installed and signed in
 
-Congratulations! You're now ready to start learning Python with Think Python and GitHub Copilot!
+## Attribution
+
+Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+
+Code license: [MIT License](https://mit-license.org/)
+
+Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
+
+Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)

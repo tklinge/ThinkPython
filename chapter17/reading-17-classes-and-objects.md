@@ -722,11 +722,7 @@ circle.draw()
 turtle.screen.exitonclick()
 ```
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -735,6 +731,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from chap16.ipynb (book Chapter 16). Removed `%%add_method_to` Jupyter magic (showing complete class definitions instead); replaced `thinkpython.diagram` state/object diagrams with static SVGs; converted `jupyturtle` references to standard `turtle` module with `penup`/`setpos`/`pendown`/`goto`; removed `%xmode` magic and solution placeholder cells; added `demo_classes_and_objects.py` with all chapter classes and exercise solutions; created chapter17 Copilot exercise instructions.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-08-09

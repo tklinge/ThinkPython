@@ -339,6 +339,7 @@ def _reset_globals() -> None:
 
 
 def main() -> None:
+    """Run all demo functions for Chapter 13 text analysis and generation."""
     global punctuation, window, bigram_counter, successor_map, trigram_counter
 
     print('=== Chapter 13: Text Analysis and Generation Demo ===')

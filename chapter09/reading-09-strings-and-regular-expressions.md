@@ -892,11 +892,7 @@ clean_file('data/pg1184.txt', 'pg1184_cleaned.txt')
 
 After cleaning the file, count the number of lines that match your regular expression. By this count, these words appear on `223` lines of the book, so Mr. Eco might have a point.
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -905,6 +901,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from `chap08.ipynb`. Removed `%%expect`, `%%expect_error`, `%xmode` Jupyter magics and replaced with transcript error examples. Replaced `thinkpython.diagram` slice diagram with static SVG. Converted shell commands (`!head`, `!tail`) to VS Code terminal examples. Removed `import thinkpython` and solution placeholder cells. Added `demo_strings_re.py` supporting script with chapter functions and exercises.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-07-23

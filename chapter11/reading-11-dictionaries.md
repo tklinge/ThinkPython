@@ -815,11 +815,7 @@ for word in word_list:
         print(word, first, second)
 ```
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -828,6 +824,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from chap10.ipynb (Book Chapter 10: Dictionaries). Replaced `thinkpython.diagram` state diagrams and call graphs with static SVGs. Replaced `%%expect` magics with transcript-style error examples. Removed `%xmode` and `%time` magics and solution placeholder cells. Added demo script with exercise functions and doctests.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-07-27

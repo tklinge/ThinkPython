@@ -80,11 +80,7 @@ Functional programming requires a different kind of thinking, which changes the 
 
 Good luck!
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -93,6 +89,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from chap19.ipynb (Book Chapter 19). Converted book chapter cross-references to repo chapter numbers (Book Ch. 4 → Chapter 4, Book Ch. 6 → Chapter 7, Book Ch. 11 → Chapter 12, Book Ch. 12 → Chapter 13, Book Ch. 14 → Chapter 15). Removed Jupyter notebook reference and order-links banner. No code, exercises, or glossary in this wrap-up chapter.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-08-11

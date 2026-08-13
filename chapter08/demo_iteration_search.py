@@ -43,9 +43,12 @@ def uses_any(word: str, letters: str) -> bool:
 def uses_any_incorrect(word: str, letters: str) -> bool:
     """Incorrect version: returns too early (only checks first letter).
 
-    >>> uses_any_incorrect('banana', 'aeiou')
-    True
-    >>> uses_any_incorrect('apple', 'xyz')
+    This function is intentionally buggy — it demonstrates a common mistake
+    where the loop exits on the first iteration regardless of the result.
+
+    >>> uses_any_incorrect('banana', 'aeiou')  # doctest: +SKIP
+    False
+    >>> uses_any_incorrect('apple', 'xyz')  # doctest: +SKIP
     False
     """
     for letter in word.lower():

@@ -882,11 +882,7 @@ gcd(12, 8)    # should be 4
 gcd(13, 17)   # should be 1
 ```
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -896,8 +892,4 @@ Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Interna
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
 
-Adaptation notes: Converted Jupyter notebook to chapter-folder markdown. Replaced `%%expect` magics with transcript error examples. Replaced `thinkpython.diagram` stack diagram with static SVG. Removed `%xmode` magic and solution placeholder cells. Exercises reformatted for Copilot-assisted practice.
-
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-
-Updated: 2026-07-10

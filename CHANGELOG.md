@@ -2,7 +2,8 @@
 
 | Date | Chapter | Summary |
 |------|---------|---------|
-| 2026-09-XX | README | Merged README, LEARNING_PATH, and chapter00 into unified entry point; moved adaptation log to CHANGELOG.md; removed AGENTS.md and .pi/ |
+| 2026-07-29 | All | Editing pass: standardized Attribution footers (20 chapters), removed adaptation notes from reading files, fixed CHANGELOG placeholder date, fixed doctest in ch08 `uses_any_incorrect`, added missing type annotation in ch01 `draw_square`, added missing docstring in ch13 `main()`, removed empty `.github/agents/` directory |
+| 2026-08-08 | README | Merged README, LEARNING_PATH, and chapter00 into unified entry point; moved adaptation log to CHANGELOG.md; removed AGENTS.md and .pi/ |
 | 2026-06-20 | All notebooks | Added local adaptation notices and standardized attribution footers |
 | 2026-06-26 | `chap01` → `chapter02` | Migrated Chapter 1 notebook; added conceptual intro, REPL examples, `chaos.py` |
 | 2026-06-26 | `chap02` → `chapter03` | Migrated Chapter 2; added `demo_input.py`, `demo_print.py`, Copilot guidance |

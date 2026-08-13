@@ -777,9 +777,7 @@ Enter end seconds: 45
 Elapsed time: 1 minute and 15 seconds
 ```
 
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -789,8 +787,4 @@ Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Interna
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
 
-Adaptation notes: Added type conversion functions, fruitful/void functions, input function, floor division and modulus operators, and additional exercises based on original course materials.
-
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-
-Updated: 2026-06-27

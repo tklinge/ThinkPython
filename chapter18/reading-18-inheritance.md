@@ -1042,11 +1042,7 @@ Roo's pouch contains the same contents as Kanga's, including a reference to `roo
 
 See if you can figure out what went wrong. Then ask a virtual assistant, "What's wrong with the following program?" and paste in the definition of `Kangaroo`.
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -1055,6 +1051,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from chap17.ipynb (book Chapter 17). Removed `%%add_method_to` Jupyter magic (showing complete class/method definitions instead); removed `%%expect TypeError` magic (showing error as code + text output); removed `%xmode Verbose` magic and solution placeholder cells; replaced `thinkpython.diagram` diagram code with inline descriptions; added `demo_inheritance.py` with all chapter classes and exercise solutions; created chapter18 Copilot exercise instructions.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-07-26

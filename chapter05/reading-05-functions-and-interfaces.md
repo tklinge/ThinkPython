@@ -441,11 +441,7 @@ Keep in mind that the result might use features we have not seen yet, and it mig
 
 The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -454,6 +450,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Converted from jupyturtle to standard turtle module; replaced Jupyter diagram magics with static images and text-based stack diagrams; added standalone turtle scripts; restructured exercises for Copilot-assisted practice.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-08-03

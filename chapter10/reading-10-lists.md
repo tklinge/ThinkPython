@@ -903,11 +903,7 @@ def reverse_sentence(input_string: str) -> str:
 Write a function called `total_length` that takes a list of strings and returns the total length of the strings.
 The total length of the words in `word_list` should be 902,728.
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -916,6 +912,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from chap09.ipynb (Book Chapter 9: Lists). Replaced `thinkpython.diagram` state diagrams with static SVG. Replaced `%%expect` magics with transcript-style error examples. Removed `%xmode` and solution placeholder cells. Added demo script with exercise helper functions.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-07-24

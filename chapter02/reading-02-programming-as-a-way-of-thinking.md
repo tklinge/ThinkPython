@@ -387,10 +387,6 @@ The full guided exercise flow is hosted in the chapter instructions so your agen
 
 ## Attribution
 
-Think Python, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
-
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
 Code license: [MIT License](https://mit-license.org/)
@@ -398,6 +394,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: chapter-specific modifications pending.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-06-26

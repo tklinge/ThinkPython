@@ -758,11 +758,7 @@ As an example, ask a VA for a program that draws a Sierpiński triangle.
 The code you get should be a good starting place, but you might have to do some debugging.
 If the first attempt doesn't work, you can tell the VA what happened and ask for help -- or you can debug it yourself.
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -771,6 +767,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Converted Jupyter notebook to standalone markdown chapter; replaced `%%expect`, `%%expect_error`, and `%xmode` magics with transcript examples; replaced `thinkpython.diagram` stack diagrams with text-based diagrams; converted `jupyturtle` references to standard `turtle` module; added `countdown.py` and `draw_tree.py` supporting scripts.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-07-10

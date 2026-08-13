@@ -7,7 +7,7 @@ environment is properly configured and working.
 
 import turtle
 
-def draw_square(t: turtle.Turtle):
+def draw_square(t: turtle.Turtle) -> None:
     """Draw a square using the given turtle."""
     for _ in range(4):
         t.forward(100)

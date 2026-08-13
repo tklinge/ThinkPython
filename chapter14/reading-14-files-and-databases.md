@@ -979,11 +979,7 @@ same_contents(paths[0], paths[1])
 True
 ```
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -992,6 +988,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Converted Jupyter notebook to markdown chapter. Replaced Jupyter shell commands (`!unzip`, `!rm`) with terminal notes. Removed fake `os.getcwd` monkeypatch — examples show representative output. Removed `%%expect` magic and `pip install` cell magic, converting to inline notes. Removed `%xmode Verbose` and solution placeholder cells. Updated cross-references from book Chapter 8 → repo Chapter 9, and book Chapter 11 → repo Chapter 12. Added file structure prerequisites note for learners.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-07-28

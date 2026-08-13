@@ -1007,11 +1007,7 @@ If everything is working, you should find that the generated text is recognizabl
 
 As a bonus exercise, modify your solution to the last two exercises to use trigrams as keys in `successor_map`, and see what effect it has on the results.
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -1020,6 +1016,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from `chap12.ipynb`. Removed `%%expect` magics (SyntaxError for bad parameter order, KeyError for `random.choice` on dict) and `%xmode Verbose` magic; replaced with transcript-style examples. Removed solution placeholder cells. Converted cross-chapter reference to "Chapter 9" (was "Chapter 8" in book numbering). Added `demo_text_analysis.py` with all chapter functions and exercise solutions — demo API uses global variables to match reading's REPL-style functions. Renamed bare "Exercise" headings to match Copilot instruction entries. Fixed numeric outputs: `unique_words2` count (4002→4003), `KeyError` value (0→422) to match current data.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-06-27

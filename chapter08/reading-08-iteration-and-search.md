@@ -758,11 +758,7 @@ Ask a virtual assistant, "Given a function, `uses_any`, which takes two strings 
 
 If it says it can, be sure to test the result!
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -771,6 +767,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from `chap07.ipynb` (Book Chapter 7). Removed Jupyter magics (`%%expect`, `%xmode`), `thinkpython.diagram` state diagram (replaced with static SVG), and `# Solution goes here` placeholder cells. Converted file I/O examples for VS Code REPL use.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-07-21

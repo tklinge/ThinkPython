@@ -590,11 +590,7 @@ birthday2.is_after(birthday1)
 # True
 ```
 
----
-
-*Think Python*, 3rd edition (original work) by [Allen B. Downey](https://allendowney.com)
-
-Original source: [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
+## Attribution
 
 Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
 
@@ -603,6 +599,5 @@ Code license: [MIT License](https://mit-license.org/)
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-Adaptation notes: Migrated from chap15.ipynb (book Chapter 15). Removed `%%add_method_to` Jupyter magic (showing complete class definitions instead); removed `%%expect AssertionError` magic and `%xmode` magic; removed solution placeholder cells; added "Complete Time class" reference section; added demo_classes_and_methods.py with all methods and exercise solutions.
+
 Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-Updated: 2026-08-06
