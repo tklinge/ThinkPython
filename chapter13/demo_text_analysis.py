@@ -345,8 +345,10 @@ def main() -> None:
     print('=== Chapter 13: Text Analysis and Generation Demo ===')
     print()
 
-    # Set up
+    # Set up — clean the Project Gutenberg file first
+    input_file = 'data/pg43.txt'
     filename = 'dr_jekyll.txt'
+    clean_file(input_file, filename)
     punctuation = build_punctuation_set(filename)
     print(f'Punctuation marks in book: {repr(punctuation)}')
     print()

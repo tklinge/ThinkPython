@@ -689,6 +689,27 @@ def recurse(n: int, s: int) -> None:
 recurse(3, 0)
 ```
 
+<details><summary><em>Check your answer here</em></summary>
+
+Output:
+
+```
+6
+```
+
+Stack diagram at the moment `print(s)` executes:
+
+```
+__main__
+  recurse  n=3  s=0
+  recurse  n=2  s=3
+  recurse  n=1  s=5
+  recurse  n=0  s=6
+```
+
+Each recursive call decrements `n` by 1 and adds the current `n` to `s`. So `s` accumulates 3 + 2 + 1 = 6.
+</details>
+
 ### Exercise 5: Stack diagram for recurse
 
 The following exercises use the `turtle` module, described in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).

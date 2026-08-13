@@ -23,6 +23,8 @@ This course is designed for **self-directed learning with GitHub Copilot** (or a
 No Jupyter notebooks required. No build step. Just read, code, and practice.
 
 > **Tip:** Demo scripts contain exercise scaffolds with doctests you can run to check your work. Some also contain solutions — use them for verification, not copying.
+>
+> **Note:** Run demo scripts and REPL code from the **repository root** (where the `data/` directory is located), not from within chapter subdirectories.
 
 ---
 
