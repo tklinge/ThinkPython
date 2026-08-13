@@ -631,7 +631,7 @@ Blastoff!
 But it has an error. Ask a virtual assistant what's wrong and how to fix it.
 Test your fix.
 
-### Exercise
+### Exercise 2: Modulus operator
 
 The `time` module provides a function, also called `time`, that returns
 the number of seconds since the "Unix epoch", which is January 1, 1970, 00:00:00 UTC (Coordinated Universal Time).
@@ -647,7 +647,7 @@ Use integer division and the modulus operator to compute the number of days sinc
 
 You can read more about the `time` module at <https://docs.python.org/3/library/time.html>.
 
-### Exercise
+### Exercise 3: Triangle test (is_triangle)
 
 If you are given three sticks, you may or may not be able to arrange
 them in a triangle. For example, if one of the sticks is 12 inches long
@@ -674,7 +674,7 @@ is_triangle(6, 2, 3)   # should be No
 is_triangle(1, 1, 12)  # should be No
 ```
 
-### Exercise
+### Exercise 4: Recursive countdown
 
 What is the output of the following program? Draw a stack diagram that
 shows the state of the program when it prints the result.
@@ -689,7 +689,7 @@ def recurse(n: int, s: int) -> None:
 recurse(3, 0)
 ```
 
-### Exercise
+### Exercise 5: Stack diagram for recurse
 
 The following exercises use the `turtle` module, described in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
 
@@ -715,7 +715,7 @@ def draw(length: float) -> None:
         back(length)
 ```
 
-### Exercise
+### Exercise 6: Bisection method
 
 Ask a virtual assistant "What is the Koch curve?"
 
@@ -746,7 +746,7 @@ for i in range(3):
 turtle.screen.exitonclick()
 ```
 
-### Exercise
+### Exercise 7: Fractal tree
 
 Virtual assistants know about the functions in the `turtle` module, but there are many versions of these functions, with different names, so a VA might not know which one you are talking about.
 

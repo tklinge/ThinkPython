@@ -591,7 +591,7 @@ Virtual assistants are also pretty good at debugging functions.
 
 And if you get stuck on any of the exercises below, consider asking a VA for help.
 
-### Exercise
+### Exercise 2: print_right
 
 Write a function named `print_right` that takes a string named `text` as a parameter and prints the string with enough leading spaces that the last letter of the string is in the 40th column of the display.
 
@@ -605,7 +605,7 @@ print_right("Python's")
 print_right("Flying Circus")
 ```
 
-### Exercise
+### Exercise 3: triangle
 
 Write a function called `triangle` that takes a string and an integer and draws a pyramid with the given height, made up using copies of the string. Here's an example of a pyramid with `5` levels, using the string `'L'`.
 
@@ -613,7 +613,7 @@ Write a function called `triangle` that takes a string and an integer and draws 
 triangle('L', 5)
 ```
 
-### Exercise
+### Exercise 4: rectangle
 
 Write a function called `rectangle` that takes a string and two integers and draws a rectangle with the given width and height, made up using copies of the string. Here's an example of a rectangle with width `5` and height `4`, made up of the string `'H'`.
 
@@ -621,7 +621,7 @@ Write a function called `rectangle` that takes a string and two integers and dra
 rectangle('H', 5, 4)
 ```
 
-### Exercise
+### Exercise 5: 99 Bottles of Beer
 
 The song "99 Bottles of Beer" starts with this verse:
 
@@ -649,7 +649,7 @@ for n in range(99, 0, -1):
     print()
 ```
 
-### Exercise
+### Exercise 6: Explore // and %
 
 Explore the floor division and modulus operators.
 
@@ -677,7 +677,7 @@ d. Verify your predictions in the REPL.
 
 e. Try running `//` and `%` on a variety of other numbers to see if it outputs what you expect.
 
-### Exercise
+### Exercise 7: Change dispensing program
 
 Write a program that computes how many coins to dispense in a vending machine.
 
@@ -697,7 +697,7 @@ Here are 2 nickels.
 Here are 2 pennies.
 ```
 
-### Exercise
+### Exercise 8: Integer and float precision
 
 Explore integer and float precision.
 
@@ -733,7 +733,7 @@ d. What do you think happens if you take the `sqrt` of a negative number in Pyth
 >>> x = math.sqrt(-2)
 ```
 
-### Exercise
+### Exercise 9: Explore round
 
 Explore the `round` function.
 
@@ -753,7 +753,7 @@ b. Try to implement the `round` functionality yourself without using it directly
 
 Hint: The `int(...)` function does something very similar to `round(...)`. Think about how you could use `int()` and the `+` operator to do the same thing as `round(...)`.
 
-### Exercise
+### Exercise 10: Elapsed time program
 
 Write a program that subtracts two times and computes the elapsed time.
 
