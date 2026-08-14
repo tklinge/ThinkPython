@@ -47,9 +47,18 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 17 Exercise Handling
 
+### VA Exercises
+
+**VA 1: Making objects immutable**
+- Prompt: "How do I make a Python object immutable?"
+- Coach: Discuss options: using `__slots__`, `namedtuple`, or `dataclasses(frozen=True)`. Note these are beyond the book's scope but good to know.
+
+**VA 2: Getting help with Point/Line/Rectangle exercises**
+- Coach: Remind the learner to include class definitions in any prompt to the assistant, so it generates code matching their API.
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "shallow copy vs deep copy in Python" and reflect.
+See VA Exercises above. Guide the learner through VA 1 (immutable objects).
 
 ### Exercise 2: Rectangle class
 

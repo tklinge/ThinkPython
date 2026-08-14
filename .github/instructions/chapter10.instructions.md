@@ -51,9 +51,19 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 10 Exercise Handling
 
+### VA Exercises
+
+**VA 1: Accuracy reminder — fake words**
+- Prompt: Ask the assistant where the words "contrafibularities" and "anaspeptic" come from.
+- Coach: The real answer: they're made-up words from *Black Adder* (British TV, Season 3, Episode 2). The VA may incorrectly say Monty Python or Rosencrantz and Guildenstern Are Dead. Discuss why VAs can be confidently wrong.
+
+**VA 2: Role assignment for basic Python**
+- Prompt: "Role: Basic Python Programming Tutor" then ask a coding question.
+- Coach: If the response uses unfamiliar features, follow up: "Can you write that using only basic Python features?" This teaches prompt engineering.
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about mutable vs immutable and reflect.
+See VA Exercises above. Guide the learner through VA 1 (accuracy check with fake words).
 
 ### Exercise 2: Anagrams
 

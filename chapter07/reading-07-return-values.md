@@ -748,45 +748,8 @@ Checking the parameters of a function to make sure they have the correct types a
 
 ## Exercises
 
-### Ask a virtual assistant
 
-In this chapter, we saw an incorrect function that can end without returning a value.
-
-```python
-def absolute_value_wrong(x: float) -> float:
-    if x < 0:
-        return -x
-    if x > 0:
-        return x
-```
-
-And a version of the same function that has dead code at the end.
-
-```python
-def absolute_value_extra_return(x: float) -> float:
-    if x < 0:
-        return -x
-    else:
-        return x
-
-    return 'This is dead code.'
-```
-
-And we saw the following example, which is correct but not idiomatic.
-
-```python
-def is_divisible(x: int, y: int) -> bool:
-    if x % y == 0:
-        return True
-    else:
-        return False
-```
-
-Ask a virtual assistant what's wrong with each of these functions and see if it can spot the errors or improve the style.
-
-Then ask "Write a function that takes coordinates of two points and computes the distance between them." See if the result resembles the version of `distance` we wrote in this chapter.
-
-### Exercise 2: Hypotenuse
+### Exercise 1: Hypotenuse
 
 Use incremental development to write a function called `hypot` that returns the length of the hypotenuse of a right triangle given the lengths of the other two legs as arguments.
 
@@ -795,7 +758,7 @@ Note: There's a function in the math module called `hypot` that does the same th
 Even if you can write the function correctly on the first try, start with a function that always returns `0` and practice making small changes, testing as you go.
 When you are done, the function should only return a value -- it should not display anything.
 
-### Exercise 3: Is between
+### Exercise 2: Is between
 
 Write a boolean function, `is_between(x, y, z)`, that returns `True` if $x < y < z$ or if
 $z < y < x$, and `False` otherwise.
@@ -809,7 +772,7 @@ is_between(1, 3, 2)  # should be False
 is_between(2, 3, 1)  # should be False
 ```
 
-### Exercise 4: Ackermann function
+### Exercise 3: Ackermann function
 
 The Ackermann function, $A(m, n)$, is defined:
 
@@ -847,7 +810,7 @@ RecursionError: maximum recursion depth exceeded
 
 To see why, add a print statement to the beginning of the function to display the values of the parameters, and then run the examples again.
 
-### Exercise 5: Is power
+### Exercise 4: Is power
 
 A number, $a$, is a power of $b$ if it is divisible by $b$ and $a/b$ is
 a power of $b$. Write a function called `is_power` that takes parameters
@@ -863,7 +826,7 @@ is_power(24, 2)  # should be False
 is_power(1, 17)   # should be True
 ```
 
-### Exercise 6: Greatest common divisor
+### Exercise 5: Greatest common divisor
 
 The greatest common divisor (GCD) of $a$ and $b$ is the largest number
 that divides both of them with no remainder.

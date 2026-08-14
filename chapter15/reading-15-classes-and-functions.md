@@ -592,29 +592,7 @@ A way of developing programs with more careful planning than prototype and patch
 
 ## Exercises
 
-### Ask a virtual assistant
-
-There is a lot of new vocabulary in this chapter.
-A conversation with a virtual assistant can help solidify your understanding.
-Consider asking:
-
-* "What is the difference between a class and a type?"
-
-* "What is the difference between an object and an instance?"
-
-* "What is the difference between a variable and an attribute?"
-
-* "What are the pros and cons of pure functions compared to impure functions?"
-
-Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic — it is not the kind of code experienced programmers write.
-If you ask a virtual assistant for help with the exercises, you will probably see features we have not covered yet.
-In particular, you are likely to see a method called `__init__` used to initialize the attributes of an instance.
-
-If these features make sense to you, go ahead and use them.
-But if not, be patient — we will get there soon.
-In the meantime, see if you can solve the following exercises using only the features we have covered so far.
-
-Also, in this chapter we saw one example of a format specifier. For more information, ask "What format specifiers can be used in a Python f-string?"
+For practice, ask your coding assistant about OOP vocabulary: class vs type, object vs instance, variable vs attribute, and pure vs impure functions. You'll likely see `__init__` methods — if they make sense to you, use them; otherwise, we'll cover them in upcoming chapters. Also try asking about f-string format specifiers. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise: subtract_time
 

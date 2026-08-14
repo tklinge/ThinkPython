@@ -994,7 +994,7 @@ In this example, `test_add` tests the `add` function by calling it, saving the r
 `assertEqual` takes two arguments and checks whether they are equal.
 
 In order to run this test method, we have to run a function in `unittest` called `main` and provide several keyword arguments.
-The following function shows the details — if you are curious, you can ask a virtual assistant to explain how it works.
+The following function shows the details — if you are curious, ask your coding assistant to explain how it works.
 
 ```python
 import unittest
@@ -1059,7 +1059,7 @@ FAILED (failures=1)
 The report includes the test method that failed and an error message showing where.
 The summary indicates that two tests ran and one failed.
 
-In the exercises below, I'll suggest some prompts you can use to ask a virtual assistant for more information about `unittest`.
+In the exercises below, I'll suggest some prompts you can use to ask your coding assistant for more information about `unittest`.
 
 ## Glossary
 
@@ -1080,21 +1080,9 @@ A process used to find and run tests.
 
 ## Exercises
 
-### Exercise: Ask a Virtual Assistant
+### Exercise: Ask a Virtual Assistant (topics exploration)
 
-There are a few topics in this chapter you might want to learn about.
-Consider asking a virtual assistant (like Copilot) about them:
-
-* "What are the methods and operators of Python's set class?"
-* "What are the methods and operators of Python's Counter class?"
-* "What is the difference between a Python list comprehension and a generator expression?"
-* "When should I use Python's `namedtuple` rather than define a new class?"
-* "What are some uses of packing and unpacking keyword arguments?"
-* "How does `unittest` do test discovery?"
-* "Along with `assertEqual`, what are the most commonly used methods in `unittest.TestCase`?"
-* "What are the pros and cons of `doctest` and `unittest`?"
-
-For the following exercises, consider asking a virtual assistant for help, but as always, remember to test the results.
+For practice, ask your coding assistant about any of these topics: set and Counter methods/operations, list comprehensions vs generator expressions, `namedtuple` vs classes, packing/unpacking keyword arguments, `unittest` test discovery, common `unittest.TestCase` methods, and doctest vs unittest pros/cons. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise: Set-based `uses_none`
 

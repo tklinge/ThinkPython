@@ -50,9 +50,22 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 15 Exercise Handling
 
+### VA Exercises
+
+**VA 1: OOP vocabulary**
+- Prompts to suggest: "What is the difference between a class and a type?", "What is the difference between an object and an instance?", "What is the difference between a variable and an attribute?", "What are the pros and cons of pure functions compared to impure functions?"
+- Coach: Clarify that "class" is a programmer-defined type; "instance" and "object" are interchangeable; "attribute" is a named value belonging to an object.
+
+**VA 2: f-string format specifiers**
+- Prompt: "What format specifiers can be used in a Python f-string?"
+- Coach: Explore examples: `{x:.2f}`, `{x:>10}`, `{name:^20}`. Test in REPL.
+
+**VA 3: `__init__` awareness**
+- Note: If the learner asks for help, the assistant will likely suggest `__init__`. Coach: "That's a special method we'll learn about in the next chapter. For now, use `make_time()`-style constructors."
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "what is a pure function" and reflect.
+See VA Exercises above. Guide the learner through VA 1 (OOP vocabulary) — pick 2-3 questions.
 
 ### Exercise 2: `subtract_time`
 

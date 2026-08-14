@@ -613,15 +613,9 @@ As you work with bigger datasets it can become unwieldy to debug by printing and
 
 ## Exercises
 
-### Ask a virtual assistant
+For practice, ask your coding assistant why dictionary keys must be hashable, and try creating a set from a list of strings. Full interactive prompts are in your Copilot instructions.
 
-In this chapter, I said the keys in a dictionary have to be hashable and I gave a short explanation. If you would like more details, ask a virtual assistant, "Why do keys in Python dictionaries have to be hashable?"
-
-In a previous section, we stored a list of words as keys in a dictionary so that we could use an efficient version of the `in` operator.
-We could have done the same thing using a `set`, which is another built-in data type.
-Ask a virtual assistant, "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
-
-### Exercise 2: value_counts with get
+### Exercise 1: value_counts with get
 
 Dictionaries have a method called `get` that takes a key and a default value.
 If the key appears in the dictionary, `get` returns the corresponding value; otherwise it returns the default value.
@@ -654,7 +648,7 @@ counter.get('c', 0)
 Use `get` to write a more concise version of `value_counts`.
 You should be able to eliminate the `if` statement.
 
-### Exercise 3: Words with no repeated letters
+### Exercise 2: Words with no repeated letters
 
 What is the longest word you can think of where each letter appears only once?
 Let's see if we can find one longer than `unpredictably`.
@@ -702,7 +696,7 @@ for word in word_list:
 no_repeats
 ```
 
-### Exercise 4: Find repeats
+### Exercise 3: Find repeats
 
 Write a function called `find_repeats` that takes a dictionary that maps from each key to a counter, like the result from `value_counts`.
 It should loop through the dictionary and return a list of keys that have counts greater than `1`.
@@ -755,7 +749,7 @@ repeats
 [1, 2]
 ```
 
-### Exercise 5: Add counters
+### Exercise 4: Add counters
 
 Suppose you run `value_counts` with two different words and save the results in two dictionaries.
 
@@ -768,9 +762,9 @@ Each dictionary maps from a set of letters to the number of times they appear.
 Write a function called `add_counters` that takes two dictionaries like this and returns a new dictionary that contains all of the letters and the total number of times they appear in either word.
 
 There are many ways to solve this problem.
-Once you have a working solution, consider asking a virtual assistant for different solutions.
+Once you have a working solution, consider asking your coding assistant for different solutions.
 
-### Exercise 6: Interlocking words
+### Exercise 5: Interlocking words
 
 A word is "interlocking" if we can split it into two words by taking alternating letters.
 For example, "schooled" is an interlocking word because it can be split into "shoe" and "cold".

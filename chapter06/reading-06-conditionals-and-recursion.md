@@ -572,66 +572,8 @@ If you want to see the recursion concepts from this chapter in one place, run th
 
 ## Exercises
 
-### Ask a virtual assistant
 
-Ask a virtual assistant, "What are some uses of the modulus operator?"
-
-Python provides operators to compute the logical operations `and`, `or`, and `not`, but it doesn't have an operator that computes the exclusive `or` operation, usually written `xor`. Ask an assistant "What is the logical xor operation and how do I compute it in Python?"
-
-In this chapter, we saw two ways to write an `if` statement with three branches, using a chained conditional or a nested conditional.
-You can use a virtual assistant to convert from one to the other.
-For example, ask a VA, "Convert this statement to a chained conditional."
-
-```python
-if x == y:
-    print('x and y are equal')
-else:
-    if x < y:
-        print('x is less than y')
-    else:
-        print('x is greater than y')
-```
-
-Ask a VA, "Rewrite this statement with a single conditional."
-
-```python
-if 0 < x:
-    if x < 10:
-        print('x is a positive single-digit number.')
-```
-
-See if a VA can simplify this unnecessary complexity.
-
-```python
-if not x <= 0 and not x >= 10:
-    print('x is a positive single-digit number.')
-```
-
-Here's an attempt at a recursive function that counts down by two.
-
-```python
-def countdown_by_two(n: int) -> None:
-    if n == 0:
-        print('Blastoff!')
-    else:
-        print(n)
-        countdown_by_two(n-2)
-```
-
-It seems to work.
-
-```text
->>> countdown_by_two(6)
-6
-4
-2
-Blastoff!
-```
-
-But it has an error. Ask a virtual assistant what's wrong and how to fix it.
-Test your fix.
-
-### Exercise 2: Modulus operator
+### Exercise 1: Modulus operator
 
 The `time` module provides a function, also called `time`, that returns
 the number of seconds since the "Unix epoch", which is January 1, 1970, 00:00:00 UTC (Coordinated Universal Time).
@@ -647,7 +589,7 @@ Use integer division and the modulus operator to compute the number of days sinc
 
 You can read more about the `time` module at <https://docs.python.org/3/library/time.html>.
 
-### Exercise 3: Triangle test (is_triangle)
+### Exercise 2: Triangle test (is_triangle)
 
 If you are given three sticks, you may or may not be able to arrange
 them in a triangle. For example, if one of the sticks is 12 inches long
@@ -674,7 +616,7 @@ is_triangle(6, 2, 3)   # should be No
 is_triangle(1, 1, 12)  # should be No
 ```
 
-### Exercise 4: Recursive countdown
+### Exercise 3: Recursive countdown
 
 What is the output of the following program? Draw a stack diagram that
 shows the state of the program when it prints the result.
@@ -710,14 +652,14 @@ __main__
 Each recursive call decrements `n` by 1 and adds the current `n` to `s`. So `s` accumulates 3 + 2 + 1 = 6.
 </details>
 
-### Exercise 5: Stack diagram for recurse
+### Exercise 4: Stack diagram for recurse
 
 The following exercises use the `turtle` module, described in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
 
 Read the following function and see if you can figure out what it does.
 Then run the script [chapter06/draw_tree.py](draw_tree.py) and see if you got it right.
 Adjust the values of `length`, `angle` and `factor` and see what effect they have on the result.
-If you are not sure you understand how it works, try asking a virtual assistant.
+If you are not sure you understand how it works, try asking your coding assistant.
 
 ```python
 from turtle import forward, left, right, back
@@ -736,22 +678,12 @@ def draw(length: float) -> None:
         back(length)
 ```
 
-### Exercise 6: Bisection method
+### Exercise 5: Bisection method
 
-Ask a virtual assistant "What is the Koch curve?"
+Research the Koch curve with your coding assistant. It's a fractal drawn recursively:
 
-To draw a Koch curve with length `x`, all you
-have to do is
-
-1. Draw a Koch curve with length `x/3`.
-2. Turn left 60 degrees.
-3. Draw a Koch curve with length `x/3`.
-4. Turn right 120 degrees.
-5. Draw a Koch curve with length `x/3`.
-6. Turn left 60 degrees.
-7. Draw a Koch curve with length `x/3`.
-
-The exception is if `x` is less than `5` -- in that case, you can just draw a straight line with length `x`.
+1. If `x < 5`, draw a straight line of length `x`.
+2. Otherwise: draw a Koch curve of length `x/3`, turn left 60°, draw Koch curve of length `x/3`, turn right 120°, draw Koch curve of length `x/3`, turn left 60°, draw Koch curve of length `x/3`.
 
 Write a function called `koch` that takes `x` as an argument and draws a Koch curve with the given length.
 
@@ -767,17 +699,9 @@ for i in range(3):
 turtle.screen.exitonclick()
 ```
 
-### Exercise 7: Fractal tree
+### Exercise 6: Fractal tree
 
-Virtual assistants know about the functions in the `turtle` module, but there are many versions of these functions, with different names, so a VA might not know which one you are talking about.
-
-To solve this problem, you can provide additional information before you ask a question.
-For example, you could start a prompt with "Here's a program that uses the Python `turtle` module," and then paste in one of the examples from this chapter.
-After that, the VA should be able to generate code that uses this module.
-
-As an example, ask a VA for a program that draws a Sierpiński triangle.
-The code you get should be a good starting place, but you might have to do some debugging.
-If the first attempt doesn't work, you can tell the VA what happened and ask for help -- or you can debug it yourself.
+For this exercise, ask your coding assistant to generate a program that draws a Sierpinski triangle using the same `turtle` module API you've been using. Paste one of the chapter examples into the prompt so it matches the style. The code should be a starting place — you may need to debug it.
 
 ## Attribution
 

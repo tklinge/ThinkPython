@@ -48,9 +48,25 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 14 Exercise Handling
 
+### VA Exercises
+
+Suggest the learner ask the assistant about any of these topics:
+- Ephemeral vs persistent programs
+- Examples of persistent programs
+- Relative vs absolute paths
+- Why `yaml` has `load` vs `safe_load`
+- Shelf file suffixes (`dat`, `dir`)
+- Other database types beyond key-value stores
+- Binary vs text mode for files
+- Bytes objects vs strings
+- Hash functions
+- MD5 digests
+
+Coach: Pick 2-3 topics the learner finds interesting. Have the assistant explain, then try a small REPL experiment to reinforce.
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "what is serialization" and reflect.
+See VA Exercises above. Guide the learner through hash functions or MD5 digests as concrete topics.
 
 ### Exercise 2: Read a file
 

@@ -48,9 +48,19 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 13 Exercise Handling
 
+### VA Exercises
+
+**VA 1: `setdefault` method**
+- Prompt: Copy the `add_bigram` function and ask, "Can you rewrite this using `setdefault`?"
+- Coach: Discuss how `setdefault` simplifies the "get or create" pattern: `d.setdefault(key, []).append(value)` replaces the `if key not in d: d[key] = []` pattern.
+
+**VA 2: Markov chains**
+- Prompt: "How does Markov text generation work?"
+- Coach: Connect the answer to the chapter's implementation. Discuss how coding assistants use similar but much larger-scale algorithms.
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "how does Markov text generation work" and reflect.
+See VA Exercises above. Guide the learner through VA 1 (setdefault refactoring).
 
 ### Exercise 2: Word frequency
 

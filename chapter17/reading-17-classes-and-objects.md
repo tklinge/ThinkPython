@@ -511,7 +511,7 @@ def translated(self, dx: float = 0, dy: float = 0) -> "Point":
 ```
 
 Python provides features that make it easier to avoid modifying objects.
-They are beyond the scope of this book, but if you are curious, ask a virtual assistant, "How do I make a Python object immutable?"
+They are beyond the scope of this book, but if you are curious, ask your coding assistant, "How do I make a Python object immutable?"
 
 Creating a new object takes more time than modifying an existing one, but the difference seldom matters in practice.
 Programs that avoid shared objects and impure functions are often easier to develop, test, and debug — and the best kind of debugging is the kind you don't have to do.
@@ -529,10 +529,7 @@ The ability of a method or operator to work with multiple types of objects.
 
 ## Exercises
 
-### Ask a virtual assistant
-
-For all of the following exercises, consider asking a virtual assistant for help.
-If you do, you'll want to include as part of the prompt the class definitions for `Point`, `Line`, and `Rectangle` — otherwise the VA will make a guess about their attributes and functions, and the code it generates won't work.
+For these exercises, consider asking your coding assistant for help — include the class definitions for `Point`, `Line`, and `Rectangle` in your prompt so it generates code that matches your API. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise: Line.__eq__
 

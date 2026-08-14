@@ -47,9 +47,21 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 5 Exercise Handling
 
+### VA Exercises
+
+**VA 1: Writing a spiral with the turtle module**
+- Have the learner paste a sample `polygon` function and ask the VA to write a spiral.
+- Example prompt to suggest: "The following program uses the Python turtle module to draw a polygon: [paste polygon]. Can you write a function that draws a spiral using the same module?"
+- Coach: Discuss how the VA matched the API style. What happens if the code uses features not yet learned? Encourage the learner to experiment and debug.
+- Key lesson: When asking a VA for code, provide examples of the API/style you want.
+
+**VA 2: Function composition**
+- Prompt: "What is function composition in Python? Give me a simple example."
+- Coach: Connect the VA's answer to the chapter's examples (calling `polygon` inside another function).
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "function composition" and reflect on the answer.
+See VA Exercises above. Guide the learner through VA 1 (writing a spiral) as the primary interactive task.
 
 ### Exercise 2: Turtle warm-up
 

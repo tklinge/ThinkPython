@@ -47,36 +47,30 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 8 Exercise Handling
 
-### Exercise 1: Ask a Virtual Assistant
+### VA Exercises
 
-Meta-exercise: Ask a VA about "the difference between for loops and while loops" and reflect.
+**VA 1: Debugging return in loops**
+**VA 2: Writing uses_all from uses_any**
 
-### Exercise 2: Logarithm table
-
+### Exercise 1: Logarithm table
 Guide the learner to write a while loop that prints powers of 2 and their log2 values.
 
-### Exercise 3: Bisection square root
-
+### Exercise 2: Bisection square root
 Guide the learner to find square roots using bisection search (iterative version of Chapter 6 exercise).
 
-### Exercise 4: Newton's method
-
+### Exercise 3: Newton's method
 Guide the learner to implement Newton's method for square roots: `y = (x + a/x) / 2`.
 
-### Exercise 5: `uses_none`
-
+### Exercise 4: `uses_none`
 Write a function that checks if a word avoids all forbidden letters.
 
-### Exercise 6: `uses_only`
-
+### Exercise 5: `uses_only`
 Write a function that checks if a word uses only letters from a given set.
 
-### Exercise 7: `uses_all`
-
+### Exercise 6: `uses_all`
 Write a function that checks if a word uses all required letters at least once.
 
-### Exercise 8: `in_order`
-
+### Exercise 7: `in_order`
 Write a function that checks if letters in a word appear in alphabetical order.
 
 ## Common Pitfalls

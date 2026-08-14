@@ -787,17 +787,7 @@ A collection of values, organized to perform certain operations efficiently.
 
 ## Exercises
 
-### Ask a virtual assistant
-
-The exercises in this chapter might be more difficult than exercises in previous chapters, so I encourage you to get help from a virtual assistant.
-When you pose more difficult questions, you might find that the answers are not correct on the first attempt, so this is a chance to practice crafting good prompts and following up with good refinements.
-
-One strategy you might consider is to break a big problem into pieces that can be solved with simple functions.
-Ask the virtual assistant to write the functions and test them.
-Then, once they are working, ask for a solution to the original problem.
-
-For some of the exercises below, I make suggestions about which data structures and algorithms to use.
-You might find these suggestions useful when you work on the problems, but they are also good prompts to pass along to a virtual assistant.
+The exercises in this chapter are more challenging than previous chapters. Consider asking your coding assistant for help — break problems into small functions and test them first. You'll find that the assistant may not get everything right on the first try, giving you practice refining prompts. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise: Hashability of tuples
 
@@ -823,7 +813,7 @@ Write a line of code that appends the value `6` to the end of the second list in
 
 Try to create a dictionary that maps from `t` to a string, and confirm that you get a `TypeError`.
 
-For more on this topic, ask a virtual assistant, "Are Python tuples always hashable?"
+For more on this topic, ask your coding assistant, "Are Python tuples always hashable?"
 
 ### Exercise: `shift_word`
 
@@ -1032,7 +1022,7 @@ Credit: This exercise is inspired by an example at http://puzzlers.org.
 ### Exercise: Reducible words (bonus)
 
 This is a bonus exercise that is not in the book.
-It is more challenging than the other exercises in this chapter, so you might want to ask a virtual assistant for help, or come back to it after you've read a few more chapters.
+It is more challenging than the other exercises in this chapter — consider asking your coding assistant for help, or come back to it after you've read a few more chapters.
 
 Here's another Car Talk Puzzler (<http://www.cartalk.com/content/puzzlers>):
 

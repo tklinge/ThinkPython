@@ -48,9 +48,19 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 12 Exercise Handling
 
+### VA Exercises
+
+**VA 1: Are tuples always hashable?**
+- Prompt: "Are Python tuples always hashable?"
+- Coach: Key insight: a tuple is hashable only if ALL its elements are hashable. `(1, 2)` is hashable; `(1, [2])` is not. Try creating a dict with a tuple-key that contains a list — you'll get TypeError.
+
+**VA 2: Strategy for difficult problems**
+- Prompt: Ask the assistant to help break a big problem into small functions. Test each function, then compose them.
+- Coach: This teaches the incremental development strategy from Chapter 7, applied to complex problems.
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "when to use tuples vs lists in Python" and reflect.
+See VA Exercises above. Guide the learner through VA 1 (tuple hashability edge case).
 
 ### Exercise 2: Tuple assignment
 

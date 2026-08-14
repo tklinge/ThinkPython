@@ -49,28 +49,24 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 11 Exercise Handling
 
-### Exercise 1: Ask a Virtual Assistant
+### VA Exercises
 
-Meta-exercise: Ask a VA about "what is a hash table" and reflect on the answer.
+**VA 1: Why keys must be hashable**
+**VA 2: Sets from lists**
 
-### Exercise 2: Histogram
-
+### Exercise 1: Histogram
 Guide the learner to write a `histogram(word)` function that counts letter frequencies.
 
-### Exercise 3: Anagram groups
-
+### Exercise 2: Anagram groups
 Guide the learner to group all words in a file by their sorted-letter signature.
 
-### Exercise 4: Dictionary inversion
-
+### Exercise 3: Dictionary inversion
 Guide the learner to invert a mapping (swap keys and values). Discuss the multi-value problem.
 
-### Exercise 5: Memoized fibonacci
-
+### Exercise 4: Memoized fibonacci
 Guide the learner to add a `cache` dictionary to `fibonacci(n)` for dramatic speedup.
 
-### Exercise 6: Global variables
-
+### Exercise 5: Global variables
 Explore global variables and the `global` keyword. Discuss why globals are generally discouraged.
 
 ## Common Pitfalls

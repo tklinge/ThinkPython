@@ -51,9 +51,27 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 19 Exercise Handling
 
+### VA Exercises
+
+**VA 1: Topic exploration**
+Suggest the learner ask the assistant about any of:
+- Set and Counter methods/operators
+- List comprehensions vs generator expressions
+- `namedtuple` vs classes
+- Packing/unpacking keyword arguments
+- `unittest` test discovery
+- Common `unittest.TestCase` assertion methods
+- Doctest vs unittest pros/cons
+
+Coach: Pick 2-3 topics the learner finds interesting. Have the assistant explain, then try a small REPL experiment.
+
+**VA 2: Understanding `unittest.main`**
+- Prompt: Ask the assistant to explain how `unittest.main(argv=[''], verbosity=0, exit=False)` works.
+- Coach: Discuss why these specific arguments are used (no sys.argv parsing, silent output, don't exit).
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "when to use list comprehensions vs regular loops" and reflect.
+See VA Exercises above. Guide the learner through VA 1 — pick 2-3 topics.
 
 ### Exercise 2: Set operations
 

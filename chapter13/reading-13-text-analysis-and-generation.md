@@ -916,11 +916,11 @@ def add_bigram(bigram: tuple[str, str]) -> None:
 ```
 
 Dictionaries provide a method called `setdefault` that we can use to do the same thing more concisely.
-Ask a virtual assistant how it works, or copy `add_bigram` into a virtual assistant and ask "Can you rewrite this using `setdefault`?"
+Ask your coding assistant how it works, or copy `add_bigram` and ask, "Can you rewrite this using `setdefault`?"
 
 In this chapter we implemented Markov chain text analysis and generation.
-If you are curious, you can ask a virtual assistant for more information on the topic.
-One of the things you might learn is that virtual assistants use algorithms that are similar in many ways to what we've done here, but at a much larger scale.
+If you are curious, ask your coding assistant for more information on the topic.
+One of the things you might learn is that the algorithms used by coding assistants are similar in many ways to what we've done here, but at a much larger scale.
 
 ### Exercise: Trigram counting
 

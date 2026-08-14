@@ -536,22 +536,7 @@ A condition that should always be true during the execution of a program.
 
 ### Exercise: Ask a virtual assistant
 
-For more information about static methods, ask a virtual assistant:
-
-- "What's the difference between an instance method and a static method?"
-- "Why are static methods called static?"
-
-If you ask a virtual assistant to generate a static method, the result will probably begin with `@staticmethod`, which is a "decorator" that indicates that it is a static method.
-Decorators are not covered in this book, but if you are curious, you can ask a virtual assistant for more information.
-
-In this chapter we rewrote several functions as methods.
-Virtual assistants are generally good at this kind of code transformation.
-As an example, paste the following function into a virtual assistant and ask it, "Rewrite this function as a method of the `Time` class."
-
-```python
-def subtract_time(t1: Time, t2: Time) -> int:
-    return time_to_int(t1) - time_to_int(t2)
-```
+For practice, ask your coding assistant about the difference between instance methods and static methods, and try asking it to rewrite a standalone function as a class method. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise: Date class with methods
 

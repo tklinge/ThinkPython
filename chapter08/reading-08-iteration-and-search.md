@@ -558,32 +558,8 @@ If a test runs and the result is not as expected, the test fails.
 
 ## Exercises
 
-### Ask a virtual assistant
 
-In `uses_any`, you might have noticed that the first `return` statement is inside the loop and the second is outside.
-
-```python
-def uses_any(word: str, letters: str) -> bool:
-    for letter in word.lower():
-        if letter in letters.lower():
-            return True
-    return False
-```
-
-When people first write functions like this, it is a common error to put both `return` statements inside the loop, like this.
-
-```python
-def uses_any_incorrect(word: str, letters: str) -> bool:
-    for letter in word.lower():
-        if letter in letters.lower():
-            return True
-        else:
-            return False     # INCORRECT!
-```
-
-Ask a virtual assistant (like GitHub Copilot) what's wrong with this version.
-
-### Exercise 2: uses_none
+### Exercise 1: uses_none
 
 Write a function named `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the forbidden letters.
 
@@ -602,7 +578,7 @@ def uses_none(word: str, forbidden: str) -> bool:
     return None
 ```
 
-### Exercise 3: uses_only
+### Exercise 2: uses_only
 
 Write a function called `uses_only` that takes a word and a string of letters, and that returns `True` if the word contains only letters in the string.
 
@@ -621,7 +597,7 @@ def uses_only(word: str, available: str) -> bool:
     return None
 ```
 
-### Exercise 4: uses_all
+### Exercise 3: uses_all
 
 Write a function called `uses_all` that takes a word and a string of letters, and that returns `True` if the word contains all of the letters in the string at least once.
 
@@ -640,7 +616,7 @@ def uses_all(word: str, required: str) -> bool:
     return None
 ```
 
-### Exercise 5: Spelling Bee
+### Exercise 4: Spelling Bee
 
 *The New York Times* publishes a daily puzzle called "Spelling Bee" that challenges readers to spell as many words as possible using only seven letters, where one of the letters is required.
 The words must have at least four letters.
@@ -720,7 +696,7 @@ Visit the "Spelling Bee" page at <https://www.nytimes.com/puzzles/spelling-bee> 
 
 I found a set of letters that spells words with a total score of 5820. Can you beat that? Finding the best set of letters might be too hard -- you have to be a realist.
 
-### Exercise 6: Composing functions
+### Exercise 5: Composing functions
 
 You might have noticed that the functions you wrote in the previous exercises had a lot in common.
 In fact, they are so similar you can often use one function to write another.
@@ -744,19 +720,17 @@ def uses_none(word: str, forbidden: str) -> bool:
 There is also a similarity between `uses_only` and `uses_all` that you can take advantage of.
 If you have a working version of `uses_only`, see if you can write a version of `uses_all` that calls `uses_only`.
 
-### Exercise 7: uses_all from uses_only
+### Exercise 6: uses_all from uses_only
 
-If you got stuck on the previous question, try asking a virtual assistant, "Given a function, `uses_only`, which takes two strings and checks that the first uses only the letters in the second, use it to write `uses_all`, which takes two strings and checks whether the first uses all the letters in the second, allowing repeats."
+If you got stuck on the previous question, try asking your coding assistant how to reuse `uses_only` to write `uses_all`. Swap the arguments to see the connection.
 
 Use `run_doctests` to check the answer.
 
-### Exercise 8: uses_all from uses_any
+### Exercise 7: uses_all from uses_any
 
 Now let's see if we can write `uses_all` based on `uses_any`.
 
-Ask a virtual assistant, "Given a function, `uses_any`, which takes two strings and checks whether the first uses any of the letters in the second, can you use it to write `uses_all`, which takes two strings and checks whether the first uses all the letters in the second, allowing repeats."
-
-If it says it can, be sure to test the result!
+Ask your coding assistant how to reuse `uses_any` to check whether a word uses ALL letters from a required set (allowing repeats). Be sure to test the result!
 
 ## Attribution
 

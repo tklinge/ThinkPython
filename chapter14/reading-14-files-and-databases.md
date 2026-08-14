@@ -802,23 +802,7 @@ The result of a hash function, especially when it is used to check whether two o
 
 ## Exercises
 
-### Exercise: Ask a virtual assistant
-
-There are several topics that came up in this chapter that weren't explained in detail.
-Here are some questions you can ask a virtual assistant to get more information.
-
-* "What are the differences between ephemeral and persistent programs?"
-* "What are some examples of persistent programs?"
-* "What's the difference between a relative path and an absolute path?"
-* "Why does the `yaml` module have functions called `load` and `safe_load`?"
-* "When I write a Python shelf, what are the files with suffixes `dat` and `dir`?"
-* "Other than key-value stores, what other kinds of databases are there?"
-* "When I read a file, what's the difference between binary mode and text mode?"
-* "What are the differences between a bytes object and a string?"
-* "What is a hash function?"
-* "What is an MD5 digest?"
-
-As always, if you get stuck on any of the following exercises, consider asking a virtual assistant for help. Along with your question, you might want to paste in the relevant functions from this chapter.
+For practice, ask your coding assistant about topics from this chapter like: persistent vs ephemeral programs, relative vs absolute paths, the `yaml` module's `load` vs `safe_load`, binary vs text mode, hash functions, and MD5 digests. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise 14-1: Replace all
 

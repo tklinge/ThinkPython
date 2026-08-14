@@ -50,9 +50,26 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 9 Exercise Handling
 
+### VA Exercises
+
+**VA 1: Regex special characters**
+- Prompt: "What are the most common special characters used in Python regular expressions?"
+- Coach: Have the VA list characters like `.`, `*`, `+`, `?`, `^`, `$`, `\d`, `\w`, `[ ]`. Test a few in the REPL.
+
+**VA 2: Writing regex for real-world patterns**
+- Prompt: "Write a Python regular expression that matches a 10-digit phone number with hyphens."
+- Prompt: "Write a Python regular expression that matches a street address."
+- Prompt: "Write a Python regular expression that matches a full name with a title like Mr or Mrs."
+- Prompt (advanced): "Write a regular expression that matches any legal URL."
+- Coach: Test each regex with examples. Discuss how the patterns work. Encourage the learner to try simplifying or modifying the VA's regex.
+
+**VA 3: Raw strings**
+- Prompt: "What is a raw string in Python?"
+- Coach: Compare `r'\n'` (two characters: backslash + n) vs `'\n'` (one character: newline).
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "what are regular expressions" and reflect on the answer.
+See VA Exercises above. Guide the learner through VA 1 (regex special characters) as the primary task.
 
 ### Exercise 2: String slicing
 

@@ -183,11 +183,11 @@ if __name__ == '__main__':
 | P1 | py_compile verification | ✅ | 24/24 files compile |
 | P1 | Remove data/ directory | ✅ | Removed |
 | P1 | **COMMIT** | ⏸️ | Stopping for human review |
-| P2 | Identify VA sections (all chapters) | ☐ | |
-| P2 | Replace with pointers in readings | ☐ | |
-| P2 | Add to Copilot instructions | ☐ | |
-| P2 | Add coaching guidance | ☐ | |
-| P2 | **COMMIT** | ☐ | |
+| P2 | Identify VA sections (all chapters) | ✅ | 15 chapters with VA content |
+| P2 | Replace with pointers in readings | ✅ | All 15 chapters: ch04-19 |
+| P2 | Add to Copilot instructions | ✅ | All 15 chapters: ch04-19 |
+| P2 | Add coaching guidance | ✅ | VA exercises with prompts + coaching |
+| P2 | **COMMIT** | ⏸️ | Stopping for human review |
 | P3 | Classify exercises per chapter | ☐ | |
 | P3 | Create exercises/ directories | ☐ | |
 | P3 | Create numbered .py files | ☐ | |

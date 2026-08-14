@@ -48,32 +48,29 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 6 Exercise Handling
 
-### Exercise 1: Ask a Virtual Assistant
+### VA Exercises
 
-Meta-exercise: Ask a VA about uses of the modulus operator, xor, converting nested to chained conditionals, and debugging the `countdown_by_two` function (which fails on odd numbers).
+**VA 1: Uses of modulus**
+**VA 2: Logical xor**
+**VA 3: Converting conditionals**
+**VA 4: Debugging recursion**
 
-### Exercise 2: Modulus operator
-
+### Exercise 1: Modulus operator
 Guide the learner to use `time.time()` with `//` and `%` to compute days since the Unix epoch and current time of day. Remind them: 60 seconds/minute, 60 minutes/hour, 24 hours/day.
 
-### Exercise 3: Triangle test (is_triangle)
-
+### Exercise 2: Triangle test (is_triangle)
 Guide the learner to write `is_triangle(a, b, c)` using the triangle inequality: if any side > sum of other two, return "No", else "Yes". Suggest using a chained conditional or a single boolean expression. Note the degenerate case (sum equals third side).
 
-### Exercise 4: Recursive countdown (recurse trace)
-
+### Exercise 3: Recursive countdown (recurse trace)
 Guide the learner to trace `recurse(n, s)` on paper: each recursive call decrements `n` and adds `n` to `s`. For `recurse(3, 0)`, the calls are: (3,0) → (2,3) → (1,5) → (0,6) → prints 6. Ask them to draw a stack diagram showing frames.
 
-### Exercise 5: Stack diagram for recurse (draw_tree)
-
+### Exercise 4: Stack diagram for recurse (draw_tree)
 Guide the learner to read `draw_tree.py` and predict what it draws before running. Discuss how changing `angle` and `factor` affect the tree shape. The key insight: each recursive call draws a smaller branch at an angle, then turns back.
 
-### Exercise 6: Bisection method (Koch curve)
-
+### Exercise 5: Bisection method (Koch curve)
 Guide the learner to write `koch(x)` recursively: if x < 5, draw a straight line; otherwise draw 4 segments with turns (left 60°, right 120°, left 60°). Base case is critical.
 
-### Exercise 7: Fractal tree
-
+### Exercise 6: Fractal tree
 Meta-exercise: Ask a VA for a Sierpiński triangle using `turtle`. Guide the learner to debug any issues and understand how the VA's code works.
 
 ## Common Pitfalls

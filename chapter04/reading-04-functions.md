@@ -264,7 +264,7 @@ Notice that `cat` appears only in the frame for `cat_twice`.
 That's what it means for `cat` to be local: other frames don't have access to it.
 
 In the frame for `print`, the question mark indicates that we don't know the name of the parameter.
-If you are curious, ask a virtual assistant, "What are the parameters of the Python print function?"
+(If you are curious about `print`'s parameters, ask your coding assistant.)
 
 ## Tracebacks
 
@@ -565,33 +565,8 @@ If you want to see all the concepts from this chapter in one place, run the file
 
 ## Exercises
 
-### Ask a virtual assistant
 
-The statements in a function or a `for` loop are indented by four spaces, by convention.
-But not everyone agrees with that convention.
-If you are curious about the history of this great debate, ask a virtual assistant to "tell me about spaces and tabs in Python".
-
-Virtual assistants are pretty good at writing small functions.
-
-1. Ask your favorite VA to "Write a function called repeat that takes a string and an integer and prints the string the given number of times."
-
-2. If the result uses a `for` loop, you could ask, "Can you do it without a for loop?"
-
-3. Pick any other function in this chapter and ask a VA to write it. The challenge is to describe the function precisely enough to get what you want. Use the vocabulary you have learned so far in this book.
-
-Virtual assistants are also pretty good at debugging functions.
-
-1. Ask a VA what's wrong with this version of `print_twice`.
-
-    ```
-    def print_twice(string: str) -> None:
-        print(cat)
-        print(cat)
-    ```
-
-And if you get stuck on any of the exercises below, consider asking a VA for help.
-
-### Exercise 2: print_right
+### Exercise 1: print_right
 
 Write a function named `print_right` that takes a string named `text` as a parameter and prints the string with enough leading spaces that the last letter of the string is in the 40th column of the display.
 
@@ -613,7 +588,7 @@ Expected output (each string's last character should be in column 40):
                       Flying Circus
 ```
 
-### Exercise 3: triangle
+### Exercise 2: triangle
 
 Write a function called `triangle` that takes a string and an integer and draws a pyramid with the given height, made up using copies of the string. Here's an example of a pyramid with `5` levels, using the string `'L'`.
 
@@ -621,7 +596,7 @@ Write a function called `triangle` that takes a string and an integer and draws 
 triangle('L', 5)
 ```
 
-### Exercise 4: rectangle
+### Exercise 3: rectangle
 
 Write a function called `rectangle` that takes a string and two integers and draws a rectangle with the given width and height, made up using copies of the string. Here's an example of a rectangle with width `5` and height `4`, made up of the string `'H'`.
 
@@ -629,7 +604,7 @@ Write a function called `rectangle` that takes a string and two integers and dra
 rectangle('H', 5, 4)
 ```
 
-### Exercise 5: 99 Bottles of Beer
+### Exercise 4: 99 Bottles of Beer
 
 The song "99 Bottles of Beer" starts with this verse:
 
@@ -657,7 +632,7 @@ for n in range(99, 0, -1):
     print()
 ```
 
-### Exercise 6: Explore // and %
+### Exercise 5: Explore // and %
 
 Explore the floor division and modulus operators.
 
@@ -685,7 +660,7 @@ d. Verify your predictions in the REPL.
 
 e. Try running `//` and `%` on a variety of other numbers to see if it outputs what you expect.
 
-### Exercise 7: Change dispensing program
+### Exercise 6: Change dispensing program
 
 Write a program that computes how many coins to dispense in a vending machine.
 
@@ -705,7 +680,7 @@ Here are 2 nickels.
 Here are 2 pennies.
 ```
 
-### Exercise 8: Integer and float precision
+### Exercise 7: Integer and float precision
 
 Explore integer and float precision.
 
@@ -741,7 +716,7 @@ d. What do you think happens if you take the `sqrt` of a negative number in Pyth
 >>> x = math.sqrt(-2)
 ```
 
-### Exercise 9: Explore round
+### Exercise 8: Explore round
 
 Explore the `round` function.
 
@@ -761,7 +736,7 @@ b. Try to implement the `round` functionality yourself without using it directly
 
 Hint: The `int(...)` function does something very similar to `round(...)`. Think about how you could use `int()` and the `+` operator to do the same thing as `round(...)`.
 
-### Exercise 10: Elapsed time program
+### Exercise 9: Elapsed time program
 
 Write a program that subtracts two times and computes the elapsed time.
 

@@ -57,44 +57,39 @@ Default interaction shape:
 
 ## Chapter 4 Exercise Handling
 
-### Exercise 1: Ask a Virtual Assistant (meta-exercise)
+### VA Exercises
 
-Guide the learner to try prompting a VA about "spaces and tabs in Python" and reflect on the answer quality.
+**VA 1: Spaces vs. Tabs**
+**VA 2: Writing a repeat function**
+**VA 3: Describing functions precisely**
+**VA 4: Debugging**
+**VA 5: print parameters**
 
-### Exercise 2: `print_right`
-
+### Exercise 1: `print_right`
 Guide the learner to right-align text to column 40 using `len()` and string repetition.
 
-### Exercise 3: `triangle` (pyramid)
-
+### Exercise 2: `triangle` (pyramid)
 Guide the learner to write a pyramid function with a `for` loop and leading spaces.
 
-### Exercise 4: `rectangle` (character rectangle)
-
+### Exercise 3: `rectangle` (character rectangle)
 Guide the learner to draw a rectangle from repeated characters using nested string multiplication.
 
-### Exercise 5: `bottle_verse`
-
+### Exercise 4: `bottle_verse`
 Guide the learner through the 99 Bottles verse. Discuss edge cases for n=1 and n=0.
 
-### Exercise 6: Explore `//` and `%`
-
+### Exercise 5: Explore `//` and `%`
 Prediction → experiment → observation flow in the REPL.
 
-### Exercise 7: Change dispensing program
-
+### Exercise 6: Change dispensing program
 Guide the learner to use `//` and `%` to compute quarters, dimes, nickels, pennies.
 
-### Exercise 8: Integer and float precision
-
+### Exercise 7: Integer and float precision
 Explore Python's arbitrary-precision integers and float precision limits.
 
-### Exercise 9: Explore `round`
-
+### Exercise 8: Explore `round`
 Investigate banker's rounding and simple rounding strategies.
 
-### Exercise 10: Elapsed time program
-
+### Exercise 9: Elapsed time program
 Convert times to seconds, compute differences, convert back.
 
 ## Common Pitfalls

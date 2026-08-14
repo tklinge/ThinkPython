@@ -51,9 +51,23 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 18 Exercise Handling
 
+### VA Exercises
+
+**VA 1: OOP pros and cons**
+- Prompts: "What are some pros and cons of object-oriented programming?", "What does it mean when people say 'favor composition over inheritance'?", "What is the Liskov substitution principle?", "Is Python an object-oriented language?"
+- Coach: Discuss each topic briefly. For LSP: child classes should be substitutable for parent classes without breaking behavior.
+
+**VA 2: Totally ordered sets**
+- Prompt: "What are the requirements for a set to be totally ordered?"
+- Coach: Connect to Python's comparison operators: `__eq__`, `__lt__`, `__le__`, etc. All pairs must be comparable.
+
+**VA 3: Debugging the Kangaroo bug**
+- Prompt: "What's wrong with the following program?" then paste the `Kangaroo` class with mutable default.
+- Coach: Guide the learner to find the bug themselves first, then verify with the assistant.
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "inheritance vs composition" and reflect.
+See VA Exercises above. Guide the learner through VA 1 (OOP pros/cons) — pick 2-3 questions.
 
 ### Exercise 2: `Trick.find_winner`
 

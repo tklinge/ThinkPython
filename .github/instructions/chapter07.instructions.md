@@ -49,32 +49,27 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 7 Exercise Handling
 
-### Exercise 1: Ask a Virtual Assistant
+### VA Exercises
 
-Meta-exercise: Ask a VA about "incremental development" and reflect on the answer.
+**VA 1: Debugging return functions**
+**VA 2: Writing a distance function**
 
-### Exercise 2: Area of a circle
-
+### Exercise 1: Area of a circle
 Guide the learner to write `circle_area(radius)` using `math.pi` and `radius ** 2`.
 
-### Exercise 3: Distance between two points
-
+### Exercise 2: Distance between two points
 Guide the learner to write `distance(x1, y1, x2, y2)` using the distance formula.
 
-### Exercise 4: Volume of a cylinder
-
+### Exercise 3: Volume of a cylinder
 Guide the learner to compose `circle_area` with height to compute cylinder volume.
 
-### Exercise 5: Body mass index
-
+### Exercise 4: Body mass index
 Guide the learner to write a BMI calculator with conditionals for category.
 
-### Exercise 6: Factorial
-
+### Exercise 5: Factorial
 Guide the learner to write recursive `factorial(n)` with base case `n == 0` → return 1.
 
-### Exercise 7: Fibonacci
-
+### Exercise 6: Fibonacci
 Guide the learner to write recursive `fibonacci(n)` with base cases `n == 0` → 0, `n == 1` → 1.
 
 ## Common Pitfalls

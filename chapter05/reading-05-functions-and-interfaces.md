@@ -420,26 +420,7 @@ Hint: Use `arc` to write a function called `petal` that draws one flower petal.
 
 ### Exercise 6: Ask a virtual assistant
 
-There are several turtle graphics modules in Python, and different ones use different APIs. If you ask a virtual assistant for help, provide it with examples of the API you're using so it can match the style. For example, try this prompt:
-
-```
-The following program uses the Python turtle module to draw a polygon:
-
-from turtle import forward, left, Turtle
-import math
-
-def polygon(n: int, length: float) -> None:
-    angle = 360 / n
-    for i in range(n):
-        forward(length)
-        left(angle)
-
-Can you write a function that draws a spiral using the same module?
-```
-
-Keep in mind that the result might use features we have not seen yet, and it might have errors. Copy the code and see if you can get it working.
-
-The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
+For practice with the turtle module, ask your coding assistant to write a spiral function using the same API you've been using. Full interactive prompts are in your Copilot instructions for this chapter.
 
 ## Attribution
 

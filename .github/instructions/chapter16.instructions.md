@@ -48,9 +48,25 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 16 Exercise Handling
 
+### VA Exercises
+
+**VA 1: Static vs instance methods**
+- Prompt: "What's the difference between an instance method and a static method?"
+- Prompt: "Why are static methods called static?"
+- Coach: Instance methods receive `self` (the object); static methods don't. Static methods are utility functions that belong to the class namespace.
+
+**VA 2: Code transformation — function to method**
+- Paste into the VA: `def subtract_time(t1: Time, t2: Time) -> int: return time_to_int(t1) - time_to_int(t2)`
+- Ask: "Rewrite this function as a method of the `Time` class."
+- Coach: Discuss how the first parameter becomes `self`. Note the `@staticmethod` decorator the VA may suggest.
+
+**VA 3: Decorators (optional exploration)**
+- Prompt: "What is a decorator in Python? Explain `@staticmethod`."
+- Coach: Brief intro — decorators modify functions/methods. `@staticmethod` marks a method as not requiring `self`.
+
 ### Exercise 1: Ask a Virtual Assistant
 
-Meta-exercise: Ask a VA about "why does Python use self explicitly" and reflect.
+See VA Exercises above. Guide the learner through VA 2 (function-to-method transformation).
 
 ### Exercise 2: Convert functions to methods
 

@@ -784,24 +784,9 @@ A statement in a shell language, which is a language used to interact with an op
 
 ## Exercises
 
-### Exercise: Ask a Virtual Assistant (regex exploration)
+### Exercise: regex exploration (coding assistant)
 
-In this chapter, we only scratched the surface of what regular expressions can do.
-To get an idea of what's possible, ask a virtual assistant, "What are the most common special characters used in Python regular expressions?"
-
-You can also ask for a pattern that matches particular kinds of strings.
-For example, try asking:
-
-* Write a Python regular expression that matches a 10-digit phone number with hyphens.
-
-* Write a Python regular expression that matches a street address with a number and a street name, followed by `ST` or `AVE`.
-
-* Write a Python regular expression that matches a full name with any common title like `Mr` or `Mrs` followed by any number of names beginning with capital letters, possibly with hyphens between some names.
-
-And if you want to see something more complicated, try asking for a regular expression that matches any legal URL.
-
-A regular expression often has the letter `r` before the quotation mark, which indicates that it is a "raw string".
-For more information, ask a virtual assistant, "What is a raw string in Python?"
+For practice, ask your coding assistant to generate regular expressions for phone numbers, street addresses, or full names. Also ask it about Python's raw strings (`r"..."`). Full interactive prompts are in your Copilot instructions.
 
 ### Exercise: `head` function
 
@@ -809,7 +794,7 @@ See if you can write a function that does the same thing as the shell command `h
 It should take as arguments the name of a file to read, the number of lines to read, and the name of the file to write the lines into.
 If the third parameter is `None`, it should display the lines rather than write them to a file.
 
-Consider asking a virtual assistant for help, but if you do, tell it not to use a `with` statement or a `try` statement.
+Consider asking your coding assistant for help (but tell it not to use a `with` statement or a `try` statement).
 
 You can use the following examples to test your function.
 
@@ -866,7 +851,7 @@ In particular, he says it is "shameless in its repetition of the same adjective,
 
 To see whether his objection is valid, let's count the number of lines that contain the word `pale` in any form, including `pale`, `pales`, `paled`, and `paleness`, as well as the related word `pallor`.
 Use a single regular expression that matches any of these words.
-As an additional challenge, make sure that it doesn't match any other words, like `impale` -- you might want to ask a virtual assistant for help.
+As an additional challenge, make sure that it doesn't match any other words, like `impale` — you might want to ask your coding assistant for help.
 
 The following function reads a Project Gutenberg file and writes a cleaned version that contains only the text of the book (without the header and footer metadata).
 

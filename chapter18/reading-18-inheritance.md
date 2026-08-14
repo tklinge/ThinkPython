@@ -643,19 +643,7 @@ A way of using inheritance to create a new class that is a specialized version o
 
 ## Exercises
 
-### Ask a virtual assistant
-
-When it goes well, object-oriented programming can make programs more readable, testable, and reusable. But it can also make programs complicated and hard to maintain. As a result, OOP is a topic of controversy — some people love it, and some people don't.
-
-To learn more about the topic, ask a virtual assistant:
-
-- What are some pros and cons of object-oriented programming?
-- What does it mean when people say "favor composition over inheritance"?
-- What is the Liskov substitution principle?
-- Is Python an object-oriented language?
-- What are the requirements for a set to be totally ordered?
-
-And as always, consider using a virtual assistant to help with the following exercises.
+For practice, ask your coding assistant about pros and cons of OOP, "favor composition over inheritance," the Liskov substitution principle, or whether Python is truly object-oriented. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise: Trick.find_winner
 
@@ -1040,7 +1028,7 @@ Roo has pouch contents:
 
 Roo's pouch contains the same contents as Kanga's, including a reference to `roo`!
 
-See if you can figure out what went wrong. Then ask a virtual assistant, "What's wrong with the following program?" and paste in the definition of `Kangaroo`.
+See if you can figure out what went wrong. Then ask your coding assistant, "What's wrong with the following program?" and paste in the definition of `Kangaroo`.
 
 ## Attribution
 
