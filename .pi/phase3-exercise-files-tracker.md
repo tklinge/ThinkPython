@@ -285,7 +285,7 @@ Process chapters in small batches for separate commits:
 
 | Batch | Chapter(s) | Files | Status | Notes |
 |-------|-----------|-------|--------|-------|
-| A | ch04 | 6 | ✅ | 6 scaffold files created |
+| A | ch04 | 6 | ✅ | `2812296` |
 | B | ch05 | 5 | ☐ | |
 | C | ch06 | 5 | ☐ | |
 | D | ch07 | 5 | ☐ | |
@@ -302,4 +302,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Begin **Batch A** (ch04). Create `chapter04/exercises/` directory, generate 6 scaffold files, update reading file with pointers, update Copilot instructions. Stop for human review before Batch B.
+**Next Action:** Begin **Batch B** (ch05). Create `chapter05/exercises/` directory, generate 5 turtle scaffold files, update reading file with pointers, update Copilot instructions. Follow the per-chapter checklist (steps 2-6). Stop for human review before Batch C.
