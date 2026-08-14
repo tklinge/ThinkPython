@@ -11,9 +11,9 @@ def print_right(text: str) -> None:
     """Print text right-aligned to column 40.
 
     >>> print_right("Monty")
-                               Monty
+                                       Monty
     >>> print_right("Python's")
-                            Python's
+                                    Python's
     """
     # YOUR CODE HERE
     pass

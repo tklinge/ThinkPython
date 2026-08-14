@@ -10,7 +10,7 @@ Example:
     Enter change (in cents): 67
     Here are 2 quarters.
     Here are 1 dimes.
-    Here are 2 nickels.
+    Here are 1 nickels.
     Here are 2 pennies.
 """
 
@@ -21,7 +21,7 @@ def compute_change(cents: int) -> None:
     >>> compute_change(67)
     Here are 2 quarters.
     Here are 1 dimes.
-    Here are 2 nickels.
+    Here are 1 nickels.
     Here are 2 pennies.
     """
     # YOUR CODE HERE

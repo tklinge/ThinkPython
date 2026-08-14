@@ -254,14 +254,38 @@ Each chapter follows this sequence:
 2. [ ] Create `exercises/` directory
 3. [ ] For each CODE exercise: create `exNN_name.py` scaffold file
 4. [ ] Update reading file: replace inline code blocks with pointer to exercise file
-5. [ ] Update Copilot instruction: reference exercise file paths
-6. [ ] Verify: `py_compile` on all new files
+5. [ ] Update Copilot instruction: first verify its numbered exercises map 1:1 to the reading's numbered exercises — if misaligned, restructure the exercise list before adding file references (ch05 was misaligned in Batch B; ch06 was fixed in Human Review). Then add `File: exercises/exNN_name.py` references.
+6. [ ] Verify (all three):
+   a. `py_compile` + import smoke test on all new files
+   b. **Doctest achievability audit** — for every scaffold with doctests: write a throwaway reference solution (in `/tmp`, never in the repo) and run it against the scaffold's doctests. Every doctest must PASS with a correct solution. `py_compile` and stub doctest runs cannot catch wrong expected output (Batch A shipped two: ex01 expected column 32 not 40; ex06 coin math summed to 72¢ not 67¢).
+   c. For turtle/visual scaffolds: trace a reference solution headlessly (state-tracking `forward`/`left` instead of drawing) and assert the turtle returns to start position/heading.
 
 **ch04 status:** Steps 2-6 ✅ (no numbering needed)
 
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
-**Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them.
+**Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
+
+## Lessons Learned
+
+**Doctest achievability audit method** (reuse in every batch with doctest scaffolds):
+```python
+import doctest, types, pathlib
+p = pathlib.Path('chapterNN/exercises/exNN_name.py')
+mod = types.ModuleType('audit')
+exec(compile(p.read_text(), str(p), 'exec'), mod.__dict__)   # loads stub (docstring has doctests)
+ref = <reference implementation>
+impl = types.FunctionType(ref.__code__, mod.__dict__, ref.__name__)
+impl.__doc__ = mod.__dict__['exNN_name'].__doc__             # keep scaffold doctests, use ref code
+mod.__dict__['exNN_name'] = impl
+for t in doctest.DocTestFinder().find(mod, 'audit'):         # run ALL returned tests,
+    r = doctest.DocTestRunner(verbose=False).run(t)          # not just tests[0]
+    assert r.failed == 0
+```
+
+**2025-07-29 — Batch A follow-up audit (ex01, ex06 fixed):** Running the audit above against all six ch04 scaffolds found two doctests no correct solution could pass: ex01 `print_right` expected lines ended in column 32 (spec says 40 — the pre-Batch A reading example was also wrong, ending at column 35/36, and was removed in Batch A); ex06 `compute_change(67)` expected "2 nickels" (2q+1d+2n+2p = 72¢; correct greedy breakdown is 2q+1d+1n+2p = 67¢). Both fixed. ex02–ex04, ex09 verified achievable. Note: ex02's doctest specifies a *centered odd-width* pyramid (row i has 2i−1 chars), not the 1/2/3 right-aligned variant — it is achievable, just non-obvious; the doctest's expected output is the spec.
+
+**Reading examples are not trustworthy specs:** when a reading example contains numbers/whitespace, re-derive them (coin math, column counts) before copying into scaffold doctests. The tracker's plan-table signatures are also unverified notes — the reading's test code is authoritative (ch05's `(t, ...)` turtle param did not exist).
 
 ## Batch Order (proposed)
 
@@ -287,7 +311,7 @@ Process chapters in small batches for separate commits:
 
 | Batch | Chapter(s) | Files | Status | Notes |
 |-------|-----------|-------|--------|-------|
-| A | ch04 | 6 | ✅ | `2812296` |
+| A | ch04 | 6 | ✅ | `2812296` + follow-up fix (see Lessons Learned) |
 | B | ch05 | 5 | ✅ | `05edb2f` |
 | C | ch06 | 5 | ☐ | |
 | D | ch07 | 5 | ☐ | |

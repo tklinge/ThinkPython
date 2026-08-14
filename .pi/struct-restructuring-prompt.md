@@ -210,7 +210,8 @@ if __name__ == '__main__':
 
 - **Exercise file naming:** `exNN_name.py` where NN matches the exercise number from the reading
 - **Type annotations:** Full modern syntax (`list[str]`, `-> None`)
-- **Doctest convention:** Include representative examples in exercise file docstrings
+- **Doctest convention:** Include representative examples in exercise file docstrings — and verify each doctest passes against a correct reference solution before committing (a wrong expected output is unpassable by a correct learner answer; see Phase 3 tracker's audit method)
+- **Copilot instructions:** Numbered exercises must map 1:1 to the reading's numbered exercises; verify alignment before adding exercise file references
 - **Code blocks in reading:** When pointing to exercise files, use prose not code blocks: *"Open `exercises/ex02_print_right.py`..."*
 - **VA exercises in Copilot:** Write as coaching prompts, not solutions. Include hints and anti-spoiler guidance.
 - **REPL experiments:** Leave in reading files as `text` fenced blocks with `>>>` prompts.
