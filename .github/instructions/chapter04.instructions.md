@@ -66,22 +66,22 @@ Default interaction shape:
 **VA 5: print parameters**
 
 ### Exercise 1: `print_right`
-Guide the learner to right-align text to column 40 using `len()` and string repetition.
+File: `exercises/ex01_print_right.py`. Guide the learner to right-align text to column 40 using `len()` and string repetition.
 
 ### Exercise 2: `triangle` (pyramid)
-Guide the learner to write a pyramid function with a `for` loop and leading spaces.
+File: `exercises/ex02_triangle.py`. Guide the learner to write a pyramid function with a `for` loop and leading spaces.
 
 ### Exercise 3: `rectangle` (character rectangle)
-Guide the learner to draw a rectangle from repeated characters using nested string multiplication.
+File: `exercises/ex03_rectangle.py`. Guide the learner to draw a rectangle from repeated characters using nested string multiplication.
 
 ### Exercise 4: `bottle_verse`
-Guide the learner through the 99 Bottles verse. Discuss edge cases for n=1 and n=0.
+File: `exercises/ex04_bottle_verse.py`. Guide the learner through the 99 Bottles verse. Discuss edge cases for n=1 and n=0.
 
 ### Exercise 5: Explore `//` and `%`
 Prediction → experiment → observation flow in the REPL.
 
 ### Exercise 6: Change dispensing program
-Guide the learner to use `//` and `%` to compute quarters, dimes, nickels, pennies.
+File: `exercises/ex06_change_dispensing.py`. Guide the learner to use `//` and `%` to compute quarters, dimes, nickels, pennies.
 
 ### Exercise 7: Integer and float precision
 Explore Python's arbitrary-precision integers and float precision limits.
@@ -90,7 +90,7 @@ Explore Python's arbitrary-precision integers and float precision limits.
 Investigate banker's rounding and simple rounding strategies.
 
 ### Exercise 9: Elapsed time program
-Convert times to seconds, compute differences, convert back.
+File: `exercises/ex09_elapsed_time.py`. Convert times to seconds, compute differences, convert back.
 
 ## Common Pitfalls
 

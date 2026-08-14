@@ -227,4 +227,4 @@ if __name__ == '__main__':
 
 ---
 
-**Next Action:** Begin Phase 3 — survey all exercises across chapters, classify each as Code (gets a .py file), REPL (stays inline), or VA (already migrated). Then create `exercises/` directories and numbered `.py` scaffold files. Stop for human review after each chapter batch.
+**Next Action:** Phase 3 — see `.pi/phase3-exercise-files-tracker.md` for full plan, classification table, and progress tracker. Begin **Batch A** (ch04, 6 files).

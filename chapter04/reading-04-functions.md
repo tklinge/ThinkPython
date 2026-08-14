@@ -568,69 +568,31 @@ If you want to see all the concepts from this chapter in one place, run the file
 
 ### Exercise 1: print_right
 
-Write a function named `print_right` that takes a string named `text` as a parameter and prints the string with enough leading spaces that the last letter of the string is in the 40th column of the display.
+Open [`exercises/ex01_print_right.py`](exercises/ex01_print_right.py) and complete the function.
 
 Hint: Use the `len` function, the string concatenation operator (`+`) and the string repetition operator (`*`).
 
-Here's an example that shows how it should work.
-
-```python
-print_right("Monty")
-print_right("Python's")
-print_right("Flying Circus")
-```
-
-Expected output (each string's last character should be in column 40):
-
-```
-                              Monty
-                            Python's
-                      Flying Circus
-```
-
 ### Exercise 2: triangle
 
-Write a function called `triangle` that takes a string and an integer and draws a pyramid with the given height, made up using copies of the string. Here's an example of a pyramid with `5` levels, using the string `'L'`.
-
-```python
-triangle('L', 5)
-```
+Open [`exercises/ex02_triangle.py`](exercises/ex02_triangle.py) and complete the function.
 
 ### Exercise 3: rectangle
 
-Write a function called `rectangle` that takes a string and two integers and draws a rectangle with the given width and height, made up using copies of the string. Here's an example of a rectangle with width `5` and height `4`, made up of the string `'H'`.
-
-```python
-rectangle('H', 5, 4)
-```
+Open [`exercises/ex03_rectangle.py`](exercises/ex03_rectangle.py) and complete the function.
 
 ### Exercise 4: 99 Bottles of Beer
 
-The song "99 Bottles of Beer" starts with this verse:
+Open [`exercises/ex04_bottle_verse.py`](exercises/ex04_bottle_verse.py) and complete the function.
 
-> 99 bottles of beer on the wall
-> 99 bottles of beer
-> Take one down, pass it around
-> 98 bottles of beer on the wall
-
-Then the second verse is the same, except that it starts with 98 bottles and ends with 97. The song continues -- for a very long time -- until there are 0 bottles of beer.
-
-Write a function called `bottle_verse` that takes a number as a parameter and displays the verse that starts with the given number of bottles.
-
-Hint: Consider starting with a function that can print the first, second, or last line of the verse, and then use it to write `bottle_verse`.
-
-```python
-bottle_verse(99)
-```
-
-If you want to print the whole song, you can use this `for` loop, which counts down from `99` to `1`.
-You don't have to completely understand this example---we'll learn more about `for` loops and the `range` function later.
+If you want to print the whole song, you can use this `for` loop, which counts down from `99` to `1`:
 
 ```python
 for n in range(99, 0, -1):
     bottle_verse(n)
     print()
 ```
+
+You don't have to completely understand this example---we'll learn more about `for` loops and the `range` function later.
 
 ### Exercise 5: Explore // and %
 
@@ -662,23 +624,7 @@ e. Try running `//` and `%` on a variety of other numbers to see if it outputs w
 
 ### Exercise 6: Change dispensing program
 
-Write a program that computes how many coins to dispense in a vending machine.
-
-a. Ask the user for the change amount in cents.
-
-b. Compute how many quarters, dimes, nickels, and pennies are needed.
-
-c. Print the number of each coin type.
-
-Example:
-
-```python
-Enter change (in cents): 67
-Here are 2 quarters.
-Here are 1 dimes.
-Here are 2 nickels.
-Here are 2 pennies.
-```
+Open [`exercises/ex06_change_dispensing.py`](exercises/ex06_change_dispensing.py) and complete the program.
 
 ### Exercise 7: Integer and float precision
 
@@ -738,27 +684,9 @@ Hint: The `int(...)` function does something very similar to `round(...)`. Think
 
 ### Exercise 9: Elapsed time program
 
-Write a program that subtracts two times and computes the elapsed time.
-
-a. Ask the user for the start time (minutes and seconds) and end time (minutes and seconds).
-
-b. Compute the difference between the end time and start time.
-
-c. Output the elapsed time in minutes and seconds.
+Open [`exercises/ex09_elapsed_time.py`](exercises/ex09_elapsed_time.py) and complete the program.
 
 Note: The seconds should be a value between 0 and 59! Therefore simply subtracting minutes and seconds will not work.
-
-Hint: Use the `%` and `//` operators.
-
-Example:
-
-```python
-Enter start minutes: 2
-Enter start seconds: 30
-Enter end minutes: 3
-Enter end seconds: 45
-Elapsed time: 1 minute and 15 seconds
-```
 
 ## Attribution
 

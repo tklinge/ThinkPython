@@ -1,0 +1,303 @@
+# Phase 3: Exercise File Creation — Tracker
+
+> **Goal:** Extract code exercises into `exercises/exNN_name.py` scaffold files.
+> **Started:** 2025-07-29
+> **Context recovery:** If conversation is interrupted, check the **Progress Table** and **Next Action** at the bottom.
+
+---
+
+## Classification Legend
+
+| Tag | Meaning | Action |
+|-----|---------|--------|
+| **CODE** | Function/program with clear solution | Create `exercises/exNN_name.py` |
+| **REPL** | Explore an operator/function in REPL | Leave inline in reading |
+| **VA** | Ask a virtual assistant / discussion | Already migrated (Phase 2) — skip |
+
+## Chapter Plans
+
+### chapter02 (0 files)
+All REPL — no code exercises to extract.
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | Syntax and error-reading warm-up | REPL | Read errors |
+| 2 | Calculator and unit conversion | REPL | Experiment in REPL |
+| 3 | Explore chaos.py | REPL | Run existing script |
+
+### chapter03 (0 files)
+All REPL — no code exercises to extract.
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | Assignment and variable experiments | REPL | Type checking in REPL |
+| 2 | Expression, type, conversion checks | REPL | REPL experiments |
+| 3 | Script mode and print behavior | REPL | Print experiments |
+| 4 | input, types, fixing a bug | REPL | Bug in reading — no new file |
+
+### chapter04 (6 files)
+**Existing demo:** `demo_functions.py` (contains solutions, not to be modified)
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | print_right | **CODE** | `print_right(text: str) -> None` |
+| 2 | triangle | **CODE** | Print pyramid pattern |
+| 3 | rectangle | **CODE** | Print character rectangle |
+| 4 | 99 Bottles of Beer | **CODE** | `bottle_verse(n: int) -> str` |
+| 5 | Explore // and % | REPL | Inline experiment |
+| 6 | Change dispensing program | **CODE** | Count coins |
+| 7 | Integer and float precision | REPL | Inline experiment |
+| 8 | Explore round | REPL | Inline experiment |
+| 9 | Elapsed time program | **CODE** | Time formatting |
+
+### chapter05 (5 files)
+**Existing demo:** `draw_square.py` (turtle)
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | Rectangle | **CODE** | `rectangle(t, width, height)` |
+| 2 | Rhombus | **CODE** | Turtle rhombus |
+| 3 | Parallelogram | **CODE** | `parallelogram(t, width, height, angle)` |
+| 4 | Pie chart | **CODE** | Turtle pie |
+| 5 | Flower | **CODE** | Turtle flower (uses petal) |
+| 6 | Ask a VA | VA | Skip |
+
+### chapter06 (5 files)
+**Existing demo:** `countdown.py`
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | Modulus operator | REPL | "What's the point of %?" discussion |
+| 2 | Triangle test (is_triangle) | **CODE** | `is_triangle(a, b, c) -> None` |
+| 3 | Recursive countdown | **CODE** | Recursive function |
+| 4 | Stack diagram for recurse | **CODE** | `recurse(n, value)` trace |
+| 5 | Bisection method (Koch) | **CODE** | Koch curve |
+| 6 | Fractal tree | **CODE** | Fractal tree with turtle |
+
+### chapter07 (5 files)
+**Existing demo:** `demo_return_values.py`
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | Hypotenuse | **CODE** | `hypotenuse(a, b) -> float` |
+| 2 | Is between | **CODE** | `is_between(x, a, b) -> bool` |
+| 3 | Ackermann function | **CODE** | `ackermann(m, n) -> int` |
+| 4 | Is power | **CODE** | `is_power(a, b) -> bool` |
+| 5 | Greatest common divisor | **CODE** | `gcd(a, b) -> int` |
+
+### chapter08 (7 files)
+**Existing demo:** `demo_iteration_search.py`
+**Data file:** `words.txt` in chapter dir
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | uses_none | **CODE** | `uses_none(word, forbidden) -> bool` |
+| 2 | uses_only | **CODE** | `uses_only(word, letters) -> bool` |
+| 3 | uses_all | **CODE** | `uses_all(word, required) -> bool` |
+| 4 | Spelling Bee | **CODE** | Uses only + all |
+| 5 | Composing functions | **CODE** | `in_order` |
+| 6 | uses_all from uses_only | **CODE** | Reuse approach |
+| 7 | uses_all from uses_any | **CODE** | Reuse approach |
+
+### chapter09 (4 files)
+**Existing demo:** `demo_strings_re.py`
+**Data files:** `words.txt`, `pg345.txt`, `pg1184.txt` in chapter dir
+**Needs numbering:** Currently unnumbered. Will assign 1-5 (VA=skip).
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| — | regex exploration (coding assistant) | VA | Skip |
+| **1** | `head` function | **CODE** | `head(filename, n)` |
+| **2** | Wordle `check_word` | **CODE** | Green/yellow/gray checker |
+| **3** | Wordle `check_word2` | **CODE** | Double-letter handling |
+| **4** | Count of Monte Cristo | **CODE** | Count repetition patterns |
+
+### chapter10 (4 files)
+**Existing demo:** `demo_lists.py`
+**Data file:** `words.txt` in chapter dir
+**Needs numbering:** Currently unnumbered. Will assign 1-5 (VA=skip).
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| — | Ask a Virtual Assistant | VA | Skip |
+| **1** | Anagrams | **CODE** | `is_anagram(word1, word2) -> bool` |
+| **2** | Palindromes | **CODE** | `is_palindrome(word) -> bool` |
+| **3** | Reverse a sentence | **CODE** | Word reversal |
+| **4** | Total length | **CODE** | Sum of word lengths |
+
+### chapter11 (5 files)
+**Existing demo:** `demo_dictionaries.py`
+**Data file:** `words.txt` in chapter dir
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | value_counts with get | **CODE** | `value_counts` using `.get()` |
+| 2 | Words with no repeated letters | **CODE** | Find such words |
+| 3 | Find repeats | **CODE** | Detect consecutive repeats |
+| 4 | Add counters | **CODE** | Counter addition |
+| 5 | Interlocking words | **CODE** | Merge odd/even positions |
+
+### chapter12 (6 files)
+**Existing demo:** `demo_tuples.py`
+**Data files:** `words.txt`, `pg345.txt` in chapter dir
+**Needs numbering:** Currently unnumbered. Will assign 1-7.
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| **1** | Hashability of tuples | REPL | Discussion — no file needed |
+| **2** | `shift_word` | **CODE** | Caesar shift |
+| **3** | `most_frequent_letters` | **CODE** | Frequency analysis |
+| **4** | Finding anagram groups | **CODE** | Group by signature |
+| **5** | `word_distance` | **CODE** | Letter distance |
+| **6** | Metathesis pairs | **CODE** | Swap-two-letters |
+| **7** | Reducible words (bonus) | **CODE** | Remove letters iteratively |
+
+### chapter13 (3 files)
+**Existing demo:** `demo_text_analysis.py`
+**Data files:** `words.txt`, `pg43.txt` in chapter dir
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| **1** | Trigram counting | **CODE** | n=3 trigram Markov |
+| **2** | Markov with bigram keys | **CODE** | n=2 bigram Markov |
+| **3** | Text generation with bigram keys | **CODE** | Generate text |
+
+### chapter14 (3 files)
+**Existing demo:** `demo_files_and_databases.py`
+**Data files:** `pg345.txt`, `pg1184.txt`, `photos/` in chapter dir
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| 1 | Replace all | **CODE** | String replacement in file |
+| 2 | Add word | **CODE** | Add to word database |
+| 3 | Finding duplicate files | **CODE** | Check file duplicates |
+
+### chapter15 (3 files)
+**Existing demo:** `demo_classes_and_functions.py`
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| **1** | subtract_time | **CODE** | `subtract_time(t1, t2) -> Time` |
+| **2** | is_after | **CODE** | `is_after(t1, t2) -> bool` |
+| **3** | Date class | **CODE** | Date class design |
+
+### chapter16 (1 file)
+**Existing demo:** `demo_classes_and_methods.py`
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| — | Ask a virtual assistant | VA | Skip |
+| **1** | Date class with methods | **CODE** | Date class with methods |
+
+### chapter17 (5 files)
+**Existing demo:** `demo_classes_and_objects.py`
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| **1** | Line.__eq__ | **CODE** | Equality for Line |
+| **2** | Line.midpoint | **CODE** | `midpoint() -> Point` |
+| **3** | Rectangle.midpoint | **CODE** | Rectangle midpoint |
+| **4** | Rectangle.make_cross | **CODE** | Draw cross through center |
+| **5** | Circle class | **CODE** | Circle class |
+
+### chapter18 (7 files)
+**Existing demo:** `demo_inheritance.py`
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| **1** | Trick.find_winner | **CODE** | Find trick winner |
+| **2** | PokerHand.has_flush | **CODE** | Flush check |
+| **3** | PokerHand.has_straight | **CODE** | Straight check |
+| **4** | PokerHand.has_straightflush | **CODE** | Straight flush |
+| **5** | PokerHand.check_sets / has_pair | **CODE** | Pair detection |
+| **6** | PokerHand.has_full_house | **CODE** | Full house |
+| **7** | Kangaroo (cautionary tale) | **CODE** | Kangaroo class |
+
+### chapter19 (6 files)
+**Existing demo:** `demo_python_extras.py`
+**Data file:** `words.txt` in chapter dir
+
+| # | Name | Type | Notes |
+|---|------|------|-------|
+| — | Ask a Virtual Assistant | VA | Skip |
+| **1** | Set-based uses_none | **CODE** | `uses_none_set` with sets |
+| **2** | `can_spell` | **CODE** | Anagram solver with Counter |
+| **3** | Partition with defaultdict | **CODE** | Group by prefix |
+| **4** | Fibonacci with conditional expressions | **CODE** | Ternary fibonacci |
+| **5** | Memoized binomial coefficient | **CODE** | `binomial_coeff(n, k)` |
+| **6** | Deck `__str__` with list comprehension | **CODE** | String representation |
+
+### chapter20 (0 files)
+No exercises — final thoughts chapter.
+
+---
+
+## Summary
+
+| Metric | Count |
+|--------|-------|
+| Total exercises across all chapters | ~82 |
+| CODE exercises (new .py files) | **61** |
+| REPL exercises (stay inline) | 6 |
+| VA exercises (already migrated) | 5 |
+| Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
+| Chapters with no code exercises | 4 (ch02, ch03, ch05*, ch20) |
+
+\* ch05 has 5 turtle CODE exercises.
+
+---
+
+## Per-Chapter Processing Checklist
+
+Each chapter follows this sequence:
+1. [ ] Number unnumbered exercises in reading file (if applicable)
+2. [ ] Create `exercises/` directory
+3. [ ] For each CODE exercise: create `exNN_name.py` scaffold file
+4. [ ] Update reading file: replace inline code blocks with pointer to exercise file
+5. [ ] Update Copilot instruction: reference exercise file paths
+6. [ ] Verify: `py_compile` on all new files
+
+**ch04 status:** Steps 2-6 ✅ (no numbering needed)
+
+## Batch Order (proposed)
+
+Process chapters in small batches for separate commits:
+- **Batch A:** ch04 (6 files) — warmup, simple functions
+- **Batch B:** ch05 (5 files) — turtle exercises
+- **Batch C:** ch06 (5 files) — recursion + turtle
+- **Batch D:** ch07 (5 files) — return values
+- **Batch E:** ch08 (7 files) — iteration + search (uses words.txt)
+- **Batch F:** ch09 + ch10 (8 files) — strings, lists (needs numbering)
+- **Batch G:** ch11 + ch12 (11 files) — dicts, tuples (needs numbering)
+- **Batch H:** ch13 + ch14 (6 files) — text analysis, files
+- **Batch I:** ch15 + ch16 (4 files) — OOP basics
+- **Batch J:** ch17 + ch18 (12 files) — OOP advanced
+- **Batch K:** ch19 (6 files) — Python extras
+- **Batch L:** Final — numbering updates for ch09/10/12, README, global instructions
+
+---
+
+## Progress Table
+
+> Updated as each chapter batch is completed. Check here first on context recovery.
+
+| Batch | Chapter(s) | Files | Status | Notes |
+|-------|-----------|-------|--------|-------|
+| A | ch04 | 6 | ✅ | 6 scaffold files created |
+| B | ch05 | 5 | ☐ | |
+| C | ch06 | 5 | ☐ | |
+| D | ch07 | 5 | ☐ | |
+| E | ch08 | 7 | ☐ | |
+| F | ch09+10 | 8 | ☐ | Needs exercise numbering |
+| G | ch11+12 | 11 | ☐ | ch12 needs numbering |
+| H | ch13+14 | 6 | ☐ | |
+| I | ch15+16 | 4 | ☐ | |
+| J | ch17+18 | 12 | ☐ | Largest batch |
+| K | ch19 | 6 | ☐ | |
+| L | Final cleanup | — | ☐ | README, global instructions |
+
+**Total new files:** 61 `.py` exercise scaffolds + 11 `exercises/` directories
+
+---
+
+**Next Action:** Begin **Batch A** (ch04). Create `chapter04/exercises/` directory, generate 6 scaffold files, update reading file with pointers, update Copilot instructions. Stop for human review before Batch B.
