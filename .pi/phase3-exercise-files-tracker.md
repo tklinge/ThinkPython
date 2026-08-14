@@ -259,6 +259,8 @@ Each chapter follows this sequence:
 
 **ch04 status:** Steps 2-6 ✅ (no numbering needed)
 
+**Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
+
 ## Batch Order (proposed)
 
 Process chapters in small batches for separate commits:
