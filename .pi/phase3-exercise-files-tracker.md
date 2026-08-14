@@ -55,11 +55,11 @@ All REPL — no code exercises to extract.
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| 1 | Rectangle | **CODE** | `rectangle(t, width, height)` |
-| 2 | Rhombus | **CODE** | Turtle rhombus |
-| 3 | Parallelogram | **CODE** | `parallelogram(t, width, height, angle)` |
-| 4 | Pie chart | **CODE** | Turtle pie |
-| 5 | Flower | **CODE** | Turtle flower (uses petal) |
+| 1 | Rectangle | **CODE** | `rectangle(width, height)` — global turtle, no `t` param (matches reading test code) |
+| 2 | Rhombus | **CODE** | `rhombus(side, angle)` — turn between sides is `180 - angle` |
+| 3 | Parallelogram | **CODE** | `parallelogram(width, height, angle)` + rewrite rectangle/rhombus to use it |
+| 4 | Pie chart | **CODE** | `triangle(radius, angle)` + `draw_pie(radius, n_segments=6)` — example has 6 segments |
+| 5 | Flower | **CODE** | `petal(radius, angle)` (two arcs) + `flower(radius, angle, n_petals, turn=60)` |
 | 6 | Ask a VA | VA | Skip |
 
 ### chapter06 (5 files)
@@ -261,6 +261,8 @@ Each chapter follows this sequence:
 
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
+**Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them.
+
 ## Batch Order (proposed)
 
 Process chapters in small batches for separate commits:
@@ -286,7 +288,7 @@ Process chapters in small batches for separate commits:
 | Batch | Chapter(s) | Files | Status | Notes |
 |-------|-----------|-------|--------|-------|
 | A | ch04 | 6 | ✅ | `2812296` |
-| B | ch05 | 5 | ☐ | |
+| B | ch05 | 5 | ✅ | |
 | C | ch06 | 5 | ☐ | |
 | D | ch07 | 5 | ☐ | |
 | E | ch08 | 7 | ☐ | |
@@ -302,4 +304,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Begin **Batch B** (ch05). Create `chapter05/exercises/` directory, generate 5 turtle scaffold files, update reading file with pointers, update Copilot instructions. Follow the per-chapter checklist (steps 2-6). Stop for human review before Batch C.
+**Next Action:** Begin **Batch C** (ch06). Create `chapter06/exercises/` directory, generate 5 recursion scaffold files (is_triangle, recursive countdown, recurse, koch, fractal tree), update reading file with pointers, update Copilot instructions. Follow the per-chapter checklist (steps 2-6). Note: ch06 reading Exercise 2 (`is_triangle`) returns/prints "Yes"/"No" — doctests apply there. Stop for human review before Batch D.

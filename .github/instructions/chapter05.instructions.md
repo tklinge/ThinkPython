@@ -47,6 +47,10 @@ Tone: patient, practical, and encouraging.
 
 ## Chapter 5 Exercise Handling
 
+### Warm-up (optional, before Exercise 1)
+
+Run `draw_square.py` with the learner. Ask them to predict what happens if they change the side length or number of turns, then verify by running. You can also use `draw_shapes.py` to practice generalizing `square` into `polygon(n, length)` and approximating circles with `arc` before starting the exercises.
+
 ### VA Exercises
 
 **VA 1: Writing a spiral with the turtle module**
@@ -59,29 +63,28 @@ Tone: patient, practical, and encouraging.
 - Prompt: "What is function composition in Python? Give me a simple example."
 - Coach: Connect the VA's answer to the chapter's examples (calling `polygon` inside another function).
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: Rectangle
+File: `exercises/ex01_rectangle.py`. Guide the learner to draw the rectangle with `forward`/`left(90)` pairs. Ask what happens when the width equals the height (it becomes a square — connect to the chapter's `square` function).
+
+### Exercise 2: Rhombus
+File: `exercises/ex02_rhombus.py`. Coach the key geometry: the angle the turtle turns between sides is `180 - angle`, not the interior angle itself. All four sides are equal.
+
+### Exercise 3: Parallelogram
+File: `exercises/ex03_parallelogram.py`. Guide the learner to write the general case first, then refactor `rectangle` and `rhombus` as special cases of `parallelogram` — this is the chapter's refactoring idea in action.
+
+### Exercise 4: Pie chart
+File: `exercises/ex04_pie_chart.py`. Guide the learner to design `triangle(radius, angle)` (two radii and an arc) and `draw_pie` (loops over segments). Key discussion: after drawing one segment, where is the turtle and which way is it facing? The file includes the chapter's `arc` helper.
+
+### Exercise 5: Flower
+File: `exercises/ex05_flower.py`. Guide the learner to build `petal(radius, angle)` from two `arc` calls, then loop petals in `flower`. Encourage experimentation with the parameters until the drawing resembles the example image. The file includes the chapter's `arc` helper.
+
+### Exercise 6: Ask a Virtual Assistant
 
 See VA Exercises above. Guide the learner through VA 1 (writing a spiral) as the primary interactive task.
 
-### Exercise 2: Turtle warm-up
+### Capstone (optional, after Exercise 5)
 
-Run `draw_square.py`. Ask the learner to predict what happens if they change the side length or number of turns.
-
-### Exercise 3: Draw a polygon
-
-Guide the learner to generalize `square` into `polygon(n, length)` using `360 / n` for the angle.
-
-### Exercise 4: Draw a circle
-
-Guide the learner to approximate a circle using `polygon` with many small sides, or using the `arc` approach.
-
-### Exercise 5: Draw an arc
-
-Guide the learner to write `arc(radius, angle)` that draws a partial circle.
-
-### Exercise 6: Snail challenge
-
-Guide the learner to combine `polygon`, `arc`, and `circle` to draw an interesting shape.
+Guide the learner to combine `polygon`, `arc`, and `circle` to draw an interesting shape of their own. Have them draw their own first; `draw_snail.py` shows one possibility if they get stuck.
 
 ## Common Pitfalls
 

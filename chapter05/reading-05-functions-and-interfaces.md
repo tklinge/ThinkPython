@@ -366,45 +366,19 @@ Starter prompt you can paste into chat:
 
 ### Exercise 1: Rectangle
 
-Write a function called `rectangle` that draws a rectangle with given side lengths. For example, a rectangle that's `80` units wide and `40` units tall.
-
-Test code:
-
-```python
-turtle = Turtle()
-rectangle(80, 40)
-```
+Open [`exercises/ex01_rectangle.py`](exercises/ex01_rectangle.py) and complete the function.
 
 ### Exercise 2: Rhombus
 
-Write a function called `rhombus` that draws a rhombus with a given side length and a given interior angle. For example, a rhombus with side length `50` and an interior angle of `60` degrees.
-
-Test code:
-
-```python
-turtle = Turtle()
-rhombus(50, 60)
-```
+Open [`exercises/ex02_rhombus.py`](exercises/ex02_rhombus.py) and complete the function.
 
 ### Exercise 3: Parallelogram
 
-Write a more general function called `parallelogram` that draws a quadrilateral with parallel sides. Then rewrite `rectangle` and `rhombus` to use `parallelogram`.
-
-Test code:
-
-```python
-turtle = Turtle()
-# draw a rectangle
-rectangle(80, 40)
-# draw a rhombus
-rhombus(50, 60)
-# draw a general parallelogram
-parallelogram(80, 50, 60)
-```
+Open [`exercises/ex03_parallelogram.py`](exercises/ex03_parallelogram.py) and complete the functions.
 
 ### Exercise 4: Pie chart
 
-Write an appropriately general set of functions that can draw pie chart shapes.
+Open [`exercises/ex04_pie_chart.py`](exercises/ex04_pie_chart.py) and complete the functions.
 
 ![Pie chart example](images/jupyturtle_pie.png)
 
@@ -412,7 +386,7 @@ Hint: Write a function called `triangle` that draws one triangular segment, and 
 
 ### Exercise 5: Flower
 
-Write an appropriately general set of functions that can draw flowers.
+Open [`exercises/ex05_flower.py`](exercises/ex05_flower.py) and complete the functions.
 
 ![Flower example](images/jupyturtle_flower.png)
 
