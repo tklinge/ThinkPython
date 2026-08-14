@@ -187,7 +187,9 @@ if __name__ == '__main__':
 | P2 | Replace with pointers in readings | ✅ | All 15 chapters: ch04-19 |
 | P2 | Add to Copilot instructions | ✅ | All 15 chapters: ch04-19 |
 | P2 | Add coaching guidance | ✅ | VA exercises with prompts + coaching |
-| P2 | **COMMIT** | ⏸️ | Stopping for human review |
+| P2 | Renumber exercises (ch04,06,07,08,11) | ✅ | All start at Exercise 1 |
+| P2 | Remove "moved from reading" artifacts | ✅ | Clean headings |
+| P2 | **COMMIT** | ✅ | `9a26738` |
 | P3 | Classify exercises per chapter | ☐ | |
 | P3 | Create exercises/ directories | ☐ | |
 | P3 | Create numbered .py files | ☐ | |
@@ -225,4 +227,4 @@ if __name__ == '__main__':
 
 ---
 
-**Next Action:** Begin Phase 1 — verify the data file usage map by grepping for all data file references. Then proceed step by step through Phase 1, stopping at the commit point for human review.
+**Next Action:** Begin Phase 3 — survey all exercises across chapters, classify each as Code (gets a .py file), REPL (stays inline), or VA (already migrated). Then create `exercises/` directories and numbered `.py` scaffold files. Stop for human review after each chapter batch.
