@@ -288,7 +288,7 @@ Process chapters in small batches for separate commits:
 | Batch | Chapter(s) | Files | Status | Notes |
 |-------|-----------|-------|--------|-------|
 | A | ch04 | 6 | ✅ | `2812296` |
-| B | ch05 | 5 | ✅ | |
+| B | ch05 | 5 | ✅ | `05edb2f` |
 | C | ch06 | 5 | ☐ | |
 | D | ch07 | 5 | ☐ | |
 | E | ch08 | 7 | ☐ | |
