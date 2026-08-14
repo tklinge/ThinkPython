@@ -311,7 +311,7 @@ Process chapters in small batches for separate commits:
 
 | Batch | Chapter(s) | Files | Status | Notes |
 |-------|-----------|-------|--------|-------|
-| A | ch04 | 6 | ✅ | `2812296` + follow-up fix (see Lessons Learned) |
+| A | ch04 | 6 | ✅ | `2812296` + doctest fix `e4e7a74` (see Lessons Learned) |
 | B | ch05 | 5 | ✅ | `05edb2f` |
 | C | ch06 | 5 | ☐ | |
 | D | ch07 | 5 | ☐ | |
