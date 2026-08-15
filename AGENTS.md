@@ -1,5 +1,9 @@
 # AGENTS.md — Editing Pass Tracker
 
+> **NOTE (2025-07-29):** The editing pass below is COMPLETE. The project has moved on to the **structural restructuring** (data localization, VA migration, exercise scaffold files, Copilot finalization). For in-progress work, see:
+> - `.pi/struct-restructuring-prompt.md` — overall plan (Phases 1–4, stop points, conventions)
+> - `.pi/phase3-exercise-files-tracker.md` — operational tracker (check **Progress Table** + **Next Action** at the bottom on context recovery)
+
 > Living document for the thorough editing pass. If conversation is interrupted, pick up from the **Current Status** section and the **Next Action** at the bottom.
 
 ## Current Status
@@ -9,7 +13,7 @@
 - **Completed items:** 27 of 27
 - **Blocking issues:** none
 
-**Next Action:** Commit all fixes and close Human Review
+**Next Action:** None — this pass is closed. See the note above for the active restructuring work.
 
 ---
 
