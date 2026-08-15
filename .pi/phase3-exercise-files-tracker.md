@@ -237,13 +237,11 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | **61** |
+| CODE exercises (new .py files) | TBD — plan estimates sum to ~74, unverified (15 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
-| VA exercises (already migrated) | 5 |
+| VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
-| Chapters with no code exercises | 4 (ch02, ch03, ch05*, ch20) |
-
-\* ch05 has 5 turtle CODE exercises.
+| Chapters with no code exercises | 3 (ch02, ch03, ch20) |
 
 ---
 
