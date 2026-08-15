@@ -789,7 +789,7 @@ A collection of values, organized to perform certain operations efficiently.
 
 The exercises in this chapter are more challenging than previous chapters. Consider asking your coding assistant for help — break problems into small functions and test them first. You'll find that the assistant may not get everything right on the first try, giving you practice refining prompts. Full interactive prompts are in your Copilot instructions.
 
-### Exercise: Hashability of tuples
+### Exercise 1: Hashability of tuples
 
 In this chapter I said that tuples can be used as keys in dictionaries because they are hashable, and they are hashable because they are immutable.
 But that is not always true.
@@ -815,7 +815,7 @@ Try to create a dictionary that maps from `t` to a string, and confirm that you 
 
 For more on this topic, ask your coding assistant, "Are Python tuples always hashable?"
 
-### Exercise: `shift_word`
+### Exercise 2: `shift_word`
 
 In this chapter we made a dictionary that maps from each letter to its index in the alphabet.
 
@@ -851,81 +851,31 @@ We can use `letter_map` and `letters` to encode and decode words using a Caesar 
 A Caesar cipher is a weak form of encryption that involves shifting each letter by a fixed number of places in the alphabet, wrapping around to the beginning if necessary.
 For example, `'a'` shifted by 2 is `'c'` and `'z'` shifted by 1 is `'a'`.
 
-Write a function called `shift_word` that takes as parameters a string and an integer, and returns a new string that contains the letters from the string shifted by the given number of places.
-
-To test your function, confirm that "cheer" shifted by 7 is "jolly" and "melon" shifted by 16 is "cubed".
+Open [`exercises/ex02_shift_word.py`](exercises/ex02_shift_word.py) and complete the function.
 
 Hints: Use the modulus operator to wrap around from `'z'` back to `'a'`.
 Loop through the letters of the word, shift each one, and append the result to a list of letters.
 Then use `join` to concatenate the letters into a string.
 
-You can use this outline to get started.
-
-```python
-def shift_word(word: str, n: int) -> str:
-    """Shift the letters of `word` by `n` places.
-
-    >>> shift_word('cheer', 7)
-    'jolly'
-    >>> shift_word('melon', 16)
-    'cubed'
-    """
-    # Write your implementation here
-    pass
-```
-
-You can use `doctest` to test your function:
-
-```bash
-python3 -c "from chapter12.demo_tuples import shift_word; import doctest; doctest.run_docstring_examples(shift_word, globals(), name='shift_word')"
-```
-
-### Exercise: `most_frequent_letters`
+### Exercise 3: `most_frequent_letters`
 
 Write a function called `most_frequent_letters` that takes a string and prints the letters in decreasing order of frequency.
 
 To get the items in decreasing order, you can use `reversed` along with `sorted` or you can pass `reverse=True` as a keyword parameter to `sorted`.
 
-You can use this outline of the function to get started.
-
-```python
-def most_frequent_letters(string: str) -> None:
-    # Write your implementation here
-    pass
-```
-
-And this example to test your function.
-
-```python
-most_frequent_letters('brontosaurus')
-```
-
-```text
-r 2
-o 2
-s 2
-u 2
-b 1
-n 1
-t 1
-a 1
-```
+Open [`exercises/ex03_most_frequent_letters.py`](exercises/ex03_most_frequent_letters.py) and complete the function (the doctest in the file shows the expected output).
 
 Once your function is working, you can use the following code to print the most common letters in *Dracula*, which we can download from Project Gutenberg.
 
-```bash
-# In VS Code terminal:
-python3 -c "
-from chapter12.demo_tuples import most_frequent_letters
+```python
 string = open('pg345.txt').read()
 most_frequent_letters(string)
-"
 ```
 
 According to Zim's "Codes and Secret Writing", the sequence of letters in decreasing order of frequency in English starts with "ETAONRISH".
 How does this sequence compare with the results from *Dracula*?
 
-### Exercise: Finding anagram groups
+### Exercise 4: Finding anagram groups
 
 In a previous exercise, we tested whether two strings are anagrams by sorting the letters in both words and checking whether the sorted letters are the same.
 Now let's make the problem a little more challenging.
@@ -942,6 +892,8 @@ Here is an example of what the output might look like:
 
 Hint: For each word in the word list, sort the letters and join them back into a string.
 Make a dictionary that maps from this sorted string to a list of words that are anagrams of it.
+
+Open [`exercises/ex04_anagram_groups.py`](exercises/ex04_anagram_groups.py) and complete the function.
 
 The following code reads the word list:
 
@@ -965,9 +917,11 @@ def value_length(pair: tuple) -> int:
     return len(value)
 ```
 
-We can use this function as a sort key to find the longest lists of anagrams.
+First build the dictionary with your function, then use `value_length` as a sort key to find the longest lists of anagrams.
 
 ```python
+anagram_dict = build_anagram_dict(word_list)
+
 anagram_items = sorted(anagram_dict.items(), key=value_length)
 for key, value in anagram_items[-10:]:
     print(value)
@@ -986,40 +940,24 @@ for key, value in anagram_items:
             print(value)
 ```
 
-### Exercise: `word_distance`
+### Exercise 5: `word_distance`
 
-Write a function called `word_distance` that takes two words with the same length and returns the number of places where the two words differ.
+Open [`exercises/ex05_word_distance.py`](exercises/ex05_word_distance.py) and complete the function.
 
 Hint: Use `zip` to loop through the corresponding letters of the words.
 
-Here's an outline of the function with doctests you can use to check your function.
-
-```python
-def word_distance(word1: str, word2: str) -> int:
-    """Computes the number of places where two words differ.
-
-    >>> word_distance("hello", "hxllo")
-    1
-    >>> word_distance("ample", "apply")
-    2
-    >>> word_distance("kitten", "mutton")
-    3
-    """
-    # Write your implementation here
-    pass
-```
-
-### Exercise: Metathesis pairs
+### Exercise 6: Metathesis pairs
 
 "Metathesis" is the transposition of letters in a word.
 Two words form a "metathesis pair" if you can transform one into the other by swapping two letters, like `converse` and `conserve`.
-Write a program that finds all of the metathesis pairs in the word list.
+
+Open [`exercises/ex06_metathesis.py`](exercises/ex06_metathesis.py) and complete the function, then write a program that finds all of the metathesis pairs in the word list.
 
 Hint: The words in a metathesis pair must be anagrams of each other.
 
 Credit: This exercise is inspired by an example at http://puzzlers.org.
 
-### Exercise: Reducible words (bonus)
+### Exercise 7: Reducible words (bonus)
 
 This is a bonus exercise that is not in the book.
 It is more challenging than the other exercises in this chapter — consider asking your coding assistant for help, or come back to it after you've read a few more chapters.
@@ -1042,7 +980,7 @@ Here's another Car Talk Puzzler (<http://www.cartalk.com/content/puzzlers>):
 > take the e off the end, we're left with spit, we take the s off, we're
 > left with pit, it, and I.
 
-Write a program to find all words that can be reduced in this way, and then find the longest one.
+Open [`exercises/ex07_reducible_words.py`](exercises/ex07_reducible_words.py) and complete the functions, then write a program to find all words that can be reduced in this way, and the longest one.
 
 This exercise is a little more challenging than most, so here are some suggestions:
 

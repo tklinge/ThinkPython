@@ -43,8 +43,12 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the `min/max` with key exercise, guide toward using a comparison function.
-- For the ratio computation exercise, guide toward sorting and dividing.
+- For the `shift_word` exercise, guide toward the modulus operator for wrapping and `letter_map` for letter→index and list indexing for index→letter. Don't hand over the loop.
+- For the `most_frequent_letters` exercise, guide toward a count dictionary plus a stable sort with `reverse=True` (ties keep first-seen order — the doctest encodes that).
+- For the anagram groups exercise, guide toward sorted letters joined into a string as the dictionary key.
+- For the `word_distance` exercise, guide toward `zip` to iterate corresponding letters.
+- For the metathesis exercise, remind them pairs must be anagrams first (previous exercise's groups), then exactly two positions differ AND the two letters are swapped (word_distance == 2 is equivalent for equal-length words).
+- For the reducible words bonus, guide toward the reading's four suggestions: get_children, recursion with the empty string as base case, adding "I"/"a" to the word set, memoization.
 
 ## Chapter 12 Exercise Handling
 
@@ -58,29 +62,26 @@ Tone: patient, practical, and encouraging.
 - Prompt: Ask the assistant to help break a big problem into small functions. Test each function, then compose them.
 - Coach: This teaches the incremental development strategy from Chapter 7, applied to complex problems.
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: Hashability of tuples
+No exercise file — REPL exploration. Guide the learner to append 6 to the second list inside `t` (the tuple "changes" because its element is mutable), then try `{t: 'string'}` and see the TypeError. Connect to VA 1.
 
-See VA Exercises above. Guide the learner through VA 1 (tuple hashability edge case).
+### Exercise 2: `shift_word`
+File: `exercises/ex02_shift_word.py`. Guide toward: for each letter, `letter_map[letter] + n` mod 26, then `letters[index]`. Test with the two doctest cases (cheer/7 → jolly, melon/16 → cubed). Note: only lowercase letters are handled.
 
-### Exercise 2: Tuple assignment
+### Exercise 3: `most_frequent_letters`
+File: `exercises/ex03_most_frequent_letters.py`. Guide toward a count dictionary (like the chapter's value_counts) sorted by count with `reverse=True`; it prints, so the doctest checks the exact output. Capstone: run it on pg345.txt and compare with ETAONRISH.
 
-Guide the learner through `a, b = b, a` swap and multi-variable assignment.
+### Exercise 4: Finding anagram groups
+File: `exercises/ex04_anagram_groups.py`. Guide toward `build_anagram_dict`: for each word, `sort_word(word)` is the key, and the value is a list (create it on first sight, append after). The reading's sort_word/value_length helpers and printing loops use the learner's dictionary.
 
-### Exercise 3: `min`/`max` with tuples
+### Exercise 5: `word_distance`
+File: `exercises/ex05_word_distance.py`. Guide toward `zip(word1, word2)` and counting positions where the letters differ. The doctests include kitten/mutton → 3.
 
-Guide the learner to use `min()` and `max()` on lists of tuples, with optional `key` argument.
+### Exercise 6: Metathesis pairs
+File: `exercises/ex06_metathesis.py`. Guide the learner to write `is_metathesis` first (exactly two differing positions, and the letters are swapped), then build the full search on top of the anagram groups from Exercise 4. The program part (scan the word list) goes in their own script.
 
-### Exercise 4: Frequency ranking
-
-Guide the learner to sort word frequencies from highest to lowest using tuples.
-
-### Exercise 5: Most frequent letters
-
-Guide the learner to compute letter frequencies and sort by count.
-
-### Exercise 6: `match` function
-
-Guide the learner to write a function that matches tuples against patterns.
+### Exercise 7: Reducible words (bonus)
+File: `exercises/ex07_reducible_words.py`. Meta-exercise: guide toward the four suggestions (children function, recursion, adding "I"/"a", memoization). Encourage asking the coding assistant for help and testing each piece — this is the chapter's chance to practice the break-it-down strategy from the opening note.
 
 ## Common Pitfalls
 

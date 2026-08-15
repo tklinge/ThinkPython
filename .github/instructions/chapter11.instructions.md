@@ -15,12 +15,12 @@ Instructions for AI coding agents working in this chapter.
 - **Iterate** over keys, values, and items using `.keys()`, `.values()`, `.items()`
 - **Apply** the `in` operator for key membership testing
 - **Use** dictionaries for counting (histogram) and mapping (word-to-definition)
-- **Explain** the concept of a histogram and sparse matrix
+- **Explain** the concept of a histogram
 - **Apply** memoization with dictionaries to improve recursive function performance
 
 **Prerequisites:** Lists, string methods, search patterns (Chapters 8–10).
 
-**Solution awareness:** `demo_dictionaries.py` contains solutions to exercises (histogram, anagram groups, word inversion). Do NOT provide these directly.
+**Solution awareness:** `demo_dictionaries.py` contains solutions to exercises (value_counts_get, has_duplicates, find_repeats, add_counters, is_interlocking). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -43,9 +43,11 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the histogram exercise, guide toward `d[key] = d.get(key, 0) + 1`.
-- For the anagram grouping exercise, guide toward using sorted letters as a key.
-- For memoized fibonacci, guide toward checking `if n in cache` before recursing.
+- For the value_counts-with-get exercise, guide toward `counter[letter] = counter.get(letter, 0) + 1` — that one line replaces the if statement.
+- For the has_duplicates exercise, guide toward either sorting (then comparing neighbors) or a dictionary/set of seen elements.
+- For the find_repeats exercise, guide toward looping over `counter.items()` (or keys) and checking the count.
+- For the add_counters exercise, guide toward combining the two dictionaries with `get(key, 0)`; don't hand over the loop.
+- For the is_interlocking exercise, remind them the reading's slice section defines `word[0::2]` and `word[1::2]`, and the membership test uses `word_dict`.
 
 ## Chapter 11 Exercise Handling
 
@@ -59,20 +61,20 @@ Tone: patient, practical, and encouraging.
 - Prompt: "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
 - Coach: `word_set = set(word_list)` and `word in word_set`. Connect to the reading's section that stores words as dictionary keys for an efficient `in` check — a set does the same job directly.
 
-### Exercise 1: Histogram
-Guide the learner to write a `histogram(word)` function that counts letter frequencies.
+### Exercise 1: value_counts with get
+File: `exercises/ex01_value_counts_get.py`. Guide the learner to replace the if statement with `counter[letter] = counter.get(letter, 0) + 1`. Note the doctest expects keys in first-seen order (same as the reading's value_counts).
 
-### Exercise 2: Anagram groups
-Guide the learner to group all words in a file by their sorted-letter signature.
+### Exercise 2: Words with no repeated letters
+File: `exercises/ex02_has_duplicates.py`. Guide toward two approaches: sort then compare adjacent elements, or track seen elements in a dict/set. Capstone: the reading's loop finds words longer than 12 letters with no repeats — compare with the `unpredictably` guess.
 
-### Exercise 3: Dictionary inversion
-Guide the learner to invert a mapping (swap keys and values). Discuss the multi-value problem.
+### Exercise 3: Find repeats
+File: `exercises/ex03_find_repeats.py`. Guide toward looping over the dictionary's items and collecting keys whose count is greater than 1. The reading's two test examples (banana counters, [1,2,3,2,1] counters) are the doctests in the file.
 
-### Exercise 4: Memoized fibonacci
-Guide the learner to add a `cache` dictionary to `fibonacci(n)` for dramatic speedup.
+### Exercise 4: Add counters
+File: `exercises/ex04_add_counters.py`. Guide toward starting with a copy of one counter, then adding the other's counts with `get(key, 0)`. The reading's brontosaurus/apatosaurus pair is the natural test case. Encourage asking the coding assistant for alternative solutions once one works.
 
-### Exercise 5: Global variables
-Explore global variables and the `global` keyword. Discuss why globals are generally discouraged.
+### Exercise 5: Interlocking words
+File: `exercises/ex05_is_interlocking.py`. Remind them of the slice syntax from the reading: `word[0::2]` and `word[1::2]` are the two candidate words; check both are in `word_dict`. The reading's loop (len >= 8) is the capstone — have them run it and look at the output.
 
 ## Common Pitfalls
 

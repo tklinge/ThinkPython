@@ -645,33 +645,14 @@ counter.get('c', 0)
 0
 ```
 
-Use `get` to write a more concise version of `value_counts`.
-You should be able to eliminate the `if` statement.
+Open [`exercises/ex01_value_counts_get.py`](exercises/ex01_value_counts_get.py) and complete the function.
 
 ### Exercise 2: Words with no repeated letters
 
 What is the longest word you can think of where each letter appears only once?
 Let's see if we can find one longer than `unpredictably`.
 
-Write a function named `has_duplicates` that takes a sequence — like a list or string — as a parameter and returns `True` if there is any element that appears in the sequence more than once.
-
-To get you started, here's an outline of the function with doctests.
-
-```python
-def has_duplicates(t: list) -> bool:
-    """Check whether any element in a sequence appears more than once.
-
-    >>> has_duplicates('banana')
-    True
-    >>> has_duplicates('ambidextrously')
-    False
-    >>> has_duplicates([1, 2, 2])
-    True
-    >>> has_duplicates([1, 2, 3])
-    False
-    """
-    return None
-```
+Open [`exercises/ex02_has_duplicates.py`](exercises/ex02_has_duplicates.py) and complete the function.
 
 You can use `doctest` to test your function.
 
@@ -698,20 +679,7 @@ no_repeats
 
 ### Exercise 3: Find repeats
 
-Write a function called `find_repeats` that takes a dictionary that maps from each key to a counter, like the result from `value_counts`.
-It should loop through the dictionary and return a list of keys that have counts greater than `1`.
-You can use the following outline to get started.
-
-```python
-def find_repeats(counter: dict) -> list:
-    """Makes a list of keys with values greater than 1.
-
-    counter: dictionary that maps from keys to counts
-
-    returns: list of keys
-    """
-    return []
-```
+Open [`exercises/ex03_find_repeats.py`](exercises/ex03_find_repeats.py) and complete the function.
 
 You can use the following examples to test your code.
 First, we'll make a dictionary that maps from letters to counts.
@@ -758,8 +726,7 @@ counter1 = value_counts('brontosaurus')
 counter2 = value_counts('apatosaurus')
 ```
 
-Each dictionary maps from a set of letters to the number of times they appear.
-Write a function called `add_counters` that takes two dictionaries like this and returns a new dictionary that contains all of the letters and the total number of times they appear in either word.
+Open [`exercises/ex04_add_counters.py`](exercises/ex04_add_counters.py) and complete the function.
 
 There are many ways to solve this problem.
 Once you have a working solution, consider asking your coding assistant for different solutions.
@@ -797,13 +764,13 @@ second
 'chol'
 ```
 
-Write a function called `is_interlocking` that takes a word as an argument and returns `True` if it can be split into two interlocking words.
+Open [`exercises/ex05_is_interlocking.py`](exercises/ex05_is_interlocking.py) and complete the function.
 
-You can use the following loop to find the interlocking words in the word list.
+You can use the following loop to find the interlocking words in the word list (it uses the `word_dict` from earlier in this chapter).
 
 ```python
 for word in word_list:
-    if len(word) >= 8 and is_interlocking(word):
+    if len(word) >= 8 and is_interlocking(word, word_dict):
         first = word[0::2]
         second = word[1::2]
         print(word, first, second)
