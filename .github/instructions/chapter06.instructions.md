@@ -51,9 +51,32 @@ Tone: patient, practical, and encouraging.
 ### VA Exercises
 
 **VA 1: Uses of modulus**
+- Prompt: "What are some uses of the modulus operator?"
+- Coach: A good answer covers divisibility testing (`x % y == 0`) and extracting right-most digits (`x % 10`). Connect to the chapter's clock arithmetic example.
+
 **VA 2: Logical xor**
+- Prompt: "What is the logical xor operation and how do I compute it in Python?"
+- Coach: xor is true when exactly one operand is true. For booleans, `a != b` computes xor. Build the truth table in the REPL and compare with `and` and `or`.
+
 **VA 3: Converting conditionals**
+- Prompt: Using the nested conditional from the reading's Nested Conditionals section, ask: "Convert this statement to a chained conditional."
+- Prompt: Using the nested `0 < x` / `x < 10` example from the reading, ask: "Rewrite this statement with a single conditional."
+- Prompt: "Simplify this condition: `not x <= 0 and not x >= 10`" (it expresses the same positive-single-digit check)
+- Coach: The third one simplifies to the chained comparison `0 < x < 10` — the form the chapter recommends. Have the learner verify each rewrite produces the same output.
+
 **VA 4: Debugging recursion**
+- Prompt: Ask a VA what's wrong with this function that counts down by two:
+
+  ```python
+  def countdown_by_two(n: int) -> None:
+      if n == 0:
+          print('Blastoff!')
+      else:
+          print(n)
+          countdown_by_two(n-2)
+  ```
+
+- Coach: It works for even `n`. Ask what happens with an odd `n` (e.g., 5): the values go 5 → 3 → 1 → -1 → ... and never reach the base case, so this is infinite recursion. The fix is to check `n <= 0` instead of `n == 0`. Have the learner test the fix with both even and odd values.
 
 ### Exercise 1: Modulus operator
 File: `exercises/ex01_modulus_time.py`. Guide the learner to use `time()` with `//` and `%` to compute days since the Unix epoch and the current time of day. Remind them: 60 seconds/minute, 60 minutes/hour, 24 hours/day. Note that `time()` returns a float — use `int()`. The output depends on when the program runs, so verify by reasoning about the values rather than exact output.

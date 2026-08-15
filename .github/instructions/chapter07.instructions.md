@@ -52,7 +52,14 @@ Tone: patient, practical, and encouraging.
 ### VA Exercises
 
 **VA 1: Debugging return functions**
+- Prompt: Ask a VA what's wrong with `absolute_value_wrong` from the reading (it returns `-x` if `x < 0` and `x` if `x > 0`). What happens when `x == 0`?
+- Prompt: Ask a VA what's wrong with the `return 'This is dead code.'` at the end of `absolute_value_extra_return` from the reading.
+- Prompt: Ask how to make the reading's `is_divisible` (an if/else with `return True` / `return False`) more idiomatic.
+- Coach: The key ideas: every path through a function must return a value, code after a `return` is unreachable, and boolean functions can return the boolean expression directly (`return x % y == 0`).
+
 **VA 2: Writing a distance function**
+- Prompt: "Write a function that takes coordinates of two points and computes the distance between them."
+- Coach: Compare the VA's version with the `distance` function developed in the reading's Incremental development section. Discuss the different approaches the VA might take.
 
 ### Exercise 1: Area of a circle
 Guide the learner to write `circle_area(radius)` using `math.pi` and `radius ** 2`.

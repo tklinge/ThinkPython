@@ -723,6 +723,8 @@ factorial(3)
 If you are confused about the flow of execution, this kind of output can be helpful.
 It takes some time to develop effective scaffolding, but a little bit of scaffolding can save a lot of debugging.
 
+For practice, ask your coding assistant to debug the return-value functions from this chapter — the one that can end without returning a value, and the one with dead code at the end. Full interactive prompts are in your Copilot instructions.
+
 ## Glossary
 
 **return value:**

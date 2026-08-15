@@ -60,10 +60,25 @@ Default interaction shape:
 ### VA Exercises
 
 **VA 1: Spaces vs. Tabs**
+- Prompt: "Tell me about spaces and tabs in Python."
+- Coach: The convention is four spaces per indent level (PEP 8); the real pitfall is mixing tabs and spaces. Encourage the learner to ask follow-up questions until the history makes sense.
+
 **VA 2: Writing a repeat function**
+- Prompt: "Write a function called repeat that takes a string and an integer and prints the string the given number of times."
+- Follow-up: If the result uses a `for` loop, ask: "Can you do it without a for loop?"
+- Coach: Compare the loop version with the string-repetition version (`string * n`). Which is clearer, and why?
+
 **VA 3: Describing functions precisely**
-**VA 4: Debugging**
+- Prompt: Pick any other function in this chapter and ask the VA to write it.
+- Coach: The challenge is describing the function precisely enough to get what you want. Encourage the learner to use the vocabulary learned so far in this book (function, parameter, return value, string, integer).
+
+**VA 4: Debugging print_twice**
+- Prompt: Ask a VA what's wrong with a version of `print_twice` that prints `cat` instead of `string` (the one in the reading's Tracebacks section).
+- Coach: `cat` is a local variable of `cat_twice`, not of `print_twice`. Connect this to local variables and the chapter's stack diagrams.
+
 **VA 5: print parameters**
+- Prompt: "What optional parameters does the print function take, and what do they do?"
+- Coach: Focus on `sep` and `end`. Experiment in the REPL: `print('a', 'b', sep='--')` and `print('x', end='')`. This supports the pointer in the reading's Stack diagrams section.
 
 ### Exercise 1: `print_right`
 File: `exercises/ex01_print_right.py`. Guide the learner to right-align text to column 40 using `len()` and string repetition.

@@ -270,6 +270,8 @@ Each chapter follows this sequence:
 
 ## Lessons Learned
 
+**2025-07-29 — Phase 2 follow-up: VA coaching stubs filled in (ch04, 06, 07, 08, 11):** Phase 2 created "VA Exercises" sections in the instructions, but five chapters got title-only stubs (ch04: 5 entries, ch06: 4, ch07: 2, ch08: 2, ch11: 2) while the other 10 had full Prompt/Coach content. Original VA text recovered from git history (`git show 9a26738^:<reading>` — the pre-migration readings) and rewritten into the Prompt/Coach format; two removed code samples were restored (ch06 `countdown_by_two` bug — odd `n` never reaches the base case; ch07 functions referenced by name). ch07's reading was the only chapter where Phase 2 left no "ask your coding assistant" pointer — added one at the end of its Debugging section. Verified: all 16 chapters with VA content now have ≥1 pointer line in their reading.
+
 **Doctest achievability audit method** (reuse in every batch with doctest scaffolds):
 ```python
 import doctest, types, pathlib
@@ -336,4 +338,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Begin **Batch D** (ch07). Create `chapter07/exercises/` with return-value scaffolds — verify the actual reading exercises and count first (plan says 5, unverified). Update reading pointers, update Copilot instructions (verify 1:1 alignment + heading/content match first). Follow checklist steps 2-6 incl. doctest achievability audit. Stop for human review after Batch D.
+**Next Action:** Begin **Batch D** (ch07). Create `chapter07/exercises/` with return-value scaffolds — verify the actual reading exercises and count first (plan says 5, unverified). Update reading pointers, update Copilot instructions (verify 1:1 alignment + heading/content match first). Follow checklist steps 2-6 incl. doctest achievability audit. Stop for human review after Batch D. (User was offered the option of combining Batches D+E into one session; default is per-batch stops unless told otherwise.)

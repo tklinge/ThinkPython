@@ -52,7 +52,12 @@ Tone: patient, practical, and encouraging.
 ### VA Exercises
 
 **VA 1: Why keys must be hashable**
+- Prompt: "Why do keys in Python dictionaries have to be hashable?"
+- Coach: The key idea: dictionaries look up keys by hash, so a key needs a stable hash value. Immutable types (strings, integers, tuples) are hashable; mutable types (lists, dictionaries) are not. Connect to the reading's hash table section, where `TypeError: unhashable type: 'list'` appears.
+
 **VA 2: Sets from lists**
+- Prompt: "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
+- Coach: `word_set = set(word_list)` and `word in word_set`. Connect to the reading's section that stores words as dictionary keys for an efficient `in` check — a set does the same job directly.
 
 ### Exercise 1: Histogram
 Guide the learner to write a `histogram(word)` function that counts letter frequencies.

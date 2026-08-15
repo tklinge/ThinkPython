@@ -50,7 +50,12 @@ Tone: patient, practical, and encouraging.
 ### VA Exercises
 
 **VA 1: Debugging return in loops**
+- Prompt: Ask a VA what's wrong with a version of `uses_any` that puts `return False` inside the loop, right after the `if letter in letters: return True` line.
+- Coach: The incorrect version returns False as soon as it sees one letter that doesn't match, so it only works when the matching letter comes first. Test: `uses_any_incorrect('hello', 'l')` — 'h' doesn't match, so it returns False immediately. The correct version (in the reading) reaches `return False` only after the loop has checked every letter.
+
 **VA 2: Writing uses_all from uses_any**
+- Prompt: "How can I reuse uses_any to check whether a word uses ALL letters from a required set (allowing repeats)?"
+- Coach: This supports Exercise 7 in the reading. A correct solution must return False if ANY required letter is missing — have the learner test with a word that is missing the last required letter (the classic bug is returning True too early).
 
 ### Exercise 1: Logarithm table
 Guide the learner to write a while loop that prints powers of 2 and their log2 values.
