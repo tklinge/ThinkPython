@@ -561,60 +561,21 @@ If a test runs and the result is not as expected, the test fails.
 
 ### Exercise 1: uses_none
 
-Write a function named `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the forbidden letters.
+Open [`exercises/ex01_uses_none.py`](exercises/ex01_uses_none.py) and complete the function.
 
-Here's an outline of the function that includes two doctests.
-Fill in the function so it passes these tests, and add at least one more doctest.
-
-```python
-def uses_none(word: str, forbidden: str) -> bool:
-    """Checks whether a word avoids forbidden letters.
-
-    >>> uses_none('banana', 'xyz')
-    True
-    >>> uses_none('apple', 'efg')
-    False
-    """
-    return None
-```
+Note: the outline in the file includes two doctests -- add at least one more of your own.
 
 ### Exercise 2: uses_only
 
-Write a function called `uses_only` that takes a word and a string of letters, and that returns `True` if the word contains only letters in the string.
+Open [`exercises/ex02_uses_only.py`](exercises/ex02_uses_only.py) and complete the function.
 
-Here's an outline of the function that includes two doctests.
-Fill in the function so it passes these tests, and add at least one more doctest.
-
-```python
-def uses_only(word: str, available: str) -> bool:
-    """Checks whether a word uses only the available letters.
-
-    >>> uses_only('banana', 'ban')
-    True
-    >>> uses_only('apple', 'apl')
-    False
-    """
-    return None
-```
+Note: the outline in the file includes two doctests -- add at least one more of your own.
 
 ### Exercise 3: uses_all
 
-Write a function called `uses_all` that takes a word and a string of letters, and that returns `True` if the word contains all of the letters in the string at least once.
+Open [`exercises/ex03_uses_all.py`](exercises/ex03_uses_all.py) and complete the function.
 
-Here's an outline of the function that includes two doctests.
-Fill in the function so it passes these tests, and add at least one more doctest.
-
-```python
-def uses_all(word: str, required: str) -> bool:
-    """Checks whether a word uses all required letters.
-
-    >>> uses_all('banana', 'ban')
-    True
-    >>> uses_all('apple', 'api')
-    False
-    """
-    return None
-```
+Note: the outline in the file includes two doctests -- add at least one more of your own.
 
 ### Exercise 4: Spelling Bee
 
@@ -625,53 +586,8 @@ For example, on the day I wrote this, the letters were `ACDLORT`, with `R` as th
 So "color" is an acceptable word, but "told" is not, because it does not use `R`, and "rat" is not because it has only three letters.
 Letters can be repeated, so "ratatat" is acceptable.
 
-Write a function called `check_word` that checks whether a given word is acceptable.
-It should take as parameters the word to check, a string of seven available letters, and a string containing the single required letter.
+Open [`exercises/ex04_spelling_bee.py`](exercises/ex04_spelling_bee.py) and complete both functions, `check_word` and `word_score`.
 You can use the functions you wrote in previous exercises.
-
-Here's an outline of the function that includes doctests.
-Fill in the function and then check that all tests pass.
-
-```python
-def check_word(word: str, available: str, required: str) -> bool:
-    """Check whether a word is acceptable.
-
-    >>> check_word('color', 'ACDLORT', 'R')
-    True
-    >>> check_word('ratatat', 'ACDLORT', 'R')
-    True
-    >>> check_word('rat', 'ACDLORT', 'R')
-    False
-    >>> check_word('told', 'ACDLORT', 'R')
-    False
-    >>> check_word('bee', 'ACDLORT', 'R')
-    False
-    """
-    return False
-```
-
-According to the "Spelling Bee" rules,
-
-* Four-letter words are worth 1 point each.
-* Longer words earn 1 point per letter.
-* Each puzzle includes at least one "pangram" which uses every letter. These are worth 7 extra points!
-
-Write a function called `word_score` that takes a word and a string of available letters and returns its score.
-You can assume that the word is acceptable.
-
-```python
-def word_score(word: str, available: str) -> int:
-    """Compute the score for an acceptable word.
-
-    >>> word_score('card', 'ACDLORT')
-    1
-    >>> word_score('color', 'ACDLORT')
-    5
-    >>> word_score('cartload', 'ACDLORT')
-    15
-    """
-    return 0
-```
 
 When all of your functions pass their tests, use the following loop to search the word list for acceptable words and add up their scores.
 
@@ -717,8 +633,9 @@ def uses_none(word: str, forbidden: str) -> bool:
     return not uses_any(word, forbidden)
 ```
 
-There is also a similarity between `uses_only` and `uses_all` that you can take advantage of.
-If you have a working version of `uses_only`, see if you can write a version of `uses_all` that calls `uses_only`.
+Open [`exercises/ex05_composing_functions.py`](exercises/ex05_composing_functions.py) and complete the function.
+
+Hint: There is a similarity between `uses_only` and `uses_all` you can take advantage of. The file includes a working `uses_only` to build on -- see if you can write a version of `uses_all` that calls it.
 
 ### Exercise 6: uses_all from uses_only
 
@@ -728,9 +645,9 @@ Use `run_doctests` to check the answer.
 
 ### Exercise 7: uses_all from uses_any
 
-Now let's see if we can write `uses_all` based on `uses_any`.
+Open [`exercises/ex07_uses_all_from_uses_any.py`](exercises/ex07_uses_all_from_uses_any.py) and complete the function.
 
-Ask your coding assistant how to reuse `uses_any` to check whether a word uses ALL letters from a required set (allowing repeats). Be sure to test the result!
+The file includes a working `uses_any` to build on. Ask your coding assistant how to reuse `uses_any` to check whether a word uses ALL letters from a required set (allowing repeats). Be sure to test the result!
 
 ## Attribution
 
