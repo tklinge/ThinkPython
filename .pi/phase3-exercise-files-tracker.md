@@ -75,15 +75,15 @@ All REPL — no code exercises to extract.
 | 6 | Sierpinski triangle | **CODE** | `ex06_sierpinski.py` — VA paste-target scaffold (docstring + PASTE YOUR CODE HERE) |
 
 ### chapter07 (5 files)
-**Existing demo:** `demo_return_values.py`
+**Existing demo:** `demo_return_values.py` (chapter functions incl. `distance`, `factorial` + extras; no exercise solutions)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| 1 | Hypotenuse | **CODE** | `hypotenuse(a, b) -> float` |
-| 2 | Is between | **CODE** | `is_between(x, a, b) -> bool` |
-| 3 | Ackermann function | **CODE** | `ackermann(m, n) -> int` |
-| 4 | Is power | **CODE** | `is_power(a, b) -> bool` |
-| 5 | Greatest common divisor | **CODE** | `gcd(a, b) -> int` |
+| 1 | Hypotenuse | **CODE** | `ex01_hypotenuse.py` — `hypot(a: float, b: float) -> float` (name from reading; doctests derived, no test examples in reading) |
+| 2 | Is between | **CODE** | `ex02_is_between.py` — `is_between(x: float, y: float, z: float) -> bool` |
+| 3 | Ackermann function | **CODE** | `ex03_ackermann.py` — `ackermann(m: int, n: int) -> int` (RecursionError exploration stays in reading) |
+| 4 | Is power | **CODE** | `ex04_is_power.py` — `is_power(a: int, b: int) -> bool` (base case a==1) |
+| 5 | Greatest common divisor | **CODE** | `ex05_gcd.py` — `gcd(a: int, b: int) -> int` (Euclid recursion) |
 
 ### chapter08 (7 files)
 **Existing demo:** `demo_iteration_search.py`
@@ -237,7 +237,7 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | TBD — plan estimates sum to ~74, unverified (15 delivered so far); reconcile in Batch L |
+| CODE exercises (new .py files) | TBD — plan estimated 75 (Batch C came in 1 under → 74 projected; 20 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
 | VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
@@ -270,7 +270,7 @@ Each chapter follows this sequence:
 
 ## Lessons Learned
 
-**2025-07-29 — Batch D (ch07):** 5 files: ex01_hypotenuse (`hypot(a, b) -> float`, doctests derived — reading gave none; 3-4-5 and 5-12-13 pairs are exact in float), ex02_is_between (4 doctests from reading), ex03_ackermann (3 doctests; RecursionError note kept as plain text, not a doctest), ex04_is_power (4 doctests incl. the tricky `is_power(1, 17) -> True`), ex05_gcd (2 doctests). All 15 doctests verified achievable. **The ch07 instructions contained a fully fictional exercise set** (area of circle, distance, cylinder volume, BMI, factorial, fibonacci — none in the reading; the plan's 5 exercises were hypotenuse/is_between/ackermann/is_power/gcd). The drift extended beyond the exercise list: the Anti-Spoiler Policy, Common Pitfalls (`area(radius)` example, angle-units pitfall that doesn't belong to this chapter), Learning Outcomes (listed `sin`/`radians` — no trig in chapter), and the Solution-awareness line (claimed the demo contains exercise solutions — `demo_return_values.py` actually has `distance`/`factorial` from the reading's sections plus extras `circle_area`/`repeat_string`/`fibonacci`, no exercise solutions). Lesson: when an instruction file's exercise set doesn't match the reading at all, audit the WHOLE file (pitfalls, policies, outcomes) against the chapter, not just the exercise list.
+**2025-07-29 — Batch D (ch07):** `83f13f6`. 5 files: ex01_hypotenuse (`hypot(a, b) -> float`, doctests derived — reading gave none; 3-4-5 and 5-12-13 pairs are exact in float), ex02_is_between (4 doctests from reading), ex03_ackermann (3 doctests; RecursionError note kept as plain text, not a doctest), ex04_is_power (4 doctests incl. the tricky `is_power(1, 17) -> True`), ex05_gcd (2 doctests). All 15 doctests verified achievable. **The ch07 instructions contained a fully fictional exercise set** (area of circle, distance, cylinder volume, BMI, factorial, fibonacci — none in the reading; the plan's 5 exercises were hypotenuse/is_between/ackermann/is_power/gcd). The drift extended beyond the exercise list: the Anti-Spoiler Policy, Common Pitfalls (`area(radius)` example, angle-units pitfall that doesn't belong to this chapter), Learning Outcomes (listed `sin`/`radians` — no trig in chapter), and the Solution-awareness line (claimed the demo contains exercise solutions — `demo_return_values.py` actually has `distance`/`factorial` from the reading's sections plus extras `circle_area`/`repeat_string`/`fibonacci`, no exercise solutions). Lesson: when an instruction file's exercise set doesn't match the reading at all, audit the WHOLE file (pitfalls, policies, outcomes) against the chapter, not just the exercise list.
 
 **2025-07-29 — Phase 2 follow-up: VA coaching stubs filled in (ch04, 06, 07, 08, 11):** `184f5f6`. Phase 2 created "VA Exercises" sections in the instructions, but five chapters got title-only stubs (ch04: 5 entries, ch06: 4, ch07: 2, ch08: 2, ch11: 2) while the other 10 had full Prompt/Coach content. Original VA text recovered from git history (`git show 9a26738^:<reading>` — the pre-migration readings) and rewritten into the Prompt/Coach format; two removed code samples were restored (ch06 `countdown_by_two` bug — odd `n` never reaches the base case; ch07 functions referenced by name). ch07's reading was the only chapter where Phase 2 left no "ask your coding assistant" pointer — added one at the end of its Debugging section. Verified: all 16 chapters with VA content now have ≥1 pointer line in their reading.
 
@@ -326,7 +326,7 @@ Process chapters in small batches for separate commits:
 | A | ch04 | 6 | ✅ | `2812296` + doctest fix `e4e7a74` (see Lessons Learned) |
 | B | ch05 | 5 | ✅ | `05edb2f` |
 | C | ch06 | 4 | ✅ | `7fd384d` — ex01, ex02, ex05, ex06 (see Lessons Learned) |
-| D | ch07 | 5 | ☐ | pending commit |
+| D | ch07 | 5 | ✅ | `83f13f6` — instructions had a fully fictional exercise set (see Lessons Learned) |
 | E | ch08 | 7 | ☐ | |
 | F | ch09+10 | 8 | ☐ | Needs exercise numbering |
 | G | ch11+12 | 11 | ☐ | ch12 needs numbering |
@@ -340,4 +340,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Begin **Batch D** (ch07). Create `chapter07/exercises/` with return-value scaffolds — verify the actual reading exercises and count first (plan says 5, unverified). Update reading pointers, update Copilot instructions (verify 1:1 alignment + heading/content match first). Follow checklist steps 2-6 incl. doctest achievability audit. Stop for human review after Batch D. (User was offered the option of combining Batches D+E into one session; default is per-batch stops unless told otherwise.)
+**Next Action:** Batch D (ch07) is DONE (`83f13f6`) — **stop for human review** (per-batch stop rule). On approval, begin **Batch E** (ch08, iteration + search, uses words.txt): create `chapter08/exercises/` — verify the actual reading exercises and count first (plan says 7: uses_none, uses_only, uses_all, Spelling Bee, in_order, uses_all-from-uses_only, uses_all-from-uses_any — unverified). Update reading pointers. Update Copilot instructions: given Batch D's finding, audit the WHOLE file (exercise list, anti-spoiler policy, pitfalls, outcomes) against the reading before adding `File:` references. Follow checklist steps 2-6 incl. doctest achievability audit.
