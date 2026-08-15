@@ -254,13 +254,15 @@ Each chapter follows this sequence:
 2. [ ] Create `exercises/` directory
 3. [ ] For each CODE exercise: create `exNN_name.py` scaffold file
 4. [ ] Update reading file: replace inline code blocks with pointer to exercise file
-5. [ ] Update Copilot instruction: first verify its numbered exercises map 1:1 to the reading's numbered exercises — if misaligned, restructure the exercise list before adding file references (ch05 was misaligned in Batch B; ch06 was fixed in Human Review). Then add `File: exercises/exNN_name.py` references.
+5. [ ] Update Copilot instruction: first verify its numbered exercises map 1:1 to the reading's numbered exercises — if misaligned, restructure the exercise list before adding file references (ch05 was misaligned in Batch B; ch06 was fixed in Human Review). Also confirm each exercise heading matches its content (ch06 had three mislabeled headings — see Lessons Learned). Then add `File: exercises/exNN_name.py` references.
 6. [ ] Verify (all three):
    a. `py_compile` + import smoke test on all new files
    b. **Doctest achievability audit** — for every scaffold with doctests: write a throwaway reference solution (in `/tmp`, never in the repo) and run it against the scaffold's doctests. Every doctest must PASS with a correct solution. `py_compile` and stub doctest runs cannot catch wrong expected output (Batch A shipped two: ex01 expected column 32 not 40; ex06 coin math summed to 72¢ not 67¢).
    c. For turtle/visual scaffolds: trace a reference solution headlessly (state-tracking `forward`/`left` instead of drawing) and assert the turtle returns to start position/heading.
 
 **ch04 status:** Steps 2-6 ✅ (no numbering needed)
+
+**ch06 status:** Steps 1-6 ✅ (no numbering needed; headings corrected — see Lessons Learned)
 
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
@@ -283,6 +285,12 @@ for t in doctest.DocTestFinder().find(mod, 'audit'):         # run ALL returned 
     assert r.failed == 0
 ```
 
+**2025-07-29 — Batch C (ch06):** 4 files, not the 5 the plan listed — Ex 3 (recurse trace, answer in `<details>`) and Ex 4 (draw_tree exploration) are trace/demo exercises that stay inline (demo `draw_tree.py` is the file for Ex 4). Delivered: ex01_modulus_time (program scaffold, no doctest — `time()` output is non-deterministic; docstring says so), ex02_is_triangle (4 doctest cases from the reading's test list, incl. the degenerate 1/2/3 → Yes case), ex05_koch (turtle visual test block = reading's snowflake loop + speed/exitonclick), ex06_sierpinski (VA-generated exercise → minimal paste-target scaffold: module docstring + `# PASTE YOUR CODE HERE`, no function stub or `__main__` block — new convention for VA paste targets).
+
+**Heading drift caught in ch06:** three reading headings had drifted from their content — "Exercise 5: Bisection method" contained the Koch curve; "Exercise 3: Recursive countdown" vs "Exercise 4: Stack diagram for recurse" were swapped relative to their content; "Exercise 6: Fractal tree" was the Sierpinski triangle. Renamed in reading + instructions (1:1 alignment preserved): Ex 3 = "Stack diagram for recurse", Ex 4 = "Fractal tree (draw_tree)", Ex 5 = "Koch curve", Ex 6 = "Sierpinski triangle".
+
+**Degenerate-triangle subtlety (ex02):** the achievability audit first failed against my own reference (used `a + b <= c` → "No" for (1,2,3)); the reading's spec is strict greater-than, so the degenerate case (sum equals third side) prints "Yes". The scaffold doctest was right, the reference was wrong — re-check the reading's rule wording before trusting a "failing" audit result. Instructions carry the coaching note.
+
 **2025-07-29 — Batch A follow-up audit (ex01, ex06 fixed):** Running the audit above against all six ch04 scaffolds found two doctests no correct solution could pass: ex01 `print_right` expected lines ended in column 32 (spec says 40 — the pre-Batch A reading example was also wrong, ending at column 35/36, and was removed in Batch A); ex06 `compute_change(67)` expected "2 nickels" (2q+1d+2n+2p = 72¢; correct greedy breakdown is 2q+1d+1n+2p = 67¢). Both fixed. ex02–ex04, ex09 verified achievable. Note: ex02's doctest specifies a *centered odd-width* pyramid (row i has 2i−1 chars), not the 1/2/3 right-aligned variant — it is achievable, just non-obvious; the doctest's expected output is the spec.
 
 **Reading examples are not trustworthy specs:** when a reading example contains numbers/whitespace, re-derive them (coin math, column counts) before copying into scaffold doctests. The tracker's plan-table signatures are also unverified notes — the reading's test code is authoritative (ch05's `(t, ...)` turtle param did not exist).
@@ -292,7 +300,7 @@ for t in doctest.DocTestFinder().find(mod, 'audit'):         # run ALL returned 
 Process chapters in small batches for separate commits:
 - **Batch A:** ch04 (6 files) — warmup, simple functions
 - **Batch B:** ch05 (5 files) — turtle exercises
-- **Batch C:** ch06 (5 files) — recursion + turtle
+- **Batch C:** ch06 (4 files) — recursion + turtle (plan said 5; Ex 3/4 stay inline)
 - **Batch D:** ch07 (5 files) — return values
 - **Batch E:** ch08 (7 files) — iteration + search (uses words.txt)
 - **Batch F:** ch09 + ch10 (8 files) — strings, lists (needs numbering)
@@ -313,7 +321,7 @@ Process chapters in small batches for separate commits:
 |-------|-----------|-------|--------|-------|
 | A | ch04 | 6 | ✅ | `2812296` + doctest fix `e4e7a74` (see Lessons Learned) |
 | B | ch05 | 5 | ✅ | `05edb2f` |
-| C | ch06 | 5 | ☐ | |
+| C | ch06 | 4 | ✅ | ex01, ex02, ex05, ex06 (see Lessons Learned) |
 | D | ch07 | 5 | ☐ | |
 | E | ch08 | 7 | ☐ | |
 | F | ch09+10 | 8 | ☐ | Needs exercise numbering |
@@ -324,8 +332,8 @@ Process chapters in small batches for separate commits:
 | K | ch19 | 6 | ☐ | |
 | L | Final cleanup | — | ☐ | README, global instructions |
 
-**Total new files:** 61 `.py` exercise scaffolds + 11 `exercises/` directories
+**Total new files:** plan counts are pre-content-verification estimates (Batch C delivered 4, not 5). Reconcile the final total in Batch L.
 
 ---
 
-**Next Action:** Begin **Batch C** (ch06). Create `chapter06/exercises/` directory, generate 5 recursion scaffold files (is_triangle, recursive countdown, recurse, koch, fractal tree), update reading file with pointers, update Copilot instructions. Follow the per-chapter checklist (steps 2-6). Note: ch06 reading Exercise 2 (`is_triangle`) returns/prints "Yes"/"No" — doctests apply there. Stop for human review before Batch D.
+**Next Action:** Begin **Batch D** (ch07). Create `chapter07/exercises/` with return-value scaffolds — verify the actual reading exercises and count first (plan says 5, unverified). Update reading pointers, update Copilot instructions (verify 1:1 alignment + heading/content match first). Follow checklist steps 2-6 incl. doctest achievability audit. Stop for human review after Batch D.

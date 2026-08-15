@@ -56,22 +56,22 @@ Tone: patient, practical, and encouraging.
 **VA 4: Debugging recursion**
 
 ### Exercise 1: Modulus operator
-Guide the learner to use `time.time()` with `//` and `%` to compute days since the Unix epoch and current time of day. Remind them: 60 seconds/minute, 60 minutes/hour, 24 hours/day.
+File: `exercises/ex01_modulus_time.py`. Guide the learner to use `time()` with `//` and `%` to compute days since the Unix epoch and the current time of day. Remind them: 60 seconds/minute, 60 minutes/hour, 24 hours/day. Note that `time()` returns a float — use `int()`. The output depends on when the program runs, so verify by reasoning about the values rather than exact output.
 
 ### Exercise 2: Triangle test (is_triangle)
-Guide the learner to write `is_triangle(a, b, c)` using the triangle inequality: if any side > sum of other two, return "No", else "Yes". Suggest using a chained conditional or a single boolean expression. Note the degenerate case (sum equals third side).
+File: `exercises/ex02_is_triangle.py`. Guide the learner to write `is_triangle(a, b, c)` using the triangle inequality: if any side > sum of other two, print "No", else "Yes". Suggest using a chained conditional or a single boolean expression. Note the degenerate case (sum equals third side) — the doctests in the file cover it.
 
-### Exercise 3: Recursive countdown (recurse trace)
-Guide the learner to trace `recurse(n, s)` on paper: each recursive call decrements `n` and adds `n` to `s`. For `recurse(3, 0)`, the calls are: (3,0) → (2,3) → (1,5) → (0,6) → prints 6. Ask them to draw a stack diagram showing frames.
+### Exercise 3: Stack diagram for recurse (recurse trace)
+No exercise file — the trace and stack-diagram answer are in the reading. Guide the learner to trace `recurse(n, s)` on paper: each recursive call decrements `n` and adds `n` to `s`. For `recurse(3, 0)`, the calls are: (3,0) → (2,3) → (1,5) → (0,6) → prints 6. Ask them to draw a stack diagram showing frames.
 
-### Exercise 4: Stack diagram for recurse (draw_tree)
-Guide the learner to read `draw_tree.py` and predict what it draws before running. Discuss how changing `angle` and `factor` affect the tree shape. The key insight: each recursive call draws a smaller branch at an angle, then turns back.
+### Exercise 4: Fractal tree (draw_tree)
+No exercise file — this exploration uses the `draw_tree.py` demo. Guide the learner to read it and predict what it draws before running. Discuss how changing `angle` and `factor` affect the tree shape. The key insight: each recursive call draws a smaller branch at an angle, then turns back.
 
-### Exercise 5: Bisection method (Koch curve)
-Guide the learner to write `koch(x)` recursively: if x < 5, draw a straight line; otherwise draw 4 segments with turns (left 60°, right 120°, left 60°). Base case is critical.
+### Exercise 5: Koch curve
+File: `exercises/ex05_koch.py`. Guide the learner to write `koch(x)` recursively: if x < 5, draw a straight line; otherwise draw 4 segments with turns (left 60°, right 120°, left 60°). Base case is critical.
 
-### Exercise 6: Fractal tree
-Meta-exercise: Ask a VA for a Sierpiński triangle using `turtle`. Guide the learner to debug any issues and understand how the VA's code works.
+### Exercise 6: Sierpinski triangle
+File: `exercises/ex06_sierpinski.py` (paste target for the VA-generated program). Meta-exercise: Ask a VA for a Sierpiński triangle using `turtle`. Guide the learner to debug any issues and understand how the VA's code works.
 
 ## Common Pitfalls
 

@@ -585,38 +585,17 @@ the number of seconds since the "Unix epoch", which is January 1, 1970, 00:00:00
 1719500000.123456
 ```
 
-Use integer division and the modulus operator to compute the number of days since January 1, 1970 and the current time of day in hours, minutes, and seconds.
+Open [`exercises/ex01_modulus_time.py`](exercises/ex01_modulus_time.py) and complete the program.
 
 You can read more about the `time` module at <https://docs.python.org/3/library/time.html>.
 
 ### Exercise 2: Triangle test (is_triangle)
 
-If you are given three sticks, you may or may not be able to arrange
-them in a triangle. For example, if one of the sticks is 12 inches long
-and the other two are one inch long, you will not be able to get the
-short sticks to meet in the middle. For any three lengths, there is a
-test to see if it is possible to form a triangle:
+Open [`exercises/ex02_is_triangle.py`](exercises/ex02_is_triangle.py) and complete the function.
 
-> If any of the three lengths is greater than the sum of the other two,
-> then you cannot form a triangle. Otherwise, you can. (If the sum of
-> two lengths equals the third, they form what is called a "degenerate"
-> triangle.)
+Hint: Use a chained conditional.
 
-Write a function named `is_triangle` that takes three integers as
-arguments, and that prints either "Yes" or "No", depending on
-whether you can or cannot form a triangle from sticks with the given
-lengths. Hint: Use a chained conditional.
-
-Test your function with the following cases.
-
-```python
-is_triangle(4, 5, 6)   # should be Yes
-is_triangle(1, 2, 3)   # should be Yes
-is_triangle(6, 2, 3)   # should be No
-is_triangle(1, 1, 12)  # should be No
-```
-
-### Exercise 3: Recursive countdown
+### Exercise 3: Stack diagram for recurse
 
 What is the output of the following program? Draw a stack diagram that
 shows the state of the program when it prints the result.
@@ -652,7 +631,7 @@ __main__
 Each recursive call decrements `n` by 1 and adds the current `n` to `s`. So `s` accumulates 3 + 2 + 1 = 6.
 </details>
 
-### Exercise 4: Stack diagram for recurse
+### Exercise 4: Fractal tree (draw_tree)
 
 The following exercises use the `turtle` module, described in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
 
@@ -678,30 +657,17 @@ def draw(length: float) -> None:
         back(length)
 ```
 
-### Exercise 5: Bisection method
+### Exercise 5: Koch curve
 
-Research the Koch curve with your coding assistant. It's a fractal drawn recursively:
+Research the Koch curve with your coding assistant, then open [`exercises/ex05_koch.py`](exercises/ex05_koch.py) and complete the function.
 
-1. If `x < 5`, draw a straight line of length `x`.
-2. Otherwise: draw a Koch curve of length `x/3`, turn left 60°, draw Koch curve of length `x/3`, turn right 120°, draw Koch curve of length `x/3`, turn left 60°, draw Koch curve of length `x/3`.
+The result should look like a zig-zag curve. The test code in the file draws three Koch curves in the shape of a snowflake once your function works.
 
-Write a function called `koch` that takes `x` as an argument and draws a Koch curve with the given length.
+### Exercise 6: Sierpinski triangle
 
-The result should look like a zig-zag curve. Once you have `koch` working, you can use this loop to draw three Koch curves in the shape of a snowflake.
+Ask your coding assistant to generate a program that draws a Sierpinski triangle using the same `turtle` module API you've been using. Paste one of the chapter examples into the prompt so it matches the style.
 
-```python
-from turtle import Turtle, right
-turtle = Turtle()
-turtle.speed(0)
-for i in range(3):
-    koch(120)
-    right(120)
-turtle.screen.exitonclick()
-```
-
-### Exercise 6: Fractal tree
-
-For this exercise, ask your coding assistant to generate a program that draws a Sierpinski triangle using the same `turtle` module API you've been using. Paste one of the chapter examples into the prompt so it matches the style. The code should be a starting place — you may need to debug it.
+Paste the generated program into [`exercises/ex06_sierpinski.py`](exercises/ex06_sierpinski.py) and run it in VS Code. The code is a starting place — you may need to debug it.
 
 ## Attribution
 
