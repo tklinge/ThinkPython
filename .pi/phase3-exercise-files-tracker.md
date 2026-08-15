@@ -85,19 +85,19 @@ All REPL — no code exercises to extract.
 | 4 | Is power | **CODE** | `ex04_is_power.py` — `is_power(a: int, b: int) -> bool` (base case a==1) |
 | 5 | Greatest common divisor | **CODE** | `ex05_gcd.py` — `gcd(a: int, b: int) -> int` (Euclid recursion) |
 
-### chapter08 (7 files)
-**Existing demo:** `demo_iteration_search.py`
-**Data file:** `words.txt` in chapter dir
+### chapter08 (6 files)
+**Existing demo:** `demo_iteration_search.py` (contains exercise solutions: uses_none/only/all, check_word, word_score)
+**Data file:** `words.txt` in chapter dir (run word-list code from the chapter08 folder)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| 1 | uses_none | **CODE** | `uses_none(word, forbidden) -> bool` |
-| 2 | uses_only | **CODE** | `uses_only(word, letters) -> bool` |
-| 3 | uses_all | **CODE** | `uses_all(word, required) -> bool` |
-| 4 | Spelling Bee | **CODE** | Uses only + all |
-| 5 | Composing functions | **CODE** | `in_order` |
-| 6 | uses_all from uses_only | **CODE** | Reuse approach |
-| 7 | uses_all from uses_any | **CODE** | Reuse approach |
+| 1 | uses_none | **CODE** | `ex01_uses_none.py` — `uses_none(word, forbidden) -> bool`, 2 doctests + "add one more" |
+| 2 | uses_only | **CODE** | `ex02_uses_only.py` — `uses_only(word, available) -> bool` |
+| 3 | uses_all | **CODE** | `ex03_uses_all.py` — `uses_all(word, required) -> bool` |
+| 4 | Spelling Bee | **CODE** | `ex04_spelling_bee.py` — `check_word(word, available, required)` + `word_score(word, available)`; search loop stays in reading |
+| 5 | Composing functions | **CODE** | `ex05_composing_functions.py` — uses_all via uses_only (working uses_only helper included) |
+| 6 | uses_all from uses_only | INLINE | Fallback hint for Ex 5 (ask assistant, same target) — no file |
+| 7 | uses_all from uses_any | **CODE** | `ex07_uses_all_from_uses_any.py` — uses_all via uses_any (working uses_any helper; VA-assisted) |
 
 ### chapter09 (4 files)
 **Existing demo:** `demo_strings_re.py`
@@ -237,7 +237,7 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | TBD — plan estimated 75 (Batch C came in 1 under → 74 projected; 20 delivered so far); reconcile in Batch L |
+| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 26 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
 | VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
@@ -264,11 +264,15 @@ Each chapter follows this sequence:
 
 **ch07 status:** Steps 1-6 ✅ (5 files, plan count verified against reading; instructions had a fully fictional exercise set — see Lessons Learned)
 
+**ch08 status:** Steps 1-6 ✅ (6 files, not 7 planned — Ex 6 is a fallback hint with no unique code target; instructions had 4 fictional exercises + break/continue references to content the chapter never covers)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch E (ch08):** `1ac3f23`. 6 files (plan said 7 — Ex 6 "uses_all from uses_only" is the fallback hint for Ex 5: "if you got stuck on the previous question, ask your coding assistant…"; same target function, no unique code → stays inline, Batch C precedent). Delivered: ex01/ex02/ex03 (the three uses_* outlines with 2 doctests each + "add at least one more doctest" note), ex04_spelling_bee (two functions: check_word 5 doctests, word_score 3 doctests incl. pangram bonus — 'cartload' = 8 letters + 7 = 15), ex05_composing_functions (uses_all-via-uses_only with working uses_only helper — the connection is argument swapping: uses_all(w, r) = uses_only(r, w)), ex07_uses_all_from_uses_any (working uses_any helper from the reading's Doctest section; VA-assisted). 22/22 doctests achievable. Search loop validated end-to-end from chapter08/ (words.txt is chapter-local; run from the chapter folder). **ch08 instructions audit:** 4 of 7 exercises fictional (logarithm table, bisection square root, Newton's method, in_order — original-book exercises not in this edition) + numbering off; break/continue appeared in Learning Outcomes, vocabulary, and Common Pitfalls but the chapter never covers them (replaced with accumulator pattern + case-sensitivity pitfall — uppercase 'ACDLORT' vs lowercase words). Solution-awareness line was ACCURATE here (demo contains exercise solutions) — unlike ch07; always verify the claim against the demo, don't assume.
 
 **2025-07-29 — Batch D (ch07):** `83f13f6`. 5 files: ex01_hypotenuse (`hypot(a, b) -> float`, doctests derived — reading gave none; 3-4-5 and 5-12-13 pairs are exact in float), ex02_is_between (4 doctests from reading), ex03_ackermann (3 doctests; RecursionError note kept as plain text, not a doctest), ex04_is_power (4 doctests incl. the tricky `is_power(1, 17) -> True`), ex05_gcd (2 doctests). All 15 doctests verified achievable. **The ch07 instructions contained a fully fictional exercise set** (area of circle, distance, cylinder volume, BMI, factorial, fibonacci — none in the reading; the plan's 5 exercises were hypotenuse/is_between/ackermann/is_power/gcd). The drift extended beyond the exercise list: the Anti-Spoiler Policy, Common Pitfalls (`area(radius)` example, angle-units pitfall that doesn't belong to this chapter), Learning Outcomes (listed `sin`/`radians` — no trig in chapter), and the Solution-awareness line (claimed the demo contains exercise solutions — `demo_return_values.py` actually has `distance`/`factorial` from the reading's sections plus extras `circle_area`/`repeat_string`/`fibonacci`, no exercise solutions). Lesson: when an instruction file's exercise set doesn't match the reading at all, audit the WHOLE file (pitfalls, policies, outcomes) against the chapter, not just the exercise list.
 
@@ -327,7 +331,7 @@ Process chapters in small batches for separate commits:
 | B | ch05 | 5 | ✅ | `05edb2f` |
 | C | ch06 | 4 | ✅ | `7fd384d` — ex01, ex02, ex05, ex06 (see Lessons Learned) |
 | D | ch07 | 5 | ✅ | `83f13f6` — instructions had a fully fictional exercise set (see Lessons Learned) |
-| E | ch08 | 7 | ☐ | |
+| E | ch08 | 6 | ✅ | `1ac3f23` — 4 fictional exercises + break/continue refs removed (see Lessons Learned) |
 | F | ch09+10 | 8 | ☐ | Needs exercise numbering |
 | G | ch11+12 | 11 | ☐ | ch12 needs numbering |
 | H | ch13+14 | 6 | ☐ | |
@@ -340,4 +344,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Batch D (ch07) is DONE (`83f13f6`) — **stop for human review** (per-batch stop rule). On approval, begin **Batch E** (ch08, iteration + search, uses words.txt): create `chapter08/exercises/` — verify the actual reading exercises and count first (plan says 7: uses_none, uses_only, uses_all, Spelling Bee, in_order, uses_all-from-uses_only, uses_all-from-uses_any — unverified). Update reading pointers. Update Copilot instructions: given Batch D's finding, audit the WHOLE file (exercise list, anti-spoiler policy, pitfalls, outcomes) against the reading before adding `File:` references. Follow checklist steps 2-6 incl. doctest achievability audit.
+**Next Action:** Batch E (ch08) is DONE (`1ac3f23`) — **stop for human review** (per-batch stop rule). On approval, begin **Batch F** (ch09 + ch10, 8 planned files — ch09: head, Wordle check_word, check_word2, Count of Monte Cristo; ch10: anagrams, palindromes, reverse sentence, total length). Both chapters need exercise numbering first (checklist step 1 — assign numbers to unnumbered headings, VA = skip). Verify actual reading exercises before creating files. Audit each instruction file WHOLE (exercise list, policies, pitfalls, outcomes) before adding `File:` references. Follow checklist steps 2-6 incl. doctest achievability audit. ch09 data files: words.txt, pg345.txt, pg1184.txt; ch10: words.txt (chapter-local).
