@@ -127,31 +127,31 @@ All REPL — no code exercises to extract.
 | 5 | Total length | **CODE** | `ex05_total_length.py` — `total_length(str_list: list[str]) -> int`; 2 derived doctests; 902,728 capstone verified |
 
 ### chapter11 (5 files)
-**Existing demo:** `demo_dictionaries.py`
+**Existing demo:** `demo_dictionaries.py` (contains exercise solutions)
 **Data file:** `words.txt` in chapter dir
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| 1 | value_counts with get | **CODE** | `value_counts` using `.get()` |
-| 2 | Words with no repeated letters | **CODE** | Find such words |
-| 3 | Find repeats | **CODE** | Detect consecutive repeats |
-| 4 | Add counters | **CODE** | Counter addition |
-| 5 | Interlocking words | **CODE** | Merge odd/even positions |
+| 1 | value_counts with get | **CODE** | `ex01_value_counts_get.py` — `value_counts_get(string) -> dict[str, int]` (name per chapter demo) |
+| 2 | Words with no repeated letters | **CODE** | `ex02_has_duplicates.py` — `has_duplicates(t) -> bool`; capstone loop kept in reading |
+| 3 | Find repeats | **CODE** | `ex03_find_repeats.py` — `find_repeats(counter) -> list` (doctests = reading's examples as literal dicts) |
+| 4 | Add counters | **CODE** | `ex04_add_counters.py` — `add_counters(counter1, counter2) -> dict` (2 derived doctests) |
+| 5 | Interlocking words | **CODE** | `ex05_is_interlocking.py` — `is_interlocking(word, word_set) -> bool`; reading loop fixed to pass word_dict |
 
 ### chapter12 (6 files)
-**Existing demo:** `demo_tuples.py`
+**Existing demo:** `demo_tuples.py` (contains exercise solutions)
 **Data files:** `words.txt`, `pg345.txt` in chapter dir
-**Needs numbering:** Currently unnumbered. Will assign 1-7.
+**Numbered in Batch G** (was unnumbered; 7 items, Ex 1 = hashability REPL/VA inline)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| **1** | Hashability of tuples | REPL | Discussion — no file needed |
-| **2** | `shift_word` | **CODE** | Caesar shift |
-| **3** | `most_frequent_letters` | **CODE** | Frequency analysis |
-| **4** | Finding anagram groups | **CODE** | Group by signature |
-| **5** | `word_distance` | **CODE** | Letter distance |
-| **6** | Metathesis pairs | **CODE** | Swap-two-letters |
-| **7** | Reducible words (bonus) | **CODE** | Remove letters iteratively |
+| 1 | Hashability of tuples | INLINE | REPL + VA (append 6, TypeError check) — no file |
+| 2 | `shift_word` | **CODE** | `ex02_shift_word.py` — `shift_word(word, n) -> str`; 2 doctests verified (cheer/7→jolly, melon/16→cubed) |
+| 3 | `most_frequent_letters` | **CODE** | `ex03_most_frequent_letters.py` — prints; doctest encodes reading's example (stable-sort tie order) |
+| 4 | Finding anagram groups | **CODE** | `ex04_anagram_groups.py` — `build_anagram_dict(word_list=None) -> dict` (name per demo); reading now builds anagram_dict explicitly |
+| 5 | `word_distance` | **CODE** | `ex05_word_distance.py` — `word_distance(word1, word2) -> int`; 3 doctests |
+| 6 | Metathesis pairs | **CODE** | `ex06_metathesis.py` — `is_metathesis(word1, word2) -> bool` (3 doctests) + program task |
+| 7 | Reducible words (bonus) | **CODE** | `ex07_reducible_words.py` — `get_children(word) -> list[str]` + `is_reducible(word, word_set) -> bool` (4 doctests) |
 
 ### chapter13 (3 files)
 **Existing demo:** `demo_text_analysis.py`
@@ -238,7 +238,7 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 34 delivered so far); reconcile in Batch L |
+| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 45 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
 | VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
@@ -271,11 +271,17 @@ Each chapter follows this sequence:
 
 **ch10 status:** Steps 1-6 ✅ (4 files; numbered in Batch F; instructions were aligned — only word count + one outcome line fixed)
 
+**ch11 status:** Steps 1-6 ✅ (5 files; no numbering needed; instructions were a fictional set; interlocking loop in reading fixed to pass word_dict)
+
+**ch12 status:** Steps 1-6 ✅ (6 files; numbered in Batch G; Ex 1 hashability inline; two bash blocks importing demo solutions removed)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch G (ch11 + ch12):** `6729a48`. 11 files; ch12 numbered 1-7 (Ex 1 hashability inline — REPL+VA, no file). ch11: ex01 value_counts_get (name per chapter demo; first-seen key order doctest + note), ex02 has_duplicates, ex03 find_repeats (doctests = reading's examples as literal dicts — avoids a value_counts dependency in the file), ex04 add_counters (2 derived doctests), ex05 is_interlocking (demo's doctest cases reused; **reading bug fixed**: the interlocking loop called is_interlocking(word) with one arg — impossible to satisfy; now passes word_dict). ch12: ex02 shift_word (cheer/7→jolly, melon/16→cubed verified by hand + audit), ex03 most_frequent_letters (prints — doctest encodes the reading's example; tie order = first-seen via stable sort, documented in docstring), ex04 build_anagram_dict (name matches demo; reading's printing loops referenced an undefined anagram_dict — added the explicit build line), ex05 word_distance, ex06 is_metathesis (core function design — the demo's find_metathesis_pairs is a whole program; apple/papel doctest case mirrors the demo's pair test), ex07 reducible (get_children + is_reducible with explicit word_set param — the demo's None-default loads words.txt, too heavy for a scaffold doctest; 4 doctests incl. zzzzz False). **Anti-spoiler leftovers found and removed:** two bash blocks in the ch12 reading ran `from chapter12.demo_tuples import ...` — the solution file — as the "test your function" command. Scaffolds have their own runners. **Instructions:** ch11 fictional set (and "anagram groups" is a ch12 exercise!); removed "sparse matrix" from outcomes (0 matches in reading); memoization kept (line 530). ch12 list was chapter-content topics (tuple assignment, min/max, frequency ranking, match) not the real exercises; anti-spoiler referenced a "ratio computation exercise" that doesn't exist anywhere. **Audit harness note:** references must be self-contained — a module-level `letters` in the ref source is invisible to the swapped-in function (NameError); keep helpers as locals.
 
 **2025-07-29 — Batch F (ch09 + ch10):** `c97ab8c`. 8 files, both chapters numbered (5 unnumbered exercises each → 1-5, VA = Ex 1). ch09: ex02_head (no doctest — output depends on pg345_cleaned.txt; __main__ runs the example with a dependency comment), ex03/ex04 Wordle (doctest words chosen from words.txt so the reading's test loop also exercises them — check_word: emmet T / emote F (e at pos 5) / enemy F (e at pos 3) / bingo F (no e); check_word2: begum T / enzym T / benny F (no m) / emmet F — only 2 words survive all 3 guesses), ex05_monte_cristo. **Monte Cristo 223 verified**: case-sensitive `\b(pale|pales|paled|paleness|pallor)\b` on cleaned pg1184.txt = 223 (the reading's number); IGNORECASE = 226 (three 'Pale'-at-sentence-start lines) — doctest keeps the reading's spec (223) and the docstring + coaching document the 226 variant so neither behavior is a silent trap. ch10: 4 standard files; **902,728 total_length verified** against the chapter words.txt (113,783 words); ex04_reverse_sentence doctests from the reading (empty string + single word are the edge cases). **Instructions:** ch09 fully fictional (8 exercises: slicing/vowels/find+count/ROT13/palindrome/regex/email-URL — none in reading) + outcomes listed f-strings/enumerate/find()/match/findall (none covered) → rebuilt. ch10 aligned (Ex 6 'List methods exploration' = documented acceptable addition, kept); fixed word count 113,809→113,783 (verified) and removed `del`/`+`/`*` from outcomes (not covered). **Audit note:** my first reverse_sentence reference failed the audit (trailing space on single words) — scaffold doctest was right, reference was wrong (third time this pattern has bitten; the audit earns its keep). .gitignore: added pg345_cleaned.txt, pg345_cleaned_100_lines.txt, pg1184_cleaned.txt.
 
@@ -340,7 +346,7 @@ Process chapters in small batches for separate commits:
 | D | ch07 | 5 | ✅ | `83f13f6` — instructions had a fully fictional exercise set (see Lessons Learned) |
 | E | ch08 | 6 | ✅ | `1ac3f23` — 4 fictional exercises + break/continue refs removed (see Lessons Learned) |
 | F | ch09+10 | 8 | ✅ | `c97ab8c` — ch09 instructions were fictional; Monte Cristo 223 + ch10 902,728 verified |
-| G | ch11+12 | 11 | ☐ | ch12 needs numbering |
+| G | ch11+12 | 11 | ✅ | `6729a48` — ch11 instructions fictional; ch12 bash demo-import blocks removed; interlocking loop fixed |
 | H | ch13+14 | 6 | ☐ | |
 | I | ch15+16 | 4 | ☐ | |
 | J | ch17+18 | 12 | ☐ | Largest batch |
@@ -351,4 +357,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Batch F DONE (`c97ab8c`). Continue (delegation active — no review stops): **Batch G** (ch11 + ch12, 11 planned files). ch11: value_counts-with-get, no-repeated-letters, find-repeats, add-counters, interlocking words (5). ch12 needs numbering first (plan: 7 items, Ex 1 hashability = REPL/discussion, bonus reducible words). Both use chapter-local words.txt; ch12 also pg345.txt. Verify actual readings before creating files; audit instruction files WHOLE. After G: H (ch13+14, 6), I (ch15+16, 4), J (ch17+18, 12), K (ch19, 6), L (final cleanup + tally reconciliation + consolidated review summary).
+**Next Action:** Batch G DONE (`6729a48`). Continue (delegation active): **Batch H** (ch13 + ch14, 6 planned files). ch13: trigram Markov (n=3), bigram Markov (n=2), text generation (3) — data: words.txt, pg43.txt; NOTE: ch13 demo had the dr_jekyll.txt bug fixed in Human Review (main() calls clean_file first) — demo_text_analysis.py works now. ch14: replace all, add word, duplicate files (3) — data: pg345.txt, pg1184.txt, photos.zip. Verify readings first; audit instruction files WHOLE. After H: I (ch15+16, 4), J (ch17+18, 12), K (ch19, 6), L (final cleanup + tally + consolidated review summary).
