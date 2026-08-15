@@ -2,6 +2,7 @@
 
 > **Goal:** Extract code exercises into `exercises/exNN_name.py` scaffold files.
 > **Started:** 2025-07-29
+> **Mode (2025-07-29):** User delegated Batches F–L — no per-batch review stops; full verification (checklist steps 2-6) and a commit per batch; Batch L produces a consolidated review summary for bulk human review.
 > **Context recovery:** If conversation is interrupted, check the **Progress Table** and **Next Action** at the bottom.
 
 ---
@@ -100,30 +101,30 @@ All REPL — no code exercises to extract.
 | 7 | uses_all from uses_any | **CODE** | `ex07_uses_all_from_uses_any.py` — uses_all via uses_any (working uses_any helper; VA-assisted) |
 
 ### chapter09 (4 files)
-**Existing demo:** `demo_strings_re.py`
-**Data files:** `words.txt`, `pg345.txt`, `pg1184.txt` in chapter dir
-**Needs numbering:** Currently unnumbered. Will assign 1-5 (VA=skip).
+**Existing demo:** `demo_strings_re.py` (contains exercise solutions: head, check_word, check_word2)
+**Data files:** `words.txt`, `pg345.txt`, `pg1184.txt` in chapter dir; generated: `pg345_cleaned.txt`, `pg1184_cleaned.txt` (gitignored)
+**Numbered in Batch F** (was unnumbered; VA = Ex 1)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| — | regex exploration (coding assistant) | VA | Skip |
-| **1** | `head` function | **CODE** | `head(filename, n)` |
-| **2** | Wordle `check_word` | **CODE** | Green/yellow/gray checker |
-| **3** | Wordle `check_word2` | **CODE** | Double-letter handling |
-| **4** | Count of Monte Cristo | **CODE** | Count repetition patterns |
+| 1 | regex exploration | VA | Skip (pointer already in reading) |
+| 2 | `head` function | **CODE** | `ex02_head.py` — `head(filename: str, n: int, out: str \| None = None) -> None`; no doctests (needs pg345_cleaned.txt) |
+| 3 | Wordle `check_word` | **CODE** | `ex03_wordle_check_word.py` — `check_word(word: str) -> bool`; 4 doctests (emmet/emote/enemy/bingo); uses_any helper |
+| 4 | Wordle `check_word2` | **CODE** | `ex04_wordle_check_word2.py` — `check_word2(word: str) -> bool`; 4 doctests (begum/enzym/benny/emmet); only 2 words in list survive |
+| 5 | Count of Monte Cristo | **CODE** | `ex05_monte_cristo.py` — `count_pale_lines(filename: str) -> int`; doctest = 223 (case-sensitive; 226 with IGNORECASE — documented) |
 
 ### chapter10 (4 files)
-**Existing demo:** `demo_lists.py`
-**Data file:** `words.txt` in chapter dir
-**Needs numbering:** Currently unnumbered. Will assign 1-5 (VA=skip).
+**Existing demo:** `demo_lists.py` (contains exercise solutions)
+**Data file:** `words.txt` in chapter dir (113,783 words)
+**Numbered in Batch F** (was unnumbered; VA = Ex 1)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| — | Ask a Virtual Assistant | VA | Skip |
-| **1** | Anagrams | **CODE** | `is_anagram(word1, word2) -> bool` |
-| **2** | Palindromes | **CODE** | `is_palindrome(word) -> bool` |
-| **3** | Reverse a sentence | **CODE** | Word reversal |
-| **4** | Total length | **CODE** | Sum of word lengths |
+| 1 | Ask a Virtual Assistant | VA | Skip (pointer already in reading) |
+| 2 | Anagrams | **CODE** | `ex02_anagrams.py` — `is_anagram(word1, word2) -> bool`; 4 doctests |
+| 3 | Palindromes | **CODE** | `ex03_palindromes.py` — `is_palindrome(word) -> bool`; 4 doctests |
+| 4 | Reverse a sentence | **CODE** | `ex04_reverse_sentence.py` — `reverse_sentence(input_string) -> str`; 4 doctests (empty + single-word edge cases) |
+| 5 | Total length | **CODE** | `ex05_total_length.py` — `total_length(str_list: list[str]) -> int`; 2 derived doctests; 902,728 capstone verified |
 
 ### chapter11 (5 files)
 **Existing demo:** `demo_dictionaries.py`
@@ -237,7 +238,7 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 26 delivered so far); reconcile in Batch L |
+| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 34 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
 | VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
@@ -266,11 +267,17 @@ Each chapter follows this sequence:
 
 **ch08 status:** Steps 1-6 ✅ (6 files, not 7 planned — Ex 6 is a fallback hint with no unique code target; instructions had 4 fictional exercises + break/continue references to content the chapter never covers)
 
+**ch09 status:** Steps 1-6 ✅ (4 files; numbered in Batch F; instructions were a fully fictional set — see Lessons Learned)
+
+**ch10 status:** Steps 1-6 ✅ (4 files; numbered in Batch F; instructions were aligned — only word count + one outcome line fixed)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch F (ch09 + ch10):** `c97ab8c`. 8 files, both chapters numbered (5 unnumbered exercises each → 1-5, VA = Ex 1). ch09: ex02_head (no doctest — output depends on pg345_cleaned.txt; __main__ runs the example with a dependency comment), ex03/ex04 Wordle (doctest words chosen from words.txt so the reading's test loop also exercises them — check_word: emmet T / emote F (e at pos 5) / enemy F (e at pos 3) / bingo F (no e); check_word2: begum T / enzym T / benny F (no m) / emmet F — only 2 words survive all 3 guesses), ex05_monte_cristo. **Monte Cristo 223 verified**: case-sensitive `\b(pale|pales|paled|paleness|pallor)\b` on cleaned pg1184.txt = 223 (the reading's number); IGNORECASE = 226 (three 'Pale'-at-sentence-start lines) — doctest keeps the reading's spec (223) and the docstring + coaching document the 226 variant so neither behavior is a silent trap. ch10: 4 standard files; **902,728 total_length verified** against the chapter words.txt (113,783 words); ex04_reverse_sentence doctests from the reading (empty string + single word are the edge cases). **Instructions:** ch09 fully fictional (8 exercises: slicing/vowels/find+count/ROT13/palindrome/regex/email-URL — none in reading) + outcomes listed f-strings/enumerate/find()/match/findall (none covered) → rebuilt. ch10 aligned (Ex 6 'List methods exploration' = documented acceptable addition, kept); fixed word count 113,809→113,783 (verified) and removed `del`/`+`/`*` from outcomes (not covered). **Audit note:** my first reverse_sentence reference failed the audit (trailing space on single words) — scaffold doctest was right, reference was wrong (third time this pattern has bitten; the audit earns its keep). .gitignore: added pg345_cleaned.txt, pg345_cleaned_100_lines.txt, pg1184_cleaned.txt.
 
 **2025-07-29 — Batch E (ch08):** `1ac3f23`. 6 files (plan said 7 — Ex 6 "uses_all from uses_only" is the fallback hint for Ex 5: "if you got stuck on the previous question, ask your coding assistant…"; same target function, no unique code → stays inline, Batch C precedent). Delivered: ex01/ex02/ex03 (the three uses_* outlines with 2 doctests each + "add at least one more doctest" note), ex04_spelling_bee (two functions: check_word 5 doctests, word_score 3 doctests incl. pangram bonus — 'cartload' = 8 letters + 7 = 15), ex05_composing_functions (uses_all-via-uses_only with working uses_only helper — the connection is argument swapping: uses_all(w, r) = uses_only(r, w)), ex07_uses_all_from_uses_any (working uses_any helper from the reading's Doctest section; VA-assisted). 22/22 doctests achievable. Search loop validated end-to-end from chapter08/ (words.txt is chapter-local; run from the chapter folder). **ch08 instructions audit:** 4 of 7 exercises fictional (logarithm table, bisection square root, Newton's method, in_order — original-book exercises not in this edition) + numbering off; break/continue appeared in Learning Outcomes, vocabulary, and Common Pitfalls but the chapter never covers them (replaced with accumulator pattern + case-sensitivity pitfall — uppercase 'ACDLORT' vs lowercase words). Solution-awareness line was ACCURATE here (demo contains exercise solutions) — unlike ch07; always verify the claim against the demo, don't assume.
 
@@ -332,7 +339,7 @@ Process chapters in small batches for separate commits:
 | C | ch06 | 4 | ✅ | `7fd384d` — ex01, ex02, ex05, ex06 (see Lessons Learned) |
 | D | ch07 | 5 | ✅ | `83f13f6` — instructions had a fully fictional exercise set (see Lessons Learned) |
 | E | ch08 | 6 | ✅ | `1ac3f23` — 4 fictional exercises + break/continue refs removed (see Lessons Learned) |
-| F | ch09+10 | 8 | ☐ | Needs exercise numbering |
+| F | ch09+10 | 8 | ✅ | `c97ab8c` — ch09 instructions were fictional; Monte Cristo 223 + ch10 902,728 verified |
 | G | ch11+12 | 11 | ☐ | ch12 needs numbering |
 | H | ch13+14 | 6 | ☐ | |
 | I | ch15+16 | 4 | ☐ | |
@@ -344,4 +351,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** **User delegated Batches F–L (2025-07-29):** no per-batch review stops — proceed through all remaining batches with full verification (checklist steps 2-6), commit per batch, update tracker per batch, and finish with a consolidated review summary (all batches, all decisions, all deviations from plan) for bulk human review. Current batch: **Batch F** (ch09 + ch10, 8 planned files). Both chapters need exercise numbering first (checklist step 1 — assign numbers to unnumbered headings, VA = skip; ch09 plan says 1-5, ch10 plan says 1-5, both unverified). Verify actual reading exercises before creating files. Audit each instruction file WHOLE (exercise list, policies, pitfalls, outcomes) before adding `File:` references. ch09 data files: words.txt, pg345.txt, pg1184.txt; ch10: words.txt (chapter-local). After F: G (ch11+12, 11 planned, ch12 needs numbering), H (ch13+14, 6), I (ch15+16, 4), J (ch17+18, 12), K (ch19, 6), L (final: numbering updates, README, global instructions, tally reconciliation).
+**Next Action:** Batch F DONE (`c97ab8c`). Continue (delegation active — no review stops): **Batch G** (ch11 + ch12, 11 planned files). ch11: value_counts-with-get, no-repeated-letters, find-repeats, add-counters, interlocking words (5). ch12 needs numbering first (plan: 7 items, Ex 1 hashability = REPL/discussion, bonus reducible words). Both use chapter-local words.txt; ch12 also pg345.txt. Verify actual readings before creating files; audit instruction files WHOLE. After G: H (ch13+14, 6), I (ch15+16, 4), J (ch17+18, 12), K (ch19, 6), L (final cleanup + tally reconciliation + consolidated review summary).
