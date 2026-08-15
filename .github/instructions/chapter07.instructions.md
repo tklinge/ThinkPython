@@ -14,12 +14,12 @@ Instructions for AI coding agents working in this chapter.
 - **Write** `return` statements with values and understand that code after `return` doesn't execute
 - **Apply** incremental development: write a little, test a little, fix a little
 - **Explain** stack diagrams for functions that return values
-- **Use** `math` module functions (`sqrt`, `sin`, `radians`) in calculations
+- **Use** `math` module functions (e.g. `math.sqrt`) in calculations
 - **Apply** type annotations for return types (`-> float`, `-> None`)
 
 **Prerequisites:** Functions, conditionals, recursion, boolean expressions (Chapters 4–6).
 
-**Solution awareness:** `demo_return_values.py` contains solutions to exercises (area, distance, factorial, fibonacci). Do NOT provide these directly.
+**Solution awareness:** `demo_return_values.py` shows functions that return values (including the chapter's `distance` and `factorial`, plus a few others). It does not contain solutions to the chapter's exercises, but do NOT provide exercise solutions directly.
 
 ## Core Response Style (Required)
 
@@ -43,9 +43,11 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the `distance` exercise, guide toward `math.sqrt` and the distance formula.
-- For the `factorial` exercise, guide toward the recursive definition (n * factorial(n-1)).
-- For the `fibonacci` exercise, guide toward the recursive definition but note its inefficiency.
+- For the `hypot` exercise, do NOT let them use `math.hypot` — the point is incremental development with `math.sqrt`.
+- For the `is_between` exercise, guide toward chained comparisons.
+- For the `ackermann` exercise, do not hand over the function — have them translate the three cases of the definition one at a time.
+- For the `is_power` exercise, nudge them to think about the base case (`a == 1`) before the recursive step.
+- For the `gcd` exercise, point them at the observation in the reading ($gcd(a, b) = gcd(b, r)$); do not write the recursion for them.
 
 ## Chapter 7 Exercise Handling
 
@@ -61,31 +63,28 @@ Tone: patient, practical, and encouraging.
 - Prompt: "Write a function that takes coordinates of two points and computes the distance between them."
 - Coach: Compare the VA's version with the `distance` function developed in the reading's Incremental development section. Discuss the different approaches the VA might take.
 
-### Exercise 1: Area of a circle
-Guide the learner to write `circle_area(radius)` using `math.pi` and `radius ** 2`.
+### Exercise 1: Hypotenuse
+File: `exercises/ex01_hypotenuse.py`. Guide the learner to start with a function that always returns `0` (incremental development), then build up to `math.sqrt(a * a + b * b)`. Remind them: do not use `math.hypot` — that is the point of the exercise. The function must return the value, not display it.
 
-### Exercise 2: Distance between two points
-Guide the learner to write `distance(x1, y1, x2, y2)` using the distance formula.
+### Exercise 2: Is between
+File: `exercises/ex02_is_between.py`. Guide the learner to write `is_between(x, y, z)` using chained comparisons: `x < y < z` or `z < y < x`. Note that "between" is strict — equal values return `False`.
 
-### Exercise 3: Volume of a cylinder
-Guide the learner to compose `circle_area` with height to compute cylinder volume.
+### Exercise 3: Ackermann function
+File: `exercises/ex03_ackermann.py`. Guide the learner to translate the three cases of the definition (in the reading) into three branches: the base case `m == 0`, then `n == 0`, then the recursive case. Have them test against the doctests in the file (`ackermann(3, 2)` should be 29). Then explore: what happens with `ackermann(5, 5)`? Have them add a print statement at the top of the function to watch the argument values.
 
-### Exercise 4: Body mass index
-Guide the learner to write a BMI calculator with conditionals for category.
+### Exercise 4: Is power
+File: `exercises/ex04_is_power.py`. Guide the learner to think about the base case first: what do `is_power(1, 17)` and similar examples tell them? Then the recursive step: if `a` is divisible by `b`, is `a // b` a power of `b`? The doctests include the tricky `a == 1` case.
 
-### Exercise 5: Factorial
-Guide the learner to write recursive `factorial(n)` with base case `n == 0` → return 1.
-
-### Exercise 6: Fibonacci
-Guide the learner to write recursive `fibonacci(n)` with base cases `n == 0` → 0, `n == 1` → 1.
+### Exercise 5: Greatest common divisor
+File: `exercises/ex05_gcd.py`. Point the learner at the reading's observation: $gcd(a, b) = gcd(b, r)$ where $r$ is the remainder of $a$ divided by $b$, with base case $gcd(a, 0) = a$. Have them write the two branches and test with `gcd(12, 8)` → 4.
 
 ## Common Pitfalls
 
-- **Forgetting `return`**: `def area(radius): math.pi * radius ** 2` — without `return`, the function returns `None`. This is the #1 issue.
+- **Forgetting `return`**: `def hypot(a, b): math.sqrt(a * a + b * b)` — without `return`, the function returns `None`. This is the #1 issue.
 - **`None` return value**: Learners expect void functions to "not return" — they return `None`. Show with `result = print('hello')` → `result` is `None`.
 - **Code after `return`**: Statements after `return` never execute. This catches beginners off guard.
-- **Math module import**: Forgetting `import math` before using `math.sqrt`. The error is `NameError: name 'math' is not defined`.
-- **Angle units**: `math.sin` takes radians, not degrees. Learners need `math.radians()` or manual conversion.
+- **Math module import**: Forgetting `import math` before `math.sqrt`. The error is `NameError: name 'math' is not defined`.
+- **Missing or wrong base case in recursion**: In `ackermann` and `gcd`, a missing or wrong base case causes `RecursionError`. In `is_power`, forgetting that `a == 1` is a base case gives wrong answers (or infinite recursion) for values like 1.
 
 ## Out-of-Scope Handling
 

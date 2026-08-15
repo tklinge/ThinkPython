@@ -262,11 +262,15 @@ Each chapter follows this sequence:
 
 **ch06 status:** Steps 1-6 ✅ (no numbering needed; headings corrected — see Lessons Learned)
 
+**ch07 status:** Steps 1-6 ✅ (5 files, plan count verified against reading; instructions had a fully fictional exercise set — see Lessons Learned)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch D (ch07):** 5 files: ex01_hypotenuse (`hypot(a, b) -> float`, doctests derived — reading gave none; 3-4-5 and 5-12-13 pairs are exact in float), ex02_is_between (4 doctests from reading), ex03_ackermann (3 doctests; RecursionError note kept as plain text, not a doctest), ex04_is_power (4 doctests incl. the tricky `is_power(1, 17) -> True`), ex05_gcd (2 doctests). All 15 doctests verified achievable. **The ch07 instructions contained a fully fictional exercise set** (area of circle, distance, cylinder volume, BMI, factorial, fibonacci — none in the reading; the plan's 5 exercises were hypotenuse/is_between/ackermann/is_power/gcd). The drift extended beyond the exercise list: the Anti-Spoiler Policy, Common Pitfalls (`area(radius)` example, angle-units pitfall that doesn't belong to this chapter), Learning Outcomes (listed `sin`/`radians` — no trig in chapter), and the Solution-awareness line (claimed the demo contains exercise solutions — `demo_return_values.py` actually has `distance`/`factorial` from the reading's sections plus extras `circle_area`/`repeat_string`/`fibonacci`, no exercise solutions). Lesson: when an instruction file's exercise set doesn't match the reading at all, audit the WHOLE file (pitfalls, policies, outcomes) against the chapter, not just the exercise list.
 
 **2025-07-29 — Phase 2 follow-up: VA coaching stubs filled in (ch04, 06, 07, 08, 11):** `184f5f6`. Phase 2 created "VA Exercises" sections in the instructions, but five chapters got title-only stubs (ch04: 5 entries, ch06: 4, ch07: 2, ch08: 2, ch11: 2) while the other 10 had full Prompt/Coach content. Original VA text recovered from git history (`git show 9a26738^:<reading>` — the pre-migration readings) and rewritten into the Prompt/Coach format; two removed code samples were restored (ch06 `countdown_by_two` bug — odd `n` never reaches the base case; ch07 functions referenced by name). ch07's reading was the only chapter where Phase 2 left no "ask your coding assistant" pointer — added one at the end of its Debugging section. Verified: all 16 chapters with VA content now have ≥1 pointer line in their reading.
 
@@ -322,7 +326,7 @@ Process chapters in small batches for separate commits:
 | A | ch04 | 6 | ✅ | `2812296` + doctest fix `e4e7a74` (see Lessons Learned) |
 | B | ch05 | 5 | ✅ | `05edb2f` |
 | C | ch06 | 4 | ✅ | `7fd384d` — ex01, ex02, ex05, ex06 (see Lessons Learned) |
-| D | ch07 | 5 | ☐ | |
+| D | ch07 | 5 | ☐ | pending commit |
 | E | ch08 | 7 | ☐ | |
 | F | ch09+10 | 8 | ☐ | Needs exercise numbering |
 | G | ch11+12 | 11 | ☐ | ch12 needs numbering |

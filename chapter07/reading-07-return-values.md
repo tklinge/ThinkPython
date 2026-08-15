@@ -753,26 +753,18 @@ Checking the parameters of a function to make sure they have the correct types a
 
 ### Exercise 1: Hypotenuse
 
-Use incremental development to write a function called `hypot` that returns the length of the hypotenuse of a right triangle given the lengths of the other two legs as arguments.
+Open [`exercises/ex01_hypotenuse.py`](exercises/ex01_hypotenuse.py) and complete the function.
 
 Note: There's a function in the math module called `hypot` that does the same thing, but you should not use it for this exercise!
 
-Even if you can write the function correctly on the first try, start with a function that always returns `0` and practice making small changes, testing as you go.
+Hint: Even if you can write the function correctly on the first try, start with a function that always returns `0` and practice making small changes, testing as you go.
 When you are done, the function should only return a value -- it should not display anything.
 
 ### Exercise 2: Is between
 
-Write a boolean function, `is_between(x, y, z)`, that returns `True` if $x < y < z$ or if
-$z < y < x$, and `False` otherwise.
+Open [`exercises/ex02_is_between.py`](exercises/ex02_is_between.py) and complete the function.
 
-You can use these examples to test your function.
-
-```python
-is_between(1, 2, 3)  # should be True
-is_between(3, 2, 1)  # should be True
-is_between(1, 3, 2)  # should be False
-is_between(2, 3, 1)  # should be False
-```
+Hint: Try a chained comparison to test whether $y$ is strictly between $x$ and $z$, in either order.
 
 ### Exercise 3: Ackermann function
 
@@ -786,16 +778,9 @@ A(m-1, A(m, n-1)) & \mbox{if } m > 0 \mbox{ and } n > 0.
 \end{cases}
 \end{aligned}$$
 
-Write a function named `ackermann` that evaluates the Ackermann function.
+Open [`exercises/ex03_ackermann.py`](exercises/ex03_ackermann.py) and complete the function.
+
 What happens if you call `ackermann(5, 5)`?
-
-You can use these examples to test your function.
-
-```python
-ackermann(3, 2)  # should be 29
-ackermann(3, 3)  # should be 61
-ackermann(3, 4)  # should be 125
-```
 
 If you call this function with values bigger than 4, you get a `RecursionError`.
 
@@ -814,38 +799,15 @@ To see why, add a print statement to the beginning of the function to display th
 
 ### Exercise 4: Is power
 
-A number, $a$, is a power of $b$ if it is divisible by $b$ and $a/b$ is
-a power of $b$. Write a function called `is_power` that takes parameters
-`a` and `b` and returns `True` if `a` is a power of `b`. Note: you will
-have to think about the base case.
+Open [`exercises/ex04_is_power.py`](exercises/ex04_is_power.py) and complete the function.
 
-You can use these examples to test your function.
-
-```python
-is_power(65536, 2)   # should be True
-is_power(27, 3)  # should be True
-is_power(24, 2)  # should be False
-is_power(1, 17)   # should be True
-```
+Hint: You will have to think about the base case -- the doctests in the file include a tricky example where $a = 1$.
 
 ### Exercise 5: Greatest common divisor
 
-The greatest common divisor (GCD) of $a$ and $b$ is the largest number
-that divides both of them with no remainder.
+Open [`exercises/ex05_gcd.py`](exercises/ex05_gcd.py) and complete the function.
 
-One way to find the GCD of two numbers is based on the observation that
-if $r$ is the remainder when $a$ is divided by $b$, then $gcd(a,
-b) = gcd(b, r)$. As a base case, we can use $gcd(a, 0) = a$.
-
-Write a function called `gcd` that takes parameters `a` and `b` and
-returns their greatest common divisor.
-
-You can use these examples to test your function.
-
-```python
-gcd(12, 8)    # should be 4
-gcd(13, 17)   # should be 1
-```
+Hint: Use the observation that $gcd(a, b) = gcd(b, r)$, where $r$ is the remainder when $a$ is divided by $b$, with the base case $gcd(a, 0) = a$.
 
 ## Attribution
 
