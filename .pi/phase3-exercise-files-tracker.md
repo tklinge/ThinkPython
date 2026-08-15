@@ -62,17 +62,17 @@ All REPL — no code exercises to extract.
 | 5 | Flower | **CODE** | `petal(radius, angle)` (two arcs) + `flower(radius, angle, n_petals, turn=60)` |
 | 6 | Ask a VA | VA | Skip |
 
-### chapter06 (5 files)
-**Existing demo:** `countdown.py`
+### chapter06 (4 files)
+**Existing demos:** `countdown.py`, `draw_tree.py` (draw_tree.py is the file for Ex 4)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| 1 | Modulus operator | REPL | "What's the point of %?" discussion |
-| 2 | Triangle test (is_triangle) | **CODE** | `is_triangle(a, b, c) -> None` |
-| 3 | Recursive countdown | **CODE** | Recursive function |
-| 4 | Stack diagram for recurse | **CODE** | `recurse(n, value)` trace |
-| 5 | Bisection method (Koch) | **CODE** | Koch curve |
-| 6 | Fractal tree | **CODE** | Fractal tree with turtle |
+| 1 | Modulus operator | **CODE** | `ex01_modulus_time.py` — program scaffold, no doctest (`time()` output is non-deterministic) |
+| 2 | Triangle test (is_triangle) | **CODE** | `ex02_is_triangle.py` — 4 doctest cases incl. degenerate 1/2/3 → Yes (spec is strict `>`) |
+| 3 | Stack diagram for recurse | INLINE | Trace exercise; answer in reading's `<details>` (no file) |
+| 4 | Fractal tree (draw_tree) | INLINE | Exploration of the `draw_tree.py` demo (no file) |
+| 5 | Koch curve | **CODE** | `ex05_koch.py` — turtle visual test block (snowflake loop); heading was mislabeled "Bisection method" |
+| 6 | Sierpinski triangle | **CODE** | `ex06_sierpinski.py` — VA paste-target scaffold (docstring + PASTE YOUR CODE HERE) |
 
 ### chapter07 (5 files)
 **Existing demo:** `demo_return_values.py`
