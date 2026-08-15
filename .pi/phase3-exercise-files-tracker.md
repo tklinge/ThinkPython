@@ -321,7 +321,7 @@ Process chapters in small batches for separate commits:
 |-------|-----------|-------|--------|-------|
 | A | ch04 | 6 | ✅ | `2812296` + doctest fix `e4e7a74` (see Lessons Learned) |
 | B | ch05 | 5 | ✅ | `05edb2f` |
-| C | ch06 | 4 | ✅ | ex01, ex02, ex05, ex06 (see Lessons Learned) |
+| C | ch06 | 4 | ✅ | `7fd384d` — ex01, ex02, ex05, ex06 (see Lessons Learned) |
 | D | ch07 | 5 | ☐ | |
 | E | ch08 | 7 | ☐ | |
 | F | ch09+10 | 8 | ☐ | Needs exercise numbering |
