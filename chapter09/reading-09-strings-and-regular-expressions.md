@@ -784,29 +784,19 @@ A statement in a shell language, which is a language used to interact with an op
 
 ## Exercises
 
-### Exercise: regex exploration (coding assistant)
+### Exercise 1: regex exploration (coding assistant)
 
 For practice, ask your coding assistant to generate regular expressions for phone numbers, street addresses, or full names. Also ask it about Python's raw strings (`r"..."`). Full interactive prompts are in your Copilot instructions.
 
-### Exercise: `head` function
+### Exercise 2: `head` function
 
-See if you can write a function that does the same thing as the shell command `head`.
-It should take as arguments the name of a file to read, the number of lines to read, and the name of the file to write the lines into.
-If the third parameter is `None`, it should display the lines rather than write them to a file.
+Open [`exercises/ex02_head.py`](exercises/ex02_head.py) and complete the function.
 
 Consider asking your coding assistant for help (but tell it not to use a `with` statement or a `try` statement).
 
-You can use the following examples to test your function.
+The test examples in the file's docstring require `pg345_cleaned.txt`, which you created in the [Writing files](#writing-files) section.
 
-```python
-head('pg345_cleaned.txt', 10)
-```
-
-```python
-head('pg345_cleaned.txt', 100, 'pg345_cleaned_100_lines.txt')
-```
-
-### Exercise: Wordle `check_word`
+### Exercise 3: Wordle `check_word`
 
 "Wordle" is an online word game where the objective is to guess a five-letter word in six or fewer attempts.
 Each attempt has to be recognized as a word, not including proper nouns.
@@ -817,7 +807,8 @@ You would learn that `E` is in the word and in the correct position, `R` is in t
 
 As a different example, suppose you have guessed the words `SPADE` and `CLERK`, and you've learned that `E` is in the word, but not in either of those positions, and none of the other letters appear in the word.
 Of the words in the word list, how many could be the target word?
-Write a function called `check_word` that takes a five-letter word and checks whether it could be the target word, given these guesses.
+
+Open [`exercises/ex03_wordle_check_word.py`](exercises/ex03_wordle_check_word.py) and complete the function.
 
 You can use any of the functions from the previous chapter, like `uses_any`.
 
@@ -838,20 +829,26 @@ for line in open('words.txt'):
         print(word)
 ```
 
-### Exercise: Wordle `check_word2`
+### Exercise 4: Wordle `check_word2`
 
-Continuing the previous exercise, suppose you guess the word `TOTEM` and learn that the `E` is *still* not in the right place, but the `M` is. How many words are left?
+Continuing the previous exercise, suppose you guess the word `TOTEM` and learn that the `E` is *still* not in the right place, but the `M` is.
 
-### Exercise: _The Count of Monte Cristo_ — counting repetition
+Open [`exercises/ex04_wordle_check_word2.py`](exercises/ex04_wordle_check_word2.py) and complete the function.
+
+Use the same test loop as the previous exercise (calling `check_word2` instead of `check_word`). How many words are left?
+
+### Exercise 5: _The Count of Monte Cristo_ — counting repetition
 
 *The Count of Monte Cristo* is a novel by Alexandre Dumas that is considered a classic.
 Nevertheless, in the introduction of an English translation of the book, the writer Umberto Eco confesses that he found the book to be "one of the most badly written novels of all time".
 
 In particular, he says it is "shameless in its repetition of the same adjective," and mentions in particular the number of times "its characters either shudder or turn pale."
 
-To see whether his objection is valid, let's count the number of lines that contain the word `pale` in any form, including `pale`, `pales`, `paled`, and `paleness`, as well as the related word `pallor`.
+To see whether his objection is valid, count the number of lines that contain the word `pale` in any form, including `pale`, `pales`, `paled`, and `paleness`, as well as the related word `pallor`.
 Use a single regular expression that matches any of these words.
 As an additional challenge, make sure that it doesn't match any other words, like `impale` — you might want to ask your coding assistant for help.
+
+Open [`exercises/ex05_monte_cristo.py`](exercises/ex05_monte_cristo.py) and complete the function.
 
 The following function reads a Project Gutenberg file and writes a cleaned version that contains only the text of the book (without the header and footer metadata).
 
@@ -875,7 +872,7 @@ def clean_file(input_file: str, output_file: str) -> None:
 clean_file('pg1184.txt', 'pg1184_cleaned.txt')
 ```
 
-After cleaning the file, count the number of lines that match your regular expression. By this count, these words appear on `223` lines of the book, so Mr. Eco might have a point.
+After cleaning the file, run the doctest in the exercise file to count the number of lines that match your regular expression. By this count, these words appear on `223` lines of the book, so Mr. Eco might have a point.
 
 ## Attribution
 

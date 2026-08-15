@@ -11,11 +11,11 @@ Instructions for AI coding agents working in this chapter.
 
 **Learning Outcomes.** By the end of this chapter, the learner will be able to:
 - **Extract** substrings using slice notation `[start:end:step]`
-- **Iterate** through strings with `for` loops and `enumerate()`
-- **Apply** string methods: `lower()`, `upper()`, `strip()`, `find()`, `count()`, `replace()`
+- **Iterate** through strings with `for` loops
+- **Apply** string methods: `lower()`, `upper()`, `strip()`, `count()`, `replace()`, `startswith()`
 - **Use** the `in` operator for substring membership testing
-- **Format** strings with f-strings and the `format()` method
-- **Apply** basic regular expressions with the `re` module (`match`, `search`, `findall`)
+- **Read and write** text files using `open()` in `'r'` and `'w'` modes (including the Project Gutenberg header/footer cleaning pattern)
+- **Apply** basic regular expressions with the `re` module (`search`, `sub`)
 - **Explain** that strings are immutable (cannot be modified in place)
 
 **Prerequisites:** While loops, search patterns, return values (Chapters 7–8).
@@ -44,9 +44,9 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the ROT13 exercise, guide toward character-by-character transformation with `ord()` and `chr()`.
-- For the palindrome exercise, guide toward `word == word[::-1]` or recursive approach.
-- For the regular expression exercises, start with simple patterns and build complexity.
+- For the `head` exercise, guide toward counting lines with a loop and a counter; respect the constraint to avoid `with` and `try` (ask the coding assistant not to use them either).
+- For the Wordle exercises, guide toward translating the guess feedback into constraints: which letters are in the word, which are excluded, and which positions are ruled out for `E`. Don't hand over the boolean expression.
+- For the Monte Cristo exercise, start with the simple alternation pattern `pale|pales|paled|paleness|pallor` and guide toward word boundaries (`\b`) for the `impale` challenge. Mention the case-sensitivity subtlety only after the learner has a working count: the reading's 223 uses a case-sensitive pattern; `re.IGNORECASE` finds 3 more lines (226).
 
 ## Chapter 9 Exercise Handling
 
@@ -67,45 +67,29 @@ Tone: patient, practical, and encouraging.
 - Prompt: "What is a raw string in Python?"
 - Coach: Compare `r'\n'` (two characters: backslash + n) vs `'\n'` (one character: newline).
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: regex exploration (coding assistant)
 
-See VA Exercises above. Guide the learner through VA 1 (regex special characters) as the primary task.
+See VA Exercises above. The reading's pointer asks about phone numbers, street addresses, and full names (VA 2) and raw strings (VA 3) — guide the learner through both.
 
-### Exercise 2: String slicing
+### Exercise 2: `head` function
+File: `exercises/ex02_head.py`. Guide the learner to loop over the file lines with a counter, stopping after n lines; write each line to `out` when given, or print it when `out` is None. Remind them the examples need `pg345_cleaned.txt` from the Writing files section. If they ask a coding assistant for help, keep the no-`with`/no-`try` constraint.
 
-Guide the learner through slice experiments: `word[1:3]`, `word[:5]`, `word[5:]`, `word[::2]`.
+### Exercise 3: Wordle `check_word`
+File: `exercises/ex03_wordle_check_word.py`. Coach the learner to list the constraints from the two guesses: `E` is in the word but not in position 5 (SPADE) or position 3 (CLERK); the letters S, P, A, D, C, L, R, K are absent. Suggest checking the length, the presence of `e`, the two ruled-out positions, and `uses_any` for the excluded letters. The test loop in the reading prints every candidate — the count is the answer to "how many could be the target word?"
 
-### Exercise 3: Count vowels
+### Exercise 4: Wordle `check_word2`
+File: `exercises/ex04_wordle_check_word2.py`. The TOTEM guess adds three constraints: `M` is in position 5 (correct place), `E` is not in position 4, and the remaining letters T and O are absent. Guide the learner to start from their `check_word` and add the new constraints. Running the test loop should leave only a handful of words (two of them).
 
-Guide the learner to count vowels in a string using a `for` loop and the `in` operator.
-
-### Exercise 4: `find` and `count`
-
-Guide the learner to find the first occurrence of a substring and count all occurrences.
-
-### Exercise 5: ROT13 cipher
-
-Guide the learner to implement ROT13: shift each letter by 13 positions in the alphabet.
-
-### Exercise 6: Palindrome checker
-
-Guide the learner to check if a word reads the same forward and backward.
-
-### Exercise 7: Regular expressions
-
-Guide the learner through `re.match()`, `re.search()`, and `re.findall()` with simple patterns.
-
-### Exercise 8: Email/URL finder
-
-Guide the learner to use regex to find email addresses or URLs in text.
+### Exercise 5: _The Count of Monte Cristo_ — counting repetition
+File: `exercises/ex05_monte_cristo.py`. The learner must first run the reading's `clean_file` code to create `pg1184_cleaned.txt`. Guide toward a single alternation pattern and `\b` boundaries so `impale` doesn't match. The doctest expects the reading's count of 223 (case-sensitive pattern); if the learner's count is 226 they used `re.IGNORECASE` — discuss which behavior the exercise spec calls for.
 
 ## Common Pitfalls
 
 - **String immutability**: `word[0] = 'B'` raises TypeError. Learners need to create a new string.
 - **Index out of range**: `word[len(word)]` raises IndexError (last valid index is `len(word) - 1`).
 - **Slice boundaries**: Slices don't raise errors on out-of-bounds indices — they clamp silently. This can hide bugs.
-- **`find()` returns -1**: When substring not found, `find()` returns `-1`, not `None` or raises an error.
-- **Regex greediness**: `.*` matches as much as possible. Learners may need `.*?` for non-greedy matching.
+- **`find()` is not this chapter's tool**: this edition counts and searches with loops, `count`, `in`, and regex — don't introduce `str.find` unless the learner asks.
+- **Regex without word boundaries**: `re.search('pale', 'impale')` matches — without `\b`, a pattern matches inside longer words. The Monte Cristo exercise's extra challenge depends on this.
 - **Raw strings for regex**: `r'\d+'` vs `'\d+'`. Raw strings avoid double-escaping backslashes.
 
 ## Out-of-Scope Handling

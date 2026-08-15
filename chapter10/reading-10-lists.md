@@ -741,11 +741,11 @@ If there is more than one variable that refers to an object, the object is alias
 
 ## Exercises
 
-### Exercise: Ask a Virtual Assistant (accuracy reminder)
+### Exercise 1: Ask a Virtual Assistant (accuracy reminder)
 
 For practice, try asking your coding assistant where the words "contrafibularities" and "anaspeptic" come from. You may get different answers depending on the model. This is a reminder that assistants can be wrong — always check their results. If you get stuck on exercises, ask for help but remember to test the results. Full interactive prompts are in your Copilot instructions.
 
-### Exercise: Anagrams
+### Exercise 2: Anagrams
 
 Two words are anagrams if you can rearrange the letters from one to spell the other.
 For example, `tops` is an anagram of `stop`.
@@ -753,25 +753,7 @@ For example, `tops` is an anagram of `stop`.
 One way to check whether two words are anagrams is to sort the letters in both words.
 If the lists of sorted letters are the same, the words are anagrams.
 
-Write a function called `is_anagram` that takes two strings and returns `True` if they are anagrams.
-
-To get you started, here's an outline of the function with doctests.
-
-```python
-def is_anagram(word1: str, word2: str) -> bool:
-    """Checks whether two words are anagrams.
-
-    >>> is_anagram('tops', 'stop')
-    True
-    >>> is_anagram('skate', 'takes')
-    True
-    >>> is_anagram('tops', 'takes')
-    False
-    >>> is_anagram('skate', 'stop')
-    False
-    """
-    return None
-```
+Open [`exercises/ex02_anagrams.py`](exercises/ex02_anagrams.py) and complete the function.
 
 You can use `doctest` to test your function.
 
@@ -786,7 +768,7 @@ run_doctests(is_anagram)
 
 Using your function and the word list, find all the anagrams of `takes`.
 
-### Exercise: Palindromes
+### Exercise 3: Palindromes
 
 Python provides a built-in function called `reversed` that takes as an argument a sequence of elements — like a list or string — and returns a reversed object that contains the elements in reverse order.
 
@@ -826,25 +808,8 @@ def reverse_word(word: str) -> str:
 ```
 
 A palindrome is a word that is spelled the same backward and forward, like "noon" and "rotator".
-Write a function called `is_palindrome` that takes a string argument and returns `True` if it is a palindrome and `False` otherwise.
 
-Here's an outline of the function with doctests you can use to check your function.
-
-```python
-def is_palindrome(word: str) -> bool:
-    """Check if a word is a palindrome.
-
-    >>> is_palindrome('bob')
-    True
-    >>> is_palindrome('alice')
-    False
-    >>> is_palindrome('a')
-    True
-    >>> is_palindrome('')
-    True
-    """
-    return False
-```
+Open [`exercises/ex03_palindromes.py`](exercises/ex03_palindromes.py) and complete the function.
 
 You can use the following loop to find all of the palindromes in the word list with at least 7 letters.
 
@@ -854,39 +819,17 @@ for word in word_list:
         print(word)
 ```
 
-### Exercise: Reverse a sentence
+### Exercise 4: Reverse a sentence
 
-Write a function called `reverse_sentence` that takes as an argument a string that contains any number of words separated by spaces.
-It should return a new string that contains the same words in reverse order.
-For example, if the argument is "Reverse this sentence", the result should be "Sentence this reverse".
+Open [`exercises/ex04_reverse_sentence.py`](exercises/ex04_reverse_sentence.py) and complete the function.
 
 Hint: You can use the `capitalize` and `lower` methods to capitalize the first word and convert the other words to lowercase.
 
-To get you started, here's an outline of the function with doctests.
+### Exercise 5: Total length
 
-```python
-def reverse_sentence(input_string: str) -> str:
-    '''Reverse the words in a string and capitalize the first.
+Open [`exercises/ex05_total_length.py`](exercises/ex05_total_length.py) and complete the function.
 
-    >>> reverse_sentence('Reverse this sentence')
-    'Sentence this reverse'
-
-    >>> reverse_sentence('Python')
-    'Python'
-
-    >>> reverse_sentence('')
-    ''
-
-    >>> reverse_sentence('One for all and all for one')
-    'One for all and all for one'
-    '''
-    return None
-```
-
-### Exercise: Total length
-
-Write a function called `total_length` that takes a list of strings and returns the total length of the strings.
-The total length of the words in `word_list` should be 902,728.
+The total length of the words in `word_list` (built in the [Making a word list](#making-a-word-list) section) should be `902,728` -- build the list and check your function against that number.
 
 ## Attribution
 

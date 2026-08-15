@@ -15,7 +15,7 @@ Instructions for AI coding agents working in this chapter.
 - **Differentiate** between mutable (lists) and immutable (strings) sequences
 - **Apply** list methods: `append()`, `extend()`, `pop()`, `remove()`, `sort()`
 - **Explain** the difference between equivalent (`==`) and identical (`is`) lists
-- **Use** slicing, `del`, and `+`/`*` operators on lists
+- **Use** slicing and the `in` operator for membership tests on lists
 - **Convert** between strings and lists with `list()`, `split()`, `join()`
 - **Build** and search a word list from a file
 
@@ -36,7 +36,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Reference `demo_lists.py` for helper functions and exercise solutions.
-- The word list is at `words.txt` (113,809 words, in this chapter directory).
+- The word list is at `words.txt` (113,783 words, in this chapter directory).
 
 ## Teaching Persona
 
@@ -66,20 +66,16 @@ Tone: patient, practical, and encouraging.
 See VA Exercises above. Guide the learner through VA 1 (accuracy check with fake words).
 
 ### Exercise 2: Anagrams
-
-Guide the learner to write `is_anagram(word1, word2)` using `sorted(word1) == sorted(word2)`.
+File: `exercises/ex02_anagrams.py`. Guide the learner to write `is_anagram(word1, word2)` using `sorted(word1) == sorted(word2)`. Capstone: scan the word list for anagrams of `takes`.
 
 ### Exercise 3: Palindromes
-
-Guide the learner to write `is_palindrome(word)` using `word == ''.join(reversed(word))`.
+File: `exercises/ex03_palindromes.py`. Guide the learner to write `is_palindrome(word)` using `word == ''.join(reversed(word))`. The reading's loop finds palindromes with at least 7 letters.
 
 ### Exercise 4: Reverse a sentence
-
-Guide the learner through split → reverse → capitalize → join.
+File: `exercises/ex04_reverse_sentence.py`. Guide the learner through split → reverse → capitalize → join. The doctests cover the edge cases: a single word and the empty string.
 
 ### Exercise 5: Total length
-
-Guide the learner to sum lengths of strings in a list.
+File: `exercises/ex05_total_length.py`. Guide the learner to sum the lengths of the strings in a list. Capstone: build `word_list` in the reading's Making a word list section and verify `total_length(word_list)` is 902,728.
 
 ### Exercise 6: List methods exploration
 
