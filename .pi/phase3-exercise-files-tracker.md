@@ -195,28 +195,30 @@ All REPL — no code exercises to extract.
 | **1** | Date class with methods | **CODE** | `ex01_date_class_with_methods.py` — `Date` class stub; the reading's birthday1/birthday2 REPL examples became 5 module-level doctests in the scaffold's docstring (class-exercise pattern); audited via class swap |
 
 ### chapter17 (5 files)
-**Existing demo:** `demo_classes_and_objects.py`
+**Existing demo:** `demo_classes_and_objects.py` (contains solutions to all 5 exercises — verified); `draw_shapes.py` (reading examples only, no exercise solutions)
+**Numbered in Batch J** (was unnumbered; VA pointer paragraph at the top of ## Exercises stays unnumbered)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| **1** | Line.__eq__ | **CODE** | Equality for Line |
-| **2** | Line.midpoint | **CODE** | `midpoint() -> Point` |
-| **3** | Rectangle.midpoint | **CODE** | Rectangle midpoint |
-| **4** | Rectangle.make_cross | **CODE** | Draw cross through center |
-| **5** | Circle class | **CODE** | Circle class |
+| **1** | Line.__eq__ | **CODE** | `ex01_line_eq.py` — `__eq__(self, other: object) -> bool`; helpers: Point (with `__eq__` from the "Equivalence and identity" section) + Line; 11 doctests (reading's 4 comparisons + transitivity) audited |
+| **2** | Line.midpoint | **CODE** | `ex02_line_midpoint.py` — `midpoint(self) -> Point`; doctests = reading's expected outputs (`Point(150.0, 0.0)`, `Point(0.0, 75.0)` — floats: true division is the spec) |
+| **3** | Rectangle.midpoint | **CODE** | `ex03_rectangle_midpoint.py` — `midpoint(self) -> Point`; doctest = reading's example (`Point(80.0, 60.0)`) |
+| **4** | Rectangle.make_cross | **CODE** | `ex04_rectangle_make_cross.py` — `make_cross(self) -> tuple[Line, Line]`; includes working `Line.midpoint` (Ex 2) + `translated`-based `make_points`/`make_lines`; derived doctests (len == 2, all Line) — reading's `print(lines)` had no expected output |
+| **5** | Circle class | **CODE** | `ex05_circle_class.py` — Circle stub (`__init__`/`__str__`/`draw`); turtle visual-test `main()` (ch05 convention: reading's test code + `speed(0)` + `exitonclick`); no doctests (`print(circle)` output unspecified); `draw_circle` guide moved from reading into the docstring |
 
 ### chapter18 (7 files)
-**Existing demo:** `demo_inheritance.py`
+**Existing demo:** `demo_inheritance.py` (contains solutions to all 7 exercises — verified)
+**Numbered in Batch J** (was unnumbered; VA pointer paragraph stays unnumbered)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| **1** | Trick.find_winner | **CODE** | Find trick winner |
-| **2** | PokerHand.has_flush | **CODE** | Flush check |
-| **3** | PokerHand.has_straight | **CODE** | Straight check |
-| **4** | PokerHand.has_straightflush | **CODE** | Straight flush |
-| **5** | PokerHand.check_sets / has_pair | **CODE** | Pair detection |
-| **6** | PokerHand.has_full_house | **CODE** | Full house |
-| **7** | Kangaroo (cautionary tale) | **CODE** | Kangaroo class |
+| **1** | Trick.find_winner | **CODE** | `ex01_find_winner.py` — `find_winner(self) -> int`; helpers: Card + Deck; doctests: reading's trick (index 2) + no-one-follows-suit (index 0, from demo) |
+| **2** | PokerHand.has_flush | **CODE** | `ex02_has_flush.py` — `has_flush(self) -> bool`; working get_suit_counts/get_rank_counts helpers; doctests = reading's good/bad hands |
+| **3** | PokerHand.has_straight | **CODE** | `ex03_has_straight.py` — `has_straight(self, n: int = 5) -> bool`; reading's outline preserved verbatim (pre-filled ace lines); doctests = reading's good/bad hands; note: the outline stores 0 for absent ace positions — implementations must filter to nonzero counts or the bad-hand doctest fails |
+| **4** | PokerHand.has_straightflush | **CODE** | `ex04_has_straightflush.py` — includes working `has_straight` (Ex 3, demo version); doctests = reading's three hands incl. the straight-and-fl-but-not-same-cards trap |
+| **5** | PokerHand.check_sets | **CODE** | `ex05_check_sets.py` — `check_sets(self, *need_list: int) -> bool`; `has_pair` given as working code (per the reading); doctests = reading's pair/bad/good hands |
+| **6** | PokerHand.has_full_house | **CODE** | `ex06_has_full_house.py` — includes working `check_sets` (Ex 5); doctests = reading's boat/pair/good hands |
+| **7** | Kangaroo (cautionary tale) | **CODE** | `ex07_kangaroo.py` — the (intentionally buggy) Kangaroo class + `main()` reproduction; **reading bug fixed**: adapted `contents: list \| None = None` + `self.contents = contents` crashed with AttributeError instead of demonstrating the mutable-default bug — restored `contents: list = []`; live run reproduces the narrated shared-pouch behavior |
 
 ### chapter19 (6 files)
 **Existing demo:** `demo_python_extras.py`
@@ -242,7 +244,7 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 55 delivered so far); reconcile in Batch L |
+| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 67 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
 | VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
@@ -287,6 +289,10 @@ Each chapter follows this sequence:
 
 **ch16 status:** Steps 1-6 ✅ (1 file; numbered in Batch I; instructions: exercise list was chapter topics, not exercises — rebuilt to the single real exercise; `__mul__`/`__lt__`/`__repr__` outcomes removed; static-method pitfall corrected)
 
+**ch17 status:** Steps 1-6 ✅ (5 files; numbered in Batch J; instructions had a fully fictional exercise set — see Lessons Learned)
+
+**ch18 status:** Steps 1-6 ✅ (7 files; numbered in Batch J; Kangaroo reading bug fixed — mutable-default adaptation broke the exercise)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
 **Convention (Batch H):** Doctests that reset module-level state use `.clear()` (mutation of the shared object) — never rebinding (`= {}`) — because doctest runs in a copy of the module's globals; a rebinding is invisible to the function under test and makes the doctest unpassable.
@@ -294,6 +300,18 @@ Each chapter follows this sequence:
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch J (ch17 + ch18):** 12 files. ch17 numbered 1–5; ch18 numbered 1–7. Both chapters' scaffolds carry working chapter classes as marked helpers (Point/Line/Rectangle; Card/Deck/Hand); composition chains: ex04-ch17 includes a working Line.midpoint, ex04-ch18 a working has_straight (demo version), ex06-ch18 a working check_sets.
+
+**Kangaroo reading bug (ch18):** the adapted `__init__` was `contents: list | None = None` + `self.contents = contents` — with the default, `put_in_pouch` crashes with AttributeError, contradicting the section's own narrative (shared pouch, roo containing a reference to itself) which only holds for the original mutable-default `contents=[]`. Fixed the reading + scaffold to `contents: list = []`; verified by running the ex07 scaffold (both pouches print identical contents). Pre-existing content bug, not introduced by this pass — first reading-code bug of the restructuring (ch13's dr_jekyll fix was a demo, not reading) fix.
+
+**ch17 instructions: fully fictional exercise set** (Rectangle class / contains / intersects / diagonal / shallow-vs-deep — chapter topics plus original-book exercises; the anti-spoiler's `clone`/`moved` exercises are also original-book). Rebuilt 1:1 + file refs. Also fixed: solution-awareness (draw_shapes.py has NO exercise solutions — checked the file, don't assume), the turtle pitfall (positive y goes DOWN on the turtle screen, matching the chapter's coordinates — the old text had it backwards), and the VA-entry collision.
+
+**ch18 instructions:** the list was real but off-by-one ("Exercise 1: Ask a Virtual Assistant" + 8 entries vs the reading's unnumbered VA pointer + 7 exercises); renumbered + file refs. Dropped `dir()` from the MRO outcome (chapter uses `mro()` only — grep-verified); solution-awareness parenthetical listed reading classes (Card/Deck/Hand/BridgeHand) as if they were exercise solutions.
+
+**has_straight subtlety (ch18 ex03):** the reading's outline stores `counter[1] = aces` and `counter[14] = aces` unconditionally — with no aces that inserts 0-valued keys at ranks 1 and 14. An implementation that checks consecutiveness over ALL keys (not just nonzero counts) finds a false 1-2-3-4-5 "straight" in the bad hand; the doctests catch it. Coaching note added to the instructions.
+
+**Audit harness note #4:** `types.FunctionType(ref.__code__, ...)` does NOT inherit `__defaults__` — a reference with default args (has_straight's `n=5`) needs `impl.__defaults__ = ref.__defaults__` or the audit fails with a spurious TypeError.
 
 **2025-07-29 — Batch I (ch15 + ch16):** `7a7c7a3`. 4 files. ch15 numbered 1–3 (subtract_time, is_after, Date class — doctests transcribed from the reading's outlines or derived from its specs; ex01/ex02 include working `Time`/`make_time`/`time_to_int` helpers under a "Working helpers from the chapter's reading" marker — ch08 ex05 precedent). ch16: Date class with methods — the reading's birthday1/birthday2 REPL examples became module-level doctests in the scaffold's docstring (class-exercise pattern; audited by swapping the reference class into `mod.__dict__` before `DocTestFinder.find()`).
 
@@ -385,7 +403,7 @@ Process chapters in small batches for separate commits:
 | G | ch11+12 | 11 | ✅ | `6729a48` — ch11 instructions fictional; ch12 bash demo-import blocks removed; interlocking loop fixed |
 | H | ch13+14 | 6 | ✅ | `e06673c` — ch13 numbered + VA section → pointer; doctest `.clear()` convention; shelve trap documented in scaffolds + instructions; both instruction sets rebuilt/audited |
 | I | ch15+16 | 4 | ✅ | `7a7c7a3` — ch15 numbered + helpers-in-scaffold pattern; ch16 module-docstring doctests for class exercise; both instruction sets rebuilt (topic-lists, not exercises) |
-| J | ch17+18 | 12 | ☐ | Largest batch |
+| J | ch17+18 | 12 | ✅ | `cc2cf93` — largest batch; Kangaroo reading bug fixed (mutable default); 80/80 doctests audited; both instruction sets rebuilt |
 | K | ch19 | 6 | ☐ | |
 | L | Final cleanup | — | ☐ | README, global instructions |
 
@@ -393,4 +411,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Batch I DONE. Continue (delegation active): **Batch J** (ch17 + ch18, 12 planned files — largest batch). ch17: Line.__eq__ (1), Line.midpoint (2), Rectangle.midpoint (3), Rectangle.make_cross (4), Circle class (5) — demo demo_classes_and_objects.py. ch18: Trick.find_winner (1), PokerHand.has_flush (2), has_straight (3), has_straightflush (4), check_sets/has_pair (5), has_full_house (6), Kangaroo (7) — demo demo_inheritance.py. NOTE: ch17 exercises are mostly *methods* on the chapter's Line/Point/Rectangle classes — scaffolds will likely need the chapter's Point/Line/Rectangle definitions as working helpers (turtle involved for make_cross — check the turtle visual-test convention). Verify readings first; audit instruction files WHOLE. After J: K (ch19, 6), L (final cleanup + tally + consolidated review summary).
+**Next Action:** Batch J DONE. Continue (delegation active): **Batch K** (ch19, 6 planned files). ch19: set-based uses_none (1), can_spell (2), partition with defaultdict (3), Fibonacci with conditional expressions (4), memoized binomial coefficient (5), Deck __str__ with list comprehension (6) — demo demo_python_extras.py; data: words.txt in chapter dir. NOTE ch19 reading has two unnumbered "### Exercise:" headings (VA + 6 code exercises, per the earlier grep) — number 1-6, VA stays an unnumbered pointer. Verify readings first; audit instruction files WHOLE. After K: L (final cleanup + tally + consolidated review summary for bulk human review).
