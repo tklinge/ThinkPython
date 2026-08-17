@@ -594,60 +594,33 @@ A way of developing programs with more careful planning than prototype and patch
 
 For practice, ask your coding assistant about OOP vocabulary: class vs type, object vs instance, variable vs attribute, and pure vs impure functions. You'll likely see `__init__` methods — if they make sense to you, use them; otherwise, we'll cover them in upcoming chapters. Also try asking about f-string format specifiers. Full interactive prompts are in your Copilot instructions.
 
-### Exercise: subtract_time
+### Exercise 1: subtract_time
 
 Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds — assuming that they are two times during the same day.
 
-```python
-def subtract_time(t1: Time, t2: Time) -> int:
-    """Compute the difference between two times in seconds.
+Open [`exercises/ex01_subtract_time.py`](exercises/ex01_subtract_time.py) and complete the function (the file includes the chapter's `Time`, `make_time`, and `time_to_int` helpers).
 
-    >>> subtract_time(make_time(3, 2, 1), make_time(3, 2, 0))
-    1
-    >>> subtract_time(make_time(3, 2, 1), make_time(3, 0, 0))
-    121
-    >>> subtract_time(make_time(11, 12, 0), make_time(9, 40, 0))
-    5520
-    """
-    return None
-```
+Hint: You can use `time_to_int` to convert each `Time` to seconds, then subtract.
 
-Hint: You can use `time_to_int` (from the reading) to convert each `Time` to seconds, then subtract.
-
-### Exercise: is_after
+### Exercise 2: is_after
 
 Write a function called `is_after` that takes two `Time` objects and returns `True` if the first time is later in the day than the second, and `False` otherwise.
 
-```python
-def is_after(t1: Time, t2: Time) -> bool:
-    """Checks whether `t1` is after `t2`.
-
-    >>> is_after(make_time(3, 2, 1), make_time(3, 2, 0))
-    True
-    >>> is_after(make_time(3, 2, 1), make_time(3, 2, 1))
-    False
-    >>> is_after(make_time(11, 12, 0), make_time(9, 40, 0))
-    True
-    """
-    return None
-```
+Open [`exercises/ex02_is_after.py`](exercises/ex02_is_after.py) and complete the function (the file includes the chapter's `Time`, `make_time`, and `time_to_int` helpers).
 
 Hint: You can use `time_to_int` to convert each `Time` to a comparable integer.
 
-### Exercise: Date class
+### Exercise 3: Date class
 
 Here's a definition for a `Date` class that represents a date — that is, a year, month, and day of the month.
-
-```python
-class Date:
-    """Represents a year, month, and day."""
-```
 
 1. Write a function called `make_date` that takes `year`, `month`, and `day` as parameters, makes a `Date` object, assigns the parameters to attributes, and returns the new object. Create an object that represents June 22, 1933.
 
 2. Write a function called `print_date` that takes a `Date` object, uses an f-string to format the attributes, and prints the result. If you test it with the `Date` you created, the result should be `1933-06-22`.
 
 3. Write a function called `is_after` that takes two `Date` objects as parameters and returns `True` if the first comes after the second. Create a second object that represents September 17, 1933, and check whether it comes after the first object.
+
+Open [`exercises/ex03_date_class.py`](exercises/ex03_date_class.py) and complete the class and functions.
 
 Hint: You might find it useful to write a function called `date_to_tuple` that takes a `Date` object and returns a tuple that contains its attributes in year, month, day order.
 

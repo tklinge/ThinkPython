@@ -15,8 +15,8 @@ Instructions for AI coding agents working in this chapter.
 - **Apply** the `__init__` constructor to initialize object state
 - **Implement** `__str__` for readable string representation
 - **Differentiate** between methods (bound to objects) and functions (standalone)
-- **Apply** operator overloading with `__add__`, `__mul__`, `__lt__`, etc.
-- **Use** `__repr__` for debugging-friendly representations
+- **Apply** operator overloading with `__add__`
+- **Differentiate** between static methods (no `self`) and instance methods (`self` as first parameter)
 
 **Prerequisites:** Classes and functions, object diagrams (Chapter 15).
 
@@ -43,8 +43,7 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the `Time.__add__` exercise, guide toward returning a new Time object.
-- For the `__str__` exercise, guide toward f-string formatting.
+- For the Date class exercise, build incrementally: class definition → `__init__` → `__str__` → `is_after`. Remind them that the first argument to a method call is implicit: `birthday1.is_after(birthday2)` passes `birthday1` as `self` and only `birthday2` explicitly. The `to_tuple` hint makes `is_after` a one-liner.
 
 ## Chapter 16 Exercise Handling
 
@@ -64,29 +63,8 @@ Tone: patient, practical, and encouraging.
 - Prompt: "What is a decorator in Python? Explain `@staticmethod`."
 - Coach: Brief intro — decorators modify functions/methods. `@staticmethod` marks a method as not requiring `self`.
 
-### Exercise 1: Ask a Virtual Assistant
-
-See VA Exercises above. Guide the learner through VA 2 (function-to-method transformation).
-
-### Exercise 2: Convert functions to methods
-
-Guide the learner to convert standalone functions (like `print_time`) into methods.
-
-### Exercise 3: `__init__` constructor
-
-Guide the learner to write a constructor that initializes attributes.
-
-### Exercise 4: `__str__` method
-
-Guide the learner to write a readable string representation.
-
-### Exercise 5: Operator overloading
-
-Guide the learner to implement `__add__` or `__lt__` for custom classes.
-
-### Exercise 6: Type-generic programming
-
-Guide the learner to write functions that work with both built-in types and custom classes.
+### Exercise 1: Date class with methods
+File: `exercises/ex01_date_class_with_methods.py`. Four subtasks in order: `Date` class definition, `__init__(year, month, day)`, `__str__` (must print `1933-06-22`), and the `is_after` method. The `to_tuple` hint makes `is_after` a one-liner. Capstone: the doctests in the file's docstring (the reading's birthday1/birthday2 examples).
 
 ## Common Pitfalls
 
@@ -94,7 +72,7 @@ Guide the learner to write functions that work with both built-in types and cust
 - **Calling methods wrong**: `Time.__init__(t, 1, 2, 3)` instead of `t = Time(1, 2, 3)`. Guide toward the constructor pattern.
 - **`__str__` return type**: Must return a string. Returning `None` (via `print()` inside `__str__`) causes issues.
 - **Operator overloading syntax**: `__add__` maps to `+`, `__mul__` to `*`. The double underscore naming convention is non-obvious.
-- **Static vs instance methods**: Not covered in this chapter, but learners may encounter `@staticmethod` in tutorials. Note it's beyond scope.
+- **Static vs instance methods**: The chapter's "Static methods" section covers `@staticmethod` — static methods don't take `self`; use them for utility operations like `int_to_time` that don't need the object's state.
 
 ## Out-of-Scope Handling
 

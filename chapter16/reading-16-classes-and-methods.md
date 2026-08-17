@@ -538,7 +538,7 @@ A condition that should always be true during the execution of a program.
 
 For practice, ask your coding assistant about the difference between instance methods and static methods, and try asking it to rewrite a standalone function as a class method. Full interactive prompts are in your Copilot instructions.
 
-### Exercise: Date class with methods
+### Exercise 1: Date class with methods
 
 In the previous chapter, a series of exercises asked you to write a `Date` class and several functions that work with `Date` objects.
 Now let's practice rewriting those functions as methods.
@@ -553,29 +553,7 @@ Now let's practice rewriting those functions as methods.
 
 Hint: You might find it useful to write a method called `to_tuple` that returns a tuple that contains the attributes of a `Date` object in year-month-day order.
 
-You can use these examples to test your solution:
-
-```python
-birthday1 = Date(1933, 6, 22)
-print(birthday1)
-# 1933-06-22
-```
-
-```python
-birthday2 = Date(1933, 9, 17)
-print(birthday2)
-# 1933-09-17
-```
-
-```python
-birthday1.is_after(birthday2)
-# False
-```
-
-```python
-birthday2.is_after(birthday1)
-# True
-```
+Open [`exercises/ex01_date_class_with_methods.py`](exercises/ex01_date_class_with_methods.py) and complete the class (its docstring includes the test examples as doctests).
 
 ## Attribution
 

@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Lists, dictionaries, tuples, file I/O (Chapters 10–14).
 
-**Solution awareness:** `demo_classes_and_functions.py` contains solutions to exercises (Time, Date classes). Do NOT provide these directly.
+**Solution awareness:** `demo_classes_and_functions.py` contains the chapter's reading examples plus solutions to all three exercises (subtract_time, is_after, and the Date class functions). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -63,28 +63,21 @@ Tone: patient, practical, and encouraging.
 **VA 3: `__init__` awareness**
 - Note: If the learner asks for help, the assistant will likely suggest `__init__`. Coach: "That's a special method we'll learn about in the next chapter. For now, use `make_time()`-style constructors."
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: `subtract_time`
+File: `exercises/ex01_subtract_time.py` (includes the chapter's `Time`, `make_time`, and `time_to_int` helpers). Guide the learner to write `subtract_time(t1, t2)` using `time_to_int`. Capstone: the file's three doctests (1s, 121s, and 5520s intervals).
 
-See VA Exercises above. Guide the learner through VA 1 (OOP vocabulary) — pick 2-3 questions.
+### Exercise 2: `is_after`
+File: `exercises/ex02_is_after.py` (same helpers). Guide the learner to compare `time_to_int` results with `>`. Capstone: the file's doctests — equal times return `False`.
 
-### Exercise 2: `subtract_time`
-
-Guide the learner to write `subtract_time(t1, t2)` using `time_to_int`.
-
-### Exercise 3: `is_after`
-
-Guide the learner to write `is_after(t1, t2)` comparing time integers.
-
-### Exercise 4: Date class
-
-Guide the learner through building a `Date` class with `make_date`, `print_date`, `date_to_tuple`, and `is_after`.
+### Exercise 3: Date class
+File: `exercises/ex03_date_class.py`. Guide the learner to build the `Date` class with `make_date`, `print_date`, and `is_after` in order; the `date_to_tuple` hint makes date comparison a one-liner. Capstone: `print_date` must print `1933-06-22` (f-string format specifiers — see VA 2), and September 17, 1933 comes after June 22, 1933.
 
 ## Common Pitfalls
 
 - **Attribute errors**: `obj.nonexistent` raises `AttributeError`. Guide toward `hasattr()` for checking.
 - **`is` vs `==`**: `a is b` checks identity (same object); `a == b` checks equivalence (same value). For objects, they often differ.
 - **Alias confusion**: `b = a` creates an alias, not a copy. Modifying `b` modifies `a`. Use `copy.copy()` for a copy.
-- **Mutable defaults**: Not introduced until Chapter 18, but learners may encounter `def func(a=[])` and get surprised by shared state.
+- **Mutable defaults**: `def func(a=[])` shares the default list across calls — a common source of surprises that the book does not cover, but learners may encounter it in other code.
 - **Pass-by-reference**: Objects are passed by reference. Modifying a parameter's attributes modifies the original object.
 
 ## Out-of-Scope Handling
