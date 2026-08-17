@@ -154,24 +154,26 @@ All REPL — no code exercises to extract.
 | 7 | Reducible words (bonus) | **CODE** | `ex07_reducible_words.py` — `get_children(word) -> list[str]` + `is_reducible(word, word_set) -> bool` (4 doctests) |
 
 ### chapter13 (3 files)
-**Existing demo:** `demo_text_analysis.py`
-**Data files:** `words.txt`, `pg43.txt` in chapter dir
+**Existing demo:** `demo_text_analysis.py` (contains solutions to all 3 exercises — verified)
+**Data files:** `words.txt`, `pg43.txt` in chapter dir; exercises run on `dr_jekyll.txt`, which the chapter generates from `pg43.txt` via `clean_file`
+**Numbered in Batch H** (was unnumbered; the unnumbered VA section — Phase 2 had only reworded it — replaced with the standard pointer, not an exercise)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| **1** | Trigram counting | **CODE** | n=3 trigram Markov |
-| **2** | Markov with bigram keys | **CODE** | n=2 bigram Markov |
-| **3** | Text generation with bigram keys | **CODE** | Generate text |
+| **1** | Trigram counting | **CODE** | `ex01_trigram_counting.py` — `count_trigram(trigram: list[str]) -> None` + `process_word_trigram(word: str) -> None`; module-level `trigram_counter`/`window` (chapter's REPL-style API); doctests reset state via `.clear()` (see Lessons Learned); "said the lawyer" verified (20 occurrences, top trigram) |
+| **2** | Markov with bigram keys | **CODE** | `ex02_markov_bigram_keys.py` — `add_trigram(trigram: list[str]) -> None`; reading's test loops now inline the 3-word window logic (originals called `process_word_trigram`, which counts trigrams instead of building `successor_map` — would never have filled the map); song `('half', 'a') → ['bee']` + all-single-element values verified |
+| **3** | Text generation with bigram keys | **CODE** | `ex03_text_generation.py` — program scaffold (no doctest runner, no function stub — needs Exercise 2's `successor_map` state; ch06 ex01/ex06 precedent); docstring carries the 3-step loop + bonus trigram-key variant |
 
 ### chapter14 (3 files)
-**Existing demo:** `demo_files_and_databases.py`
-**Data files:** `pg345.txt`, `pg1184.txt`, `photos/` in chapter dir
+**Existing demo:** `demo_files_and_databases.py` (contains solutions to all 3 exercises — verified)
+**Data files:** `words.txt`, `photos/` in chapter dir
+**Renumbered 14-1/14-2/14-3 → 1/2/3 in Batch H**
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| 1 | Replace all | **CODE** | String replacement in file |
-| 2 | Add word | **CODE** | Add to word database |
-| 3 | Finding duplicate files | **CODE** | Check file duplicates |
+| 1 | Replace all | **CODE** | `ex01_replace_all.py` — `replace_all(old, new, source_path, dest_path) -> None`; no doctest (file I/O); `__main__` carries the reading's test as comments; output `'These images are from Lorem Picsum at https://picsum.images\n'` verified |
+| 2 | Add word | **CODE** | `ex02_add_word.py` — `add_word(word: str, db: object) -> None`; no doctest (needs words.txt + shelve); shelve read-modify-write reminder in the stub comments (the "append to the existing value" hint alone would lead into the silent no-op); `db['opst']` 6-word list + all three "large anagram sets" the reading prints verified (5 such sets total) |
+| 3 | Finding duplicate files | **CODE** | `ex03_duplicate_files.py` — `is_image` (3 doctests, case-insensitive `splitext`), `add_path` (shelve reminder in docstring), `walk_images`; exactly one duplicate pair in photos/ verified (jan-2023/photo1.jpg == mar-2023/photo2.jpg), `same_contents` → True |
 
 ### chapter15 (3 files)
 **Existing demo:** `demo_classes_and_functions.py`
@@ -238,7 +240,7 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 45 delivered so far); reconcile in Batch L |
+| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 51 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
 | VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
@@ -275,11 +277,31 @@ Each chapter follows this sequence:
 
 **ch12 status:** Steps 1-6 ✅ (6 files; numbered in Batch G; Ex 1 hashability inline; two bash blocks importing demo solutions removed)
 
+**ch13 status:** Steps 1-6 ✅ (3 files; numbered in Batch H; VA section → pointer; instructions rebuilt — see Lessons Learned)
+
+**ch14 status:** Steps 1-6 ✅ (3 files; 14-N → N renumbered in Batch H; instructions audited — duplicate VA heading + writelines/with outcomes removed — see Lessons Learned)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
+
+**Convention (Batch H):** Doctests that reset module-level state use `.clear()` (mutation of the shared object) — never rebinding (`= {}`) — because doctest runs in a copy of the module's globals; a rebinding is invisible to the function under test and makes the doctest unpassable.
 
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch H (ch13 + ch14):** `e06673c`. 6 files. ch13 (numbered 1–3; the unnumbered VA section had been only reworded in Phase 2 — replaced with the standard pointer, keeping the setdefault + Markov prompts and the "larger scale" curiosity hook): ex01_trigram_counting (two functions, module-level `trigram_counter`/`window` — the chapter's REPL-style API), ex02_markov_bigram_keys (`add_trigram`; the reading's test loops now inline the 3-word window — the originals called `process_word_trigram`, which counts trigrams rather than building `successor_map`, so `successor_map` would never have filled), ex03_text_generation (program scaffold, no doctest runner — needs Exercise 2's state; ch06 ex01/ex06 precedent). ch14 (14-N → N): ex01_replace_all, ex02_add_word, ex03_duplicate_files (is_image doctests).
+
+**Doctest convention — module-level state (new, ch13 ex01/ex02):** doctest runs function tests in a *copy* of the module globals. `>>> trigram_counter = {}` rebinds the test-local name; the function keeps mutating the original dict, so state-rebinding doctests are unpassable by ANY correct answer. Use `>>> trigram_counter.clear()` (mutation of the shared object). Caught by the achievability audit — the scaffolds as drafted in the prior session would have shipped broken.
+
+**Shelve copy trap (ch14 ex02/ex03):** `db[key].append(word)` mutates a *copy* of the stored list — silently a no-op. The reading's "Storing data structures" section already teaches the read-modify-write fix, and the scaffolds now carry a one-line reminder in their "append to the existing value" hints (which would otherwise lead a learner straight into the trap). My verification reference hit the same trap (db['opst'] → ['opts'], no duplicate pair) before I realized — third occurrence of reference-implementation bugs beating scaffold bugs; the reading's expected outputs all verified correct once the reference used read-modify-write.
+
+**Fact verification (all claims verified against real data):** "said the lawyer" is the top trigram in dr_jekyll.txt (20; identical result with and without the `if word:` guard); song `('half', 'a') → ['bee']` with no multi-successor bigram; `db['opst']` → exactly the reading's six words; the three "large anagram sets" printed in the reading all exist (5 total); replace_all output matches the reading's expected string; photos/ contains exactly one duplicate pair (jan-2023/photo1.jpg == mar-2023/photo2.jpg), `same_contents` → True.
+
+**ch13 instructions: fully fictional set** (Ex 2–6 were reading *topics* — word frequency, most common words, random word selection, Markov analysis, random text generation — not exercises; and "Exercise 1: Ask a Virtual Assistant" collided with the reading's new Exercise 1). Rebuilt 1:1 (1 trigram / 2 bigram keys / 3 generation) with file refs + verified capstones. Rest-of-file audit fixes: outcome `random.randint` → weighted `random.choices` (reading uses `choices`, never `randint`); pitfall `readline` removed (never used); solution-awareness line verified against the demo (it contains all three exercise solutions, labeled); Environment Defaults now notes `dr_jekyll.txt` is generated from `pg43.txt`.
+
+**ch14 instructions:** the prior session had already replaced the fictional Ex 2–6; this session removed the leftover duplicate `### Exercise 1: Ask a Virtual Assistant` heading, dropped the `writelines()` and `with`-statement outcomes (chapter never uses either — grep-verified), reworded the "file not closed" pitfall (chapter closes explicitly, no `with`), fixed the anti-spoiler reference ("the chapter's setdefault discussion" is a ch13 topic; ch14 teaches shelve read-modify-write), and added the Shelve mutation pitfall.
+
+**Audit harness note #2:** when a reference function calls a sibling from the same file (`process_word_trigram` → `count_trigram`), swap in ALL dependent references — a stub sibling makes the audit fail for the wrong reason.
 
 **2025-07-29 — Batch G (ch11 + ch12):** `6729a48`. 11 files; ch12 numbered 1-7 (Ex 1 hashability inline — REPL+VA, no file). ch11: ex01 value_counts_get (name per chapter demo; first-seen key order doctest + note), ex02 has_duplicates, ex03 find_repeats (doctests = reading's examples as literal dicts — avoids a value_counts dependency in the file), ex04 add_counters (2 derived doctests), ex05 is_interlocking (demo's doctest cases reused; **reading bug fixed**: the interlocking loop called is_interlocking(word) with one arg — impossible to satisfy; now passes word_dict). ch12: ex02 shift_word (cheer/7→jolly, melon/16→cubed verified by hand + audit), ex03 most_frequent_letters (prints — doctest encodes the reading's example; tie order = first-seen via stable sort, documented in docstring), ex04 build_anagram_dict (name matches demo; reading's printing loops referenced an undefined anagram_dict — added the explicit build line), ex05 word_distance, ex06 is_metathesis (core function design — the demo's find_metathesis_pairs is a whole program; apple/papel doctest case mirrors the demo's pair test), ex07 reducible (get_children + is_reducible with explicit word_set param — the demo's None-default loads words.txt, too heavy for a scaffold doctest; 4 doctests incl. zzzzz False). **Anti-spoiler leftovers found and removed:** two bash blocks in the ch12 reading ran `from chapter12.demo_tuples import ...` — the solution file — as the "test your function" command. Scaffolds have their own runners. **Instructions:** ch11 fictional set (and "anagram groups" is a ch12 exercise!); removed "sparse matrix" from outcomes (0 matches in reading); memoization kept (line 530). ch12 list was chapter-content topics (tuple assignment, min/max, frequency ranking, match) not the real exercises; anti-spoiler referenced a "ratio computation exercise" that doesn't exist anywhere. **Audit harness note:** references must be self-contained — a module-level `letters` in the ref source is invisible to the swapped-in function (NameError); keep helpers as locals.
 
@@ -347,7 +369,7 @@ Process chapters in small batches for separate commits:
 | E | ch08 | 6 | ✅ | `1ac3f23` — 4 fictional exercises + break/continue refs removed (see Lessons Learned) |
 | F | ch09+10 | 8 | ✅ | `c97ab8c` — ch09 instructions were fictional; Monte Cristo 223 + ch10 902,728 verified |
 | G | ch11+12 | 11 | ✅ | `6729a48` — ch11 instructions fictional; ch12 bash demo-import blocks removed; interlocking loop fixed |
-| H | ch13+14 | 6 | ☐ | |
+| H | ch13+14 | 6 | ✅ | `e06673c` — ch13 numbered + VA section → pointer; doctest `.clear()` convention; shelve trap documented in scaffolds + instructions; both instruction sets rebuilt/audited |
 | I | ch15+16 | 4 | ☐ | |
 | J | ch17+18 | 12 | ☐ | Largest batch |
 | K | ch19 | 6 | ☐ | |
@@ -357,4 +379,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Batch G DONE (`6729a48`). Continue (delegation active): **Batch H** (ch13 + ch14, 6 planned files). ch13: trigram Markov (n=3), bigram Markov (n=2), text generation (3) — data: words.txt, pg43.txt; NOTE: ch13 demo had the dr_jekyll.txt bug fixed in Human Review (main() calls clean_file first) — demo_text_analysis.py works now. ch14: replace all, add word, duplicate files (3) — data: pg345.txt, pg1184.txt, photos.zip. Verify readings first; audit instruction files WHOLE. After H: I (ch15+16, 4), J (ch17+18, 12), K (ch19, 6), L (final cleanup + tally + consolidated review summary).
+**Next Action:** Batch H DONE. Continue (delegation active): **Batch I** (ch15 + ch16, 4 planned files). ch15: subtract_time, is_after, Date class (3) — demo demo_classes_and_functions.py. ch16: Date class with methods (1) — demo demo_classes_and_methods.py; NOTE ch16 reading has two unnumbered "### Exercise:" headings (VA + Date class) — plan numbers Date class as Ex 1, VA stays an unnumbered pointer (check the VA section's current form in the reading first; ch13's was a Phase 2 leftover, ch16's may be too). Verify readings first; audit instruction files WHOLE. After I: J (ch17+18, 12), K (ch19, 6), L (final cleanup + tally + consolidated review summary).

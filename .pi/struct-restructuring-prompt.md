@@ -228,4 +228,4 @@ if __name__ == '__main__':
 
 ---
 
-**Next Action:** Phase 3 — see `.pi/phase3-exercise-files-tracker.md` for full plan, classification table, and progress tracker. Batch B (ch05) complete; continue with **Batch C** (ch06, 5 files).
+**Next Action:** Phase 3 — see `.pi/phase3-exercise-files-tracker.md` for full plan, classification table, and progress tracker. Batch H (ch13+14) complete; continue with **Batch I** (ch15, ch16 — 4 planned files).
