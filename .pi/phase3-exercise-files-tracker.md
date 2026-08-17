@@ -176,21 +176,23 @@ All REPL — no code exercises to extract.
 | 3 | Finding duplicate files | **CODE** | `ex03_duplicate_files.py` — `is_image` (3 doctests, case-insensitive `splitext`), `add_path` (shelve reminder in docstring), `walk_images`; exactly one duplicate pair in photos/ verified (jan-2023/photo1.jpg == mar-2023/photo2.jpg), `same_contents` → True |
 
 ### chapter15 (3 files)
-**Existing demo:** `demo_classes_and_functions.py`
+**Existing demo:** `demo_classes_and_functions.py` (contains solutions to all 3 exercises — verified)
+**Numbered in Batch I** (was unnumbered; the VA pointer paragraph at the top of ## Exercises stays unnumbered)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| **1** | subtract_time | **CODE** | `subtract_time(t1, t2) -> Time` |
-| **2** | is_after | **CODE** | `is_after(t1, t2) -> bool` |
-| **3** | Date class | **CODE** | Date class design |
+| **1** | subtract_time | **CODE** | `ex01_subtract_time.py` — `subtract_time(t1: Time, t2: Time) -> int` (plan table wrongly said `-> Time`); doctests transcribed from the reading's outline; includes working `Time`/`make_time`/`time_to_int` helpers under a "Working helpers from the chapter's reading" marker (ch08 ex05 precedent); 3 doctests audited |
+| **2** | is_after | **CODE** | `ex02_is_after.py` — `is_after(t1: Time, t2: Time) -> bool`; same helpers; doctests from the reading's outline; 3 doctests audited |
+| **3** | Date class | **CODE** | `ex03_date_class.py` — `Date` class + `make_date`/`print_date`/`is_after` (name per the exercise text; the demo calls it `date_is_after` to avoid colliding with the Time version in one module); 4 derived doctests (attribute check, `1933-06-22` print, Sept-17 after June-22 → True) match demo behavior; audited |
 
 ### chapter16 (1 file)
-**Existing demo:** `demo_classes_and_methods.py`
+**Existing demo:** `demo_classes_and_methods.py` (contains the exercise solution — verified)
+**Numbered in Batch I** (Date class → Exercise 1; VA keeps its unnumbered pointer heading)
 
 | # | Name | Type | Notes |
 |---|------|------|-------|
-| — | Ask a virtual assistant | VA | Skip |
-| **1** | Date class with methods | **CODE** | Date class with methods |
+| — | Ask a virtual assistant | VA | Skip (pointer heading stays unnumbered) |
+| **1** | Date class with methods | **CODE** | `ex01_date_class_with_methods.py` — `Date` class stub; the reading's birthday1/birthday2 REPL examples became 5 module-level doctests in the scaffold's docstring (class-exercise pattern); audited via class swap |
 
 ### chapter17 (5 files)
 **Existing demo:** `demo_classes_and_objects.py`
@@ -240,7 +242,7 @@ No exercises — final thoughts chapter.
 | Metric | Count |
 |--------|-------|
 | Total exercises across all chapters | ~82 |
-| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 51 delivered so far); reconcile in Batch L |
+| CODE exercises (new .py files) | TBD — plan estimated 75 (Batches C & E came in 2 under → 73 projected; 55 delivered so far); reconcile in Batch L |
 | REPL exercises (stay inline) | 6 |
 | VA exercises (already migrated) | 16 chapters (Phase 2 + stub fix `184f5f6`) |
 | Chapters needing exercise numbering | 3 (ch09, ch10, ch12) |
@@ -281,6 +283,10 @@ Each chapter follows this sequence:
 
 **ch14 status:** Steps 1-6 ✅ (3 files; 14-N → N renumbered in Batch H; instructions audited — duplicate VA heading + writelines/with outcomes removed — see Lessons Learned)
 
+**ch15 status:** Steps 1-6 ✅ (3 files; numbered in Batch I; instructions: fictional VA entry + stale solution-awareness line + wrong mutable-defaults chapter ref fixed)
+
+**ch16 status:** Steps 1-6 ✅ (1 file; numbered in Batch I; instructions: exercise list was chapter topics, not exercises — rebuilt to the single real exercise; `__mul__`/`__lt__`/`__repr__` outcomes removed; static-method pitfall corrected)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
 **Convention (Batch H):** Doctests that reset module-level state use `.clear()` (mutation of the shared object) — never rebinding (`= {}`) — because doctest runs in a copy of the module's globals; a rebinding is invisible to the function under test and makes the doctest unpassable.
@@ -288,6 +294,14 @@ Each chapter follows this sequence:
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch I (ch15 + ch16):** `7a7c7a3`. 4 files. ch15 numbered 1–3 (subtract_time, is_after, Date class — doctests transcribed from the reading's outlines or derived from its specs; ex01/ex02 include working `Time`/`make_time`/`time_to_int` helpers under a "Working helpers from the chapter's reading" marker — ch08 ex05 precedent). ch16: Date class with methods — the reading's birthday1/birthday2 REPL examples became module-level doctests in the scaffold's docstring (class-exercise pattern; audited by swapping the reference class into `mod.__dict__` before `DocTestFinder.find()`).
+
+**Name collision:** the exercise text names the date-comparison function `is_after` (same name as ch15 Ex 2, but a different file — fine); the demo names it `date_is_after` to avoid colliding with the Time version in one module. Scaffold follows the reading (exercise text is authoritative); demo name unchanged.
+
+**ch15 instructions:** "Exercise 1: Ask a Virtual Assistant" collided (the ch15 reading has an unnumbered VA pointer paragraph, not a VA exercise) — removed from the numbered list, rebuilt 1:1 with file refs. Solution-awareness line rewritten (the demo contains all three exercise solutions, not "(Time, Date classes)"). "Mutable defaults: Not introduced until Chapter 18" was wrong (no chapter covers mutable default args — grep-verified) — reworded without the chapter reference.
+
+**ch16 instructions:** the exercise list was chapter *topics* (convert functions to methods / `__init__` / `__str__` / operator overloading / type-generic programming — the last has no section at all); rebuilt to the single real exercise + file ref. Anti-spoiler referenced a `Time.__add__` exercise and an `__str__` exercise that don't exist. Outcomes: `__mul__`/`__lt__` dropped (chapter covers only `__add__`), `__repr__` outcome dropped (never mentioned). Pitfall "Static vs instance methods: Not covered in this chapter" was wrong — the Static methods section exists; reworded.
 
 **2025-07-29 — Batch H (ch13 + ch14):** `e06673c`. 6 files. ch13 (numbered 1–3; the unnumbered VA section had been only reworded in Phase 2 — replaced with the standard pointer, keeping the setdefault + Markov prompts and the "larger scale" curiosity hook): ex01_trigram_counting (two functions, module-level `trigram_counter`/`window` — the chapter's REPL-style API), ex02_markov_bigram_keys (`add_trigram`; the reading's test loops now inline the 3-word window — the originals called `process_word_trigram`, which counts trigrams rather than building `successor_map`, so `successor_map` would never have filled), ex03_text_generation (program scaffold, no doctest runner — needs Exercise 2's state; ch06 ex01/ex06 precedent). ch14 (14-N → N): ex01_replace_all, ex02_add_word, ex03_duplicate_files (is_image doctests).
 
@@ -370,7 +384,7 @@ Process chapters in small batches for separate commits:
 | F | ch09+10 | 8 | ✅ | `c97ab8c` — ch09 instructions were fictional; Monte Cristo 223 + ch10 902,728 verified |
 | G | ch11+12 | 11 | ✅ | `6729a48` — ch11 instructions fictional; ch12 bash demo-import blocks removed; interlocking loop fixed |
 | H | ch13+14 | 6 | ✅ | `e06673c` — ch13 numbered + VA section → pointer; doctest `.clear()` convention; shelve trap documented in scaffolds + instructions; both instruction sets rebuilt/audited |
-| I | ch15+16 | 4 | ☐ | |
+| I | ch15+16 | 4 | ✅ | `7a7c7a3` — ch15 numbered + helpers-in-scaffold pattern; ch16 module-docstring doctests for class exercise; both instruction sets rebuilt (topic-lists, not exercises) |
 | J | ch17+18 | 12 | ☐ | Largest batch |
 | K | ch19 | 6 | ☐ | |
 | L | Final cleanup | — | ☐ | README, global instructions |
@@ -379,4 +393,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Batch H DONE. Continue (delegation active): **Batch I** (ch15 + ch16, 4 planned files). ch15: subtract_time, is_after, Date class (3) — demo demo_classes_and_functions.py. ch16: Date class with methods (1) — demo demo_classes_and_methods.py; NOTE ch16 reading has two unnumbered "### Exercise:" headings (VA + Date class) — plan numbers Date class as Ex 1, VA stays an unnumbered pointer (check the VA section's current form in the reading first; ch13's was a Phase 2 leftover, ch16's may be too). Verify readings first; audit instruction files WHOLE. After I: J (ch17+18, 12), K (ch19, 6), L (final cleanup + tally + consolidated review summary).
+**Next Action:** Batch I DONE. Continue (delegation active): **Batch J** (ch17 + ch18, 12 planned files — largest batch). ch17: Line.__eq__ (1), Line.midpoint (2), Rectangle.midpoint (3), Rectangle.make_cross (4), Circle class (5) — demo demo_classes_and_objects.py. ch18: Trick.find_winner (1), PokerHand.has_flush (2), has_straight (3), has_straightflush (4), check_sets/has_pair (5), has_full_house (6), Kangaroo (7) — demo demo_inheritance.py. NOTE: ch17 exercises are mostly *methods* on the chapter's Line/Point/Rectangle classes — scaffolds will likely need the chapter's Point/Line/Rectangle definitions as working helpers (turtle involved for make_cross — check the turtle visual-test convention). Verify readings first; audit instruction files WHOLE. After J: K (ch19, 6), L (final cleanup + tally + consolidated review summary).
