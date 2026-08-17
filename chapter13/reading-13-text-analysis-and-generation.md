@@ -901,33 +901,15 @@ A sequence with some unspecified number of elements.
 
 ## Exercises
 
-### Ask a Virtual Assistant
+For practice, ask your coding assistant about the `setdefault` method (try having it rewrite `add_bigram` using `setdefault`), or about how Markov chain text generation works — the algorithms coding assistants use are similar in many ways to what we've done here, at a much larger scale. Full interactive prompts are in your Copilot instructions.
 
-In `add_bigram`, the `if` statement creates a new list or appends an element to an existing list, depending on whether the key is already in the dictionary.
+### Exercise 1: Trigram counting
 
-```python
-def add_bigram(bigram: tuple[str, str]) -> None:
-    first, second = bigram
+Open [`exercises/ex01_trigram_counting.py`](exercises/ex01_trigram_counting.py) and complete the functions.
 
-    if first not in successor_map:
-        successor_map[first] = [second]
-    else:
-        successor_map[first].append(second)
-```
+Hint: Write a function called `count_trigram` that is similar to `count_bigram`. Then write a function called `process_word_trigram` that is similar to `process_word_bigram` (but its window holds three words).
 
-Dictionaries provide a method called `setdefault` that we can use to do the same thing more concisely.
-Ask your coding assistant how it works, or copy `add_bigram` and ask, "Can you rewrite this using `setdefault`?"
-
-In this chapter we implemented Markov chain text analysis and generation.
-If you are curious, ask your coding assistant for more information on the topic.
-One of the things you might learn is that the algorithms used by coding assistants are similar in many ways to what we've done here, but at a much larger scale.
-
-### Exercise: Trigram counting
-
-Write a function that counts the number of times each trigram (sequence of three words) appears.
 If you test your function with the text of *Dr. Jekyll and Mr. Hyde*, you should find that the most common trigram is "said the lawyer".
-
-Hint: Write a function called `count_trigram` that is similar to `count_bigram`. Then write a function called `process_word_trigram` that is similar to `process_word_bigram`.
 
 You can use the following loop to read the book and process the words.
 
@@ -947,11 +929,11 @@ Then use `print_most_common` to find the most common trigrams in the book.
 print_most_common(trigram_counter)
 ```
 
-### Exercise: Markov with bigram keys
+### Exercise 2: Markov with bigram keys
 
 Now let's implement Markov chain text analysis with a mapping from each bigram to a list of possible successors.
 
-Starting with `add_bigram`, write a function called `add_trigram` that takes a list of three words and either adds or updates an item in `successor_map`, using the first two words as the key and the third word as a possible successor.
+Open [`exercises/ex02_markov_bigram_keys.py`](exercises/ex02_markov_bigram_keys.py) and complete the function.
 
 You can use the following loop to test your function with the lyrics of "Eric, the Half a Bee".
 
@@ -961,7 +943,10 @@ window = []
 
 for string in song.split():
     word = string.strip(punctuation).lower()
-    process_word_trigram(word)
+    window.append(word)
+    if len(window) == 3:
+        add_trigram(window)
+        window.pop(0)
 ```
 
 If your function works as intended, the predecessor `('half', 'a')` should map to a list with the single element `'bee'`.
@@ -976,32 +961,19 @@ window = []
 for line in open(filename):
     for word in split_line(line):
         word = clean_word(word)
-        process_word_trigram(word)
+        window.append(word)
+        if len(window) == 3:
+            add_trigram(window)
+            window.pop(0)
 ```
 
 In the next exercise, you'll use the results to generate new random text.
 
-### Exercise: Text generation with bigram keys
+### Exercise 3: Text generation with bigram keys
 
 For this exercise, we'll assume that `successor_map` is a dictionary that maps from each bigram to the list of words that follow it.
 
-To generate random text, we'll start by choosing a random key from `successor_map`.
-
-```python
-successors = list(successor_map)
-bigram = random.choice(successors)
-bigram
-```
-
-Now write a loop that generates 50 more words following these steps:
-
-1. In `successor_map`, look up the list of words that can follow `bigram`.
-
-2. Choose one of them at random and print it.
-
-3. For the next iteration, make a new bigram that contains the second word from `bigram` and the chosen successor.
-
-For example, if we start with the bigram `('doubted', 'if')` and choose `'from'` as its successor, the next bigram is `('if', 'from')`.
+Open [`exercises/ex03_text_generation.py`](exercises/ex03_text_generation.py) and write the generation loop (the steps are in the file's docstring).
 
 If everything is working, you should find that the generated text is recognizably similar in style to the original, and some phrases make sense, but the text might wander from one topic to another.
 

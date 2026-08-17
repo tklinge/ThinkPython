@@ -804,24 +804,9 @@ The result of a hash function, especially when it is used to check whether two o
 
 For practice, ask your coding assistant about topics from this chapter like: persistent vs ephemeral programs, relative vs absolute paths, the `yaml` module's `load` vs `safe_load`, binary vs text mode, hash functions, and MD5 digests. Full interactive prompts are in your Copilot instructions.
 
-### Exercise 14-1: Replace all
+### Exercise 1: Replace all
 
-Write a function called `replace_all` that takes as arguments a pattern string, a replacement string, and two filenames.
-It should read the first file and write the contents into the second file (creating it if necessary).
-If the pattern string appears anywhere in the contents, it should be replaced with the replacement string.
-
-Here's an outline of the function to get you started.
-
-```python
-def replace_all(old: str, new: str, source_path: str, dest_path: str) -> None:
-    # read the contents of the source file
-    reader = open(source_path)
-
-    # replace the old string with the new
-
-    # write the result into the destination file
-
-```
+Open [`exercises/ex01_replace_all.py`](exercises/ex01_replace_all.py) and complete the function.
 
 To test your function, read the file `photos/notes.txt`, replace `'photos'` with `'images'`, and write the result to the file `photos/new_notes.txt`.
 
@@ -845,12 +830,11 @@ open(dest_path).read()
 
 Note that `replace_all` replaces **all** occurrences of the pattern string, including in the URL.
 
-### Exercise 14-2: Add word
+### Exercise 2: Add word
 
 In [a previous section](#storing-data-structures), we used the `shelve` module to make a key-value store that maps from a sorted string of letters to a list of anagrams.
-To finish the example, write a function called `add_word` that takes as arguments a string and a shelf object.
 
-It should sort the letters of the word to make a key, then check whether the key is already in the shelf. If not, it should make a list that contains the new word and add it to the shelf. If so, it should append the new word to the existing value.
+Open [`exercises/ex02_add_word.py`](exercises/ex02_add_word.py) and complete the function.
 
 You can use this loop to test your function.
 
@@ -891,7 +875,7 @@ for key, value in db.items():
 db.close()
 ```
 
-### Exercise 14-3: Finding duplicate files
+### Exercise 3: Finding duplicate files
 
 In a large collection of files, there may be more than one copy of the same file, stored in different directories or with different file names.
 The goal of this exercise is to search for duplicates.
@@ -905,39 +889,7 @@ Here's how it will work:
 * Finally, we'll search the shelf for any digests that map to multiple files.
 * If we find any, we'll use `same_contents` to confirm that the files contain the same data.
 
-To start, write a function called `is_image` that takes a path and a list of file extensions, and returns `True` if the path ends with one of the extensions in the list. Hint: Use `os.path.splitext`.
-
-```python
-def is_image(path: str, extensions: list[str]) -> bool:
-    """Check if path ends with one of the given extensions.
-
-    Case-insensitive comparison.
-
-    >>> is_image('photos/photo1.jpg', ['jpg'])
-    True
-    >>> is_image('photos/photo1.JPG', ['jpg'])
-    True
-    >>> is_image('photos/notes.txt', ['jpg'])
-    False
-    """
-```
-
-Next, write a function called `add_path` that takes as arguments a path and a shelf. It should use `md5_digest` to compute a digest of the file contents. Then it should update the shelf, either creating a new item that maps from the digest to a list containing the path, or appending the path to the list if it exists.
-
-```python
-def add_path(path: str, db) -> None:
-    """Compute MD5 digest of path and add it to shelf db.
-
-    Maps digest -> list of paths with that digest.
-    """
-```
-
-Then write a version of `walk` called `walk_images` that takes a directory and walks through the files in the directory and its subdirectories. For each file, it should use `is_image` to check whether it's an image file and `add_path` to add it to the shelf.
-
-```python
-def walk_images(dirname: str, db, extensions: list[str]) -> None:
-    """Walk directory tree, adding image file digests to shelf db."""
-```
+Open [`exercises/ex03_duplicate_files.py`](exercises/ex03_duplicate_files.py) and complete the three functions (`is_image` has doctests; the file docstring describes the other two).
 
 When everything is working, you can use the following program to create the shelf, search the `photos` directory and add paths to the shelf, and then check whether there are multiple files with the same digest.
 
