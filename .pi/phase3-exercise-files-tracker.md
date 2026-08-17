@@ -411,7 +411,7 @@ Process chapters in small batches for separate commits:
 | I | ch15+16 | 4 | ✅ | `7a7c7a3` — ch15 numbered + helpers-in-scaffold pattern; ch16 module-docstring doctests for class exercise; both instruction sets rebuilt (topic-lists, not exercises) |
 | J | ch17+18 | 12 | ✅ | `cc2cf93` — largest batch; Kangaroo reading bug fixed (mutable default); 80/80 doctests audited; both instruction sets rebuilt |
 | K | ch19 | 6 | ✅ | `173e443` — ch19 numbered 1–6; instructions rebuilt (topic-list set); 21/21 doctests audited; solution-awareness line verified accurate | 
-| L | Final cleanup | — | ☐ | README, global instructions |
+| L | Final cleanup | — | ⏳ WIP | verification steps done (97 files compile, doctests run, data/ scan clean); README/global-instructions/CHANGELOG/AGENTS.md updates + consolidated review summary remain; see Batch L checkpoint below |
 
 **Total new files:** plan counts are pre-content-verification estimates (Batch C delivered 4, not 5). Reconcile the final total in Batch L.
 
@@ -447,4 +447,20 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Batch K complete (`173e443`). On to **Batch L** — final cleanup: reconcile the delivered file count against the plan's 75 estimate (actual so far: 6+5+4+5+6+8+11+6+4+12+6 = 73), README chapter table (exercise files), global instructions (`.github/copilot-instructions.md` — exercise-file conventions), and the consolidated review summary for bulk human review (per the Mode note: Batch L produces it).
+## Batch L State — checkpoint 2025-07-29 (user restart; nothing uncommitted)
+
+**Done (verified this session):**
+- Step 1: `py_compile` on all 97 `.py` files — all pass.
+- Step 2: doctests run on all 73 exercise files — all run cleanly; failures are stub-only (Expected nothing / stub `None`/`{}` returns, incl. ch12 ex07, ch15 ex03, ch16 ex01, ch19 ex03 — confirmed no real tracebacks).
+- Step 6: `data/` reference scan — no stray refs in readings/instructions/README; only historical mentions in `.pi/` docs and the stale AGENTS.md inventory (updated in step 7).
+- Tally: **73 exercise files delivered** (plan estimated 75; Batches C & E came in 2 under: ch06 Ex 3/4 inline, ch08 Ex 6 inline). Per-chapter: ch04=6, ch05=5, ch06=4, ch07=5, ch08=6, ch09=4, ch10=4, ch11=5, ch12=6, ch13=3, ch14=3, ch15=3, ch16=1, ch17=5, ch18=7, ch19=6.
+
+**Remaining (in order):**
+1. **README:** chapter table — add an Exercises column or note (16 chapters have `exercises/` dirs; ch02/03/20 have none); Repository Structure block — add `exercises/exNN_name.py` line; the "Tip" line about demo scripts containing scaffolds is now partly stale (scaffolds live in `exercises/`, demos contain *solutions*) — reword.
+2. **Global instructions (`.github/copilot-instructions.md`):** Structure list — add `chapterXX/exercises/exNN_name.py — exercise scaffolds (doctests, `# YOUR CODE HERE` stubs)`; Project Constraints — "Demo scripts contain solutions" line is still true, add the scaffold convention (scaffolds have doctests + stubs; solutions only in demos; never leak demo solutions into scaffold files).
+3. **CHANGELOG:** add an entry for the Phase 3 restructuring (73 scaffold files, numbering, instruction rebuilds, bug fixes: ch13 dr_jekyll, ch11 interlocking loop, ch18 Kangaroo mutable default, ch06 headings) — check the existing `2026-08-13 — Full Release` entry first to decide whether to amend or add above it.
+4. **AGENTS.md:** add the restructuring-pass entry + update the stale inventory (data files now chapter-local; 73 exercise files; the `data/` row).
+5. **Consolidated review summary** (per Mode note) — one doc for bulk human review: per-batch highlights, all reading changes (numbering, pointer lines, bug fixes), instruction rebuilds, conventions established. Suggest `.pi/batch-L-review-summary.md` or similar; keep it a review aid, not canon.
+6. Update tracker (Progress Table row L ✅, Next Action) + final commit.
+
+**Next Action:** resume at remaining step 1 (README). All verification is done — do not redo it.

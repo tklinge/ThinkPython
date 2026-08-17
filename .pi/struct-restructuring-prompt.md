@@ -228,4 +228,4 @@ if __name__ == '__main__':
 
 ---
 
-**Next Action:** Phase 3 — see `.pi/phase3-exercise-files-tracker.md` for full plan, classification table, and progress tracker. Batches A–J (ch04–ch18) complete. **Batch K (ch19) is mid-flight** — resume from the "Batch K State" checkpoint section in the phase 3 tracker (4 of 6 scaffolds written, uncommitted; reading/instruction edits + verification still to do). After K: Batch L (final cleanup + tally).
+**Next Action:** Phase 3 — see `.pi/phase3-exercise-files-tracker.md` for full plan, classification table, and progress tracker. Batches A–K (ch04–ch19) complete (Batch K: `173e443`). **Batch L (final cleanup) is mid-flight** — resume from the "Batch L State" checkpoint section in the phase 3 tracker (verification done; README/global-instructions/CHANGELOG/AGENTS.md updates + consolidated review summary remain).
