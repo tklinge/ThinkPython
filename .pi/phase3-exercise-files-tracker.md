@@ -293,6 +293,8 @@ Each chapter follows this sequence:
 
 **ch18 status:** Steps 1-6 ✅ (7 files; numbered in Batch J; Kangaroo reading bug fixed — mutable-default adaptation broke the exercise)
 
+**ch19 status:** Steps 1-6 ✅ (6 files; numbered in Batch K; instructions rebuilt — topic-list exercise set replaced with the 6 real exercises + file refs; anti-spoiler `uses_none_set` → `uses_none`)
+
 **Convention:** Print-only exercises include a whitespace-warning comment before `if __name__`.
 
 **Convention (Batch H):** Doctests that reset module-level state use `.clear()` (mutation of the shared object) — never rebinding (`= {}`) — because doctest runs in a copy of the module's globals; a rebinding is invisible to the function under test and makes the doctest unpassable.
@@ -300,6 +302,10 @@ Each chapter follows this sequence:
 **Turtle exercise convention (established in Batch B):** Turtle drawing can't be asserted by doctest, so turtle exercise files replace the doctest runner with a visual test block in `if __name__ == '__main__':` — the reading's test code plus `turtle.speed(0)` and `turtle.screen.exitonclick()` (matching the chapter's demo scripts). Arc-based exercises (ex04, ex05) include the chapter's `polyline`/`arc` helpers as working code (marked with a comment) since the exercises compose them. Turtle scaffold imports include both `left` and `right`.
 
 ## Lessons Learned
+
+**2025-07-29 — Batch K (ch19):** `173e443`. 6 files; ch19 numbered 1–6 (VA pointer stays unnumbered). ex01_uses_none (3 doctests verbatim from the reading's outline), ex02_can_spell (3 doctests; `from collections import Counter` import as a nudge), ex03_partition (working Card/Deck/Hand from the **ch19** reading — `add_card`/`pop_card`/`make_cards`, not ch18's `put_card`/`take_card`; deterministic 7-card doctest: `sorted(hands)` → `[0, 1, 2, 3]`, `hands[1]` → three Diamonds in insertion order, `hands[3]` → King of Spades), ex04_fibonacci (4 doctests: 0/1/10→55/20→6765), ex05_binomial_coeff (4 doctests: (10,4)→210, (5,0)→1, (0,1)→0, (6,3)→20 from the demo; module docstring quotes the original function **without its docstring** — a nested `"""` would terminate the module docstring), ex06_deck_str (doctest in the `__str__` stub's docstring; two-card deck prints `2 of Clubs\n10 of Diamonds`; 52-card test moved to the reading's pointer sentence). Reading: 6 headings numbered, outline/test blocks → pointers; kept the loop-based `uses_none`, original `fibonacci`, original `binomial_coeff`, original `__str__`, ch18 `partition` original, and the Ex 3 shuffled-deck test paragraph. **Instructions:** same misalignment pattern as ch13/15/16/17 — "Exercise 1: Ask a Virtual Assistant" collided with the unnumbered VA pointer; Exercises 2–7 were chapter *topics* (Set operations / Counter / List comprehensions / any-all / Named tuples / Doctests-and-unittests), not exercises. Rebuilt 1:1 + `File:` refs; anti-spoiler `uses_none_set` → `uses_none` (reading name is authoritative; demo uses `uses_none_set`). Solution-awareness line **verified accurate** (demo's Exercise solutions section has all 6) — always check, don't assume. Learning Outcomes/Common Pitfalls verified against the reading, kept.
+
+**Audit harness note #5:** when swapping a *method* reference into a class, the FunctionType's globals must be `mod.__dict__` (not `ref.__globals__`) — otherwise the impl's `__module__` is `__main__`, DocTestFinder silently skips it, and the audit reports "0 doctests, all achievable" (a false pass). The ref code must then resolve its names in `mod.__dict__` (e.g. `defaultdict(Hand)`, not `defaultdict(mod.Hand)`). Caught when ex03/ex06 first audited as 0 doctests; re-ran with the fix → 6 + 2 doctests, all achievable.
 
 **2025-07-29 — Batch J (ch17 + ch18):** 12 files. ch17 numbered 1–5; ch18 numbered 1–7. Both chapters' scaffolds carry working chapter classes as marked helpers (Point/Line/Rectangle; Card/Deck/Hand); composition chains: ex04-ch17 includes a working Line.midpoint, ex04-ch18 a working has_straight (demo version), ex06-ch18 a working check_sets.
 
@@ -404,7 +410,7 @@ Process chapters in small batches for separate commits:
 | H | ch13+14 | 6 | ✅ | `e06673c` — ch13 numbered + VA section → pointer; doctest `.clear()` convention; shelve trap documented in scaffolds + instructions; both instruction sets rebuilt/audited |
 | I | ch15+16 | 4 | ✅ | `7a7c7a3` — ch15 numbered + helpers-in-scaffold pattern; ch16 module-docstring doctests for class exercise; both instruction sets rebuilt (topic-lists, not exercises) |
 | J | ch17+18 | 12 | ✅ | `cc2cf93` — largest batch; Kangaroo reading bug fixed (mutable default); 80/80 doctests audited; both instruction sets rebuilt |
-| K | ch19 | 6 | ⏳ WIP | ex01–ex04 scaffolds written (uncommitted); see Next Action | 
+| K | ch19 | 6 | ✅ | `173e443` — ch19 numbered 1–6; instructions rebuilt (topic-list set); 21/21 doctests audited; solution-awareness line verified accurate | 
 | L | Final cleanup | — | ☐ | README, global instructions |
 
 **Total new files:** plan counts are pre-content-verification estimates (Batch C delivered 4, not 5). Reconcile the final total in Batch L.
@@ -412,6 +418,8 @@ Process chapters in small batches for separate commits:
 ---
 
 ## Batch K State (ch19) — checkpoint 2025-07-29 (machine reboot, mid-batch)
+
+> **Completed 2025-07-29** — `173e443`. This section was a mid-batch checkpoint; the batch finished per its remaining steps. See Lessons Learned (Batch K) for outcomes.
 
 **Uncommitted on disk:** `chapter19/exercises/ex01_uses_none.py`, `ex02_can_spell.py`, `ex03_partition.py`, `ex04_fibonacci.py` (4 of 6 files written; untracked in git — they survive the reboot). NO changes yet to the reading, the instructions, or anything else.
 
@@ -439,4 +447,4 @@ Process chapters in small batches for separate commits:
 
 ---
 
-**Next Action:** Batch K is 40% done — see the **Batch K State** section above for the full checkpoint (files written, verified findings, design decisions, remaining steps). Resume at remaining step 1: write ex05/ex06 scaffolds.
+**Next Action:** Batch K complete (`173e443`). On to **Batch L** — final cleanup: reconcile the delivered file count against the plan's 75 estimate (actual so far: 6+5+4+5+6+8+11+6+4+12+6 = 73), README chapter table (exercise files), global instructions (`.github/copilot-instructions.md` — exercise-file conventions), and the consolidated review summary for bulk human review (per the Mode note: Batch L produces it).
