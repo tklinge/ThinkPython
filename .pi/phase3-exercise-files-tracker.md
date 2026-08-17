@@ -303,6 +303,8 @@ Each chapter follows this sequence:
 
 ## Lessons Learned
 
+**2026-08-17 — Batch L (final cleanup):** verification: 97/97 `.py` compile; all 73 scaffolds run (failures are stub-only — grep for "Error" in doctest output false-positives on `KeyError`/`TypeError` inside expected failure text; grep for `Traceback` instead); no `data/` refs remain outside `.pi/` history; all 73 `File:` refs in instructions resolve. Docs: README (Exercises column with per-chapter counts, structure block, tip reworded — scaffolds are in `exercises/`, demos hold solutions), global instructions (structure line + scaffold constraint), CHANGELOG entry `2026-08-17 — Structural Restructuring` (real date — note the tracker's 2025-07-29 stamps are session dates, the repo's actual clock is 2026-08), AGENTS.md inventory refreshed (13,526 reading lines, 73 scaffolds, 3 PNGs, chapter-local data) + running note. Review summary: `.pi/review-summary-restructuring.md` (per-chapter change table, 7 bug fixes, conventions, suggested review focus). **Phase 3 complete — stop point reached; awaiting bulk human review.**
+
 **2025-07-29 — Batch K (ch19):** `173e443`. 6 files; ch19 numbered 1–6 (VA pointer stays unnumbered). ex01_uses_none (3 doctests verbatim from the reading's outline), ex02_can_spell (3 doctests; `from collections import Counter` import as a nudge), ex03_partition (working Card/Deck/Hand from the **ch19** reading — `add_card`/`pop_card`/`make_cards`, not ch18's `put_card`/`take_card`; deterministic 7-card doctest: `sorted(hands)` → `[0, 1, 2, 3]`, `hands[1]` → three Diamonds in insertion order, `hands[3]` → King of Spades), ex04_fibonacci (4 doctests: 0/1/10→55/20→6765), ex05_binomial_coeff (4 doctests: (10,4)→210, (5,0)→1, (0,1)→0, (6,3)→20 from the demo; module docstring quotes the original function **without its docstring** — a nested `"""` would terminate the module docstring), ex06_deck_str (doctest in the `__str__` stub's docstring; two-card deck prints `2 of Clubs\n10 of Diamonds`; 52-card test moved to the reading's pointer sentence). Reading: 6 headings numbered, outline/test blocks → pointers; kept the loop-based `uses_none`, original `fibonacci`, original `binomial_coeff`, original `__str__`, ch18 `partition` original, and the Ex 3 shuffled-deck test paragraph. **Instructions:** same misalignment pattern as ch13/15/16/17 — "Exercise 1: Ask a Virtual Assistant" collided with the unnumbered VA pointer; Exercises 2–7 were chapter *topics* (Set operations / Counter / List comprehensions / any-all / Named tuples / Doctests-and-unittests), not exercises. Rebuilt 1:1 + `File:` refs; anti-spoiler `uses_none_set` → `uses_none` (reading name is authoritative; demo uses `uses_none_set`). Solution-awareness line **verified accurate** (demo's Exercise solutions section has all 6) — always check, don't assume. Learning Outcomes/Common Pitfalls verified against the reading, kept.
 
 **Audit harness note #5:** when swapping a *method* reference into a class, the FunctionType's globals must be `mod.__dict__` (not `ref.__globals__`) — otherwise the impl's `__module__` is `__main__`, DocTestFinder silently skips it, and the audit reports "0 doctests, all achievable" (a false pass). The ref code must then resolve its names in `mod.__dict__` (e.g. `defaultdict(Hand)`, not `defaultdict(mod.Hand)`). Caught when ex03/ex06 first audited as 0 doctests; re-ran with the fix → 6 + 2 doctests, all achievable.
@@ -411,7 +413,7 @@ Process chapters in small batches for separate commits:
 | I | ch15+16 | 4 | ✅ | `7a7c7a3` — ch15 numbered + helpers-in-scaffold pattern; ch16 module-docstring doctests for class exercise; both instruction sets rebuilt (topic-lists, not exercises) |
 | J | ch17+18 | 12 | ✅ | `cc2cf93` — largest batch; Kangaroo reading bug fixed (mutable default); 80/80 doctests audited; both instruction sets rebuilt |
 | K | ch19 | 6 | ✅ | `173e443` — ch19 numbered 1–6; instructions rebuilt (topic-list set); 21/21 doctests audited; solution-awareness line verified accurate | 
-| L | Final cleanup | — | ⏳ WIP | verification steps done (97 files compile, doctests run, data/ scan clean); README/global-instructions/CHANGELOG/AGENTS.md updates + consolidated review summary remain; see Batch L checkpoint below |
+| L | Final cleanup | — | ✅ | verification (97 files compile, 73 doctest runs, data/ scan clean, 73/73 `File:` refs resolve); README Exercises column + structure + tip; global instructions scaffold convention; CHANGELOG `2026-08-17 — Structural Restructuring`; AGENTS.md inventory + running note; review summary at `.pi/review-summary-restructuring.md` |
 
 **Total new files:** plan counts are pre-content-verification estimates (Batch C delivered 4, not 5). Reconcile the final total in Batch L.
 
@@ -449,6 +451,8 @@ Process chapters in small batches for separate commits:
 
 ## Batch L State — checkpoint 2025-07-29 (user restart; nothing uncommitted)
 
+> **Completed 2026-08-17** — all six remaining steps done; review summary at `.pi/review-summary-restructuring.md`. Phase 3 is complete; the pass is ready for bulk human review (per the Mode note, that is the stop point).
+
 **Done (verified this session):**
 - Step 1: `py_compile` on all 97 `.py` files — all pass.
 - Step 2: doctests run on all 73 exercise files — all run cleanly; failures are stub-only (Expected nothing / stub `None`/`{}` returns, incl. ch12 ex07, ch15 ex03, ch16 ex01, ch19 ex03 — confirmed no real tracebacks).
@@ -463,4 +467,4 @@ Process chapters in small batches for separate commits:
 5. **Consolidated review summary** (per Mode note) — one doc for bulk human review: per-batch highlights, all reading changes (numbering, pointer lines, bug fixes), instruction rebuilds, conventions established. Suggest `.pi/batch-L-review-summary.md` or similar; keep it a review aid, not canon.
 6. Update tracker (Progress Table row L ✅, Next Action) + final commit.
 
-**Next Action:** resume at remaining step 1 (README). All verification is done — do not redo it.
+**Next Action:** None — Phase 3 (Batches A–L) complete. Hand off to the human reviewer: start at `.pi/review-summary-restructuring.md` (Suggested Review Focus section), method per `.pi/skills/human-textbook-review/SKILL.md`. Log findings in the tracker or AGENTS.md per the skill's Reporting section.

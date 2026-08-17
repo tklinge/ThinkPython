@@ -91,13 +91,14 @@
 
 | Category | Count | Details |
 |----------|-------|---------|
-| Reading files | 20 | `chapter01`–`chapter20`, 1,489 lines total |
-| Demo scripts | ~23 | `.py` files across chapters, 5,177 lines total |
+| Reading files | 20 | `chapter01`–`chapter20`, 13,526 lines total |
+| Demo scripts | 24 | `.py` files across chapters (some contain exercise solutions) |
+| Exercise scaffolds | 73 | `chapterXX/exercises/exNN_name.py` (ch04–ch19; ch02/03/20 have none) |
 | Copilot instructions | 20 | `.github/instructions/chapterXX.instructions.md` |
 | Global instructions | 1 | `.github/copilot-instructions.md` |
 | SVG diagrams | 16 | In chapter `images/` dirs |
-| PNG images | 4 | In `chapter04`, `chapter05`, and `data/` |
-| Data files | 5 | `data/words.txt`, `pg345.txt`, `pg1184.txt`, `pg43.txt`, `photos.zip` |
+| PNG images | 3 | In `chapter04`, `chapter05` |
+| Data files | 5 | Chapter-local: `words.txt` (8 chapters), `pg345.txt` (ch09/12), `pg1184.txt` (ch09), `pg43.txt` (ch13), `photos/` (ch14) |
 
 ## Known Issues (Pre-Pass)
 
@@ -110,6 +111,7 @@
 
 _Add observations, decisions, and context as work progresses. Use date stamps._
 
+- **2026-08-17** — Structural restructuring complete (data localization, 73 exercise scaffold files, Copilot instruction finalization). Tracked in `.pi/struct-restructuring-prompt.md` + `.pi/phase3-exercise-files-tracker.md`; see CHANGELOG `2026-08-17 — Structural Restructuring`.
 - **2025-07-29** — Numbered 32 bare exercise headings across ch04, ch06, ch07, ch08, ch11 to match Copilot instruction exercise numbers. This completes all actionable items.
 - **2025-07-29** — Attribution fix: removed duplicate provenance blocks from 19 chapters. Script's footer standardization left `*Think Python*` + `Original source:` lines above the `## Attribution` section in ch02-ch20. Removed to leave clean single Attribution section in all 20 chapters.
 - **2025-07-29** — Editing pass complete (25/27 items). Changes summary:

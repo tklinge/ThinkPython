@@ -22,7 +22,7 @@ This course is designed for **self-directed learning with GitHub Copilot** (or a
 
 No Jupyter notebooks required. No build step. Just read, code, and practice.
 
-> **Tip:** Demo scripts contain exercise scaffolds with doctests you can run to check your work. Some also contain solutions — use them for verification, not copying.
+> **Tip:** Code exercises live in `exercises/` folders as scaffold files with doctests you can run to check your work. The demo scripts also contain solutions — use them for verification, not copying.
 
 ---
 
@@ -62,28 +62,28 @@ Each chapter has tailored Copilot instructions (in `.github/instructions/`) that
 
 Each chapter has a reading file (`reading-NN-topic.md`) and, in most cases, supporting Python scripts. Work through them in order.
 
-| # | Book | Topic | Reading | Demo Script(s) | Difficulty |
+| # | Book | Topic | Reading | Demo Script(s) | Exercises | Difficulty |
 |---|------|-------|---------|----------------|------------|
-| [1](chapter01/reading-01-setup.md) | — | Setup | [reading-01-setup.md](chapter01/reading-01-setup.md) | [test_setup.py](chapter01/test_setup.py) | Foundational |
-| [2](chapter02/reading-02-programming-as-a-way-of-thinking.md) | 1 | Programming as a Way of Thinking | [reading-02-programming-as-a-way-of-thinking.md](chapter02/reading-02-programming-as-a-way-of-thinking.md) | [chaos.py](chapter02/chaos.py) | Foundational |
-| [3](chapter03/reading-03-variables-and-statements.md) | 2 | Variables and Statements | [reading-03-variables-and-statements.md](chapter03/reading-03-variables-and-statements.md) | [demo_input.py](chapter03/demo_input.py), [demo_print.py](chapter03/demo_print.py) | Foundational |
-| [4](chapter04/reading-04-functions.md) | 3 | Functions | [reading-04-functions.md](chapter04/reading-04-functions.md) | [demo_functions.py](chapter04/demo_functions.py) | Foundational |
-| [5](chapter05/reading-05-functions-and-interfaces.md) | 4 | Functions and Interfaces | [reading-05-functions-and-interfaces.md](chapter05/reading-05-functions-and-interfaces.md) | [draw_square.py](chapter05/draw_square.py), [draw_shapes.py](chapter05/draw_shapes.py), [draw_snail.py](chapter05/draw_snail.py) | Foundational |
-| [6](chapter06/reading-06-conditionals-and-recursion.md) | 5 | Conditionals and Recursion | [reading-06-conditionals-and-recursion.md](chapter06/reading-06-conditionals-and-recursion.md) | [countdown.py](chapter06/countdown.py), [draw_tree.py](chapter06/draw_tree.py) | Foundational |
-| [7](chapter07/reading-07-return-values.md) | 6 | Return Values | [reading-07-return-values.md](chapter07/reading-07-return-values.md) | [demo_return_values.py](chapter07/demo_return_values.py) | Intermediate |
-| [8](chapter08/reading-08-iteration-and-search.md) | 7 | Iteration and Search | [reading-08-iteration-and-search.md](chapter08/reading-08-iteration-and-search.md) | [demo_iteration_search.py](chapter08/demo_iteration_search.py) | Intermediate |
-| [9](chapter09/reading-09-strings-and-regular-expressions.md) | 8 | Strings and Regular Expressions | [reading-09-strings-and-regular-expressions.md](chapter09/reading-09-strings-and-regular-expressions.md) | [demo_strings_re.py](chapter09/demo_strings_re.py) | Intermediate |
-| [10](chapter10/reading-10-lists.md) | 9 | Lists | [reading-10-lists.md](chapter10/reading-10-lists.md) | [demo_lists.py](chapter10/demo_lists.py) | Intermediate |
-| [11](chapter11/reading-11-dictionaries.md) | 10 | Dictionaries | [reading-11-dictionaries.md](chapter11/reading-11-dictionaries.md) | [demo_dictionaries.py](chapter11/demo_dictionaries.py) | Intermediate |
-| [12](chapter12/reading-12-tuples.md) | 11 | Tuples | [reading-12-tuples.md](chapter12/reading-12-tuples.md) | [demo_tuples.py](chapter12/demo_tuples.py) | Intermediate |
-| [13](chapter13/reading-13-text-analysis-and-generation.md) | 12 | Text Analysis and Generation | [reading-13-text-analysis-and-generation.md](chapter13/reading-13-text-analysis-and-generation.md) | [demo_text_analysis.py](chapter13/demo_text_analysis.py) | Intermediate |
-| [14](chapter14/reading-14-files-and-databases.md) | 13 | Files and Databases | [reading-14-files-and-databases.md](chapter14/reading-14-files-and-databases.md) | [demo_files_and_databases.py](chapter14/demo_files_and_databases.py) | Intermediate |
-| [15](chapter15/reading-15-classes-and-functions.md) | 14 | Classes and Functions | [reading-15-classes-and-functions.md](chapter15/reading-15-classes-and-functions.md) | [demo_classes_and_functions.py](chapter15/demo_classes_and_functions.py) | Advanced |
-| [16](chapter16/reading-16-classes-and-methods.md) | 15 | Classes and Methods | [reading-16-classes-and-methods.md](chapter16/reading-16-classes-and-methods.md) | [demo_classes_and_methods.py](chapter16/demo_classes_and_methods.py) | Advanced |
-| [17](chapter17/reading-17-classes-and-objects.md) | 16 | Classes and Objects | [reading-17-classes-and-objects.md](chapter17/reading-17-classes-and-objects.md) | [demo_classes_and_objects.py](chapter17/demo_classes_and_objects.py), [draw_shapes.py](chapter17/draw_shapes.py) | Advanced |
-| [18](chapter18/reading-18-inheritance.md) | 17 | Inheritance | [reading-18-inheritance.md](chapter18/reading-18-inheritance.md) | [demo_inheritance.py](chapter18/demo_inheritance.py) | Advanced |
-| [19](chapter19/reading-19-python-extras.md) | 18 | Python Extras | [reading-19-python-extras.md](chapter19/reading-19-python-extras.md) | [demo_python_extras.py](chapter19/demo_python_extras.py) | Advanced |
-| [20](chapter20/reading-20-final-thoughts.md) | 19 | Final Thoughts | [reading-20-final-thoughts.md](chapter20/reading-20-final-thoughts.md) | — | Foundational |
+| [1](chapter01/reading-01-setup.md) | — | Setup | [reading-01-setup.md](chapter01/reading-01-setup.md) | [test_setup.py](chapter01/test_setup.py) | — | Foundational |
+| [2](chapter02/reading-02-programming-as-a-way-of-thinking.md) | 1 | Programming as a Way of Thinking | [reading-02-programming-as-a-way-of-thinking.md](chapter02/reading-02-programming-as-a-way-of-thinking.md) | [chaos.py](chapter02/chaos.py) | — | Foundational |
+| [3](chapter03/reading-03-variables-and-statements.md) | 2 | Variables and Statements | [reading-03-variables-and-statements.md](chapter03/reading-03-variables-and-statements.md) | [demo_input.py](chapter03/demo_input.py), [demo_print.py](chapter03/demo_print.py) | — | Foundational |
+| [4](chapter04/reading-04-functions.md) | 3 | Functions | [reading-04-functions.md](chapter04/reading-04-functions.md) | [demo_functions.py](chapter04/demo_functions.py) | [exercises/](chapter04/exercises/) (6) | Foundational |
+| [5](chapter05/reading-05-functions-and-interfaces.md) | 4 | Functions and Interfaces | [reading-05-functions-and-interfaces.md](chapter05/reading-05-functions-and-interfaces.md) | [draw_square.py](chapter05/draw_square.py), [draw_shapes.py](chapter05/draw_shapes.py), [draw_snail.py](chapter05/draw_snail.py) | [exercises/](chapter05/exercises/) (5) | Foundational |
+| [6](chapter06/reading-06-conditionals-and-recursion.md) | 5 | Conditionals and Recursion | [reading-06-conditionals-and-recursion.md](chapter06/reading-06-conditionals-and-recursion.md) | [countdown.py](chapter06/countdown.py), [draw_tree.py](chapter06/draw_tree.py) | [exercises/](chapter06/exercises/) (4) | Foundational |
+| [7](chapter07/reading-07-return-values.md) | 6 | Return Values | [reading-07-return-values.md](chapter07/reading-07-return-values.md) | [demo_return_values.py](chapter07/demo_return_values.py) | [exercises/](chapter07/exercises/) (5) | Intermediate |
+| [8](chapter08/reading-08-iteration-and-search.md) | 7 | Iteration and Search | [reading-08-iteration-and-search.md](chapter08/reading-08-iteration-and-search.md) | [demo_iteration_search.py](chapter08/demo_iteration_search.py) | [exercises/](chapter08/exercises/) (6) | Intermediate |
+| [9](chapter09/reading-09-strings-and-regular-expressions.md) | 8 | Strings and Regular Expressions | [reading-09-strings-and-regular-expressions.md](chapter09/reading-09-strings-and-regular-expressions.md) | [demo_strings_re.py](chapter09/demo_strings_re.py) | [exercises/](chapter09/exercises/) (4) | Intermediate |
+| [10](chapter10/reading-10-lists.md) | 9 | Lists | [reading-10-lists.md](chapter10/reading-10-lists.md) | [demo_lists.py](chapter10/demo_lists.py) | [exercises/](chapter10/exercises/) (4) | Intermediate |
+| [11](chapter11/reading-11-dictionaries.md) | 10 | Dictionaries | [reading-11-dictionaries.md](chapter11/reading-11-dictionaries.md) | [demo_dictionaries.py](chapter11/demo_dictionaries.py) | [exercises/](chapter11/exercises/) (5) | Intermediate |
+| [12](chapter12/reading-12-tuples.md) | 11 | Tuples | [reading-12-tuples.md](chapter12/reading-12-tuples.md) | [demo_tuples.py](chapter12/demo_tuples.py) | [exercises/](chapter12/exercises/) (6) | Intermediate |
+| [13](chapter13/reading-13-text-analysis-and-generation.md) | 12 | Text Analysis and Generation | [reading-13-text-analysis-and-generation.md](chapter13/reading-13-text-analysis-and-generation.md) | [demo_text_analysis.py](chapter13/demo_text_analysis.py) | [exercises/](chapter13/exercises/) (3) | Intermediate |
+| [14](chapter14/reading-14-files-and-databases.md) | 13 | Files and Databases | [reading-14-files-and-databases.md](chapter14/reading-14-files-and-databases.md) | [demo_files_and_databases.py](chapter14/demo_files_and_databases.py) | [exercises/](chapter14/exercises/) (3) | Intermediate |
+| [15](chapter15/reading-15-classes-and-functions.md) | 14 | Classes and Functions | [reading-15-classes-and-functions.md](chapter15/reading-15-classes-and-functions.md) | [demo_classes_and_functions.py](chapter15/demo_classes_and_functions.py) | [exercises/](chapter15/exercises/) (3) | Advanced |
+| [16](chapter16/reading-16-classes-and-methods.md) | 15 | Classes and Methods | [reading-16-classes-and-methods.md](chapter16/reading-16-classes-and-methods.md) | [demo_classes_and_methods.py](chapter16/demo_classes_and_methods.py) | [exercises/](chapter16/exercises/) (1) | Advanced |
+| [17](chapter17/reading-17-classes-and-objects.md) | 16 | Classes and Objects | [reading-17-classes-and-objects.md](chapter17/reading-17-classes-and-objects.md) | [demo_classes_and_objects.py](chapter17/demo_classes_and_objects.py), [draw_shapes.py](chapter17/draw_shapes.py) | [exercises/](chapter17/exercises/) (5) | Advanced |
+| [18](chapter18/reading-18-inheritance.md) | 17 | Inheritance | [reading-18-inheritance.md](chapter18/reading-18-inheritance.md) | [demo_inheritance.py](chapter18/demo_inheritance.py) | [exercises/](chapter18/exercises/) (7) | Advanced |
+| [19](chapter19/reading-19-python-extras.md) | 18 | Python Extras | [reading-19-python-extras.md](chapter19/reading-19-python-extras.md) | [demo_python_extras.py](chapter19/demo_python_extras.py) | [exercises/](chapter19/exercises/) (6) | Advanced |
+| [20](chapter20/reading-20-final-thoughts.md) | 19 | Final Thoughts | [reading-20-final-thoughts.md](chapter20/reading-20-final-thoughts.md) | — | — | Foundational |
 
 **Difficulty levels:**
 - **Foundational** — core concepts, no prerequisites beyond the previous chapter
@@ -98,7 +98,8 @@ Each chapter has a reading file (`reading-NN-topic.md`) and, in most cases, supp
 ThinkPython/
 ├── chapter01/ ... chapter20/     # Migrated chapter folders
 │   ├── reading-NN-topic.md       # Main chapter reading
-│   ├── demo_*.py                 # Supporting scripts with exercises
+│   ├── demo_*.py                 # Supporting scripts (some contain exercise solutions)
+│   ├── exercises/                # Exercise scaffold files (exNN_name.py, doctests)
 │   ├── images/                   # Chapter-specific diagrams
 │   └── *.txt                     # Data files (words.txt, etc., where needed)
 ├── .github/

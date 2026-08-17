@@ -7,7 +7,8 @@ All content is in markdown chapter folders — **no Jupyter notebooks**.
 
 Structure:
 - `chapterXX/reading-XX-topic.md` — Main chapter readings (canonical content)
-- `chapterXX/demo_*.py` — Supporting scripts with exercises and solutions
+- `chapterXX/demo_*.py` — Supporting scripts (some contain exercise solutions)
+- `chapterXX/exercises/exNN_name.py` — Exercise scaffold files: doctests + `# YOUR CODE HERE` stubs; the learner's working files
 - `chapterXX/images/` — Chapter-specific diagrams and figures
 - `.github/instructions/chapterXX.instructions.md` — Per-chapter Copilot coaching flows
 - `chapterXX/*.txt`, `chapterXX/photos/` — Data files localized in each chapter directory
@@ -91,6 +92,7 @@ Default interaction shape:
 - **Attribution preserved** — all content retains CC BY-NC-SA 4.0 licensing
 - **Numbering offset** — repo chapter numbers are offset by 2 from book chapter numbers (e.g., `chapter02` = book Ch. 1)
 - **Demo scripts contain solutions** — never leak solutions to learners; use only for verification
+- **Exercise scaffolds are the learner's files** — `chapterXX/exercises/exNN_name.py` files contain doctests and stubs; when coaching an exercise, work in the scaffold file, never copy solution code from the demo into it
 
 ## Attribution and Licensing
 

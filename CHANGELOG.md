@@ -27,6 +27,31 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-17 — Structural Restructuring
+
+Data localization, exercise scaffold files, and Copilot instruction finalization.
+
+- **Data:** Moved shared data files (`words.txt`, `pg345.txt`, `pg1184.txt`,
+  `pg43.txt`, `photos/`) from `data/` into the chapter directories that use
+  them; code and readings now reference bare filenames, so scripts run from
+  their own chapter folder
+- **Exercises:** Extracted code exercises into 73 scaffold files
+  (`chapterXX/exercises/exNN_name.py`) with doctests and `# YOUR CODE HERE`
+  stubs; reading files now point to the scaffold instead of inlining outlines;
+  numbered unnumbered exercises (ch09, ch10, ch12, ch13, ch15, ch16, ch17,
+  ch18, ch19)
+- **Copilot instructions:** Rebuilt the per-chapter exercise sections that had
+  drifted from the readings (several listed chapter topics or original-book
+  exercises instead of the actual exercises); every exercise section now maps
+  1:1 to the reading with `File:` references
+- **Bug fixes found during the pass:** ch13 demo crashed on first run (missing
+  `clean_file()` call); ch11 interlocking-words loop called `is_interlocking`
+  with one argument; ch18 Kangaroo exercise lost its mutable-default bug in the
+  type-annotation adaptation; ch06 exercise headings mislabeled relative to
+  their content
+- **Docs:** README chapter table now lists exercise files; global Copilot
+  instructions document the scaffold convention
+
 ### 2026-08-13 — Full Release
 
 All 20 chapters migrated, edited, and polished.

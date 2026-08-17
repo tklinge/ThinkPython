@@ -197,12 +197,12 @@ if __name__ == '__main__':
 | P3 | Update Copilot instructions | ☐ | |
 | P3 | py_compile verification | ☐ | |
 | P3 | **COMMIT** | ☐ | |
-| P4 | Full py_compile + doctest run | ☐ | |
-| P4 | Update README | ☐ | |
-| P4 | Update global Copilot instructions | ☐ | |
-| P4 | Scan for remaining data/ refs | ☐ | |
-| P4 | Update AGENTS.md | ☐ | |
-| P4 | **COMMIT** | ☐ | |
+| P4 | Full py_compile + doctest run | ✅ | 97/97 compile; 73/73 scaffolds run (stub failures expected) |
+| P4 | Update README | ✅ | Exercises column, structure block, tip reworded |
+| P4 | Update global Copilot instructions | ✅ | structure line + scaffold constraint |
+| P4 | Scan for remaining data/ refs | ✅ | none outside `.pi/` history |
+| P4 | Update AGENTS.md | ✅ | inventory refreshed + running note (+ CHANGELOG entry) |
+| P4 | **COMMIT** | ✅ | Batch L final commit; review summary at `.pi/review-summary-restructuring.md` |
 
 ---
 
@@ -228,4 +228,4 @@ if __name__ == '__main__':
 
 ---
 
-**Next Action:** Phase 3 — see `.pi/phase3-exercise-files-tracker.md` for full plan, classification table, and progress tracker. Batches A–K (ch04–ch19) complete (Batch K: `173e443`). **Batch L (final cleanup) is mid-flight** — resume from the "Batch L State" checkpoint section in the phase 3 tracker (verification done; README/global-instructions/CHANGELOG/AGENTS.md updates + consolidated review summary remain).
+**Next Action:** Phase 3 complete (Batches A–L; Batch L: final cleanup commit after this one). **STOP point reached** — hand off to bulk human review: start at `.pi/review-summary-restructuring.md`, method per `.pi/skills/human-textbook-review/SKILL.md`. Phase 4 of this plan is satisfied by Batch L (its steps 1–8 map to the Batch L checklist).
