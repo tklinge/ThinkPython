@@ -4,16 +4,16 @@ This chapter introduces a module called `turtle`, which allows you to create sim
 
 We will use this module to write functions that draw squares, polygons, and circles — and to demonstrate **interface design**, which is a way of designing functions that work together.
 
-> **Tip:** Open the Python REPL in VS Code now to follow along with the short examples. For the full turtle drawing scripts, run the provided `.py` files directly.
+> **Tip:** Open the Python REPL in VS Code now to follow along with the short examples. For the full turtle drawing scripts, run the provided `.py` files directly: [draw_square.py](draw_square.py), [draw_shapes.py](draw_shapes.py), and [draw_snail.py](draw_snail.py).
 
 ## The turtle module
 
-Python comes with a built-in `turtle` module for simple graphics. Unlike the `jupyturtle` module used in the original Jupyter notebooks, the standard `turtle` module draws in a separate window.
+Python comes with a built-in `turtle` module for simple graphics. The `turtle` module draws in a separate window that pops up when you run your code.
 
 To use the `turtle` module, import the functions you need:
 
 ```python
-from turtle import forward, left, right, Turtle
+from turtle import forward, left, Turtle
 
 turtle = Turtle()
 forward(100)
@@ -206,7 +206,7 @@ When we call `circle`, it calls `arc`, which calls `polyline`. We can use a **st
 
 When `circle(30)` is called, the call chain is:
 
-```
+```text
 circle(radius=30)
   └── arc(radius=30, angle=360)
         └── polyline(n=30, length=6.28, angle=12)
@@ -216,7 +216,13 @@ Each level of the diagram represents a function call (a [**frame**](../chapter04
 
 Notice that the value of `angle` in `polyline` is different from the value of `angle` in `arc`. Parameters are local, which means you can use the same parameter name in different functions — it's a different variable in each function, and it can refer to a different value.
 
-![Stack diagram showing circle → arc → polyline call chain](images/stack-diagram.svg)
+```mermaid
+flowchart TB
+    circle["circle<br/>radius = 30"]
+    arc["arc<br/>radius = 30, angle = 360"]
+    polyline["polyline<br/>n = 30, length = 6.28, angle = 12"]
+    circle --> arc --> polyline
+```
 
 ## A development plan
 
@@ -326,25 +332,12 @@ A requirement that must be true after a function finishes executing.
 
 ## Turtle Helpers for Exercises
 
-For the exercises below, you'll need a couple more turtle functions:
+Two more turtle functions are useful for the exercises:
 
 * `penup` lifts the turtle's pen so it doesn't leave a trail when it moves.
 * `pendown` puts the pen back down.
 
-The following function uses both to move the turtle without drawing:
-
-```python
-def jump(length: int) -> None:
-    """Move forward length units without leaving a trail.
-
-    Postcondition: Leaves the pen down.
-    """
-    penup()
-    forward(length)
-    pendown()
-```
-
-You'll also want to import these alongside your other turtle functions:
+You'll want to import these alongside your other turtle functions:
 
 ```python
 from turtle import forward, left, right, penup, pendown, Turtle
@@ -380,7 +373,7 @@ Open [`exercises/ex03_parallelogram.py`](exercises/ex03_parallelogram.py) and co
 
 Open [`exercises/ex04_pie_chart.py`](exercises/ex04_pie_chart.py) and complete the functions.
 
-![Pie chart example](images/jupyturtle_pie.png)
+![Pie chart example](images/pie-chart.png)
 
 Hint: Write a function called `triangle` that draws one triangular segment, and then a function called `draw_pie` that uses `triangle`.
 
@@ -388,7 +381,7 @@ Hint: Write a function called `triangle` that draws one triangular segment, and 
 
 Open [`exercises/ex05_flower.py`](exercises/ex05_flower.py) and complete the functions.
 
-![Flower example](images/jupyturtle_flower.png)
+![Flower example](images/flower.png)
 
 Hint: Use `arc` to write a function called `petal` that draws one flower petal.
 
@@ -398,7 +391,7 @@ For practice with the turtle module, ask your coding assistant to write a spiral
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 4 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

@@ -11,7 +11,7 @@ import math
 from turtle import forward, left, right, Turtle
 
 
-# Helpers from the chapter (see the "Refactoring" section in the reading)
+# ---- Working helpers from the chapter's reading (not part of the exercise) ----
 
 def polyline(n: int, length: float, angle: float) -> None:
     """Draws line segments with the given length and angle between them.
