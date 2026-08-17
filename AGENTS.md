@@ -14,7 +14,6 @@ Conventions for editing this repository. History of completed editing/review pas
 - `chapterXX/*.txt`, `chapterXX/photos/` — data files, **localized in the chapter that uses them** (bare filenames in code, e.g. `words.txt`)
 - `.github/copilot-instructions.md` — global agent instructions
 - `.github/instructions/chapterXX.instructions.md` — per-chapter coaching flows (Socratic; exercise lists map 1:1 to the reading's numbered exercises with `File:` refs)
-- `.pi/skills/human-textbook-review/SKILL.md` — methodology for human review passes
 
 ## Key Conventions
 
