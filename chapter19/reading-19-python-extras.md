@@ -1084,7 +1084,7 @@ A process used to find and run tests.
 
 For practice, ask your coding assistant about any of these topics: set and Counter methods/operations, list comprehensions vs generator expressions, `namedtuple` vs classes, packing/unpacking keyword arguments, `unittest` test discovery, common `unittest.TestCase` methods, and doctest vs unittest pros/cons. Full interactive prompts are in your Copilot instructions.
 
-### Exercise: Set-based `uses_none`
+### Exercise 1: Set-based `uses_none`
 
 One of the exercises in Chapter 8 asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
 
@@ -1099,46 +1099,18 @@ def uses_none(word: str, forbidden: str) -> bool:
 Write a version of this function that uses `set` operations instead of a `for` loop.
 Hint: ask Copilot, "How do I compute the intersection of Python sets?"
 
-You can use this outline to get started:
+Open [`exercises/ex01_uses_none.py`](exercises/ex01_uses_none.py) and complete the function. Its doctests check a word that avoids all the forbidden letters, a word that doesn't, and an empty word.
 
-```python
-def uses_none(word: str, forbidden: str) -> bool:
-    """Checks whether a word avoids forbidden letters.
-
-    >>> uses_none('banana', 'xyz')
-    True
-    >>> uses_none('apple', 'efg')
-    False
-    >>> uses_none('', 'abc')
-    True
-    """
-    return False
-```
-
-### Exercise: `can_spell`
+### Exercise 2: `can_spell`
 
 Scrabble is a board game where the objective is to use letter tiles to spell words.
 For example, if we have tiles with the letters `T`, `A`, `B`, `L`, `E`, we can spell `BELT` and `LATE` using a subset of the tiles — but we can't spell `BEET` because we don't have two `E`s.
 
 Write a function that takes a string of letters and a word, and checks whether the letters can spell the word, taking into account how many times each letter appears.
 
-You can use the following outline to get started:
+Open [`exercises/ex02_can_spell.py`](exercises/ex02_can_spell.py) and complete the function. Its doctests use the `T`, `A`, `B`, `L`, `E` tiles from the example above.
 
-```python
-def can_spell(letters: str, word: str) -> bool:
-    """Check whether the letters can spell the word.
-
-    >>> can_spell('table', 'belt')
-    True
-    >>> can_spell('table', 'late')
-    True
-    >>> can_spell('table', 'beet')
-    False
-    """
-    return False
-```
-
-### Exercise: Partition with `defaultdict`
+### Exercise 3: Partition with `defaultdict`
 
 In one of the exercises from [Chapter 18](../chapter18/reading-18-inheritance.md), a solution to `has_straightflush` uses the following method, which partitions a `PokerHand` into a list of four hands, where each hand contains cards of the same suit.
 
@@ -1157,24 +1129,12 @@ In one of the exercises from [Chapter 18](../chapter18/reading-18-inheritance.md
 
 Write a simplified version of this function using a `defaultdict`.
 
-Here's an outline of the `PokerHand` class and the `partition` function you can use to get started:
-
-```python
-class PokerHand(Hand):
-
-    def partition(self) -> dict:
-        """Partition cards by suit using defaultdict.
-
-        Returns:
-            dict mapping suit index to Hand objects
-        """
-        return {}
-```
+Open [`exercises/ex03_partition.py`](exercises/ex03_partition.py) and complete the `partition` method. The file includes working `Card`, `Deck`, and `Hand` classes from the beginning of this chapter, and its doctests build a seven-card hand by hand.
 
 To test your code, create a deck, shuffle it, make a `PokerHand` and add seven cards to it.
 If you invoke `partition` and print the results, each hand should contain cards of one suit only.
 
-### Exercise: Fibonacci with conditional expressions
+### Exercise 4: Fibonacci with conditional expressions
 
 Here's the function from Chapter 11 that computes Fibonacci numbers.
 
@@ -1191,12 +1151,9 @@ def fibonacci(n: int) -> int:
 
 Write a version of this function with a single return statement that uses two conditional expressions, one nested inside the other.
 
-```python
-fibonacci(10)    # should be 55
-fibonacci(20)    # should be 6765
-```
+Open [`exercises/ex04_fibonacci.py`](exercises/ex04_fibonacci.py) and complete the function. Its doctests check `fibonacci(10)` (55) and `fibonacci(20)` (6765).
 
-### Exercise: Memoized binomial coefficient
+### Exercise 5: Memoized binomial coefficient
 
 The following is a function that computes the binomial coefficient recursively.
 
@@ -1223,11 +1180,9 @@ Rewrite the body of the function using nested conditional expressions.
 This function is not very efficient because it ends up computing the same values over and over.
 Make it more efficient by memoizing it, as described in [Chapter 11](../chapter11/reading-11-dictionaries.md).
 
-```python
-binomial_coeff(10, 4)    # should be 210
-```
+Open [`exercises/ex05_binomial_coeff.py`](exercises/ex05_binomial_coeff.py) and complete the function. Its doctests include `binomial_coeff(10, 4)` (210) and the edge cases `k = 0` and `n = 0`.
 
-### Exercise: Deck `__str__` with list comprehension
+### Exercise 6: Deck `__str__` with list comprehension
 
 Here's the `__str__` method from the `Deck` class in [Chapter 18](../chapter18/reading-18-inheritance.md).
 
@@ -1241,11 +1196,7 @@ Here's the `__str__` method from the `Deck` class in [Chapter 18](../chapter18/r
 
 Write a more concise version of this method with a list comprehension or generator expression.
 
-```python
-cards = Deck.make_cards()
-deck = Deck(cards)
-print(deck)
-```
+Open [`exercises/ex06_deck_str.py`](exercises/ex06_deck_str.py) and complete the `__str__` method (the file includes working `Card` and `Deck` helpers). Its doctests print a two-card deck; for a bigger test, create a full deck with `Deck.make_cards()` and print all 52 cards.
 
 ## Attribution
 

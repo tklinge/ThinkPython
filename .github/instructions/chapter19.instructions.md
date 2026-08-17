@@ -45,7 +45,7 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the `uses_none_set` exercise, guide toward set intersection.
+- For the `uses_none` exercise, guide toward set intersection.
 - For the `can_spell` exercise, guide toward `Counter` comparison.
 - For the `binomial_coeff` exercise, guide toward memoization with a dict.
 
@@ -69,33 +69,23 @@ Coach: Pick 2-3 topics the learner finds interesting. Have the assistant explain
 - Prompt: Ask the assistant to explain how `unittest.main(argv=[''], verbosity=0, exit=False)` works.
 - Coach: Discuss why these specific arguments are used (no sys.argv parsing, silent output, don't exit).
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: Set-based `uses_none`
+File: `exercises/ex01_uses_none.py`. Guide toward set intersection — the word avoids the forbidden letters when the two sets share nothing. The loop-based version in the reading is the spec, not the answer.
 
-See VA Exercises above. Guide the learner through VA 1 — pick 2-3 topics.
+### Exercise 2: `can_spell`
+File: `exercises/ex02_can_spell.py`. Guide toward comparing letter COUNTS, not just presence — `Counter` is the natural tool (the file already imports it). The `beet` doctest (needs two E's) is the case a presence-only check gets wrong.
 
-### Exercise 2: Set operations
+### Exercise 3: Partition with `defaultdict`
+File: `exercises/ex03_partition.py` (includes working `Card`/`Deck`/`Hand` helpers). Guide toward a `defaultdict(Hand)` keyed by `card.suit` — no need to pre-create the four hands. The doctests build a seven-card hand by hand, so the result is deterministic; the reading's shuffled-deck test is the bigger check.
 
-Guide the learner through set creation, union, intersection, and difference.
+### Exercise 4: Fibonacci with conditional expressions
+File: `exercises/ex04_fibonacci.py`. Guide toward nesting one conditional expression inside the other's `else` branch. The single `return` is the point — no `if` statements allowed.
 
-### Exercise 3: Counter
+### Exercise 5: Memoized binomial coefficient
+File: `exercises/ex05_binomial_coeff.py`. Two parts: first rewrite the body with nested conditional expressions, then memoize as in Chapter 11 (a dict keyed on the `(n, k)` pair; the doctests accept either a module-level dict or a default-parameter dict). Warn that without memoization the recursive version recomputes the same values over and over.
 
-Guide the learner to use `Counter` for frequency counting and comparison.
-
-### Exercise 4: List comprehensions
-
-Guide the learner to write comprehensions for common transformations.
-
-### Exercise 5: `any`/`all`
-
-Guide the learner to use `any()` and `all()` for collection testing.
-
-### Exercise 6: Named tuples
-
-Guide the learner to create and use named tuples as lightweight data classes.
-
-### Exercise 7: Doctests and unittests
-
-Guide the learner to write and run automated tests.
+### Exercise 6: Deck `__str__` with list comprehension
+File: `exercises/ex06_deck_str.py` (includes working `Card`/`Deck` helpers — only `__str__` is the exercise). Guide toward `join` over a comprehension or generator expression that maps each card to `str(card)`; don't hand over the one-liner. The doctests print a two-card deck; the full 52-card deck is the bigger test.
 
 ## Common Pitfalls
 
