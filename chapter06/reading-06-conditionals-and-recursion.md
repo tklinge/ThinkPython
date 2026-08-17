@@ -7,61 +7,7 @@ But we'll start with a review of the modulus operator (from [Chapter 4](../chapt
 
 ## Integer division and modulus
 
-Recall that the integer division operator, `//`, divides two numbers and rounds
-down to an integer.
-For example, suppose the run time of a movie is 105 minutes.
-You might want to know how long that is in hours.
-Conventional division returns a floating-point number:
-
-```text
->>> minutes = 105
->>> minutes / 60
-1.75
-```
-
-But we don't normally write hours with decimal points.
-Integer division returns the integer number of hours, rounding down:
-
-```text
->>> minutes = 105
->>> hours = minutes // 60
->>> hours
-1
-```
-
-To get the remainder, you could subtract off one hour in minutes:
-
-```text
->>> remainder = minutes - hours * 60
->>> remainder
-45
-```
-
-Or you could use the **modulus operator**, `%`, which divides two numbers and returns the remainder.
-
-```text
->>> remainder = minutes % 60
->>> remainder
-45
-```
-
-The modulus operator is more useful than it might seem.
-For example, it can check whether one number is divisible by another -- if `x % y` is zero, then `x` is divisible by `y`.
-
-Also, it can extract the right-most digit or digits from a number.
-For example, `x % 10` yields the right-most digit of `x` (in base 10).
-Similarly, `x % 100` yields the last two digits.
-
-```text
->>> x = 123
->>> x % 10
-3
->>> x % 100
-23
-```
-
-Finally, the modulus operator can do "clock arithmetic".
-For example, if an event starts at 11 AM and lasts three hours, we can use the modulus operator to figure out what time it ends.
+You met the integer division (`//`) and modulus (`%`) operators in [Chapter 4](../chapter04/reading-04-functions.md). The modulus operator is more useful than it first appears — it does "clock arithmetic". For example, if an event starts at 11 AM and lasts three hours, we can use it to figure out what time it ends:
 
 ```text
 >>> start = 11
@@ -71,9 +17,9 @@ For example, if an event starts at 11 AM and lasts three hours, we can use the m
 2
 ```
 
-The event would end at 2 PM.
+The event would end at 2 PM. You'll use this same idea in Exercise 1.
 
-## Boolean Expressions
+## Boolean expressions
 
 A **boolean expression** is an expression that is either true or false.
 For example, the following expressions use the equals operator, `==`, which compares two values and produces `True` if they are equal and `False` otherwise:
@@ -177,7 +123,7 @@ The boolean expression after `if` is called the **condition**.
 If it is true, the statements in the indented block run. If not, they don't.
 
 There is no limit to the number of statements that can appear in the block, but there has to be at least one.
-Occasionally, it is useful to have a block that does nothing -- usually as a place keeper for code you haven't written yet.
+Occasionally, it is useful to have a block that does nothing — usually as a place keeper for code you haven't written yet.
 In that case, you can use the `pass` statement, which does nothing.
 
 ```python
@@ -232,7 +178,7 @@ If the first is false, the next is checked, and so on.
 If one of them is true, the corresponding branch runs and the `if` statement ends.
 Even if more than one condition is true, only the first true branch runs.
 
-## Nested Conditionals
+## Nested conditionals
 
 One conditional can also be nested within another.
 We could have written the example in the previous section like this:
@@ -355,7 +301,7 @@ loop and easy to write with recursion, so it is good to start early.
 
 Here's a stack diagram that shows the frames created when we called `countdown` with `n = 3`:
 
-```
+```text
 __main__
   countdown  n=3
   countdown  n=2
@@ -369,7 +315,7 @@ It does not make a recursive call, so there are no more frames.
 
 Similarly, here is the stack diagram for `print_n_times('Hello', 2)`:
 
-```
+```text
 __main__
   print_n_times  string='Hello'  n=2
   print_n_times  string='Hello'  n=1
@@ -396,7 +342,7 @@ If a program exceeds the limit, it causes a runtime error.
 recurse()
 ```
 
-```
+```text
 Traceback (most recent call last):
   File "example.py", line 1, in <module>
     recurse()
@@ -413,35 +359,7 @@ If you encounter an infinite recursion by accident, review your function to conf
 
 ## Keyboard input
 
-The programs we have written so far accept no input from the user. They
-just do the same thing every time.
-
-Python provides a built-in function called `input` that stops the
-program and waits for the user to type something (first introduced in [Chapter 4](../chapter04/reading-04-functions.md)). When the user presses
-*Return* or *Enter*, the program resumes and `input` returns what the user
-typed as a string.
-
-```text
->>> text = input()
-What are you waiting for?
->>> text
-'What are you waiting for?'
-```
-
-Before getting input from the user, you might want to display a prompt
-telling the user what to type. `input` can take a prompt as an argument:
-
-```text
->>> name = input('What...is your name?\n')
-What...is your name?
-Arthur, King of the Britons!
->>> name
-'Arthur, King of the Britons!'
-```
-
-The sequence `\n` at the end of the prompt represents a **newline**, which is a special character that causes a line break -- that way the user's input appears below the prompt.
-
-If you expect the user to type an integer, you can use the `int` function to convert the return value to `int`.
+The programs we have written so far accept no input from the user. Python's built-in `input` function (introduced in [Chapter 4](../chapter04/reading-04-functions.md)) stops the program, waits for the user to type something, and returns it as a string when they press *Return*. It can also take a prompt string as an argument, and you can wrap the result in `int(...)` to get a number:
 
 ```text
 >>> prompt = 'What...is the airspeed velocity of an unladen swallow?\n'
@@ -454,15 +372,7 @@ What...is the airspeed velocity of an unladen swallow?
 174
 ```
 
-But if they type something that's not an integer, you'll get a runtime error.
-
-```text
->>> speed = 'what?'
->>> int(speed)
-ValueError: invalid literal for int() with base 10: 'what?'
-```
-
-We will see how to handle this kind of error later.
+If the user types something that isn't an integer, `int` raises a `ValueError` — we'll see how to handle that later.
 
 ## Debugging
 
@@ -483,7 +393,7 @@ x = 5
  y = 6
 ```
 
-```
+```text
   File "example.py", line 2
     y = 6
     ^
@@ -505,7 +415,7 @@ ratio = numerator // denominator
 decibels = 10 * math.log10(ratio)
 ```
 
-```
+```text
 Traceback (most recent call last):
   File "example.py", line 5, in <module>
     decibels = 10 * math.log10(ratio)
@@ -513,7 +423,7 @@ ValueError: math domain error
 ```
 
 The error message indicates line 5, but there is nothing wrong with that line.
-The problem is in line 4, which uses integer division instead of floating-point division -- as a result, the value of `ratio` is `0`.
+The problem is in line 4, which uses integer division instead of floating-point division — as a result, the value of `ratio` is `0`.
 When we call `math.log10`, we get a `ValueError` with the message `math domain error`, because `0` is not in the "domain" of valid arguments for `math.log10`, because the logarithm of `0` is undefined.
 
 In general, you should take the time to read error messages carefully, but don't assume that everything they say is correct.
@@ -614,13 +524,13 @@ recurse(3, 0)
 
 Output:
 
-```
+```text
 6
 ```
 
 Stack diagram at the moment `print(s)` executes:
 
-```
+```text
 __main__
   recurse  n=3  s=0
   recurse  n=2  s=3
@@ -671,7 +581,7 @@ Paste the generated program into [`exercises/ex06_sierpinski.py`](exercises/ex06
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 5 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 
