@@ -27,9 +27,8 @@ This workspace includes a `.vscode/extensions.json` file that automatically reco
 The recommended extensions include:
 - Python language support and debugging
 - Pylance for fast IntelliSense
-- GitHub Copilot for AI assistance
 
-Note: In current VS Code builds, GitHub Copilot Chat is bundled, so you usually do not need to install it separately.
+Note: In current VS Code builds, GitHub Copilot Chat is bundled, so you usually do not need to install it separately. You'll sign in to it in Step 3.
 
 ## Step 3: Set Up GitHub Copilot
 
@@ -47,22 +46,36 @@ Follow the official [VS Code Copilot setup guide](https://code.visualstudio.com/
 
 If your VS Code version already includes GitHub Copilot Chat, focus on signing in and enabling features rather than installing Chat separately.
 
-There are many alternatives to Github Copilot for LLM coding assistance; feel free to use your favorite, but this text assumes the use of Github Copilot.
+There are many alternatives to GitHub Copilot for LLM coding assistance; feel free to use your favorite, but this text assumes the use of GitHub Copilot.
 
 ## Step 4: Configuring Python in VS Code
 
 Follow the official [VS Code Python Quick Start guide](https://code.visualstudio.com/docs/python/python-quick-start) for detailed instructions on setting up Python on your machine and surveying the relevant features in VS Code.
 
-## Step 5: Test Your Python Setup
+## Step 5: Check Python in the Terminal
+
+Open VS Code's integrated terminal (menu: Terminal → New Terminal, or press ``Ctrl+` ``). Then check that Python is installed and on your PATH:
+
+```bash
+python3 --version
+```
+
+You should see a line like `Python 3.12.4`. (On Windows, the command may be `python --version` instead.) If you get "command not found" or "'python3' is not recognized", follow the [VS Code Python Quick Start](https://code.visualstudio.com/docs/python/python-quick-start) again, or use the Python extension's interpreter picker (run the "Python: Select Interpreter" command from the Command Palette).
+
+While you're there, try the interactive interpreter (the REPL): type `python3` and press Enter, then try evaluating `1 + 1`. Exit the REPL with `Ctrl + D` (on Windows, `Ctrl + Z` followed by Enter).
+
+## Step 6: Test Your Python Setup
 
 1. Open the test script in VS Code: [chapter01/test_setup.py](test_setup.py)
 2. Run the script by clicking the run button in the upper right corner
 3. A turtle graphics window should appear with the drawing
 4. Close the turtle window when done
 
-## Step 6: Test Your Copilot Setup
+If no window appears but the terminal check in Step 5 worked, you may be on a machine without a graphical display (for example, a remote or headless system). Python itself is fine — turtle simply needs a display to draw in.
 
-1. Reopen the test script in VS Code: [chapter01/test_setup.py](test_setup.py)
+## Step 7: Test Your Copilot Setup
+
+1. With the test script still open in VS Code: [chapter01/test_setup.py](test_setup.py)
 2. Open the Copilot Chat panel (press `Ctrl + Alt + I` or click the Chat icon in the Activity Bar).
 3. Type a question like: "What does this file do?" and press Enter.
 4. If Copilot responds with an explanation of the script, your setup is working.
@@ -78,18 +91,18 @@ If Copilot does not respond, check that you are signed in to your GitHub account
 ## Summary Checklist
 
 - [ ] VS Code installed and running
-- [ ] Python installed and accessible
+- [ ] Python installed and accessible (verified in the terminal)
 - [ ] Python extension installed in VS Code
 - [ ] GitHub Copilot installed and signed in
+- [ ] Ran `test_setup.py` and saw the turtle window
+- [ ] Asked Copilot a question and got an answer
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+This chapter was written for this edition and is not derived from the original book.
 
 Code license: [MIT License](https://mit-license.org/)
 
 Text license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Adaptation copyright 2026 [Titus Klinge](https://titusklinge.com)
-
-Adaptation license: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+Copyright 2026 [Titus Klinge](https://titusklinge.com)
