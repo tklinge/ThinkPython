@@ -4,7 +4,7 @@ In the previous chapter we used several functions provided by Python, like `int`
 In this chapter, you will learn how to create your own functions and run them.
 And we'll see how one function can call another.
 As examples, we'll display lyrics from Monty Python songs.
-These silly examples demonstrate an important feature -- the ability to write your own functions is the foundation of programming.
+These silly examples demonstrate an important feature — the ability to write your own functions is the foundation of programming.
 
 This chapter also introduces a new statement, the `for` loop, which is used to repeat a computation.
 
@@ -24,7 +24,7 @@ Anything that's a legal variable name is also a legal function name.
 
 The empty parentheses after the name indicate that this function doesn't take any arguments.
 
-The first line of the function definition is called the **header** -- the rest is called the **body**.
+The first line of the function definition is called the **header** — the rest is called the **body**.
 The header has to end with a colon and the body has to be indented. By convention, indentation is always four spaces.
 The body of this function is two print statements; in general, the body of a function can contain any number of statements of any kind.
 
@@ -269,7 +269,7 @@ In the frame for `print`, the question mark indicates that we don't know the nam
 ## Tracebacks
 
 When a runtime error occurs in a function, Python displays the name of the function that was running, the name of the function that called it, and so on, up the stack.
-To see an example, define a version of `print_twice` that contains an error -- it tries to print `cat`, which is a local variable in another function.
+To see an example, define a version of `print_twice` that contains an error — it tries to print `cat`, which is a local variable in another function.
 
 ```python
 def print_twice(string: str) -> None:
@@ -283,7 +283,7 @@ Now here's what happens when we run `cat_twice`.
 cat_twice(line1, line2)
 ```
 
-```
+```text
 Traceback (most recent call last):
   File "example.py", line 1, in <module>
     cat_twice(line1, line2)
@@ -346,7 +346,7 @@ Python provides functions that convert values from one type to another. The `int
 >>> int('32')
 32
 >>> int('Hello')
-ValueError: invalid literal for int(): Hello
+ValueError: invalid literal for int() with base 10: 'Hello'
 ```
 
 `int` can convert floating-point values to integers, but it doesn't round off; it chops off the fraction part:
@@ -463,7 +463,7 @@ But if the user types something other than a string of digits, you get an error:
 What is your favorite number?
 I need to think about that
 >>> int(num)
-ValueError: invalid literal for int() with base 10
+ValueError: invalid literal for int() with base 10: 'I need to think about that'
 ```
 
 We will see how to handle this kind of error later.
@@ -565,6 +565,15 @@ If you want to see all the concepts from this chapter in one place, run the file
 
 ## Exercises
 
+### Virtual assistant exercises
+
+These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about functions precisely.
+
+1. **Spaces vs. tabs.** Ask: "Tell me about spaces and tabs in Python." Follow up until you can explain why mixing tabs and spaces is a pitfall.
+2. **Write a `repeat` function.** Ask the VA to write a function called `repeat` that takes a string and an integer and prints the string that many times. If it uses a `for` loop, ask: "Can you do it without a `for` loop?" Compare the two versions.
+3. **Describe a function precisely.** Pick another function from this chapter and ask the VA to write it from your description. The challenge is describing it precisely enough to get what you want.
+4. **Debug `print_twice`.** Ask the VA what's wrong with a version of `print_twice` that prints `cat` instead of `string` (see the [Tracebacks](#tracebacks) section). Connect the answer to local variables and the stack diagrams.
+5. **`print`'s optional parameters.** Ask: "What optional parameters does the `print` function take, and what do they do?" Focus on `sep` and `end`, and try them in the REPL.
 
 ### Exercise 1: print_right
 
@@ -592,7 +601,7 @@ for n in range(99, 0, -1):
     print()
 ```
 
-You don't have to completely understand this example---we'll learn more about `for` loops and the `range` function later.
+You don't have to completely understand this example — we'll learn more about `for` loops and the `range` function later.
 
 ### Exercise 5: Explore // and %
 
@@ -686,11 +695,11 @@ Hint: The `int(...)` function does something very similar to `round(...)`. Think
 
 Open [`exercises/ex09_elapsed_time.py`](exercises/ex09_elapsed_time.py) and complete the program.
 
-Note: The seconds should be a value between 0 and 59! Therefore simply subtracting minutes and seconds will not work.
+Note: The seconds should be a value between 0 and 59! Therefore simply subtracting minutes and seconds will not work. The function returns the elapsed time as two values at once — a tuple — so write `return (minutes, seconds)`. You'll learn more about tuples in [Chapter 12](../chapter12/reading-12-tuples.md).
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 3 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Variables, assignment, `print()`, `input()`, type conversion (Chapters 2–3).
 
-**Solution awareness:** `demo_functions.py` contains solutions to exercises. Do NOT provide these directly to learners; use only to verify learner answers when asked.
+**Solution awareness:** `demo_functions.py` contains worked examples of the chapter's concepts (not exercise solutions). The exercise solutions live only in the learner's scaffold files — give hints, not solutions.
 
 ## Core Response Style (Required)
 
@@ -53,7 +53,7 @@ Default interaction shape:
 
 - For exercises, prefer hints before full solutions.
 - Accept conceptually correct answers without requiring exact parameter choices.
-- The exercise flow below has 10 exercises mapped to the reading.
+- The exercise flow below covers 5 virtual-assistant exercises plus 9 numbered exercises, mapped 1:1 to the reading.
 
 ## Chapter 4 Exercise Handling
 
