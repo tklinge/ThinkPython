@@ -404,11 +404,39 @@ Process chapters in small batches for separate commits:
 | H | ch13+14 | 6 | ✅ | `e06673c` — ch13 numbered + VA section → pointer; doctest `.clear()` convention; shelve trap documented in scaffolds + instructions; both instruction sets rebuilt/audited |
 | I | ch15+16 | 4 | ✅ | `7a7c7a3` — ch15 numbered + helpers-in-scaffold pattern; ch16 module-docstring doctests for class exercise; both instruction sets rebuilt (topic-lists, not exercises) |
 | J | ch17+18 | 12 | ✅ | `cc2cf93` — largest batch; Kangaroo reading bug fixed (mutable default); 80/80 doctests audited; both instruction sets rebuilt |
-| K | ch19 | 6 | ☐ | |
+| K | ch19 | 6 | ⏳ WIP | ex01–ex04 scaffolds written (uncommitted); see Next Action | 
 | L | Final cleanup | — | ☐ | README, global instructions |
 
 **Total new files:** plan counts are pre-content-verification estimates (Batch C delivered 4, not 5). Reconcile the final total in Batch L.
 
 ---
 
-**Next Action:** Batch J DONE. Continue (delegation active): **Batch K** (ch19, 6 planned files). ch19: set-based uses_none (1), can_spell (2), partition with defaultdict (3), Fibonacci with conditional expressions (4), memoized binomial coefficient (5), Deck __str__ with list comprehension (6) — demo demo_python_extras.py; data: words.txt in chapter dir. NOTE ch19 reading has two unnumbered "### Exercise:" headings (VA + 6 code exercises, per the earlier grep) — number 1-6, VA stays an unnumbered pointer. Verify readings first; audit instruction files WHOLE. After K: L (final cleanup + tally + consolidated review summary for bulk human review).
+## Batch K State (ch19) — checkpoint 2025-07-29 (machine reboot, mid-batch)
+
+**Uncommitted on disk:** `chapter19/exercises/ex01_uses_none.py`, `ex02_can_spell.py`, `ex03_partition.py`, `ex04_fibonacci.py` (4 of 6 files written; untracked in git — they survive the reboot). NO changes yet to the reading, the instructions, or anything else.
+
+**Verified this session (analysis done — do not redo):**
+- Reading has 7 unnumbered `### Exercise:` headings: VA pointer + 6 CODE (lines ~1083-1246 of `chapter19/reading-19-python-extras.md`). Number 1-6; VA stays unnumbered.
+- `demo_python_extras.py` contains an **Exercise solutions** section with all 6 solutions (`uses_none_set`, `can_spell`, `PokerHand.partition`, `fibonacci`, `binomial_coeff`, and the list-comp `Deck.__str__`) → the instructions' Solution-awareness line is ACCURATE (verify, don't assume — this one checks out).
+- **ch19 instructions misaligned** (same pattern as ch13/15/16/17): "Exercise 1: Ask a Virtual Assistant" collides with the reading's unnumbered VA pointer; Exercises 2-7 are chapter *topics* (Set operations / Counter / List comprehensions / any-all / Named tuples / Doctests and unittests), not the real exercises. Rebuild 1:1 with `File:` refs. Also: Anti-Spoiler calls the first exercise `uses_none_set` — the reading names it `uses_none` (demo uses `uses_none_set`); fix the name. Learning Outcomes and Common Pitfalls (set-of-strings, Counter subtraction, comprehension side effects, any/all short-circuit, defaultdict key creation) all verified against the reading — keep.
+- ch11's memoization technique (needed for Ex 5): module-level `known` dict (reading lines 529-552), not a parameter. Demo's `memo: dict | None = None` param is the demo's choice; scaffold follows ch11 pattern, doctests accept either.
+
+**Design decisions (already made; ex01-ex04 already written accordingly):**
+- **ex01_uses_none.py** — `uses_none(word: str, forbidden: str) -> bool`; 3 doctests verbatim from reading outline (banana/xyz→True, apple/efg→False, ''/abc→True). Loop-based original stays in reading as spec context.
+- **ex02_can_spell.py** — `can_spell(letters: str, word: str) -> bool`; 3 doctests from reading outline (belt T, late T, beet F). Includes `from collections import Counter` import (nudge, allowed).
+- **ex03_partition.py** — working helpers Card/Deck/Hand from the **ch19 reading** (ch19 variants: `add_card`/`pop_card`/`make_cards`/`shuffle` — NOT ch18's `put_card`/`take_card`), marked "Working helpers from the chapter's reading". Stub `PokerHand(Hand).partition(self) -> dict`. Deterministic 7-card doctest (suits 0,0,1,1,1,2,3): `sorted(hands)` → `[0, 1, 2, 3]`; `hands[1].cards` → `['3 of Diamonds', '7 of Diamonds', 'Queen of Diamonds']` (insertion order); `hands[3].cards` → `['King of Spades']`. Spec = dict keyed by suit index (per reading outline's docstring). Achievable by demo solution (`defaultdict(Hand)` + `return dict(hands)`).
+- **ex04_fibonacci.py** — `fibonacci(n: int) -> int`; doctests 0→0, 1→1 (from reading's original function), 10→55, 20→6765 (reading's test comments).
+- **ex05_binomial_coeff.py (TO WRITE)** — `binomial_coeff(n: int, k: int) -> int`; keep reading's original docstring (n:/k: lines) + 4 doctests: (10,4)→210 (reading), (5,0)→1, (0,1)→0, (6,3)→20 (from demo). Module docstring: reading's original function verbatim + "nested conditional expressions" + "memoize as in Chapter 11".
+- **ex06_deck_str.py (TO WRITE)** — working Card + Deck helpers (ch19 reading versions) with `__str__` as the stub (marked: helpers are not part of the exercise, `__str__` IS); keep `make_cards` working. Doctest: `Deck([Card(0, 2), Card(1, 10)])` printed → `2 of Clubs\n10 of Diamonds`. Reading's 52-card `print(deck)` test → mention in pointer sentence, not in doctest.
+
+**Remaining Batch K steps (in order):**
+1. Write `ex05_binomial_coeff.py`, `ex06_deck_str.py`.
+2. Reading: number headings `### Exercise 1: Set-based \`uses_none\`` … `### Exercise 6: Deck \`__str__\` with list comprehension` (VA stays `### Exercise: Ask a Virtual Assistant (topics exploration)`). Replace outline/test code blocks with pointer lines (ch18/ch15 format: "Open [`exercises/exNN_name.py`](exercises/exNN_name.py) and complete the X."). KEEP in reading: the loop-based `uses_none` (Ex 1 spec context), the original `fibonacci` (Ex 4), the original `binomial_coeff` (Ex 5), the original `__str__` (Ex 6), the ch18 `partition` original (Ex 3), the Ex 3 "create a deck, shuffle it…" test paragraph.
+3. Instructions: rebuild Exercise Handling 1:1 (VA section kept — VA 1 topic exploration + VA 2 unittest.main — drop the numbered "Exercise 1: Ask a Virtual Assistant" entry); 6 exercises with `File:` refs + coaching (Ex 3: guide toward defaultdict keyed by suit; Ex 5: conditional expression + ch11-style memo; Ex 6: target shape `\n`.join of a generator over self.cards — hint, not solution); fix anti-spoiler `uses_none_set` → `uses_none`.
+4. Verify: py_compile + import smoke on all 6; **doctest achievability audit on ALL 6** (all have doctests). Ex 5 audit ref must be self-contained for the harness (use a closure or function-attribute memo; or copy `__defaults__` — see Lessons Learned harness notes #2/#4). Ex 3 audit ref: `defaultdict(Hand)` loop + `return dict(hands)` (must be the real `Hand` from the loaded module — swap in the ref bound to `mod.__dict__`).
+5. Commit the whole batch (single commit, `Phase 3 Batch K: ...`).
+6. Update tracker (Progress Table row K, ch19 status line, Lessons Learned entry) + Next Action → **Batch L** (final cleanup + tally + consolidated review summary for bulk human review).
+
+---
+
+**Next Action:** Batch K is 40% done — see the **Batch K State** section above for the full checkpoint (files written, verified findings, design decisions, remaining steps). Resume at remaining step 1: write ex05/ex06 scaffolds.
