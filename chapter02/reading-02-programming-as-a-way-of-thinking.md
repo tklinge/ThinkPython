@@ -272,6 +272,8 @@ When learning programming, precision in symbols and structure matters. Small pun
 
 Programming errors are often called bugs. The process of finding and fixing them is debugging.
 
+Errors come in a few different kinds — **syntax errors**, **runtime errors**, and **logic errors** — and learning to tell them apart is one of the most useful debugging skills you can build. You will meet all three in [Chapter 3](../chapter03/reading-03-variables-and-statements.md).
+
 Debugging can be emotionally difficult. A helpful perspective is to treat the computer like a very fast, very literal assistant:
 
 - Strong at speed and precision
@@ -376,7 +378,7 @@ Run it in VS Code and explore the following prompts:
 
 1. Run the program with `0.1415`, then run it again with a different value between 0 and 1. What changed?
 2. What do you think `def main():` does? What does `main()` at the bottom do?
-3. What role do these pieces play: `input(...)`, `float(...)`, `for i in range(10):`, and `x = ...`?
+3. What role do these pieces play: `input(...)`, `float(...)`, `for _ in range(10):`, and `x = ...`? (The `_` is a conventional name for a loop variable you don't actually use inside the loop.)
 4. Predict what will happen if you enter a number outside 0 to 1. Then test.
 5. Predict what will happen if you enter something that is not a number. Then test.
 6. Modify one part of the program (for example, change `range(10)` to `range(20)`) and describe what changed.
@@ -387,7 +389,7 @@ The full guided exercise flow is hosted in the chapter instructions so your agen
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 1 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

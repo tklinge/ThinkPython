@@ -12,9 +12,9 @@ Instructions for AI coding agents working in this chapter.
 **Learning Outcomes.** By the end of this chapter, the learner will be able to:
 - **Evaluate** arithmetic and string expressions in the Python REPL
 - **Identify** the type of a value using `type()`
-- **Interpret** Python error messages and distinguish syntax errors from runtime errors
+- **Interpret** basic Python error messages (the syntax/runtime/logic distinction is taught in Chapter 3)
 - **Apply** type conversion functions (`int()`, `float()`, `str()`) to convert between types
-- **Compare** integer division (`//`), float division (`/`), and modulus (`%`)
+- **Compare** integer division (`//`) and float division (`/`)
 
 **Prerequisites:** None. Assumes VS Code is set up (Chapter 1).
 
