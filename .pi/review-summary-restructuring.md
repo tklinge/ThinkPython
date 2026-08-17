@@ -1,5 +1,7 @@
 # Review Summary — Structural Restructuring Pass
 
+> **Status (2026-08-17):** Review complete — Pass 2 simulation on the 6 suggested exercises (6/6 solvable, no issues) + bug-fix spot-checks (Kangaroo, interlocking loop, song loop) + coaching check. Results: AGENTS.md, "Human Review Results — Restructuring Pass". A full Pass 1 flow read-through remains optional (chapter flow was reviewed in the 2025-07-29 pass; the restructuring changed exercise sections, not flow).
+>
 > **Purpose:** Bulk human review of the restructuring (data localization, exercise scaffold files, Copilot instruction finalization). This is a review aid, not canon.
 > **Scope of change:** 16 chapter directories (ch04–ch19), 20 Copilot instruction files (9 rebuilt), README, global instructions, CHANGELOG, AGENTS.md.
 > **Commits:** see `git log --oneline` — one content commit per batch (A–K) plus tracker updates; the final Batch L commit covers docs.

@@ -228,4 +228,4 @@ if __name__ == '__main__':
 
 ---
 
-**Next Action:** Phase 3 complete (Batches A–L; Batch L: final cleanup commit after this one). **STOP point reached** — hand off to bulk human review: start at `.pi/review-summary-restructuring.md`, method per `.pi/skills/human-textbook-review/SKILL.md`. Phase 4 of this plan is satisfied by Batch L (its steps 1–8 map to the Batch L checklist).
+**Next Action:** None — **the restructuring is complete** (2026-08-17). Phase 3 Batches A–L done; Phase 4 satisfied by Batch L; the review stop point was cleared via a Pass 2 first-time-learner simulation on the new scaffolds (6/6 solvable, bug-fix spot-checks passed, no issues) — results in AGENTS.md ("Human Review Results — Restructuring Pass") and the phase 3 tracker.

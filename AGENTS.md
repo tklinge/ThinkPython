@@ -1,8 +1,9 @@
 # AGENTS.md — Editing Pass Tracker
 
-> **NOTE (2025-07-29):** The editing pass below is COMPLETE. The project has moved on to the **structural restructuring** (data localization, VA migration, exercise scaffold files, Copilot finalization). For in-progress work, see:
-> - `.pi/struct-restructuring-prompt.md` — overall plan (Phases 1–4, stop points, conventions)
-> - `.pi/phase3-exercise-files-tracker.md` — operational tracker (check **Progress Table** + **Next Action** at the bottom on context recovery)
+> **NOTE (2026-08-17):** The editing pass below is COMPLETE, and the **structural restructuring** (data localization, VA migration, 73 exercise scaffold files, Copilot finalization) is also COMPLETE — Batches A–L plus the review of the new scaffolds (see "Human Review Results — Restructuring Pass" below). History:
+> - `.pi/struct-restructuring-prompt.md` — overall plan (Phases 1–4)
+> - `.pi/phase3-exercise-files-tracker.md` — operational tracker (Progress Table + Lessons Learned)
+> - `.pi/review-summary-restructuring.md` — per-chapter change summary for the restructuring
 
 > Living document for the thorough editing pass. If conversation is interrupted, pick up from the **Current Status** section and the **Next Action** at the bottom.
 
@@ -13,7 +14,7 @@
 - **Completed items:** 27 of 27
 - **Blocking issues:** none
 
-**Next Action:** None — this pass is closed. See the note above for the active restructuring work.
+**Next Action:** None — this pass is closed. The restructuring pass is also closed (2026-08-17).
 
 ---
 
@@ -212,4 +213,42 @@ _Add observations, decisions, and context as work progresses. Use date stamps._
 
 ---
 
-**Next Action:** All Human Review issues fixed. Ready to commit.
+## Human Review Results — Restructuring Pass (Exercise Scaffolds)
+
+**Date:** 2026-08-17
+**Method:** Pass 2 — First-Time Learner Simulation on the new `exercises/` scaffolds (per `.pi/skills/human-textbook-review/SKILL.md`), plus spot-checks of the restructuring's bug fixes. Scope: the 6 exercises suggested in `.pi/review-summary-restructuring.md` + the Kangaroo fix. (Pass 1 full flow read-through of all 20 chapters was done in the 2025-07-29 pass; the restructuring changed exercise sections, not chapter flow.)
+
+### Simulation Log
+
+| Chapter | Exercise | Solvable? | Frustrated? | Notes |
+|---------|----------|-----------|-------------|-------|
+| Ch 04 | Ex 2: triangle | ✅ | ⚠️ minor | Doctest expects 3/2/1 leading spaces (base row keeps one leading space); the "natural" 2/1/0 pyramid fails the first try. The whitespace-warning comment in the scaffold covers it; doctest is the spec (Batch A precedent). |
+| Ch 07 | Ex 3: Ackermann | ✅ | ❌ | Definition in the docstring maps 1:1 to three branches. `ackermann(5, 5)` RecursionError exploration works as narrated. |
+| Ch 11 | Ex 5: is_interlocking | ✅ | ❌ | Solved with `word[0::2]`/`word[1::2]` (slice syntax from the reading). Capstone loop from the reading runs end-to-end from chapter11/ — 82 interlocking words. The `word_dict` fix is confirmed working. |
+| Ch 13 | Ex 2: Markov bigram keys | ✅ | ❌ | `add_bigram`, `song`, `punctuation` all resolvable from the reading as the scaffold promises. Song test reproduces the reading's claims exactly: `('half', 'a') → ['bee']`, all values single-element. `.clear()` doctest convention works as written. |
+| Ch 18 | Ex 3: has_straight | ✅ | ❌ | The zero-count trap is real: checking all keys finds a false 1-2-3-4-5 straight in the bad hand; filtering to nonzero counts passes all 6 doctests. The instructions' coaching note names the trap. |
+| Ch 19 | Ex 5: memoized binomial | ✅ | ❌ | Ch11-style module-level `known` dict works (doctests pass); nested conditional expression is a clean single line. |
+
+**Summary:** 6/6 immediately solvable with chapter-introduced tools; all doctests pass with straightforward solutions; all reading cross-references (helpers, test loops, data) resolve. No new issues.
+
+### Bug-Fix Spot-Checks (from the review summary)
+
+| Fix | Verified |
+|-----|----------|
+| ch18 Kangaroo (mutable default restored) | ✅ `ex07_kangaroo.py` run from chapter18/: both pouches print identical contents incl. `roo` itself — matches the reading's expected output verbatim. Reading intentionally withholds the class definition (learner pastes it to the assistant) — consistent. |
+| ch11 interlocking loop passes `word_dict` | ✅ loop runs, 82 results |
+| ch13 song/book test loops | ✅ song loop verified (above) |
+
+### Copilot Coaching Check (simulated exercises)
+
+All six `File:` entries checked: references resolve, coaching is Socratic (hints + doctest pointers, no solutions), and the ch18/ch19 coaching notes correctly name the non-obvious traps (zero-count ranks; memoization requirement).
+
+### Issues Log
+
+| # | Chapter | Type | Severity | Description |
+|---|---------|------|----------|-------------|
+| — | — | — | — | No issues found in this pass |
+
+---
+
+**Next Action:** None — restructuring review complete. All Human Review issues fixed.
