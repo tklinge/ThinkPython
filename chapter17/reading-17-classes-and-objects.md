@@ -531,121 +531,27 @@ The ability of a method or operator to work with multiple types of objects.
 
 For these exercises, consider asking your coding assistant for help — include the class definitions for `Point`, `Line`, and `Rectangle` in your prompt so it generates code that matches your API. Full interactive prompts are in your Copilot instructions.
 
-### Exercise: Line.__eq__
+### Exercise 1: Line.__eq__
 
 Write an `__eq__` method for the `Line` class that returns `True` if the `Line` objects refer to `Point` objects that are equivalent, in either order.
 
-You can use the following outline to get started.
-
-```python
-def __eq__(self, other: object) -> bool:
-    # Implement equivalence for Line (order-independent)
-    return None
-```
-
-You can use these examples to test your code.
-
-```python
-start1 = Point(0, 0)
-start2 = Point(0, 0)
-end = Point(200, 100)
-```
-
-This example should be `True` because the `Line` objects refer to `Point` objects that are equivalent, in the same order.
-
-```python
-line_a = Line(start1, end)
-line_b = Line(start2, end)
-line_a == line_b    # should be True
-```
-
-This example should be `True` because the `Line` objects refer to `Point` objects that are equivalent, in reverse order.
-
-```python
-line_c = Line(end, start1)
-line_a == line_c     # should be True
-```
+Open [`exercises/ex01_line_eq.py`](exercises/ex01_line_eq.py) and complete the method. The file includes the chapter's `Point` (with the `__eq__` from the "Equivalence and identity" section) and `Line` classes, and its doctests are the test examples: same order → `True`, reverse order → `True`, transitive → `True`, non-equivalent points → `False`.
 
 Equivalence should always be transitive — that is, if `line_a` and `line_b` are equivalent, and `line_a` and `line_c` are equivalent, then `line_b` and `line_c` should also be equivalent.
 
-```python
-line_b == line_c     # should be True
-```
-
-This example should be `False` because the `Line` objects refer to `Point` objects that are not equivalent.
-
-```python
-line_d = Line(start1, start2)
-line_a == line_d    # should be False
-```
-
-### Exercise: Line.midpoint
+### Exercise 2: Line.midpoint
 
 Write a `Line` method called `midpoint` that computes the midpoint of a line segment and returns the result as a `Point` object.
 
-You can use the following outline to get started.
+Open [`exercises/ex02_line_midpoint.py`](exercises/ex02_line_midpoint.py) and complete the method. Its doctests encode the reading's test examples: the midpoint of `(0, 0)` to `(300, 0)` is `Point(150.0, 0.0)`, and of `(0, 0)` to `(0, 150)` is `Point(0.0, 75.0)`.
 
-```python
-def midpoint(self) -> Point:
-    return Point(0, 0)
-```
-
-You can use the following examples to test your code and draw the result.
-
-```python
-start = Point(0, 0)
-end1 = Point(300, 0)
-end2 = Point(0, 150)
-line1 = Line(start, end1)
-line2 = Line(start, end2)
-
-mid1 = line1.midpoint()
-print(mid1)
-```
-
-```text
-Point(150.0, 0.0)
-```
-
-```python
-mid2 = line2.midpoint()
-print(mid2)
-```
-
-```text
-Point(0.0, 75.0)
-```
-
-```python
-line3 = Line(mid1, mid2)
-```
-
-### Exercise: Rectangle.midpoint
+### Exercise 3: Rectangle.midpoint
 
 Write a `Rectangle` method called `midpoint` that finds the point in the center of a rectangle and returns the result as a `Point` object.
 
-You can use the following outline to get started.
+Open [`exercises/ex03_rectangle_midpoint.py`](exercises/ex03_rectangle_midpoint.py) and complete the method. Its doctest encodes the reading's example: the center of a 100×80 rectangle at corner `(30, 20)`.
 
-```python
-def midpoint(self) -> Point:
-    return Point(0, 0)
-```
-
-You can use the following example to test your code.
-
-```python
-corner = Point(30, 20)
-rectangle = Rectangle(100, 80, corner)
-
-mid = rectangle.midpoint()
-print(mid)
-```
-
-```text
-Point(80.0, 60.0)
-```
-
-### Exercise: Rectangle.make_cross
+### Exercise 4: Rectangle.make_cross
 
 Write a `Rectangle` method called `make_cross` that:
 
@@ -653,71 +559,14 @@ Write a `Rectangle` method called `make_cross` that:
 2. Computes the midpoints of the four lines.
 3. Makes and returns a list of two `Line` objects that represent lines connecting opposite midpoints, forming a cross through the middle of the rectangle.
 
-You can use this outline to get started.
+Open [`exercises/ex04_rectangle_make_cross.py`](exercises/ex04_rectangle_make_cross.py) and complete the method. The file includes a working `Line.midpoint` (from Exercise 2), and its doctests check that the result is two `Line` objects.
 
-```python
-def make_cross(self) -> tuple[Line, Line]:
-    return []
-```
-
-You can use the following example to test your code.
-
-```python
-corner = Point(30, 20)
-rectangle = Rectangle(100, 80, corner)
-
-lines = rectangle.make_cross()
-print(lines)
-```
-
-### Exercise: Circle class
+### Exercise 5: Circle class
 
 Write a definition for a class named `Circle` with attributes `center` and `radius`, where `center` is a `Point` object and `radius` is a number.
 Include special methods `__init__` and `__str__`, and a method called `draw` that uses `turtle` functions to draw the circle.
 
-You can use the following function as a guide, which is a version of the `circle` function we wrote in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
-
-```python
-import math
-
-def draw_circle(radius: float) -> None:
-    circumference = 2 * math.pi * radius
-    n = 30
-    length = circumference / n
-    angle = 360 / n
-    left(angle / 2)
-    for i in range(n):
-        forward(length)
-        left(angle)
-```
-
-You can use the following example to test your code.
-We'll start with a square `Rectangle` with width and height `100`.
-
-```python
-corner = Point(20, 20)
-rectangle = Rectangle(100, 100, corner)
-```
-
-The following code should create a `Circle` that fits inside the square.
-
-```python
-center = rectangle.midpoint()
-radius = rectangle.height / 2
-
-circle = Circle(center, radius)
-print(circle)
-```
-
-If everything worked correctly, the following code should draw the circle inside the square (touching on all four sides).
-
-```python
-turtle = Turtle()
-turtle.speed(1)
-rectangle.draw()
-circle.draw()
-turtle.screen.exitonclick()
-```
+Open [`exercises/ex05_circle_class.py`](exercises/ex05_circle_class.py) and complete the class. Its docstring includes a `draw_circle` guide function (a version of the `circle` function we wrote in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md)), and its `main` block starts with a square `Rectangle` of width and height `100`, creates a `Circle` that fits inside it, and draws both — run it and check that the circle touches all four sides.
 
 ## Attribution
 

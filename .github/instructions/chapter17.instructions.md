@@ -19,7 +19,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Methods, `__init__`, `__str__`, operator overloading (Chapter 16).
 
-**Solution awareness:** `demo_classes_and_objects.py` and `draw_shapes.py` contain solutions to exercises. Do NOT provide these directly.
+**Solution awareness:** `demo_classes_and_objects.py` contains the chapter's reading examples plus solutions to all five exercises (Line.__eq__, both midpoint methods, make_cross, and the Circle class). `draw_shapes.py` draws the chapter's Point/Line/Rectangle examples (no exercise solutions). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -42,8 +42,10 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the `clone` exercise, guide toward `copy.copy()` or a custom method.
-- For the `moved` exercise, guide toward returning a new Point rather than mutating.
+- For `Line.__eq__`, guide toward comparing endpoints in both orders (`self.p1` with `other.p1` or `other.p2`); remind them `Point` already has the `__eq__` from the "Equivalence and identity" section.
+- For the midpoint methods, guide toward averaging the coordinates — the expected outputs (`Point(150.0, 0.0)`, `Point(80.0, 60.0)`) show the result must be floats, so use true division, not integer division.
+- For `make_cross`, guide toward `make_lines` → each line's midpoint → pairing opposite midpoints (top with bottom, left with right).
+- For the Circle exercise, guide toward the `draw_circle` guide function in the scaffold's docstring; position the turtle at the top of the circle (`center.y - radius`) before drawing, and verify the circle touches all four sides of the square.
 
 ## Chapter 17 Exercise Handling
 
@@ -56,35 +58,26 @@ Tone: patient, practical, and encouraging.
 **VA 2: Getting help with Point/Line/Rectangle exercises**
 - Coach: Remind the learner to include class definitions in any prompt to the assistant, so it generates code matching their API.
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: Line.__eq__
+File: `exercises/ex01_line_eq.py`. The file includes the chapter's `Point` (with `__eq__`) and `Line` classes. Capstone: the doctests — same order, reverse order, and transitivity all `True`; non-equivalent points `False`.
 
-See VA Exercises above. Guide the learner through VA 1 (immutable objects).
+### Exercise 2: Line.midpoint
+File: `exercises/ex02_line_midpoint.py`. Capstone: the doctests — `(0, 0)` to `(300, 0)` gives `Point(150.0, 0.0)`; `(0, 0)` to `(0, 150)` gives `Point(0.0, 75.0)`.
 
-### Exercise 2: Rectangle class
+### Exercise 3: Rectangle.midpoint
+File: `exercises/ex03_rectangle_midpoint.py`. Capstone: the doctest — the center of a 100×80 rectangle at corner `(30, 20)`.
 
-Guide the learner to design a Rectangle class with width, height, and corner attributes.
+### Exercise 4: Rectangle.make_cross
+File: `exercises/ex04_rectangle_make_cross.py` (includes a working `Line.midpoint` from Exercise 2). Capstone: the doctests — two `Line` objects connecting opposite midpoints.
 
-### Exercise 3: `contains` method
-
-Guide the learner to write a method that checks if a Point is inside a Rectangle.
-
-### Exercise 4: `intersects` method
-
-Guide the learner to write a method that checks if two Rectangles overlap.
-
-### Exercise 5: `diagonal` method
-
-Guide the learner to compute the diagonal length of a Rectangle.
-
-### Exercise 6: Shallow vs deep copy
-
-Guide the learner through experiments showing when shallow copy is insufficient.
+### Exercise 5: Circle class
+File: `exercises/ex05_circle_class.py` (includes working `Point`, `Line`, and `Rectangle` helpers; no doctests — the `main` block is a visual test). Capstone: run it and check that the circle fits the square, touching all four sides.
 
 ## Common Pitfalls
 
 - **Shallow copy with nested objects**: `copy.copy(rect)` copies the Rectangle but not its corner Point. Modifying the copied rect's corner modifies the original.
 - **Method chaining**: `p1.translate(1, 2).translate(3, 4)` doesn't work if `translate` returns `None`. Guide toward methods that return `self` or separate calls.
-- **`turtle` coordinate system**: Turtle's y-axis is inverted (positive y goes up on screen, but in math it's the opposite). This causes confusion in drawing.
+- **`turtle` coordinate system**: This chapter's coordinates (and the turtle screen) have `(0, 0)` at the upper-left, with positive y going DOWN — upside-down compared to the Cartesian plane from math class. This causes confusion when predicting where objects will draw.
 - **Object diagram complexity**: When multiple objects reference each other, diagrams get complex. Guide learners to trace references step by step.
 
 ## Out-of-Scope Handling

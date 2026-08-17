@@ -11,7 +11,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Learning Outcomes.** By the end of this chapter, the learner will be able to:
 - **Define** child classes that inherit from parent classes using the `class Child(Parent):` syntax
-- **Explain** the Method Resolution Order (MRO) and use `mro()` and `dir()` to debug it
+- **Explain** the Method Resolution Order (MRO) and use `mro()` to debug it
 - **Implement** comparison operators (`__eq__`, `__lt__`, `__le__`) to make objects totally ordered
 - **Apply** specialization: extending a parent class with domain-specific behavior
 - **Recognize** and fix the mutable default argument bug (`def func(x=[])`)
@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Classes, methods, operators, shallow/deep copy (Chapters 15–17).
 
-**Solution awareness:** `demo_inheritance.py` contains solutions to exercises (Card, Deck, Hand, BridgeHand, PokerHand, Kangaroo). Do NOT provide these directly.
+**Solution awareness:** `demo_inheritance.py` contains the chapter's reading examples plus solutions to all seven exercises (Trick.find_winner and the six PokerHand methods, plus the Kangaroo bug). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -65,37 +65,26 @@ Tone: patient, practical, and encouraging.
 - Prompt: "What's wrong with the following program?" then paste the `Kangaroo` class with mutable default.
 - Coach: Guide the learner to find the bug themselves first, then verify with the assistant.
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: `Trick.find_winner`
+File: `exercises/ex01_find_winner.py`. Guide toward tracking the led suit (the first card's suit) and the highest rank in it. The doctests include a trick where no one follows the led suit (the first card wins).
 
-See VA Exercises above. Guide the learner through VA 1 (OOP pros/cons) — pick 2-3 questions.
+### Exercise 2: `PokerHand.has_flush`
+File: `exercises/ex02_has_flush.py`. Guide toward checking for 5+ cards of the same suit using `get_suit_counts()`.
 
-### Exercise 2: `Trick.find_winner`
+### Exercise 3: `PokerHand.has_straight`
+File: `exercises/ex03_has_straight.py`. The scaffold starts from the reading's outline (the Ace-counting lines are pre-filled). Guide toward checking windows of `n` consecutive ranks — and toward filtering to ranks with nonzero counts, since the outline stores `0` for absent Ace positions.
 
-Guide the learner to write `find_winner` that returns the index of the winning card.
+### Exercise 4: `PokerHand.has_straightflush`
+File: `exercises/ex04_has_straightflush.py` (includes a working `has_straight` from Exercise 3). Emphasize that the SAME five cards must be both a straight and a flush — checking `has_straight()` and `has_flush()` separately is not enough (the `straight_and_flush` doctest hand shows why).
 
-### Exercise 3: `PokerHand.has_flush`
+### Exercise 5: `PokerHand.check_sets` and `has_pair`
+File: `exercises/ex05_check_sets.py`. Guide toward sorting the rank counts (descending) and greedily matching each needed size. `has_pair` is already written in the file — it composes `check_sets`.
 
-Guide the learner to check for 5+ cards of the same suit using `get_suit_counts()`.
+### Exercise 6: `PokerHand.has_full_house`
+File: `exercises/ex06_has_full_house.py` (includes a working `check_sets` from Exercise 5). Guide toward `check_sets(3, 2)`.
 
-### Exercise 4: `PokerHand.has_straight`
-
-Guide the learner to check for 5 consecutive ranks.
-
-### Exercise 5: `PokerHand.has_straightflush`
-
-Guide the learner to check that the SAME five cards are both a straight and a flush.
-
-### Exercise 6: `PokerHand.check_sets`
-
-Guide the learner toward sorting rank counts and matching against need_list.
-
-### Exercise 7: `PokerHand.has_full_house`
-
-Guide the learner toward `check_sets(3, 2)`.
-
-### Exercise 8: Kangaroo (cautionary tale)
-
-Guide the learner to discover and fix the mutable default argument bug.
+### Exercise 7: Kangaroo (cautionary tale)
+File: `exercises/ex07_kangaroo.py`. Have the learner run it first — both pouches print the same contents, including `roo` itself. Guide toward testing `kanga.contents is roo.contents`; the bug is the mutable default `contents=[]`. Do not reveal the fix until the learner has found it.
 
 ## Common Pitfalls
 
