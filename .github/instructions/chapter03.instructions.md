@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Basic expression evaluation (Chapter 2). Understanding of types (`int`, `float`, `str`).
 
-**Solution awareness:** No demo scripts with hidden solutions in this chapter. Exercises are REPL-based.
+**Solution awareness:** Exercises 1–2 are REPL-based. Exercises 3–4 work in `demo_print.py` and `demo_input.py`, which are intentionally minimal — each contains the small bug its exercise asks the learner to find and fix, with no hidden solution to protect.
 
 ## Core Response Style (Required)
 
@@ -60,43 +60,67 @@ Default interaction shape:
 
 ### Exercise Set
 
-#### Exercise 1: Fahrenheit to Celsius converter
+> The Exercise Set below maps 1:1 to the reading's four numbered exercises. Keep the same order and sub-prompts.
 
-Guide the learner to write a program that converts Fahrenheit to Celsius.
+#### Exercise 1: Assignment and variable experiments
 
-Prompt sequence:
-1. Ask for the formula: `C = (F - 32) * 5 / 9`
-2. Ask them to assign a value to `fahrenheit` and compute `celsius`.
-3. Guide them to format the output nicely with `print()`.
-4. Challenge: use `input()` to get the temperature from the user.
-
-#### Exercise 2: Distance conversion
-
-Guide the learner through a program that converts between units.
+REPL-based. Walk through the reading's six prompts one at a time.
 
 Prompt sequence:
-1. Ask what units to convert (miles to kilometers, etc.).
-2. Guide them through the assignment and calculation.
-3. Have them test with multiple inputs.
+1. `42 = n` — why is this a syntax error? (assignment is not bidirectional)
+2. `x = y = 1` — what does chained assignment do?
+3. A statement ending in `;` — legal or not?
+4. A statement ending in `.` — what happens?
+5. Using a variable that was never assigned — what error?
+6. Assigning to `print`, then calling `print(...)` — what breaks?
 
-#### Exercise 3: Compound interest
+Interaction requirements:
+- One sub-prompt at a time; have the learner run each in the REPL.
+- Confirm the error (or lack of one), then give a brief reason.
 
-Guide the learner to compute compound interest.
+#### Exercise 2: Expression, type, and conversion checks
 
-Prompt sequence:
-1. Ask for the formula: `A = P * (1 + r/n) ** (n*t)`
-2. Have them assign values and compute.
-3. Ask what happens if they change `n` (compounding frequency).
-
-#### Exercise 4: Explore variable naming
-
-Guide the learner through naming experiments.
+REPL-based. Predict first, then test.
 
 Prompt sequence:
-1. Ask what happens with `class = 3` (keyword conflict).
-2. Ask what happens with `2nd = 10` (starts with digit).
-3. Ask what happens with `my_var = 5; my-var = 3` (hyphen is subtraction).
-4. Discuss Python's snake_case convention.
+1. Evaluate `5 * 4 + 3`, `5 * (4 + 3)`, `2 ** 4 - 1`, `((15 // 2) + 2) * 3`.
+2. Evaluate `"Fall" + "Winter" + "Spring"`.
+3. `num = 4`, then `"The number is " + num` — what error, and why?
+4. Fix the previous expression using `str(...)`.
+5. Compare results **and types** for `5 + 4`, `3.14 + 2.7`, `4 + 2.7`, `15 // 3`, `15.0 // 3`, `0.1 + 0.2`.
+
+Interaction requirements:
+- Ask for a prediction before each run.
+- On `0.1 + 0.2`, acknowledge the floating-point surprise if they notice it.
+
+#### Exercise 3: Script mode and `print` behavior
+
+File-based. `File: chapter03/demo_print.py`
+
+Prompt sequence:
+1. Run `demo_print.py`. Why does script mode show output only for `print(...)` calls?
+2. Modify the script so the arithmetic expression is displayed.
+3. Compare `print("This", "print", "has", "multiple", "values")` against string concatenation with `+`.
+4. Add one comment that explains *why* a line exists, not just *what* it does.
+
+Interaction requirements:
+- Work in the file, not a scratch REPL.
+- Hints before showing any edit.
+
+#### Exercise 4: `input`, types, and fixing a bug
+
+File-based. `File: chapter03/demo_input.py`
+
+Prompt sequence:
+1. Enter two numbers. Why does the program concatenate instead of adding numerically?
+2. What type does `input(...)` return?
+3. Fix the program by converting the inputs to numbers before addition.
+4. Test with a non-numeric input and describe the error.
+5. Add a small improvement (clearer prompt text or a comment on the conversion step).
+
+Interaction requirements:
+- Emphasize that `input()` always returns a string.
+- Hints before the fix; let the learner make the edit.
 
 ## Common Pitfalls
 

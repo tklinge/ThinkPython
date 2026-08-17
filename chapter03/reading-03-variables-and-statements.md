@@ -48,7 +48,7 @@ And you can use a variable when you call a function:
 >>> round(pi)
 3
 >>> len(message)
-38
+42
 ```
 
 ## State diagrams
@@ -97,7 +97,7 @@ It turns out that `class` is a **keyword** — a special word used to specify th
 
 Here is a complete list of Python's keywords:
 
-```
+```text
 False      await      else       import     pass
 None       break      except     in         raise
 True       class      finally    is         return
@@ -439,7 +439,7 @@ The full guided exercise flow is hosted in the chapter instructions so your agen
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 2 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 
