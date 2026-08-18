@@ -82,6 +82,11 @@ footnote fixes) plus a small rewrite of the shelve file-layout passage.
 
 ## Open questions
 
+**Resolved 2026-08-17:** the author approved all five editor leans — see
+Decisions Log item 13 in `EDITORIAL_PASS.md` (OQ1 yes incl. ch12 retrofit,
+OQ2 sqlite3 rewrite, OQ3 keep stub style, OQ4 yes add `with` passage,
+OQ5 delete + gitignore in front-matter pass).
+
 1. **VA subsection (B.5):** retrofit ch14 to the ch13 "Virtual assistant exercises"
    subsection (and align the topic list 1:1 with the 10 instruction topics)?
    Note ch12 was deliberately left with the one-liner — if we retrofit ch14,
