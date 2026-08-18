@@ -41,6 +41,8 @@ def is_image(path: str, extensions: list[str]) -> bool:
     True
     >>> is_image('photos/notes.txt', ['jpg'])
     False
+    >>> is_image('photos/photo1.jpeg', ['jpg', 'jpeg'])
+    True
     """
     # YOUR CODE HERE
     pass

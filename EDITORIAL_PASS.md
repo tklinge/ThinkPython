@@ -157,28 +157,15 @@ the book-chapter offset actually applied in footers is repo ch − 1
 commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
 is stale (corrected in the front-matter pass).
 
-**Next:** **apply the ch14 fixes** (report + all five OQ rulings approved —
-Decisions Log item 13), then continue ch15–20 (report → stop → discuss),
-then front matter (item 21), then final Step-0 re-sweep + CHANGELOG entry.
+**Next:** **continue ch15–20** (report → stop → discuss), then front matter
+(item 21), then final Step-0 re-sweep + CHANGELOG entry.
 
-**Session handoff (2026-08-17, updated after ch14 rulings):** the next agent
-should
-1. **Apply the ch14 fixes** per `editorial-pass/reports/chapter14.md` and
-   Decisions Log item 13 (author approved all editor leans, so every finding
-   is green-lit unless the author says otherwise mid-session): A.1 shelve
-   layout rewrite (sqlite3 single file + legacy-backend footnote), A.2
-   listdir order note, A.3 md5-security sentence, A.4 demo pyyaml wording,
-   B.1 G1 two-fence→`>>>` conversion of the whole reading, B.2 footer (book
-   Ch. 13), B.3 Code Exploration section, B.4 demo solutions NOTE marker,
-   B.5 VA subsection + 1:1 topic alignment with the instructions file —
-   **including the ch12 retrofit** the ruling implies (do it in the same
-   commit), B.6 keep the stub style consistent across all three scaffolds,
-   B.7 `shelve.Shelf` annotations, C.1 `with` passage + soften the
-   instructions' file-closing pitfall, C.2 short pickle note in the reading,
-   C.4 capstone reword, C.5 add jpeg doctest to ex03, D.1–D.3 prose fixes.
-   One commit: "Editorial pass ch14: apply discussed fixes"; then mark
-   tracker item 14 `✅` (note the ch12 retrofit in the commit message).
-2. **Continue ch15–20** (report → stop → discuss), applying the already-ruled
+**Session handoff (2026-08-18, after ch14 fixes applied):** the ch14 fixes
+are done (commit "Editorial pass ch14: apply discussed fixes" — all findings
+A.1–A.4, B.1–B.7, C.1–C.5, D.1–D.3 per the report + Decisions Log item 13,
+including the ch12 VA-subsection retrofit in the same commit). The next
+agent should
+1. **Continue ch15–20** (report → stop → discuss), applying the already-ruled
    conventions: G1 (`>>>` single-fence transcripts — `def` blocks stay in
    `python` fences, REPL sessions become `text` fences with `>>>`/`...`),
    G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG state/object/stack/
@@ -191,14 +178,15 @@ should
    book ch = repo ch − 1; ch15–20 footers still need the book-chapter
    reference), plus Decisions Log items 11–12 (demo-solutions marker pattern;
    random-output re-run + version caveat; bare `KeyError` for dict-choice
-   errors).
-3. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
+   errors). Note: `dr_jekyll.txt` (Decisions Log item 13 OQ5) is in
+   `chapter13/`, not the repo root as the ch14 report said.
+2. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
    instructions/.vscode) — includes correcting the stale "N−2" offset in
    AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1),
    fixing AGENTS.md's demo-solutions wording per Decisions Log item 11, and
    the ch14 report's repo-hygiene note (untracked `dr_jekyll.txt` at repo
    root — delete and add to `.gitignore`, per Decisions Log item 13 OQ5).
-4. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
+3. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
    below).
 
 **Lessons learned (avoid re-litigating):**
@@ -217,7 +205,7 @@ should
   db/shelve transcripts by running them, not from the book.
 | 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | ✅ |
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ✅ |
-| 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | 📝 |
+| 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises | ⬜ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | ⬜ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ⬜ |

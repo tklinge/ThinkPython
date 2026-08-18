@@ -3,7 +3,8 @@
 Run this script in VS Code to see examples of file paths, f-strings,
 YAML serialization, shelve databases, MD5 hashing, and directory walking.
 
-Requires: pyyaml package (pip install pyyaml)
+Uses the pyyaml package for the YAML section (that section is skipped if it
+is not installed).
 """
 import os
 import hashlib
@@ -69,7 +70,12 @@ def sort_word(word: str) -> str:
     return ''.join(sorted(word))
 
 
-def add_word(word: str, db) -> None:
+# NOTE: add_word, replace_all, is_image, add_path, and walk_images below
+# are complete solutions to Exercises 1–3 — coach with hints, don't paste
+# these in.
+
+
+def add_word(word: str, db: shelve.Shelf) -> None:
     """Add a word to a shelve database that maps sorted letters to anagram lists.
 
     If the key (sorted letters) already exists, appends to the existing list.

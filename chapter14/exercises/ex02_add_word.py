@@ -17,7 +17,10 @@ and the expected result of looking up the key 'opst':
 """
 
 
-def add_word(word: str, db: object) -> None:
+import shelve
+
+
+def add_word(word: str, db: shelve.Shelf) -> None:
     """Add word to the shelf db under its sorted-letter key.
     """
     # sort the letters of the word to make a key

@@ -74,7 +74,7 @@ File: `exercises/ex03_duplicate_files.py`. Three functions in order: is_image (d
 
 ## Common Pitfalls
 
-- **File not closed**: Forgetting `f.close()` after opening. This chapter opens and closes files (and shelves) explicitly — remind the learner to close each one when done.
+- **File not closed**: Forgetting `f.close()` after opening. Prefer the `with open(…) as f:` idiom, which closes the file automatically; if opening manually (as the chapter does, to keep the mechanics visible), remind the learner to close each file (and shelf) when done.
 - **File path**: `open('words.txt')` uses the current working directory. On different machines/contexts, this may differ.
 - **`read()` after exhaustion**: Calling `read()` or iterating a file after it's been fully read gives empty results. Need to re-open or seek.
 - **Shelve mutation**: `db[key].append(word)` updates a *copy*, not the shelf. Read the value, mutate it, then write it back: `values = db[key]; values.append(word); db[key] = values`. The reading's "Storing data structures" section covers this — add_word and add_path both trip over it.

@@ -632,7 +632,16 @@ A collection of values, organized to perform certain operations efficiently.
 
 ## Exercises
 
-The exercises in this chapter are more challenging than previous chapters. Consider asking your coding assistant for help — break problems into small functions and test them first. You'll find that the assistant may not get everything right on the first try, giving you practice refining prompts. Full interactive prompts are in your Copilot instructions.
+### Virtual assistant exercises
+
+The exercises in this chapter are more challenging than previous chapters, so it's a good idea to practice getting help from your coding agent (the "VA").
+
+1. **Are tuples always hashable?** Ask: "Are Python tuples always hashable?" Push until you can explain *when* a tuple is hashable, then test the answer by trying to use a tuple that contains a list as a dictionary key.
+2. **Strategy for difficult problems.** Ask the VA to help you break a big problem into small functions; test each function, then compose them. This is the incremental development strategy from Chapter 7, applied to the harder problems in this chapter.
+
+You'll find that the assistant may not get everything right on the first try, giving you practice refining prompts.
+
+Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Hashability of tuples
 
