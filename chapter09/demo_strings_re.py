@@ -83,6 +83,9 @@ def uses_any(word: str, letters: str) -> bool:
     return False
 
 
+# NOTE: check_word and check_word2 below are complete solutions to
+# Exercises 3 and 4 — coach with hints, don't paste these in.
+
 def check_word(word: str) -> bool:
     """Check if a 5-letter word could be the Wordle target given clues.
 

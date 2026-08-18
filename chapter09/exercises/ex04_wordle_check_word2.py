@@ -19,6 +19,7 @@ uses_any (a working version is included below).
 """
 
 
+# ---- Working helper from the previous chapter (not part of the exercise) ----
 def uses_any(word: str, letters: str) -> bool:
     """Checks if a word uses any of a list of letters.
 
@@ -27,7 +28,6 @@ def uses_any(word: str, letters: str) -> bool:
     >>> uses_any('apple', 'xyz')
     False
     """
-    # Working helper from the previous chapter — included so you can build on it.
     for letter in word.lower():
         if letter in letters.lower():
             return True

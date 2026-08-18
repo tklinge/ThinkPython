@@ -15,30 +15,24 @@ You can select a character from a string with the bracket operator.
 This example statement selects character number 1 from `fruit` and
 assigns it to `letter`:
 
-```python
-fruit = 'banana'
-letter = fruit[1]
+```text
+>>> fruit = 'banana'
+>>> letter = fruit[1]
 ```
 
 The expression in brackets is an **index**, so called because it *indicates* which character in the sequence to select.
 But the result might not be what you expect.
 
-```python
-letter
-```
-
 ```text
+>>> letter
 'a'
 ```
 
 The letter with index `1` is actually the second letter of the string.
 An index is an offset from the beginning of the string, so the offset of the first letter is `0`.
 
-```python
-fruit[0]
-```
-
 ```text
+>>> fruit[0]
 'b'
 ```
 
@@ -46,74 +40,53 @@ You can think of `'b'` as the 0th letter of `'banana'` -- pronounced "zero-eth".
 
 The index in brackets can be a variable.
 
-```python
-i = 1
-fruit[i]
-```
-
 ```text
+>>> i = 1
+>>> fruit[i]
 'a'
 ```
 
 Or an expression that contains variables and operators.
 
-```python
-fruit[i+1]
-```
-
 ```text
+>>> fruit[i+1]
 'n'
 ```
 
 But the value of the index has to be an integer -- otherwise you get a `TypeError`.
 
-```python
-fruit[1.5]
-```
-
 ```text
+>>> fruit[1.5]
 TypeError: string indices must be integers
 ```
 
 As we saw in [Chapter 2](../chapter02/reading-02-programming-as-a-way-of-thinking.md), we can use the built-in function `len` to get the length of a string.
 
-```python
-n = len(fruit)
-n
-```
-
 ```text
+>>> n = len(fruit)
+>>> n
 6
 ```
 
 To get the last letter of a string, you might be tempted to write this:
 
-```python
-fruit[n]
-```
-
 ```text
+>>> fruit[n]
 IndexError: string index out of range
 ```
 
 But that causes an `IndexError` because there is no letter in `'banana'` with the index 6. Because we started counting at `0`, the six letters are numbered `0` to `5`. To get the last character, you have to subtract `1` from `n`:
 
-```python
-fruit[n-1]
-```
-
 ```text
+>>> fruit[n-1]
 'a'
 ```
 
 But there's an easier way.
 To get the last letter in a string, you can use a negative index, which counts backward from the end.
 
-```python
-fruit[-1]
-```
-
 ```text
+>>> fruit[-1]
 'a'
 ```
 
@@ -124,12 +97,9 @@ The index `-1` selects the last letter, `-2` selects the second to last, and so 
 A segment of a string is called a **slice**.
 Selecting a slice is similar to selecting a character.
 
-```python
-fruit = 'banana'
-fruit[0:3]
-```
-
 ```text
+>>> fruit = 'banana'
+>>> fruit[0:3]
 'ban'
 ```
 
@@ -143,31 +113,22 @@ For example, the slice `[3:6]` selects the letters `ana`, which means that `6` i
 
 If you omit the first index, the slice starts at the beginning of the string.
 
-```python
-fruit[:3]
-```
-
 ```text
+>>> fruit[:3]
 'ban'
 ```
 
 If you omit the second index, the slice goes to the end of the string:
 
-```python
-fruit[3:]
-```
-
 ```text
+>>> fruit[3:]
 'ana'
 ```
 
 If the first index is greater than or equal to the second, the result is an **empty string**, represented by two quotation marks:
 
-```python
-fruit[3:3]
-```
-
 ```text
+>>> fruit[3:3]
 ''
 ```
 
@@ -175,11 +136,8 @@ An empty string contains no characters and has length 0.
 
 Continuing this example, what do you think `fruit[:]` means? Try it in the REPL and see.
 
-```python
-fruit[:]
-```
-
 ```text
+>>> fruit[:]
 'banana'
 ```
 
@@ -188,12 +146,9 @@ fruit[:]
 It is tempting to use the `[]` operator on the left side of an
 assignment, with the intention of changing a character in a string, like this:
 
-```python
-greeting = 'Hello, world!'
-greeting[0] = 'J'
-```
-
 ```text
+>>> greeting = 'Hello, world!'
+>>> greeting[0] = 'J'
 TypeError: 'str' object does not support item assignment
 ```
 
@@ -205,23 +160,17 @@ For now, an **object** is the same thing as a value, but we will refine that def
 The reason for this error is that strings are **immutable**, which means you can't change an existing string.
 The best you can do is create a new string that is a variation of the original.
 
-```python
-new_greeting = 'J' + greeting[1:]
-new_greeting
-```
-
 ```text
+>>> new_greeting = 'J' + greeting[1:]
+>>> new_greeting
 'Jello, world!'
 ```
 
 This example concatenates a new first letter onto a slice of `greeting`.
 It has no effect on the original string.
 
-```python
-greeting
-```
-
 ```text
+>>> greeting
 'Hello, world!'
 ```
 
@@ -230,14 +179,10 @@ greeting
 The relational operators work on strings. To see if two strings are
 equal, we can use the `==` operator.
 
-```python
-word = 'banana'
-
-if word == 'banana':
-    print('All right, banana.')
-```
-
 ```text
+>>> word = 'banana'
+>>> if word == 'banana':
+...     print('All right, banana.')
 All right, banana.
 ```
 
@@ -254,11 +199,8 @@ def compare_word(word: str) -> None:
         print('All right, banana.')
 ```
 
-```python
-compare_word('apple')
-```
-
 ```text
+>>> compare_word('apple')
 apple comes before banana.
 ```
 
@@ -266,11 +208,8 @@ Python does not handle uppercase and lowercase letters the same way
 people do. All the uppercase letters come before all the lowercase
 letters, so:
 
-```python
-compare_word('Pineapple')
-```
-
 ```text
+>>> compare_word('Pineapple')
 Pineapple comes before banana.
 ```
 
@@ -285,13 +224,10 @@ For example, the method `upper` takes a string and returns a new string with all
 
 Instead of the function syntax `upper(word)`, it uses the method syntax `word.upper()`.
 
-```python
-word = 'banana'
-new_word = word.upper()
-new_word
-```
-
 ```text
+>>> word = 'banana'
+>>> new_word = word.upper()
+>>> new_word
 'BANANA'
 ```
 
@@ -307,8 +243,8 @@ As an example, we'll work with the text of *Dracula*, a novel by Bram Stoker tha
 
 We'll use the bundled plain text file `pg345.txt`, which we can open for reading like this:
 
-```python
-reader = open('pg345.txt')
+```text
+>>> reader = open('pg345.txt')
 ```
 
 In addition to the text of the book, this file contains a section at the beginning with information about the book and a section at the end with information about the license.
@@ -324,24 +260,21 @@ def is_special_line(line: str) -> bool:
 
 We can use this function to loop through the lines in the file and print only the special lines.
 
-```python
-for line in reader:
-    if is_special_line(line):
-        print(line.strip())
-```
-
 ```text
-*** Dracula, by Bram Stoker [This is a country text, or GNUT]
-*** This file is a text version of the public domain book "Dracula" by Bram Stoker
+>>> for line in reader:
+...     if is_special_line(line):
+...         print(line.strip())
+*** START OF THE PROJECT GUTENBERG EBOOK DRACULA ***
+*** END OF THE PROJECT GUTENBERG EBOOK DRACULA ***
 ```
 
 Now let's create a new file, called `pg345_cleaned.txt`, that contains only the text of the book.
 In order to loop through the book again, we have to open it again for reading.
 And, to write a new file, we can open it for writing.
 
-```python
-reader = open('pg345.txt')
-writer = open('pg345_cleaned.txt', 'w')
+```text
+>>> reader = open('pg345.txt')
+>>> writer = open('pg345_cleaned.txt', 'w')
 ```
 
 `open` takes an optional parameter that specifies the "mode" -- in this example, `'w'` indicates that we're opening the file for writing.
@@ -349,22 +282,19 @@ If the file doesn't exist, it will be created; if it already exists, the content
 
 As a first step, we'll loop through the file until we find the first special line.
 
-```python
-for line in reader:
-    if is_special_line(line):
-        break
+```text
+>>> for line in reader:
+...     if is_special_line(line):
+...         break
 ```
 
 The `break` statement "breaks" out of the loop -- that is, it causes the loop to end immediately, before we get to the end of the file.
 
 When the loop exits, `line` contains the special line that made the conditional true.
 
-```python
-line
-```
-
 ```text
-'*** Dracula, by Bram Stoker [This is a country text, or GNUT]\n'
+>>> line
+'*** START OF THE PROJECT GUTENBERG EBOOK DRACULA ***\n'
 ```
 
 Because `reader` keeps track of where it is in the file, we can use a second loop to pick up where we left off.
@@ -373,47 +303,43 @@ The following loop reads the rest of the file, one line at a time.
 When it finds the special line that indicates the end of the text, it breaks out of the loop.
 Otherwise, it writes the line to the output file.
 
-```python
-for line in reader:
-    if is_special_line(line):
-        break
-    writer.write(line)
+```text
+>>> for line in reader:
+...     if is_special_line(line):
+...         break
+...     writer.write(line)
 ```
 
 When this loop exits, `line` contains the second special line.
 
-```python
-line
-```
-
 ```text
-'*** END OF THE PROJECT GUTENBERG EBOOK DRACULA\n'
+>>> line
+'*** END OF THE PROJECT GUTENBERG EBOOK DRACULA ***\n'
 ```
 
 At this point `reader` and `writer` are still open, which means we could keep reading lines from `reader` or writing lines to `writer`.
 To indicate that we're done, we can close both files by invoking the `close` method.
 
-```python
-reader.close()
-writer.close()
+```text
+>>> reader.close()
+>>> writer.close()
 ```
 
 To check whether this process was successful, we can read the first few lines from the new file we just created.
 
-```python
-for line in open('pg345_cleaned.txt'):
-    line = line.strip()
-    if len(line) > 0:
-        print(line)
-    if line.endswith('Stoker'):
-        break
+```text
+>>> for line in open('pg345_cleaned.txt'):
+...     line = line.strip()
+...     if len(line) > 0:
+...         print(line)
+...     if line.endswith('Stoker'):
+...         break
+DRACULA
+_by_
+Bram Stoker
 ```
 
-```text
-DRACULA
-BY
-BRAM STOKER
-```
+The underscores around *by* are Project Gutenberg's way of marking italics.
 
 The `endswith` method checks whether a string ends with a given sequence of characters.
 
@@ -424,71 +350,56 @@ To make this change in the English version, we can loop through the book, use th
 
 We'll start by counting the lines in the cleaned version of the file.
 
-```python
-total = 0
-for line in open('pg345_cleaned.txt'):
-    total += 1
-
-total
-```
-
 ```text
-2330
+>>> total = 0
+>>> for line in open('pg345_cleaned.txt'):
+...     total += 1
+>>> total
+15475
 ```
 
 To see whether a line contains "Jonathan", we can use the `in` operator, which checks whether this sequence of characters appears anywhere in the line.
 
-```python
-total = 0
-for line in open('pg345_cleaned.txt'):
-    if 'Jonathan' in line:
-        total += 1
-
-total
-```
-
 ```text
+>>> total = 0
+>>> for line in open('pg345_cleaned.txt'):
+...     if 'Jonathan' in line:
+...         total += 1
+>>> total
 199
 ```
 
 There are 199 lines that contain the name, but that's not quite the total number of times it appears, because it can appear more than once in a line.
 To get the total, we can use the `count` method, which returns the number of times a sequence appears in a string.
 
-```python
-total = 0
-for line in open('pg345_cleaned.txt'):
-    total += line.count('Jonathan')
-
-total
-```
-
 ```text
-214
+>>> total = 0
+>>> for line in open('pg345_cleaned.txt'):
+...     total += line.count('Jonathan')
+>>> total
+200
 ```
 
 Now we can replace `'Jonathan'` with `'Thomas'` like this:
 
-```python
-writer = open('pg345_replaced.txt', 'w')
-
-for line in open('pg345_cleaned.txt'):
-    line = line.replace('Jonathan', 'Thomas')
-    writer.write(line)
+```text
+>>> writer = open('pg345_replaced.txt', 'w')
+>>> for line in open('pg345_cleaned.txt'):
+...     line = line.replace('Jonathan', 'Thomas')
+...     writer.write(line)
 ```
 
 The result is a new file called `pg345_replaced.txt` that contains a version of *Dracula* where Jonathan Harker is called Thomas.
 
-```python
-total = 0
-for line in open('pg345_replaced.txt'):
-    total += line.count('Thomas')
-
-total
-```
-
 ```text
-214
+>>> total = 0
+>>> for line in open('pg345_replaced.txt'):
+...     total += line.count('Thomas')
+>>> total
+207
 ```
+
+The count is a little higher than the 200 occurrences of `Jonathan` because "Thomas" is also the name of another character in the book.
 
 ## Regular expressions
 
@@ -500,79 +411,60 @@ Suppose, again, that we want to find all lines that contain a particular word.
 For a change, let's look for references to the titular character of the book, Count Dracula.
 Here's a line that mentions him.
 
-```python
-text = "I am Dracula; and I bid you welcome, Mr. Harker, to my house."
+```text
+>>> text = "I am Dracula; and I bid you welcome, Mr. Harker, to my house."
 ```
 
 And here's the **pattern** we'll use to search.
 
-```python
-pattern = 'Dracula'
+```text
+>>> pattern = 'Dracula'
 ```
 
 A module called `re` provides functions related to regular expressions.
 We can import it like this and use the `search` function to check whether the pattern appears in the text.
 
-```python
-import re
-
-result = re.search(pattern, text)
-result
-```
-
 ```text
+>>> import re
+>>> result = re.search(pattern, text)
+>>> result
 <re.Match object; span=(5, 12), match='Dracula'>
 ```
 
 If the pattern appears in the text, `search` returns a `Match` object that contains the results of the search.
 Among other information, it has a variable named `string` that contains the text that was searched.
 
-```python
-result.string
-```
-
 ```text
+>>> result.string
 'I am Dracula; and I bid you welcome, Mr. Harker, to my house.'
 ```
 
 It also provides a method called `group` that returns the part of the text that matched the pattern.
 
-```python
-result.group()
-```
-
 ```text
+>>> result.group()
 'Dracula'
 ```
 
 And it provides a method called `span` that returns the index in the text where the pattern starts and ends.
 
-```python
-result.span()
-```
-
 ```text
+>>> result.span()
 (5, 12)
 ```
 
 If the pattern doesn't appear in the text, the return value from `search` is `None`.
 
-```python
-result = re.search('Count', text)
-print(result)
-```
-
 ```text
+>>> result = re.search('Count', text)
+>>> print(result)
 None
 ```
 
 So we can check whether the search was successful by checking whether the result is `None`.
 
-```python
-result == None
-```
-
 ```text
+>>> result == None
 True
 ```
 
@@ -588,13 +480,10 @@ def find_first(pattern: str) -> re.Match | None:
 
 We can use it to find the first mention of a character.
 
-```python
-result = find_first('Harker')
-result.string
-```
-
 ```text
-'  3rd May, 1893.\n'
+>>> result = find_first('Harker')
+>>> result.string
+'CHAPTER I. Jonathan Harker’s Journal\n'
 ```
 
 For this example, we didn't have to use regular expressions -- we could have done the same thing more easily with the `in` operator.
@@ -604,14 +493,11 @@ For example, if the pattern includes the vertical bar character, `'|'`, it can m
 Suppose we want to find the first mention of Mina Murray in the book, but we are not sure whether she is referred to by first name or last.
 We can use the following pattern, which matches either name.
 
-```python
-pattern = 'Mina|Murray'
-result = find_first(pattern)
-result.string
-```
-
 ```text
-"  'You know, Mina, that I've a right to a little information, don't you?' said my friend, with a smile, which was the most amusing thing I ever saw in him.\n"
+>>> pattern = 'Mina|Murray'
+>>> result = find_first(pattern)
+>>> result.string
+'CHAPTER V. Letters—Lucy and Mina\n'
 ```
 
 We can use a pattern like this to see how many times a character is mentioned by either name.
@@ -629,34 +515,25 @@ def count_matches(pattern: str) -> int:
 
 Now let's see how many times Mina is mentioned.
 
-```python
-count_matches('Mina|Murray')
-```
-
 ```text
-232
+>>> count_matches('Mina|Murray')
+229
 ```
 
 The special character `'^'` matches the beginning of a string, so we can find a line that starts with a given pattern.
 
-```python
-result = find_first('^Dracula')
-result.string
-```
-
 ```text
-'Dracula\n'
+>>> result = find_first('^Dracula')
+>>> result.string
+'Dracula, jumping to his feet, said:--\n'
 ```
 
 And the special character `'$'` matches the end of a string, so we can find a line that ends with a given pattern (ignoring the newline at the end).
 
-```python
-result = find_first('Harker$')
-result.string
-```
-
 ```text
-'  Harker\n'
+>>> result = find_first('Harker$')
+>>> result.string
+'by five o’clock, we must start off; for it won’t do to leave Mrs. Harker\n'
 ```
 
 ## String substitution
@@ -665,20 +542,17 @@ Bram Stoker was born in Ireland, and when *Dracula* was published in 1897, he wa
 So we would expect him to use the British spelling of words like "centre" and "colour".
 To check, we can use the following pattern, which matches either "centre" or the American spelling "center".
 
-```python
-pattern = 'cent(er|re)'
+```text
+>>> pattern = 'cent(er|re)'
 ```
 
 In this pattern, the parentheses enclose the part of the pattern the vertical bar applies to.
 So this pattern matches a sequence that starts with `'cent'` and ends with either `'er'` or `'re'`.
 
-```python
-result = find_first(pattern)
-result.string
-```
-
 ```text
-'  In the evening I rode along the omitted road to the Bistritz; I omi\n'
+>>> result = find_first(pattern)
+>>> result.string
+'horseshoe of the Carpathians, as if it were the centre of some sort of\n'
 ```
 
 As expected, he used the British spelling.
@@ -686,20 +560,17 @@ As expected, he used the British spelling.
 We can also check whether he used the British spelling of "colour".
 The following pattern uses the special character `'?'`, which means that the previous character is optional.
 
-```python
-pattern = 'colou?r'
+```text
+>>> pattern = 'colou?r'
 ```
 
 This pattern matches either "colour" with the `'u'` or "color" without it.
 
-```python
-result = find_first(pattern)
-line = result.string
-line
-```
-
 ```text
-'  I could not see my face, but the colour I saw was not that of my own.\n'
+>>> result = find_first(pattern)
+>>> line = result.string
+>>> line
+'undergarment with long double apron, front, and back, of coloured stuff\n'
 ```
 
 Again, as expected, he used the British spelling.
@@ -707,12 +578,9 @@ Again, as expected, he used the British spelling.
 Now suppose we want to produce an edition of the book with American spellings.
 We can use the `sub` function in the `re` module, which does **string substitution**.
 
-```python
-re.sub(pattern, 'color', line)
-```
-
 ```text
-"  I could not see my face, but the color I saw was not that of my own.\n"
+>>> re.sub(pattern, 'color', line)
+'undergarment with long double apron, front, and back, of colored stuff\n'
 ```
 
 The first argument is the pattern we want to find and replace, the second is what we want to replace it with, and the third is the string we want to search.
@@ -876,7 +744,7 @@ After cleaning the file, run the doctest in the exercise file to count the numbe
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 8 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 
