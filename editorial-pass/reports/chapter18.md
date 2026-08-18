@@ -115,6 +115,11 @@ defect: a **duplicated `@staticmethod` decorator** on the demo's
 
 ## Open questions
 
+**Resolved 2026-08-18:** the author approved both — see Decisions Log
+item 17 in `EDITORIAL_PASS.md` (OQ1 yes, add the version caveat;
+OQ2 yes, annotate `other: Deck`). The full findings list was approved for
+application in the same ruling.
+
 1. **Seeded-random caveat (B.6):** the `random.seed(3)` outputs match
    Python 3.14 exactly, so no correction was needed. Still add the
    Decision-12 half-sentence noting that exact seeded values vary by

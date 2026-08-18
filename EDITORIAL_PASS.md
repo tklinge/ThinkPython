@@ -171,6 +171,51 @@ consistently to later chapters.
     - **OQ2 (demo `__eq__` parity, C.3):** LEAVE AS-IS — keep the demo's
       `isinstance` guard in `Point.__eq__`; the reading mirrors the book
       and the guard is invisible to the scaffolds.
+17. **ch18 report — both open questions resolved (author approved,
+    2026-08-18):**
+    - **OQ1 (seeded-random caveat):** YES — add a half-sentence after the
+      first `random.seed(3)` shuffle block in the reading: the seed makes
+      the order repeatable, but the exact values vary by Python version
+      (Decision 12, minimal form). No transcript changes — the outputs
+      match 3.14 exactly.
+    - **OQ2 (`move_cards` annotation):** YES — annotate the polymorphic
+      parameter `other: Deck` in the reading and the demo (accurate: `Hand`
+      *is* a `Deck`; keeps the chapter's full-annotation convention).
+    **Non-open-question rulings (approved together, 2026-08-18):** apply
+    all per-chapter findings in the ch18 report — A.1 duplicate
+    `@staticmethod` deleted; A.2/A.3 annotations (`other: Deck`,
+    `item: object` in demo + ex07); A.4 Kangaroo fix-vs-bug wording in the
+    demo; B.1 all 18 two-fence pairs + 2 bare statement blocks → single
+    `text` fences; B.2 footer → book Ch. 17; B.3 Code Exploration section;
+    B.4 `# NOTE` markers (exercise-solutions section header + Kangaroo
+    section); B.5 VA subsection (3 topics 1:1 with instructions); B.7
+    ex03 "reading's outline" phrasing fix; D.1 wrapped `mro()` line left
+    as-is; C.2 `check_sets` greedy/descending note skipped (optional).
+18. **ch19 report — all three open questions resolved (author approved,
+    2026-08-18):**
+    - **OQ1 (set display-order note):** YES — add a short note after the
+      first multi-element set display: sets are unordered, so the order
+      elements appear in a displayed set varies from run to run; never
+      rely on display order. Keep the shown orderings (they're valid).
+    - **OQ2 (bare `list` annotations):** YES — convert `list` →
+      `list["Card"]` in the reading (2×), the demo (2×), and the ex03/ex06
+      scaffold `Deck` helpers, consistent with Decision 17 OQ2 and ch18's
+      own `Deck`.
+    - **OQ3 (`signature` → `sort_word`):** YES — rename in the two
+      `all_anagrams` blocks in the reading and in the demo, matching ch12's
+      actual helper name so the section is pasteable against ch12's code.
+    **Non-open-question rulings (approved together, 2026-08-18):** apply
+    all per-chapter findings in the ch19 report — A.1 `mean` transcript
+    `2.0` → `1.5`; A.2 set-order note; A.3 annotations; B.1 all 62 fence
+    conversions; B.2 `subtract` ref ch12 → ch13; B.3 Code Exploration
+    section; B.4 `# NOTE` markers (exercise-solutions section, `partition`,
+    `Deck.__str__`); B.5 VA subsection (2 topics 1:1 with instructions);
+    B.6 footer → book Ch. 18; B.7 `sort_word` rename; D.1 demo comment
+    "Chapter 17" → "Chapter 18"; D.2 demo `verbosity=2` → `0`. Skipped
+    (optional/low value): B.8 `run_doctests` annotation, C.3 `with open`
+    conversion, D.3 `<string>`/`<stdin>` half-sentence. C.2 `add_card`/
+    `pop_card` rename one-liner: apply (one sentence, prevents real
+    confusion).
 
 ## Tracker
 
@@ -265,8 +310,10 @@ outline" phrasing nit, optional `check_sets` greedy/descending note, and
 the wrapped `mro()` transcript line (book typesetting; leave?).
 Open questions: (1) add the Decision-12 "seeded values vary by Python
 version" half-sentence anyway? (editor leans yes-minimal) (2) `other: Deck`
-annotation or leave bare like the book? (editor leans `Deck`). Author
-rulings go in a new Decisions Log item 17.
+annotation or leave bare like the book? (editor leans `Deck`).
+
+**Resolved 2026-08-18:** both approved (and the full findings list) — see
+Decisions Log item 17.
 
 **Ch19 report filed 2026-08-18**
 (`editorial-pass/reports/chapter19.md`): one 🔴 transcript error —
@@ -291,10 +338,12 @@ Rest of the transcript re-runs and matches verbatim on 3.14 — including
 both namedtuple error messages, the `Point.__new__()` TypeError, and both
 unittest transcripts (modulo `<string>`/`<stdin>` + timing). 43/43 demo
 doctests, demo exit 0, all 6 scaffolds achievable, `words.txt` = 113783,
-`palindromes[:10]` matches. Open questions: (1) add the set-order note?
-(editor leans yes) (2) `list` → `list["Card"]`? (editor leans yes; keep
-consistent with the ch18 OQ2 annotation ruling) (3) rename `signature` →
-`sort_word` to match ch12? (editor leans rename).
+`palindromes[:10]` matches. Open questions: (1) add the set-order note? (editor leans yes) (2) `list`
+→ `list["Card"]`? (editor leans yes; keep consistent with the ch18 OQ2
+annotation ruling) (3) rename `signature` → `sort_word` to match ch12?
+(editor leans rename).
+
+**Resolved 2026-08-18:** all three approved — see Decisions Log item 18.
 
 **Next:**
 1. **Discuss the ch18 + ch19 reports**, record rulings (new Decisions Log
