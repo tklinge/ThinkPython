@@ -161,6 +161,16 @@ consistently to later chapters.
       "fractional part" sentence and add a half-sentence noting the `:02d`
       format specifiers accept only integers, so fractional seconds would
       take a format change.
+16. **ch17 report — both open questions resolved (author approved,
+    2026-08-18):**
+    - **OQ1 (turtle coordinate flip, B.7):** YES — add a one-sentence
+      note (in the Code Exploration section) that the reading's inline
+      turtle calls use raw coordinates for simplicity, while
+      `draw_shapes.py` flips the y-axis to match the "y grows down" screen
+      convention. No code changes.
+    - **OQ2 (demo `__eq__` parity, C.3):** LEAVE AS-IS — keep the demo's
+      `isinstance` guard in `Point.__eq__`; the reading mirrors the book
+      and the guard is invisible to the scaffolds.
 
 ## Tracker
 
@@ -257,7 +267,7 @@ leave)?: author rulings go in a new Decisions Log item 16.
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
-| 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | 📝 |
+| 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | 🔄 |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises | ⬜ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |

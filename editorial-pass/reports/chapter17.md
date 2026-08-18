@@ -76,6 +76,10 @@ not exist. Effort: **moderate** — mostly the four diagram rewrites.
 
 ## Open questions
 
+**Resolved 2026-08-18:** the author approved both — see Decisions Log
+item 16 in `EDITORIAL_PASS.md` (OQ1 yes, add the coordinate-flip note;
+OQ2 leave the demo's `isinstance` guard as-is).
+
 1. **Turtle coordinate flip (B.7):** add the one-sentence note that the
    reading's inline turtle calls use raw coordinates for simplicity while
    `draw_shapes.py` flips the y-axis to match the "y grows down" screen
