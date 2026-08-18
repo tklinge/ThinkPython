@@ -202,19 +202,34 @@ method" → "method"). **New Exercise 2**
 working `Time` helpers; doctests verified achievable in `/tmp`, reading +
 instructions + demo all updated to keep the 1:1 mapping). Also deleted
 the untracked `chapter15/images/` SVG leftovers from the ch15 Mermaid
-conversion (never committed). The next agent should
-1. **Start the ch17 report** (`editorial-pass/reports/chapter17.md` —
-   Classes and Objects; 2 demos, 5 exercises per the tracker), applying
-   the already-ruled conventions: G1 (`>>>` single-fence transcripts —
-   `def` blocks stay in `python` fences), G2 (ch17 has 4 SVGs —
-   `images/` with object×2, shallow-copy, state — convert to Mermaid and
-   delete the SVGs), G3 (VA subsection if topic-list style), G5 (Code
-   Exploration linking the demos + solutions warning where applicable),
-   G6 (footer — book ch = repo ch − 1; ch17 → book Ch. 16), plus
+conversion (never committed).
+
+**Ch17 report filed 2026-08-18** (`editorial-pass/reports/chapter17.md`):
+technically clean — full transcript sequence re-run and matching incl. the
+shallow-copy bug; all 4 doctested scaffolds achievable (11/11, 9/9, 4/4,
+5/5), demo runs exit 0. Findings: one 🔴 (demo tells learner to run
+nonexistent `draw_axes.py`), 9 two-fence blocks (G1), 4 SVGs → Mermaid
+(G2 — last big batch), no Code Exploration section and neither demo linked
+from the reading (G5), footer → book Ch. 16 (G6), VA subsection (G3),
+Decision-11 NOTE markers for 5 embedded solutions, `Rectangle.__init__`
+annotations missing (reading + demo), "line" vs `line1` prose nit.
+Open questions: (1) add note that reading's turtle code uses raw coords
+while `draw_shapes.py` flips y (editor leans yes)? (2) demo's `isinstance`
+guard in `Point.__eq__` — leave as-is or add to reading (editor leans
+leave)?: author rulings go in a new Decisions Log item 16.
+
+**Next:** **discuss the ch17 report**, apply the fixes, then
+1. **Start the ch18 report** (`editorial-pass/reports/chapter18.md` —
+   Inheritance; 1 demo, 7 exercises per the tracker), applying the
+   already-ruled conventions: G1 (`>>>` single-fence transcripts — `def`
+   blocks stay in `python` fences), G2 (SVG state/object/stack/call
+   diagrams → Mermaid if present), G3 (VA subsection if topic-list
+   style), G5 (Code Exploration linking the demo + solutions warning),
+   G6 (footer — book ch = repo ch − 1; ch18 → book Ch. 17), plus
    Decisions Log items 11 (demo-solutions `# NOTE` markers) and 12
    (random-output re-run + version caveat; bare `KeyError` for
    dict-choice errors). Then stop and discuss.
-2. Then continue ch18–20 the same way, then the front-matter pass (item
+2. Then continue ch19–20 the same way, then the front-matter pass (item
    21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
    includes correcting the stale "N−2" offset in AGENTS.md, this file,
    and CHANGELOG.md (actual offset is repo ch − 1), fixing AGENTS.md's
@@ -242,7 +257,7 @@ conversion (never committed). The next agent should
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
-| 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ⬜ |
+| 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | 📝 |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises | ⬜ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |
