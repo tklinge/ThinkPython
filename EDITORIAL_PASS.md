@@ -122,24 +122,36 @@ repo ch − 1 (ch02 → book Ch. 1 … ch12 → book Ch. 11), consistent with
 the ch02–07 commits and the ch08–12 reports; the "N−2" in AGENTS.md
 and this file is stale.
 
-**Next:** fresh editorial reports for ch13–20 (report-only), then
-front matter (item 21), then final Step-0 re-sweep + CHANGELOG entry.
+**Next:** discuss the ch13 report → apply approved fixes → then fresh
+editorial reports for ch14–20 (report-only), then front matter (item 21),
+then final Step-0 re-sweep + CHANGELOG entry.
 
-**Session handoff (2026-08-17, updated after ch08–12 commits):** the next
-agent should
-1. Start the editorial pass on **ch13–20** (report → stop → discuss),
-   applying the already-ruled conventions: G1 (`>>>` single-fence
-   transcripts), G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG
-   state/object/stack/call diagrams to Mermaid — ch15 and ch17 have
-   several; keep turtle-output PNGs), G3 (VA exercises in-reading),
-   G4 (NO next-chapter links), G5 (keep flat `demo_*.py`; add reading
-   links to demos that are only agent-discoverable), G6 (footers — book
-   ch = repo ch − 1; ch13–20 footers still need the book-chapter
+**Session handoff (2026-08-17, updated after ch13 report):** the next agent
+should
+1. **Finish ch13:** the report (`editorial-pass/reports/chapter13.md`) is
+   written and verified. It is **report-only — nothing is fixed yet.**
+   Discuss the 4 open questions with the author, then apply the approved
+   fixes in one commit. The two substantive findings: (🔴) the reading's
+   transcripts assume *straight-ASCII quotes* but the bundled `pg43.txt` uses
+   *curly Unicode quotes* — the `clean_word('"Behold!"')` example returns
+   ` '"behold!"'` not `'behold'`, and the punctuation-set + longest-words
+   displays show straight quotes (re-run against the bundled file, ch09-style);
+   (🟡) the seeded `random.choices` outputs (weighted words, bigram sample,
+   `KeyError` index) don't reproduce on Python 3.14.4 + bundled data. Plus the
+   standing convention items: G1 two-fence→`>>>` conversion, G6 footer
+   ("Adapted from Chapter 12"), G5 add a reading link to `demo_text_analysis.py`.
+2. **Continue ch14–20** (report → stop → discuss), applying the already-ruled
+   conventions: G1 (`>>>` single-fence transcripts), G2 (Mermaid/LaTeX fine in
+   vanilla preview; convert SVG state/object/stack/call diagrams to Mermaid —
+   ch15 and ch17 have several; keep turtle-output PNGs), G3 (VA exercises
+   in-reading), G4 (NO next-chapter links), G5 (keep flat `demo_*.py`; add
+   reading links to demos that are only agent-discoverable), G6 (footers —
+   book ch = repo ch − 1; ch14–20 footers still need the book-chapter
    reference).
-2. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
+3. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
    instructions/.vscode) — includes correcting the stale "N−2" offset in
    AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1).
-3. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
+4. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
    below).
 
 **Lessons learned (avoid re-litigating):**
@@ -153,7 +165,7 @@ agent should
   anti-pattern); the anti-pattern is a `python` fence for input +
   separate `text` fence for output.
 | 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | ✅ |
-| 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ⬜ |
+| 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | 📝 |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ⬜ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises | ⬜ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | ⬜ |
