@@ -148,6 +148,19 @@ consistently to later chapters.
       above the demo's `Time`/`Date` `__init__` constructors: `__init__`
       is covered in the next chapter; this is just a convenience
       constructor.
+15. **ch16 report — both open questions resolved (author approved,
+    2026-08-18):**
+    - **OQ1 (new exercise):** YES — add **Exercise 2: `add_time` as a
+      method** (`exercises/ex02_add_time_as_method.py`): (1) `add_time`
+      method on a working `Time` (helpers provided: `__init__`, `__str__`,
+      `time_to_int`, `int_to_time`); (2) `__add__` so `+` works on `Time`
+      objects. Covers the chapter's unpracticed centrepiece. Update
+      reading, instructions, and demo (per-method `# NOTE` markers) to
+      keep the 1:1 mapping.
+    - **OQ2 (fractional `second`):** option (a) — keep the book's
+      "fractional part" sentence and add a half-sentence noting the `:02d`
+      format specifiers accept only integers, so fractional seconds would
+      take a format change.
 
 ## Tracker
 
@@ -175,7 +188,18 @@ the book-chapter offset actually applied in footers is repo ch − 1
 commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
 is stale (corrected in the front-matter pass).
 
-**Next:** **start the ch16 report** (report → stop → discuss), then
+**Ch16 report filed 2026-08-18** (`editorial-pass/reports/chapter16.md`):
+no technical errors — all 16 transcripts re-run and match; standard
+retrofits outstanding (16 two-fence blocks → G1, footer → book Ch. 15,
+Code Exploration, Decision-11 demo NOTE, G3 VA subsection — 3 topics incl.
+the reading's missing VA 3 decorators; plus A.1 "positive" → "nonnegative",
+D.1 "class method" → "method"). Open questions pending author: (1) add an
+`ex02` scaffold for `add_time`/`__add__`? (editor leans yes), (2) fractional
+`second` wording — keep with a `:02d` caveat (a) or drop (b)? (editor leans a).
+Also: the untracked `chapter15/images/` SVG leftovers from the ch15 Mermaid
+conversion were deleted (they were never committed).
+
+**Next:** **discuss the ch16 report**, then
 continue ch17–20, then front matter (item 21), then final Step-0 re-sweep
 + CHANGELOG entry.
 
@@ -230,7 +254,7 @@ next agent should
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ✅ |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
-| 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | ⬜ |
+| 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | 📝 |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ⬜ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises | ⬜ |
