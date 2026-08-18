@@ -15,6 +15,7 @@ uses_only. A working version of uses_only is included below.
 """
 
 
+# ---- Working helper from Exercise 2 (not part of the exercise) ----
 def uses_only(word: str, available: str) -> bool:
     """Checks whether a word uses only the available letters.
 
@@ -23,7 +24,6 @@ def uses_only(word: str, available: str) -> bool:
     >>> uses_only('apple', 'apl')
     False
     """
-    # Working helper from Exercise 2 — included so you can build on it.
     return all(letter in available.lower() for letter in word.lower())
 
 

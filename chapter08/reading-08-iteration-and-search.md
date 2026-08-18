@@ -14,12 +14,9 @@ As an exercise, you'll use these tools to solve a word puzzle called "Spelling B
 
 In [Chapter 4](../chapter04/reading-04-functions.md) we saw a `for` loop that uses the `range` function to display a sequence of numbers.
 
-```python
-for i in range(3):
-    print(i, end=' ')
-```
-
 ```text
+>>> for i in range(3):
+...     print(i, end=' ')
 0 1 2
 ```
 
@@ -27,12 +24,9 @@ This version uses the keyword argument `end` so the `print` function puts a spac
 
 We can also use a `for` loop to display the letters in a string.
 
-```python
-for letter in 'Gadsby':
-    print(letter, end=' ')
-```
-
 ```text
+>>> for letter in 'Gadsby':
+...     print(letter, end=' ')
 G a d s b y
 ```
 
@@ -41,10 +35,10 @@ The variable defined in a `for` loop is called the **loop variable**.
 
 Now that we can loop through the letters in a word, we can check whether it contains the letter "e".
 
-```python
-for letter in "Gadsby":
-    if letter == 'E' or letter == 'e':
-        print('This word has an "e"')
+```text
+>>> for letter in "Gadsby":
+...     if letter == 'E' or letter == 'e':
+...         print('This word has an "e"')
 ```
 
 This produces no output because "Gadsby" has no "e".
@@ -52,7 +46,7 @@ This produces no output because "Gadsby" has no "e".
 Before we go on, let's encapsulate that loop in a function.
 
 ```python
-def has_e() -> bool:
+def has_e() -> None:
     for letter in "Gadsby":
         if letter == 'E' or letter == 'e':
             print('This word has an "e"')
@@ -80,19 +74,11 @@ def has_e(word: str) -> bool:
 
 Now we can test it:
 
-```python
-has_e('Gadsby')
-```
-
 ```text
+>>> has_e('Gadsby')
 False
-```
 
-```python
-has_e('Emma')
-```
-
-```text
+>>> has_e('Emma')
 True
 ```
 
@@ -104,17 +90,14 @@ The one we'll use is a list of about 114,000 official crossword words; that is, 
 The word list is in a file called `words.txt`.
 To read it, we'll use the built-in function `open`, which takes the name of the file as a parameter and returns a **file object** we can use to read the file.
 
-```python
-file_object = open('words.txt')
+```text
+>>> file_object = open('words.txt')
 ```
 
 The file object provides a function called `readline`, which reads characters from the file until it gets to a newline and returns the result as a string.
 
-```python
-file_object.readline()
-```
-
 ```text
+>>> file_object.readline()
 'aa\n'
 ```
 
@@ -126,23 +109,17 @@ The sequence `\n` represents the newline character that separates this word from
 
 The file object keeps track of where it is in the file, so if you call `readline` again, you get the next word:
 
-```python
-line = file_object.readline()
-line
-```
-
 ```text
+>>> line = file_object.readline()
+>>> line
 'aah\n'
 ```
 
 To remove the newline from the end of the word, we can use `strip`, which is a method associated with strings.
 
-```python
-word = line.strip()
-word
-```
-
 ```text
+>>> word = line.strip()
+>>> word
 'aah'
 ```
 
@@ -151,10 +128,10 @@ word
 You can also use a file object as part of a `for` loop.
 This program reads `words.txt` and prints each word, one per line:
 
-```python
-for line in open('words.txt'):
-    word = line.strip()
-    print(word)
+```text
+>>> for line in open('words.txt'):
+...     word = line.strip()
+...     print(word)
 ```
 
 When you run this in the REPL, it prints all 113,783 words. In practice you'd want to limit the output.
@@ -169,42 +146,40 @@ A new assignment makes an existing variable refer to a new value (and stop refer
 
 For example, here is an initial assignment that creates a variable.
 
-```python
-x = 5
-x
-```
-
 ```text
+>>> x = 5
+>>> x
 5
 ```
 
 And here is an assignment that changes the value of a variable.
 
-```python
-x = 7
-x
-```
-
 ```text
+>>> x = 7
+>>> x
 7
 ```
 
 The following figure shows what these assignments look like in a state diagram.
 
-![State diagram showing x rebinding](images/state-diagram-update.svg)
+```mermaid
+flowchart LR
+    x["x"]
+    five["5"]
+    seven["7"]
+    x -.-> five
+    x --> seven
+```
 
 The dotted arrow indicates that `x` no longer refers to `5`.
 The solid arrow indicates that it now refers to `7`.
 
 A common kind of assignment is an **update**, where the new value of the variable depends on the old.
 
-```python
-x = 7
-x = x + 1
-x
-```
-
 ```text
+>>> x = 7
+>>> x = x + 1
+>>> x
 8
 ```
 
@@ -212,23 +187,17 @@ This statement means "get the current value of `x`, add one, and assign the resu
 
 If you try to update a variable that doesn't exist, you get an error, because Python evaluates the expression on the right before it assigns a value to the variable on the left.
 
-```python
-z = z + 1
-```
-
 ```text
+>>> z = z + 1
 NameError: name 'z' is not defined
 ```
 
 Before you can update a variable, you have to **initialize** it, usually with a simple assignment:
 
-```python
-z = 0
-z = z + 1
-z
-```
-
 ```text
+>>> z = 0
+>>> z = z + 1
+>>> z
 1
 ```
 
@@ -236,12 +205,9 @@ Increasing the value of a variable is called an **increment**; decreasing the va
 Because these operations are so common, Python provides **augmented assignment operators** that update a variable more concisely.
 For example, the `+=` operator increments a variable by the given amount.
 
-```python
-z += 2
-z
-```
-
 ```text
+>>> z += 2
+>>> z
 3
 ```
 
@@ -251,23 +217,19 @@ There are augmented assignment operators for the other arithmetic operators, inc
 
 The following program counts the number of words in the word list.
 
-```python
-total = 0
-
-for line in open('words.txt'):
-    word = line.strip()
-    total += 1
+```text
+>>> total = 0
+>>> for line in open('words.txt'):
+...     word = line.strip()
+...     total += 1
 ```
 
 It starts by initializing `total` to `0`.
 Each time through the loop, it increments `total` by `1`.
 So when the loop exits, `total` refers to the total number of words.
 
-```python
-total
-```
-
 ```text
+>>> total
 113783
 ```
 
@@ -275,36 +237,31 @@ A variable like this, used to count the number of times something happens, is ca
 
 We can add a second counter to the program to keep track of the number of words that contain an "e".
 
-```python
-total = 0
-count = 0
-
-for line in open('words.txt'):
-    word = line.strip()
-    total = total + 1
-    if has_e(word):
-        count += 1
+```text
+>>> total = 0
+>>> count = 0
+>>> for line in open('words.txt'):
+...     word = line.strip()
+...     total = total + 1
+...     if has_e(word):
+...         count += 1
 ```
 
 Let's see how many words contain an "e".
 
-```python
-count
-```
-
 ```text
+>>> count
 76162
 ```
 
 As a percentage of `total`, about two-thirds of the words use the letter "e".
 
-```python
-count / total * 100
-```
-
 ```text
+>>> round(count / total * 100, 2)
 66.94
 ```
+
+The second argument to `round` is the number of decimal places to round to.
 
 So you can understand why it's difficult to craft a book without using any such words.
 
@@ -313,12 +270,9 @@ So you can understand why it's difficult to craft a book without using any such 
 The version of `has_e` we wrote in this chapter is more complicated than it needs to be.
 Python provides an operator, `in`, that checks whether a character appears in a string.
 
-```python
-word = 'Gadsby'
-'e' in word
-```
-
 ```text
+>>> word = 'Gadsby'
+>>> 'e' in word
 False
 ```
 
@@ -342,21 +296,15 @@ def has_e(word: str) -> bool:
 We can simplify this function even more using the method `lower`, which converts the letters in a string to lowercase.
 Here's an example.
 
-```python
-word.lower()
-```
-
 ```text
+>>> word.lower()
 'gadsby'
 ```
 
 `lower` makes a new string -- it does not modify the existing string -- so the value of `word` is unchanged.
 
-```python
-word
-```
-
 ```text
+>>> word
 'Gadsby'
 ```
 
@@ -367,19 +315,11 @@ def has_e(word: str) -> bool:
     return 'e' in word.lower()
 ```
 
-```python
-has_e('Gadsby')
-```
-
 ```text
+>>> has_e('Gadsby')
 False
-```
 
-```python
-has_e('Emma')
-```
-
-```text
+>>> has_e('Emma')
 True
 ```
 
@@ -398,31 +338,22 @@ def uses_any(word: str, letters: str) -> bool:
 
 Here's an example where the result is `True`.
 
-```python
-uses_any('banana', 'aeiou')
-```
-
 ```text
+>>> uses_any('banana', 'aeiou')
 True
 ```
 
 And another where it is `False`.
 
-```python
-uses_any('apple', 'xyz')
-```
-
 ```text
+>>> uses_any('apple', 'xyz')
 False
 ```
 
 `uses_any` converts `word` and `letters` to lowercase, so it works with any combination of cases.
 
-```python
-uses_any('Banana', 'AEIOU')
-```
-
 ```text
+>>> uses_any('Banana', 'AEIOU')
 True
 ```
 
@@ -476,11 +407,13 @@ def run_doctests(func: object) -> None:
 We haven't learned about `globals` and `__name__` yet -- you can ignore them.
 Now we can test `uses_any` like this.
 
-```python
-run_doctests(uses_any)
+```text
+>>> run_doctests(uses_any)
 ```
 
 When all tests pass, `run_doctests` produces no output -- in that case, no news is good news.
+
+The exercise files in this book use an equivalent built-in runner, `doctest.testmod()`, which runs all the doctests in a module -- same idea, less setup.
 
 To see what happens when a test fails, here's an incorrect version of `uses_any`.
 
@@ -502,11 +435,8 @@ def uses_any_incorrect(word: str, letters: str) -> bool:
 
 And here's what happens when we test it.
 
-```python
-run_doctests(uses_any_incorrect)
-```
-
 ```text
+>>> run_doctests(uses_any_incorrect)
 Failed example:
     uses_any_incorrect('banana', 'aeiou')
 Expected:
@@ -651,7 +581,7 @@ The file includes a working `uses_any` to build on. Ask your coding assistant ho
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 7 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 
