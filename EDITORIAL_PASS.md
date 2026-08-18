@@ -247,18 +247,40 @@ SVG-free for state/object/stack/call diagrams). C.3 left as-is per ruling
 16; D.1 skipped (optional). Demo re-ran exit 0, 52/52 doctests, all links
 resolve.
 
+**Ch18 report filed 2026-08-18**
+(`editorial-pass/reports/chapter18.md`): technically the cleanest chapter
+of the set — the full transcript re-runs and matches **exactly**, including
+both `random.seed(3)` sequences and the pre-`__lt__` `TypeError` message
+verbatim on 3.14; all six doctested scaffolds achievable (reference
+solutions in `/tmp`), ex07 runs and reproduces the shared-pouch bug with
+the mutable-default intact; demo runs exit 0, 104/104 doctests. Findings:
+no blockers; one 🟡 defect (demo's **duplicated `@staticmethod`** on
+`make_cards`), 18 two-fence pairs + 2 bare statement blocks (G1 — largest
+yet), 2 unannotated params (`move_cards`' `other` reading+demo,
+`Kangaroo.put_in_pouch`' `item` demo+ex07), no Code Exploration + demo
+never linked (G5, demo carries all 7 solutions), no `# NOTE` markers
+(Decision 11), VA one-liner → 3-topic subsection (G3), footer → book
+Ch. 17 (G6), demo Kangaroo fix-vs-bug wording nit, ex03 "reading's
+outline" phrasing nit, optional `check_sets` greedy/descending note, and
+the wrapped `mro()` transcript line (book typesetting; leave?).
+Open questions: (1) add the Decision-12 "seeded values vary by Python
+version" half-sentence anyway? (editor leans yes-minimal) (2) `other: Deck`
+annotation or leave bare like the book? (editor leans `Deck`). Author
+rulings go in a new Decisions Log item 17.
+
 **Next:**
-1. **Start the ch18 report** (`editorial-pass/reports/chapter18.md` —
-   Inheritance; 1 demo, 7 exercises per the tracker), applying the
-   already-ruled conventions: G1 (`>>>` single-fence transcripts — `def`
-   blocks stay in `python` fences), G2 (SVG state/object/stack/call
-   diagrams → Mermaid if present), G3 (VA subsection if topic-list
-   style), G5 (Code Exploration linking the demo + solutions warning),
-   G6 (footer — book ch = repo ch − 1; ch18 → book Ch. 17), plus
-   Decisions Log items 11 (demo-solutions `# NOTE` markers) and 12
+1. **Discuss the ch18 report** (`editorial-pass/reports/chapter18.md`),
+   record rulings as Decisions Log item 17, apply the fixes, commit, mark
+   row 18 ✅.
+2. **Start the ch19 report** (Python Extras; 1 demo, 6 exercises per the
+   tracker), applying the standing conventions: G1 (`>>>` single-fence
+   transcripts — `def` blocks stay in `python` fences), G3 (VA subsection
+   if topic-list style), G5 (Code Exploration linking the demo + solutions
+   warning), G6 (footer — book ch = repo ch − 1; ch19 → book Ch. 18),
+   plus Decisions Log items 11 (demo-solutions `# NOTE` markers) and 12
    (random-output re-run + version caveat; bare `KeyError` for
    dict-choice errors). Then stop and discuss.
-2. Then continue ch19–20 the same way, then the front-matter pass (item
+3. Then continue ch20 the same way, then the front-matter pass (item
    21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
    includes correcting the stale "N−2" offset in AGENTS.md, this file,
    and CHANGELOG.md (actual offset is repo ch − 1), fixing AGENTS.md's
@@ -287,7 +309,7 @@ resolve.
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ✅ |
-| 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
+| 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | 📝 |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises | ⬜ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |
 | 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ⬜ |
