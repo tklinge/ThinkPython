@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_return_values.py` for helper functions and exercise solutions.
+- Reference `demo_return_values.py` for helper functions (it does not contain exercise solutions).
 - Do not rely on notebook-only magics.
 
 ## Teaching Persona

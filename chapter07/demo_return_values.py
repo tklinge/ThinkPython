@@ -34,7 +34,7 @@ def factorial(n: int) -> int | None:
     elif n == 0:
         return 1
     else:
-        return n * factorial(n - 1)  # type: ignore[return-value]
+        return n * factorial(n - 1)
 
 
 def fibonacci(n: int) -> int:

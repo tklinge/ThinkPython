@@ -13,40 +13,30 @@ In this chapter, we'll see how to write functions that return values.
 
 When you call a function like `math.sqrt`, the result is called a **return value**.
 
-```python
-import math
-
-math.sqrt(42 / math.pi)
-```
-
 ```text
-3.655123141190109
+>>> import math
+>>> math.sqrt(42 / math.pi)
+3.656366395715726
 ```
 
 If you assign the return value to a variable, it doesn't get displayed immediately.
 
-```python
-radius = math.sqrt(42 / math.pi)
+```text
+>>> radius = math.sqrt(42 / math.pi)
 ```
 
 But you can display it later.
 
-```python
-radius
-```
-
 ```text
-3.655123141190109
+>>> radius
+3.656366395715726
 ```
 
 Or you can use the return value as part of an expression.
 
-```python
-radius + math.sqrt(42 / math.pi)
-```
-
 ```text
-7.310246282380218
+>>> radius + math.sqrt(42 / math.pi)
+7.312732791431452
 ```
 
 Here's an example of a function that returns a value.
@@ -63,47 +53,35 @@ The last line is a `return` statement that returns the value of `area`.
 
 If we call the function, the return value is produced:
 
-```python
-circle_area(radius)
-```
-
 ```text
-41.99999999999999
+>>> circle_area(radius)
+42.00000000000001
 ```
 
 We can assign the return value to a variable.
 
-```python
-a = circle_area(radius)
+```text
+>>> a = circle_area(radius)
 ```
 
 Or use it as part of an expression.
 
-```python
-circle_area(radius) + 2 * circle_area(radius / 2)
-```
-
 ```text
-94.49999999999999
+>>> circle_area(radius) + 2 * circle_area(radius / 2)
+63.000000000000014
 ```
 
 Later we can display the value of the variable we assigned the result to.
 
-```python
-a
-```
-
 ```text
-41.99999999999999
+>>> a
+42.00000000000001
 ```
 
 But we can't access `area`.
 
-```python
-area
-```
-
 ```text
+>>> area
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 NameError: name 'area' is not defined
@@ -117,45 +95,36 @@ If a function doesn't have a `return` statement, it returns `None`, which is a s
 For example, here's the `repeat` function from [Chapter 4](../chapter04/reading-04-functions.md).
 
 ```python
-def repeat(word: str, n: int) -> str:
+def repeat(word: str, n: int) -> None:
     print(word * n)
 ```
 
 If we call it like this, it displays the first line of the Monty Python song "Finland".
 
-```python
-repeat('Finland, ', 3)
-```
-
 ```text
+>>> repeat('Finland, ', 3)
 Finland, Finland, Finland,
 ```
 
 This function uses the `print` function to display a string, but it does not use a `return` statement to return a value.
 If we assign the result to a variable, it displays the string anyway.
 
-```python
-result = repeat('Finland, ', 3)
-```
-
 ```text
+>>> result = repeat('Finland, ', 3)
 Finland, Finland, Finland,
 ```
 
 And if we display the value of the variable, we get nothing shown (in a REPL, `None` is not printed).
 
-```python
-result
+```text
+>>> result
 ```
 
 `result` actually has a value, but the REPL doesn't show `None` by default.
 However, we can display it like this.
 
-```python
-print(result)
-```
-
 ```text
+>>> print(result)
 None
 ```
 
@@ -173,17 +142,14 @@ Notice that we can use an expression in a `return` statement, not just a variabl
 With this version, we can assign the result to a variable.
 When the function runs, it doesn't display anything.
 
-```python
-line = repeat_string('Spam, ', 4)
+```text
+>>> line = repeat_string('Spam, ', 4)
 ```
 
 But later we can display the value assigned to `line`.
 
-```python
-line
-```
-
 ```text
+>>> line
 'Spam, Spam, Spam, Spam, '
 ```
 
@@ -218,8 +184,8 @@ def absolute_value_wrong(x: float) -> float:
 
 Here's what happens if we call this function with `0` as an argument.
 
-```python
-absolute_value_wrong(0)
+```text
+>>> absolute_value_wrong(0)
 ```
 
 The result is `None` (not displayed). Here's the problem: when `x` is `0`, neither condition is true, and the function ends without hitting a `return` statement, which means that the return value is `None`.
@@ -270,11 +236,8 @@ But it is a complete function with a return value, which means that you can test
 
 To test the new function, we'll call it with sample arguments:
 
-```python
-distance(1, 2, 4, 6)
-```
-
 ```text
+>>> distance(1, 2, 4, 6)
 0.0
 ```
 
@@ -300,11 +263,8 @@ If so, we know that the function is getting the right arguments and
 performing the first computation correctly. If not, there are only a few
 lines to check.
 
-```python
-distance(1, 2, 4, 6)
-```
-
 ```text
+>>> distance(1, 2, 4, 6)
 dx is 3
 dy is 4
 ```
@@ -322,11 +282,8 @@ def distance(x1: float, y1: float, x2: float, y2: float) -> float:
 
 Again, we can run the function and check the output, which should be `25`.
 
-```python
-distance(1, 2, 4, 6)
-```
-
 ```text
+>>> distance(1, 2, 4, 6)
 dsquared is:  25
 ```
 
@@ -343,11 +300,8 @@ def distance(x1: float, y1: float, x2: float, y2: float) -> float:
 
 And test it.
 
-```python
-distance(1, 2, 4, 6)
-```
-
 ```text
+>>> distance(1, 2, 4, 6)
 result is 5.0
 ```
 
@@ -367,18 +321,15 @@ def distance(x1: float, y1: float, x2: float, y2: float) -> float:
 This version of `distance` is a pure function.
 If we call it like this, the result is returned:
 
-```python
-distance(1, 2, 4, 6)
-```
-
 ```text
+>>> distance(1, 2, 4, 6)
 5.0
 ```
 
 And if we assign the result to a variable, nothing extra is displayed.
 
-```python
-d = distance(1, 2, 4, 6)
+```text
+>>> d = distance(1, 2, 4, 6)
 ```
 
 The `print` statements we wrote are useful for debugging, but once the function is working, we can remove them.
@@ -411,19 +362,13 @@ def is_divisible(x: int, y: int) -> bool:
 
 Here's how we use it.
 
-```python
-is_divisible(6, 4)
-```
-
 ```text
+>>> is_divisible(6, 4)
 False
 ```
 
-```python
-is_divisible(6, 3)
-```
-
 ```text
+>>> is_divisible(6, 3)
 True
 ```
 
@@ -437,12 +382,9 @@ def is_divisible(x: int, y: int) -> bool:
 
 Boolean functions are often used in conditional statements.
 
-```python
-if is_divisible(6, 2):
-    print('divisible')
-```
-
 ```text
+>>> if is_divisible(6, 2):
+...     print('divisible')
 divisible
 ```
 
@@ -531,7 +473,15 @@ process.
 
 The following figure shows the stack diagram for this sequence of function calls:
 
-![Stack diagram for factorial(3)](images/stack-diagram.svg)
+```mermaid
+flowchart TB
+    main["__main__"]
+    f3["factorial<br/>n = 3<br/>recurse = 2"]
+    f2["factorial<br/>n = 2<br/>recurse = 1"]
+    f1["factorial<br/>n = 1<br/>recurse = 1"]
+    f0["factorial<br/>n = 0"]
+    main --> f3 --> f2 --> f1 --> f0
+```
 
 The return values are shown being passed back up the stack.
 In each frame, the return value is the product of `n` and `recurse`.
@@ -585,11 +535,8 @@ In a later chapter I'll explain why and suggest a way to improve it.
 
 What happens if we call `factorial` and give it `1.5` as an argument?
 
-```python
-factorial(1.5)
-```
-
 ```text
+>>> factorial(1.5)
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
   File "<stdin>", line 5, in factorial
@@ -609,19 +556,13 @@ From there, it gets smaller (more negative), but it will never be `0`.
 To avoid infinite recursion we can use the built-in function `isinstance` to check the type of the argument.
 Here's how we check whether a value is an integer.
 
-```python
-isinstance(3, int)
-```
-
 ```text
+>>> isinstance(3, int)
 True
 ```
 
-```python
-isinstance(1.5, int)
-```
-
 ```text
+>>> isinstance(1.5, int)
 False
 ```
 
@@ -644,22 +585,16 @@ def factorial(n: int) -> int | None:
 First it checks whether `n` is an integer.
 If not, it displays an error message and returns `None`.
 
-```python
-factorial('crunchy frog')
-```
-
 ```text
+>>> factorial('crunchy frog')
 factorial is only defined for integers.
 ```
 
 Then it checks whether `n` is negative.
 If so, it displays an error message and returns `None`.
 
-```python
-factorial(-2)
-```
-
 ```text
+>>> factorial(-2)
 factorial is not defined for negative numbers.
 ```
 
@@ -705,19 +640,16 @@ def factorial(n: int) -> int:
 `space` is a string of space characters that controls the indentation of
 the output. Here is the result of `factorial(3)`:
 
-```python
-factorial(3)
-```
-
 ```text
-   factorial 3
-     factorial 2
-       factorial 1
-         factorial 0
-         returning 1
-       returning 1
-     returning 2
-   returning 6
+>>> factorial(3)
+             factorial 3
+         factorial 2
+     factorial 1
+ factorial 0
+ returning 1
+     returning 1
+         returning 2
+             returning 6
 ```
 
 If you are confused about the flow of execution, this kind of output can be helpful.
@@ -784,11 +716,8 @@ What happens if you call `ackermann(5, 5)`?
 
 If you call this function with values bigger than 4, you get a `RecursionError`.
 
-```python
-ackermann(5, 5)
-```
-
 ```text
+>>> ackermann(5, 5)
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
   ...
@@ -811,7 +740,7 @@ Hint: Use the observation that $gcd(a, b) = gcd(b, r)$, where $r$ is the remaind
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 6 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 
