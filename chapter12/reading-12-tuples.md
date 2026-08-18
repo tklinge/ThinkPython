@@ -16,67 +16,49 @@ The important difference is that tuples are immutable.
 
 To create a tuple, you can write a comma-separated list of values.
 
-```python
-t = 'l', 'u', 'p', 'i', 'n'
-type(t)
-```
-
 ```text
+>>> t = 'l', 'u', 'p', 'i', 'n'
+>>> type(t)
 <class 'tuple'>
 ```
 
 Although it is not necessary, it is common to enclose tuples in parentheses.
 
-```python
-t = ('l', 'u', 'p', 'i', 'n')
-type(t)
-```
-
 ```text
+>>> t = ('l', 'u', 'p', 'i', 'n')
+>>> type(t)
 <class 'tuple'>
 ```
 
 To create a tuple with a single element, you have to include a final comma.
 
-```python
-t1 = 'p',
-type(t1)
-```
-
 ```text
-('p',)
+>>> t1 = 'p',
+>>> type(t1)
+<class 'tuple'>
 ```
 
 A single value in parentheses is not a tuple.
 
-```python
-t2 = ('p')
-type(t2)
-```
-
 ```text
+>>> t2 = ('p')
+>>> type(t2)
 <class 'str'>
 ```
 
 Another way to create a tuple is the built-in function `tuple`. With no argument, it creates an empty tuple.
 
-```python
-t = tuple()
-t
-```
-
 ```text
+>>> t = tuple()
+>>> t
 ()
 ```
 
 If the argument is a sequence (string, list or tuple), the result is a tuple with the elements of the sequence.
 
-```python
-t = tuple('lupin')
-t
-```
-
 ```text
+>>> t = tuple('lupin')
+>>> t
 ('l', 'u', 'p', 'i', 'n')
 ```
 
@@ -85,71 +67,50 @@ Because `tuple` is the name of a built-in function, you should avoid using it as
 Most list operators also work with tuples.
 For example, the bracket operator indexes an element.
 
-```python
-t[0]
-```
-
 ```text
+>>> t[0]
 'l'
 ```
 
 And the slice operator selects a range of elements.
 
-```python
-t[1:3]
-```
-
 ```text
+>>> t[1:3]
 ('u', 'p')
 ```
 
 The `+` operator concatenates tuples.
 
-```python
-tuple('lup') + ('i', 'n')
-```
-
 ```text
+>>> tuple('lup') + ('i', 'n')
 ('l', 'u', 'p', 'i', 'n')
 ```
 
 And the `*` operator duplicates a tuple a given number of times.
 
-```python
-tuple('spam') * 2
-```
-
 ```text
+>>> tuple('spam') * 2
 ('s', 'p', 'a', 'm', 's', 'p', 'a', 'm')
 ```
 
 The `sorted` function works with tuples -- but the result is a list, not a tuple.
 
-```python
-sorted(t)
-```
-
 ```text
+>>> sorted(t)
 ['i', 'l', 'n', 'p', 'u']
 ```
 
 The `reversed` function also works with tuples.
 
-```python
-reversed(t)
-```
-
 ```text
+>>> reversed(t)
 <reversed object at 0x...>
 ```
 
 The result is a `reversed` object, which we can convert to a list or tuple.
 
-```python
-tuple(reversed(t))
-```
-
 ```text
+>>> tuple(reversed(t))
 ('n', 'i', 'p', 'u', 'l')
 ```
 
@@ -159,21 +120,15 @@ Based on the examples so far, it might seem like tuples are the same as lists.
 
 If you try to modify a tuple with the bracket operator, you get a `TypeError`.
 
-```python
-t[0] = 'L'
-```
-
 ```text
+>>> t[0] = 'L'
 TypeError: 'tuple' object does not support item assignment
 ```
 
 And tuples don't have any of the methods that modify lists, like `append` and `remove`.
 
-```python
-t.remove('l')
-```
-
 ```text
+>>> t.remove('l')
 AttributeError: 'tuple' has no attribute 'remove'
 ```
 
@@ -182,42 +137,33 @@ Recall that an "attribute" is a variable or method associated with an object -- 
 Because tuples are immutable, they are hashable, which means they can be used as keys in a dictionary.
 For example, the following dictionary contains two tuples as keys that map to integers.
 
-```python
-d = {}
-d[1, 2] = 3
-d[3, 4] = 7
+```text
+>>> d = {}
+>>> d[1, 2] = 3
+>>> d[3, 4] = 7
 ```
 
 We can look up a tuple in a dictionary like this:
 
-```python
-d[1, 2]
-```
-
 ```text
+>>> d[1, 2]
 3
 ```
 
 Or if we have a variable that refers to a tuple, we can use it as a key.
 
-```python
-t = (3, 4)
-d[t]
-```
-
 ```text
+>>> t = (3, 4)
+>>> d[t]
 7
 ```
 
 Tuples can also appear as values in a dictionary.
 
-```python
-t = tuple('abc')
-d = {'key': t}
-d
-```
-
 ```text
+>>> t = tuple('abc')
+>>> d = {'key': t}
+>>> d
 {'key': ('a', 'b', 'c')}
 ```
 
@@ -225,62 +171,53 @@ d
 
 You can put a tuple of variables on the left side of an assignment, and a tuple of values on the right.
 
-```python
-a, b = 1, 2
+```text
+>>> a, b = 1, 2
 ```
 
 The values are assigned to the variables from left to right -- in this example, `a` gets the value `1` and `b` gets the value `2`.
 We can display the results like this:
 
-```python
-a, b
-```
-
 ```text
+>>> a, b
 (1, 2)
 ```
 
 More generally, if the left side of an assignment is a tuple, the right side can be any kind of sequence -- string, list or tuple.
 For example, to split an email address into a user name and a domain, you could write:
 
-```python
-email = 'monty@python.org'
-username, domain = email.split('@')
+```text
+>>> email = 'monty@python.org'
+>>> username, domain = email.split('@')
 ```
 
 The return value from `split` is a list with two elements -- the first element is assigned to `username`, the second to `domain`.
 
-```python
-username, domain
-```
-
 ```text
+>>> username, domain
 ('monty', 'python.org')
 ```
 
 The number of variables on the left and the number of values on the right have to be the same -- otherwise you get a `ValueError`.
 
-```python
-a, b = 1, 2, 3
-```
-
 ```text
+>>> a, b = 1, 2, 3
 ValueError: too many values to unpack (expected 2, got 3)
 ```
 
 Tuple assignment is useful if you want to swap the values of two variables.
 With conventional assignments, you have to use a temporary variable, like this:
 
-```python
-temp = a
-a = b
-b = temp
+```text
+>>> temp = a
+>>> a = b
+>>> b = temp
 ```
 
 That works, but with tuple assignment we can do the same thing without a temporary variable.
 
-```python
-a, b = b, a
+```text
+>>> a, b = b, a
 ```
 
 This works because all of the expressions on the right side are evaluated before any of the assignments.
@@ -288,15 +225,11 @@ This works because all of the expressions on the right side are evaluated before
 We can also use tuple assignment in a `for` statement.
 For example, to loop through the items in a dictionary, we can use the `items` method.
 
-```python
-d = {'one': 1, 'two': 2}
-
-for item in d.items():
-    key, value = item
-    print(key, '->', value)
-```
-
 ```text
+>>> d = {'one': 1, 'two': 2}
+>>> for item in d.items():
+...     key, value = item
+...     print(key, '->', value)
 one -> 1
 two -> 2
 ```
@@ -305,12 +238,9 @@ Each time through the loop, `item` is assigned a tuple that contains a key and t
 
 We can write this loop more concisely, like this:
 
-```python
-for key, value in d.items():
-    print(key, '->', value)
-```
-
 ```text
+>>> for key, value in d.items():
+...     print(key, '->', value)
 one -> 1
 two -> 2
 ```
@@ -324,30 +254,21 @@ For example, if you want to divide two integers and compute the quotient and rem
 
 The built-in function `divmod` takes two arguments and returns a tuple of two values, the quotient and remainder.
 
-```python
-divmod(7, 3)
-```
-
 ```text
+>>> divmod(7, 3)
 (2, 1)
 ```
 
 We can use tuple assignment to store the elements of the tuple in two variables.
 
-```python
-quotient, remainder = divmod(7, 3)
-quotient
-```
-
 ```text
+>>> quotient, remainder = divmod(7, 3)
+>>> quotient
 2
 ```
 
-```python
-remainder
-```
-
 ```text
+>>> remainder
 1
 ```
 
@@ -361,22 +282,16 @@ def min_max(t: list) -> tuple:
 `max` and `min` are built-in functions that find the largest and smallest elements of a sequence.
 `min_max` computes both and returns a tuple of two values.
 
-```python
-min_max([2, 4, 1, 3])
-```
-
 ```text
+>>> min_max([2, 4, 1, 3])
 (1, 4)
 ```
 
 We can assign the results to variables like this:
 
-```python
-low, high = min_max([2, 4, 1, 3])
-low, high
-```
-
 ```text
+>>> low, high = min_max([2, 4, 1, 3])
+>>> low, high
 (1, 4)
 ```
 
@@ -394,34 +309,25 @@ def mean(*args: int) -> float:
 The parameter can have any name you like, but `args` is conventional.
 We can call the function like this:
 
-```python
-mean(1, 2, 3)
-```
-
 ```text
+>>> mean(1, 2, 3)
 2.0
 ```
 
 If you have a sequence of values and you want to pass them to a function as multiple arguments, you can use the `*` operator to **unpack** the tuple.
 For example, `divmod` takes exactly two arguments -- if you pass a tuple as a parameter, you get an error.
 
-```python
-t = (7, 3)
-divmod(t)
-```
-
 ```text
+>>> t = (7, 3)
+>>> divmod(t)
 TypeError: divmod expected 2 arguments, got 1
 ```
 
 Even though the tuple contains two elements, it counts as a single argument.
 But if you unpack the tuple, it is treated as two arguments.
 
-```python
-divmod(*t)
-```
-
 ```text
+>>> divmod(*t)
 (2, 1)
 ```
 
@@ -443,19 +349,13 @@ Finally it unpacks the list so the elements are passed to `mean` as separate arg
 
 Here's an example that shows the effect.
 
-```python
-mean(1, 2, 3, 10)
-```
-
 ```text
+>>> mean(1, 2, 3, 10)
 4.0
 ```
 
-```python
-trimmed_mean(1, 2, 3, 10)
-```
-
 ```text
+>>> trimmed_mean(1, 2, 3, 10)
 2.5
 ```
 
@@ -466,30 +366,24 @@ This kind of "trimmed" mean is used in some sports with subjective judging -- li
 Tuples are useful for looping through the elements of two sequences and performing operations on corresponding elements.
 For example, suppose two teams play a series of seven games, and we record their scores in two lists, one for each team.
 
-```python
-scores1 = [1, 2, 4, 5, 1, 5, 2]
-scores2 = [5, 5, 2, 2, 5, 2, 3]
+```text
+>>> scores1 = [1, 2, 4, 5, 1, 5, 2]
+>>> scores2 = [5, 5, 2, 2, 5, 2, 3]
 ```
 
 Let's see how many games each team won.
 We'll use `zip`, which is a built-in function that takes two or more sequences and returns a **zip object**, so-called because it pairs up the elements of the sequences like the teeth of a zipper.
 
-```python
-zip(scores1, scores2)
-```
-
 ```text
+>>> zip(scores1, scores2)
 <zip object at 0x...>
 ```
 
 We can use the zip object to loop through the values in the sequences pairwise.
 
-```python
-for pair in zip(scores1, scores2):
-    print(pair)
-```
-
 ```text
+>>> for pair in zip(scores1, scores2):
+...     print(pair)
 (1, 5)
 (2, 5)
 (4, 2)
@@ -502,16 +396,12 @@ for pair in zip(scores1, scores2):
 Each time through the loop, `pair` gets assigned a tuple of scores.
 So we can assign the scores to variables, and count the victories for the first team, like this:
 
-```python
-wins = 0
-for team1, team2 in zip(scores1, scores2):
-    if team1 > team2:
-        wins += 1
-
-wins
-```
-
 ```text
+>>> wins = 0
+>>> for team1, team2 in zip(scores1, scores2):
+...     if team1 > team2:
+...         wins += 1
+>>> wins
 3
 ```
 
@@ -519,41 +409,32 @@ Sadly, the first team won only three games and lost the series.
 
 If you have two lists and you want a list of pairs, you can use `zip` and `list`.
 
-```python
-t = list(zip(scores1, scores2))
-t
-```
-
 ```text
+>>> t = list(zip(scores1, scores2))
+>>> t
 [(1, 5), (2, 5), (4, 2), (5, 2), (1, 5), (5, 2), (2, 3)]
 ```
 
 The result is a list of tuples, so we can get the result of the last game like this:
 
-```python
-t[-1]
-```
-
 ```text
+>>> t[-1]
 (2, 3)
 ```
 
 If you have a list of keys and a list of values, you can use `zip` and `dict` to make a dictionary.
 For example, here's how we can make a dictionary that maps from each letter to its position in the alphabet.
 
-```python
-letters = 'abcdefghijklmnopqrstuvwxyz'
-numbers = range(len(letters))
-letter_map = dict(zip(letters, numbers))
+```text
+>>> letters = 'abcdefghijklmnopqrstuvwxyz'
+>>> numbers = range(len(letters))
+>>> letter_map = dict(zip(letters, numbers))
 ```
 
 Now we can look up a letter and get its index in the alphabet.
 
-```python
-letter_map['a'], letter_map['z']
-```
-
 ```text
+>>> letter_map['a'], letter_map['z']
 (0, 25)
 ```
 
@@ -561,22 +442,16 @@ In this mapping, the index of `'a'` is `0` and the index of `'z'` is `25`.
 
 If you need to loop through the elements of a sequence and their indices, you can use the built-in function `enumerate`.
 
-```python
-enumerate('abc')
-```
-
 ```text
+>>> enumerate('abc')
 <enumerate object at 0x...>
 ```
 
 The result is an **enumerate object** that loops through a sequence of pairs, where each pair contains an index (starting from 0) and an element from the given sequence.
 
-```python
-for index, element in enumerate('abc'):
-    print(index, element)
-```
-
 ```text
+>>> for index, element in enumerate('abc'):
+...     print(index, element)
 0 a
 1 b
 2 c
@@ -588,21 +463,15 @@ The relational operators work with tuples and other sequences.
 For example, if you use the `<` operator with tuples, it starts by comparing the first element from each sequence.
 If they are equal, it goes on to the next pair of elements, and so on, until it finds a pair that differ.
 
-```python
-(0, 1, 2) < (0, 3, 4)
-```
-
 ```text
+>>> (0, 1, 2) < (0, 3, 4)
 True
 ```
 
 Subsequent elements are not considered -- even if they are really big.
 
-```python
-(0, 1, 2000000) < (0, 3, 4)
-```
-
 ```text
+>>> (0, 1, 2000000) < (0, 3, 4)
 True
 ```
 
@@ -623,12 +492,9 @@ def value_counts(string: str) -> dict[str, int]:
 
 Here is the result for the string `'banana'`.
 
-```python
-counter = value_counts('banana')
-counter
-```
-
 ```text
+>>> counter = value_counts('banana')
+>>> counter
 {'b': 1, 'a': 3, 'n': 2}
 ```
 
@@ -637,22 +503,16 @@ But if there were more items, it would be useful to sort them automatically.
 
 We can get the items from `counter` like this.
 
-```python
-items = counter.items()
-items
-```
-
 ```text
+>>> items = counter.items()
+>>> items
 dict_items([('b', 1), ('a', 3), ('n', 2)])
 ```
 
 The result is a `dict_items` object that behaves like a list of tuples, so we can sort it like this.
 
-```python
-sorted(items)
-```
-
 ```text
+>>> sorted(items)
 [('a', 3), ('b', 1), ('n', 2)]
 ```
 
@@ -668,12 +528,9 @@ def second_element(t: tuple) -> int:
 
 Then we can pass that function to `sorted` as an optional argument called `key`, which indicates that this function should be used to compute the **sort key** for each item.
 
-```python
-sorted_items = sorted(items, key=second_element)
-sorted_items
-```
-
 ```text
+>>> sorted_items = sorted(items, key=second_element)
+>>> sorted_items
 [('b', 1), ('n', 2), ('a', 3)]
 ```
 
@@ -681,22 +538,16 @@ The sort key determines the order of the items in the list.
 The letter with the lowest count appears first, and the letter with the highest count appears last.
 So we can find the most common letter like this.
 
-```python
-sorted_items[-1]
-```
-
 ```text
+>>> sorted_items[-1]
 ('a', 3)
 ```
 
 If we only want the maximum, we don't have to sort the list.
 We can use `max`, which also takes `key` as an optional argument.
 
-```python
-max(items, key=second_element)
-```
-
 ```text
+>>> max(items, key=second_element)
 ('a', 3)
 ```
 
@@ -713,12 +564,9 @@ For example, in a word counter, there could be many words with the same count.
 So one way to invert a dictionary is to create a new dictionary where the values are lists of keys from the original.
 As an example, let's count the letters in `parrot`.
 
-```python
-d = value_counts('parrot')
-d
-```
-
 ```text
+>>> d = value_counts('parrot')
+>>> d
 {'p': 1, 'a': 1, 'r': 2, 'o': 1, 't': 1}
 ```
 
@@ -743,11 +591,8 @@ Otherwise it is appended to the existing list.
 
 We can test it like this:
 
-```python
-invert_dict(d)
-```
-
 ```text
+>>> invert_dict(d)
 {1: ['p', 'a', 'o', 't'], 2: ['r']}
 ```
 
@@ -797,15 +642,11 @@ But that is not always true.
 If a tuple contains a mutable value, like a list or a dictionary, the tuple is no longer hashable because it contains elements that are not hashable.
 As an example, here's a tuple that contains two lists of integers.
 
-```python
-list0 = [1, 2, 3]
-list1 = [4, 5]
-
-t = (list0, list1)
-t
-```
-
 ```text
+>>> list0 = [1, 2, 3]
+>>> list1 = [4, 5]
+>>> t = (list0, list1)
+>>> t
 ([1, 2, 3], [4, 5])
 ```
 
@@ -819,30 +660,24 @@ For more on this topic, ask your coding assistant, "Are Python tuples always has
 
 In this chapter we made a dictionary that maps from each letter to its index in the alphabet.
 
-```python
-letters = 'abcdefghijklmnopqrstuvwxyz'
-numbers = range(len(letters))
-letter_map = dict(zip(letters, numbers))
+```text
+>>> letters = 'abcdefghijklmnopqrstuvwxyz'
+>>> numbers = range(len(letters))
+>>> letter_map = dict(zip(letters, numbers))
 ```
 
 For example, the index of `'a'` is `0`.
 
-```python
-letter_map['a']
-```
-
 ```text
+>>> letter_map['a']
 0
 ```
 
 To go in the other direction, we can use list indexing.
 For example, the letter at index `1` is `'b'`.
 
-```python
-letters[1]
-```
-
 ```text
+>>> letters[1]
 'b'
 ```
 
@@ -867,9 +702,9 @@ Open [`exercises/ex03_most_frequent_letters.py`](exercises/ex03_most_frequent_le
 
 Once your function is working, you can use the following code to print the most common letters in *Dracula*, which we can download from Project Gutenberg.
 
-```python
-string = open('pg345.txt').read()
-most_frequent_letters(string)
+```text
+>>> string = open('pg345.txt').read()
+>>> most_frequent_letters(string)
 ```
 
 According to Zim's "Codes and Secret Writing", the sequence of letters in decreasing order of frequency in English starts with "ETAONRISH".
@@ -897,8 +732,8 @@ Open [`exercises/ex04_anagram_groups.py`](exercises/ex04_anagram_groups.py) and 
 
 The following code reads the word list:
 
-```python
-word_list = open('words.txt').read().split()
+```text
+>>> word_list = open('words.txt').read().split()
 ```
 
 Here's the `sort_word` function we've used before.
@@ -994,7 +829,7 @@ This exercise is a little more challenging than most, so here are some suggestio
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 11 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 
