@@ -66,6 +66,9 @@ Tone: patient, practical, and encouraging.
 ### Exercise 1: Date class with methods
 File: `exercises/ex01_date_class_with_methods.py`. Four subtasks in order: `Date` class definition, `__init__(year, month, day)`, `__str__` (must print `1933-06-22`), and the `is_after` method. The `to_tuple` hint makes `is_after` a one-liner. Capstone: the doctests in the file's docstring (the reading's birthday1/birthday2 examples).
 
+### Exercise 2: add_time as a method
+File: `exercises/ex02_add_time_as_method.py`. Two subtasks on the provided `Time` helpers: `add_time(self, hours, minutes, seconds)` (new Time = self plus the duration — suggest the `time_to_int`/`int_to_time` round trip) and `__add__(self, other)` (the `+` overload; note that `__add__` can delegate to the same total-seconds logic). Capstone: the doctests in the file's docstring (the reading's `11:12:00` examples).
+
 ## Common Pitfalls
 
 - **Forgetting `self`**: `def __init__(hour, minute)` instead of `def __init__(self, hour, minute)`. Python raises a confusing error about argument count.

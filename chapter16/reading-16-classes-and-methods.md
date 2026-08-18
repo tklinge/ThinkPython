@@ -57,22 +57,16 @@ start = make_time(9, 40, 0)
 Now there are two ways to call `print_time`.
 The first (and less common) way is to use function syntax.
 
-```python
-Time.print_time(start)
-```
-
 ```text
+>>> Time.print_time(start)
 09:40:00
 ```
 
 In this version, `Time` is the name of the class, `print_time` is the name of the method, and `start` is passed as a parameter.
 The second (and more idiomatic) way is to use method syntax:
 
-```python
-start.print_time()
-```
-
 ```text
+>>> start.print_time()
 09:40:00
 ```
 
@@ -108,12 +102,9 @@ As in the previous example, the method definition is indented and the name of th
 Other than that, the method is identical to the function.
 Here's how we invoke it.
 
-```python
-start = make_time(9, 40, 0)
-start.time_to_int()
-```
-
 ```text
+>>> start = make_time(9, 40, 0)
+>>> start.time_to_int()
 34800
 ```
 
@@ -158,11 +149,8 @@ start = Time.int_to_time(34800)
 
 The result is a new object that represents 9:40.
 
-```python
-start.print_time()
-```
-
 ```text
+>>> start.print_time()
 09:40:00
 ```
 
@@ -192,12 +180,9 @@ class Time:
 It is an ordinary method — also called an **instance method**.
 To invoke it, we need a `Time` instance.
 
-```python
-end = start.add_time(1, 32, 0)
-end.print_time()
-```
-
 ```text
+>>> end = start.add_time(1, 32, 0)
+>>> end.print_time()
 11:12:00
 ```
 
@@ -224,11 +209,8 @@ class Time:
 Because we're comparing two objects, and the first parameter is `self`, we'll call the second parameter `other`.
 To use this method, we have to invoke it on one object and pass the other as an argument.
 
-```python
-end.is_after(start)
-```
-
 ```text
+>>> end.is_after(start)
 True
 ```
 
@@ -254,32 +236,23 @@ This method is similar to `print_time`, from the previous chapter, except that i
 
 You can invoke this method in the usual way.
 
-```python
-end.__str__()
-```
-
 ```text
+>>> end.__str__()
 '11:12:00'
 ```
 
 But Python can also invoke it for you.
 If you use the built-in function `str` to convert a `Time` object to a string, Python uses the `__str__` method in the `Time` class.
 
-```python
-str(end)
-```
-
 ```text
+>>> str(end)
 '11:12:00'
 ```
 
 And it does the same if you print a `Time` object.
 
-```python
-print(end)
-```
-
 ```text
+>>> print(end)
 11:12:00
 ```
 
@@ -304,45 +277,33 @@ class Time:
 Now when we instantiate a `Time` object, Python invokes `__init__`, and passes along the arguments.
 So we can create an object and initialize the attributes at the same time.
 
-```python
-time = Time(9, 40, 0)
-print(time)
-```
-
 ```text
+>>> time = Time(9, 40, 0)
+>>> print(time)
 09:40:00
 ```
 
 In this example, the parameters are optional, so if you call `Time` with no arguments, you get the default values.
 
-```python
-time = Time()
-print(time)
-```
-
 ```text
+>>> time = Time()
+>>> print(time)
 00:00:00
 ```
 
 If you provide one argument, it overrides `hour`:
 
-```python
-time = Time(9)
-print(time)
-```
-
 ```text
+>>> time = Time(9)
+>>> print(time)
 09:00:00
 ```
 
 If you provide two arguments, they override `hour` and `minute`.
 
-```python
-time = Time(9, 45)
-print(time)
-```
-
 ```text
+>>> time = Time(9, 45)
+>>> print(time)
 09:45:00
 ```
 
@@ -368,14 +329,11 @@ class Time:
 
 We can use it like this.
 
-```python
-start = Time(9, 40, 0)
-duration = Time(1, 32, 0)
-end = start + duration
-print(end)
-```
-
 ```text
+>>> start = Time(9, 40, 0)
+>>> duration = Time(1, 32, 0)
+>>> end = start + duration
+>>> print(end)
 11:12:00
 ```
 
@@ -390,8 +348,9 @@ For every operator, like `+`, there is a corresponding special method, like `__a
 
 ## Debugging
 
-A `Time` object is valid if the values of `minute` and `second` are between `0` and `60` — including `0` but not `60` — and if `hour` is positive.
+A `Time` object is valid if the values of `minute` and `second` are between `0` and `60` — including `0` but not `60` — and if `hour` is nonnegative.
 Also, `hour` and `minute` should be integer values, but we might allow `second` to have a fractional part.
+(The `:02d` format specifiers used in the `__str__` methods in this chapter accept only integers, so supporting fractional seconds would take a small format change.)
 Requirements like these are called **invariants** because they should always be true.
 To put it a different way, if they are not true, something has gone wrong.
 
@@ -430,20 +389,14 @@ The `assert` statement evaluates the expression that follows.
 If the result is `True`, it does nothing; if the result is `False`, it causes an `AssertionError`.
 Here's an example.
 
-```python
-duration = Time(minute=132)
-print(duration)
-```
-
 ```text
+>>> duration = Time(minute=132)
+>>> print(duration)
 00:132:00
 ```
 
-```python
-start.is_after(duration)
-```
-
 ```text
+>>> start.is_after(duration)
 AssertionError: other is not a valid Time
 ```
 
@@ -532,11 +485,21 @@ The process of using special methods to change the way operators work with user-
 **invariant:**
 A condition that should always be true during the execution of a program.
 
+## Code Exploration
+
+If you want to see all the concepts from this chapter in one place, run the file [`demo_classes_and_methods.py`](demo_classes_and_methods.py). It demonstrates method definitions and both calling syntaxes, static methods, `__init__`, `__str__`, operator overloading with `__add__`, and debugging with `assert` statements and invariants. Note that it also contains complete solutions to the exercises below — work through the exercises first, then run the demo to compare.
+
 ## Exercises
 
-### Exercise: Ask a virtual assistant
+### Virtual assistant exercises
 
-For practice, ask your coding assistant about the difference between instance methods and static methods, and try asking it to rewrite a standalone function as a class method. Full interactive prompts are in your Copilot instructions.
+These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+
+1. **Static vs. instance methods.** Ask about the difference between an instance method and a static method, and why static methods are called "static."
+2. **Code transformation.** Ask the VA to rewrite a standalone function — such as `subtract_time` from the previous chapter — as a method of the `Time` class, and discuss how the first parameter becomes `self` (and the `@staticmethod` decorator it may suggest).
+3. **Decorators (optional exploration).** Ask what a decorator is in Python, and have it explain `@staticmethod`.
+
+Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Date class with methods
 
@@ -555,9 +518,20 @@ Hint: You might find it useful to write a method called `to_tuple` that returns 
 
 Open [`exercises/ex01_date_class_with_methods.py`](exercises/ex01_date_class_with_methods.py) and complete the class (its docstring includes the test examples as doctests).
 
+### Exercise 2: add_time as a method
+
+In the "Static methods" section of the reading, `add_time` was rewritten as a method and `__add__` made the `+` operator work on `Time` objects.
+Now write them yourself from scratch.
+
+1. Write an `add_time` method that takes `hours`, `minutes`, and `seconds` as parameters and returns a new `Time` representing the sum of `self` and that duration.
+
+2. Write an `__add__` method so the `+` operator works on `Time` objects, returning the sum of the two times.
+
+Open [`exercises/ex02_add_time_as_method.py`](exercises/ex02_add_time_as_method.py) and complete the class (the file includes working `Time` helpers from the reading, and its docstring includes the test examples as doctests).
+
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 15 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

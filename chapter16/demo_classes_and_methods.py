@@ -57,6 +57,8 @@ class Time:
         seconds = minutes * 60 + self.second
         return seconds
 
+    # NOTE: Complete solution to Exercise 2 (`add_time`) — coach with hints,
+    # don't paste this in.
     def add_time(self, hours: int, minutes: int, seconds: int) -> Time:
         """Return a new Time with the given duration added.
 
@@ -85,6 +87,8 @@ class Time:
         """
         return self.time_to_int() > other.time_to_int()
 
+    # NOTE: Complete solution to Exercise 2 (`__add__`) — coach with hints,
+    # don't paste this in.
     def __add__(self, other: Time) -> Time:
         """Add two Time objects using the + operator.
 
@@ -152,6 +156,9 @@ def make_time(hour: int, minute: int, second: int) -> Time:
     """
     return Time(hour, minute, second)
 
+
+# NOTE: The Date class below is the complete solution to Exercise 1 —
+# coach with hints, don't paste it in.
 
 # --- Date class (exercise solution) ---
 
@@ -248,7 +255,7 @@ if __name__ == '__main__':
     print('\n--- __str__ method ---')
     print(f"end.__str__() = {end.__str__()}")
     print(f"str(end) = {str(end)}")
-    print(f"print(end):", end)
+    print("print(end):", end)
     print()
 
     # __init__ method

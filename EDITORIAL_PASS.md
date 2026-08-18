@@ -188,46 +188,33 @@ the book-chapter offset actually applied in footers is repo ch − 1
 commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
 is stale (corrected in the front-matter pass).
 
-**Ch16 report filed 2026-08-18** (`editorial-pass/reports/chapter16.md`):
-no technical errors — all 16 transcripts re-run and match; standard
-retrofits outstanding (16 two-fence blocks → G1, footer → book Ch. 15,
-Code Exploration, Decision-11 demo NOTE, G3 VA subsection — 3 topics incl.
-the reading's missing VA 3 decorators; plus A.1 "positive" → "nonnegative",
-D.1 "class method" → "method"). Open questions pending author: (1) add an
-`ex02` scaffold for `add_time`/`__add__`? (editor leans yes), (2) fractional
-`second` wording — keep with a `:02d` caveat (a) or drop (b)? (editor leans a).
-Also: the untracked `chapter15/images/` SVG leftovers from the ch15 Mermaid
-conversion were deleted (they were never committed).
-
-**Next:** **discuss the ch16 report**, then
-continue ch17–20, then front matter (item 21), then final Step-0 re-sweep
-+ CHANGELOG entry.
-
-**Session handoff (2026-08-18, ch15 closed):** ch15 is fully applied and
-committed ("Editorial pass ch15: apply discussed fixes"): A.1/A.2
-transcript fixes (`10:72:00`, `11:12:00`), G1 single-`text`-fence
-conversion (all 17 blocks; only `def`/`class` blocks remain `python`),
-both SVGs → Mermaid (SVGs + `images/` dir deleted), G5 Code Exploration,
-G3 VA subsection (3 topics, 1:1 with instructions), G6 footer → book
-Ch. 14, Decision-11 demo solutions NOTE, demo `__init__` NOTEs ×2, demo
-"the bug" block relabeled, ex02 docstring voice, "on a tire" typo, and
-**new Exercise 4** (`exercises/ex04_make_copy_add_seconds.py` —
-`make_copy` via `copy.copy` + `add_seconds` via the
-`time_to_int`/`int_to_time` round-trip; doctests verified achievable,
-reading + instructions + demo all updated to keep the 1:1 mapping). The
-next agent should
-1. **Start the ch16 report** (`editorial-pass/reports/chapter16.md` —
-   Classes and Methods; 1 exercise per the tracker), applying the
-   already-ruled conventions: G1 (`>>>` single-fence transcripts — `def`
-   blocks stay in `python` fences), G2 (SVG state/object/stack/call
-   diagrams → Mermaid — ch16/17 may have some), G3 (VA subsection if
-   topic-list style), G4 (no next-chapter links), G5 (Code Exploration
-   section linking the demo + solutions warning if it contains
-   solutions), G6 (footer — book ch = repo ch − 1; ch16 → book Ch. 15),
-   plus Decisions Log items 11 (demo-solutions `# NOTE` marker) and 12
+**Session handoff (2026-08-18, ch16 closed):** ch16 is fully applied and
+committed ("Editorial pass ch16: apply discussed fixes"): A.1 "positive" →
+"nonnegative", A.2 fractional-seconds `:02d` caveat sentence (option a),
+A.3 demo stray f-string prefix, all 16 two-fence blocks → G1 single
+`text` fences (only `def`/`class` blocks remain `python`), B.2 footer →
+book Ch. 15, B.3 Code Exploration (with solutions warning), B.4 demo
+`# NOTE` solution markers (ex01 `Date` class + per-method ex02
+`add_time`/`__add__`), B.5/D.1 G3 VA subsection (3 topics 1:1 with
+instructions, incl. the previously missing decorators topic; "class
+method" → "method"). **New Exercise 2**
+(`exercises/ex02_add_time_as_method.py` — `add_time` + `__add__` on
+working `Time` helpers; doctests verified achievable in `/tmp`, reading +
+instructions + demo all updated to keep the 1:1 mapping). Also deleted
+the untracked `chapter15/images/` SVG leftovers from the ch15 Mermaid
+conversion (never committed). The next agent should
+1. **Start the ch17 report** (`editorial-pass/reports/chapter17.md` —
+   Classes and Objects; 2 demos, 5 exercises per the tracker), applying
+   the already-ruled conventions: G1 (`>>>` single-fence transcripts —
+   `def` blocks stay in `python` fences), G2 (ch17 has 4 SVGs —
+   `images/` with object×2, shallow-copy, state — convert to Mermaid and
+   delete the SVGs), G3 (VA subsection if topic-list style), G5 (Code
+   Exploration linking the demos + solutions warning where applicable),
+   G6 (footer — book ch = repo ch − 1; ch17 → book Ch. 16), plus
+   Decisions Log items 11 (demo-solutions `# NOTE` markers) and 12
    (random-output re-run + version caveat; bare `KeyError` for
    dict-choice errors). Then stop and discuss.
-2. Then continue ch17–20 the same way, then the front-matter pass (item
+2. Then continue ch18–20 the same way, then the front-matter pass (item
    21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
    includes correcting the stale "N−2" offset in AGENTS.md, this file,
    and CHANGELOG.md (actual offset is repo ch − 1), fixing AGENTS.md's
@@ -254,7 +241,7 @@ next agent should
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ✅ |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
-| 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | 📝 |
+| 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ⬜ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises | ⬜ |
