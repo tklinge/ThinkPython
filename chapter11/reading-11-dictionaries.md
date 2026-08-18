@@ -12,17 +12,14 @@ A **dictionary** is like a list, but more general.
 In a list, the indices have to be integers; in a dictionary they can be (almost) any type.
 For example, suppose we make a list of number words, like this.
 
-```python
-lst = ['zero', 'one', 'two']
+```text
+>>> lst = ['zero', 'one', 'two']
 ```
 
 We can use an integer as an index to get the corresponding word.
 
-```python
-lst[1]
-```
-
 ```text
+>>> lst[1]
 'one'
 ```
 
@@ -30,43 +27,34 @@ But suppose we want to go in the other direction, and look up a word to get the 
 We can't do that with a list, but we can with a dictionary.
 We'll start by creating an empty dictionary and assigning it to `numbers`.
 
-```python
-numbers = {}
-numbers
-```
-
 ```text
+>>> numbers = {}
+>>> numbers
 {}
 ```
 
 The curly braces, `{}`, represent an empty dictionary.
 To add items to the dictionary, we'll use square brackets.
 
-```python
-numbers['zero'] = 0
+```text
+>>> numbers['zero'] = 0
 ```
 
 This assignment adds to the dictionary an **item**, which represents the association of a **key** and a **value**.
 In this example, the key is the string `'zero'` and the value is the integer `0`.
 If we display the dictionary, we see that it contains one item, which contains a key and a value separated by a colon, `:`.
 
-```python
-numbers
-```
-
 ```text
+>>> numbers
 {'zero': 0}
 ```
 
 We can add more items like this.
 
-```python
-numbers['one'] = 1
-numbers['two'] = 2
-numbers
-```
-
 ```text
+>>> numbers['one'] = 1
+>>> numbers['two'] = 2
+>>> numbers
 {'zero': 0, 'one': 1, 'two': 2}
 ```
 
@@ -74,31 +62,22 @@ Now the dictionary contains three items.
 
 To look up a key and get the corresponding value, we use the bracket operator.
 
-```python
-numbers['two']
-```
-
 ```text
+>>> numbers['two']
 2
 ```
 
 If the key isn't in the dictionary, we get a `KeyError`.
 
-```python
-numbers['three']
-```
-
 ```text
+>>> numbers['three']
 KeyError: 'three'
 ```
 
 The `len` function works on dictionaries; it returns the number of items.
 
-```python
-len(numbers)
-```
-
 ```text
+>>> len(numbers)
 3
 ```
 
@@ -107,7 +86,13 @@ In this example, each number word maps to the corresponding integer.
 
 The following figure shows the state diagram for `numbers`.
 
-![State diagram showing numbers mapping to a dict containing 'zero'→0, 'one'→1, 'two'→2](images/state-diagram-dict.svg)
+```mermaid
+flowchart LR
+    numbers["numbers"] --> d["dict"]
+    d --> k0["'zero'"] --> v0["0"]
+    d --> k1["'one'"] --> v1["1"]
+    d --> k2["'two'"] --> v2["2"]
+```
 
 A dictionary is represented by a box with the word "dict" outside and the items inside.
 Each item is represented by a key and an arrow pointing to a value.
@@ -118,8 +103,8 @@ The quotation marks indicate that the keys here are strings, not variable names.
 In the previous section we created an empty dictionary and added items one at a time using the bracket operator.
 Instead, we could have created the dictionary all at once like this.
 
-```python
-numbers = {'zero': 0, 'one': 1, 'two': 2}
+```text
+>>> numbers = {'zero': 0, 'one': 1, 'two': 2}
 ```
 
 Each item consists of a key and a value separated by a colon.
@@ -128,23 +113,17 @@ The items are separated by commas and enclosed in curly braces.
 Another way to create a dictionary is to use the `dict` function.
 We can make an empty dictionary like this.
 
-```python
-empty = dict()
-empty
-```
-
 ```text
+>>> empty = dict()
+>>> empty
 {}
 ```
 
 And we can make a copy of a dictionary like this.
 
-```python
-numbers_copy = dict(numbers)
-numbers_copy
-```
-
 ```text
+>>> numbers_copy = dict(numbers)
+>>> numbers_copy
 {'zero': 0, 'one': 1, 'two': 2}
 ```
 
@@ -154,31 +133,22 @@ It is often useful to make a copy before performing operations that modify dicti
 
 The `in` operator works on dictionaries, too; it tells you whether something appears as a *key* in the dictionary.
 
-```python
-'one' in numbers
-```
-
 ```text
+>>> 'one' in numbers
 True
 ```
 
 The `in` operator does *not* check whether something appears as a value.
 
-```python
-1 in numbers
-```
-
 ```text
+>>> 1 in numbers
 False
 ```
 
 To see whether something appears as a value in a dictionary, you can use the method `values`, which returns a sequence of values, and then use the `in` operator.
 
-```python
-1 in numbers.values()
-```
-
 ```text
+>>> 1 in numbers.values()
 True
 ```
 
@@ -188,12 +158,9 @@ That makes it possible to write some remarkably efficient algorithms.
 To demonstrate, we'll compare two algorithms for finding pairs of words where one is the reverse of another — like `stressed` and `desserts`.
 We'll start by reading the word list.
 
-```python
-word_list = open('words.txt').read().split()
-len(word_list)
-```
-
 ```text
+>>> word_list = open('words.txt').read().split()
+>>> len(word_list)
 113783
 ```
 
@@ -208,7 +175,7 @@ The following function loops through the words in the list.
 For each one, it reverses the letters and then checks whether the reversed word is in the word list.
 
 ```python
-def too_slow() -> None:
+def too_slow() -> int:
     count = 0
     for word in word_list:
         if reverse_word(word) in word_list:
@@ -223,21 +190,18 @@ If it doesn't find what it's looking for — which happens most of the time — 
 And the `in` operator is inside the loop, so it runs once for each word.
 Since there are more than 100,000 words in the list, and for each one we check more than 100,000 words, the total number of comparisons is the number of words squared — roughly — which is almost 13 billion.
 
-```python
-len(word_list)**2
-```
-
 ```text
-12946431089
+>>> len(word_list)**2
+12946571089
 ```
 
 We can make this function much faster with a dictionary.
 The following loop creates a dictionary that contains the words as keys.
 
-```python
-word_dict = {}
-for word in word_list:
-    word_dict[word] = 1
+```text
+>>> word_dict = {}
+>>> for word in word_list:
+...     word_dict[word] = 1
 ```
 
 The values in `word_dict` are all `1`, but they could be anything, because we won't ever look them up — we will only use this dictionary to check whether a key exists.
@@ -245,7 +209,7 @@ The values in `word_dict` are all `1`, but they could be anything, because we wo
 Now here's a version of the previous function that replaces `word_list` with `word_dict`.
 
 ```python
-def much_faster() -> None:
+def much_faster() -> int:
     count = 0
     for word in word_dict:
         if reverse_word(word) in word_dict:
@@ -264,31 +228,28 @@ Suppose you are given a string and you want to count how many times each letter 
 A dictionary is a good tool for this job.
 We'll start with an empty dictionary.
 
-```python
-counter = {}
+```text
+>>> counter = {}
 ```
 
 As we loop through the letters in the string, suppose we see the letter `'a'` for the first time.
 We can add it to the dictionary like this.
 
-```python
-counter['a'] = 1
+```text
+>>> counter['a'] = 1
 ```
 
 The value `1` indicates that we have seen the letter once.
 Later, if we see the same letter again, we can increment the counter like this.
 
-```python
-counter['a'] += 1
+```text
+>>> counter['a'] += 1
 ```
 
 Now the value associated with `'a'` is `2`, because we've seen the letter twice.
 
-```python
-counter
-```
-
 ```text
+>>> counter
 {'a': 2}
 ```
 
@@ -310,12 +271,9 @@ If `letter` is already in the dictionary we increment the value associated with 
 
 Here's an example.
 
-```python
-counter = value_counts('brontosaurus')
-counter
-```
-
 ```text
+>>> counter = value_counts('brontosaurus')
+>>> counter
 {'b': 1, 'r': 2, 'o': 2, 'n': 1, 't': 1, 's': 2, 'a': 1, 'u': 2}
 ```
 
@@ -326,23 +284,17 @@ The items in `counter` show that the letter `'b'` appears once, `'r'` appears tw
 If you use a dictionary in a `for` statement, it traverses the keys of the dictionary.
 To demonstrate, let's make a dictionary that counts the letters in `'banana'`.
 
-```python
-counter = value_counts('banana')
-counter
-```
-
 ```text
+>>> counter = value_counts('banana')
+>>> counter
 {'b': 1, 'a': 3, 'n': 2}
 ```
 
 The following loop prints the keys, which are the letters.
 
-```python
-for key in counter:
-    print(key)
-```
-
 ```text
+>>> for key in counter:
+...     print(key)
 b
 a
 n
@@ -350,12 +302,9 @@ n
 
 To print the values, we can use the `values` method.
 
-```python
-for value in counter.values():
-    print(value)
-```
-
 ```text
+>>> for value in counter.values():
+...     print(value)
 1
 3
 2
@@ -363,13 +312,10 @@ for value in counter.values():
 
 To print the keys and values, we can loop through the keys and look up the corresponding values.
 
-```python
-for key in counter:
-    value = counter[key]
-    print(key, value)
-```
-
 ```text
+>>> for key in counter:
+...     value = counter[key]
+...     print(key, value)
 b 1
 a 3
 n 2
@@ -382,24 +328,18 @@ In the next chapter, we'll see a more concise way to do the same thing.
 You can put a list in a dictionary as a value.
 For example, here's a dictionary that maps from the number `4` to a list of four letters.
 
-```python
-d = {4: ['r', 'o', 'o', 's']}
-d
-```
-
 ```text
-{4: ['r', 'o', 'u', 's']}
+>>> d = {4: ['r', 'o', 'o', 's']}
+>>> d
+{4: ['r', 'o', 'o', 's']}
 ```
 
 But you can't put a list in a dictionary as a key.
 Here's what happens if we try.
 
-```python
-letters = list('abcd')
-d[letters] = 4
-```
-
 ```text
+>>> letters = list('abcd')
+>>> d[letters] = 4
 TypeError: unhashable type: 'list'
 ```
 
@@ -431,17 +371,12 @@ def is_palindrome(word: str) -> bool:
 
 If we loop through the words in `word_dict`, we can count the number of palindromes like this.
 
-```python
-count = 0
-
-for word in word_dict:
-    if is_palindrome(word):
-        count += 1
-
-count
-```
-
 ```text
+>>> count = 0
+>>> for word in word_dict:
+...     if is_palindrome(word):
+...         count += 1
+>>> count
 91
 ```
 
@@ -455,17 +390,12 @@ By now, this pattern is familiar.
 
 We can use a similar pattern to make a list of palindromes.
 
-```python
-palindromes = []
-
-for word in word_dict:
-    if is_palindrome(word):
-        palindromes.append(word)
-
-palindromes[:10]
-```
-
 ```text
+>>> palindromes = []
+>>> for word in word_dict:
+...     if is_palindrome(word):
+...         palindromes.append(word)
+>>> palindromes[:10]
 ['aa', 'aba', 'aga', 'aha', 'ala', 'alula', 'ama', 'ana', 'anna', 'ava']
 ```
 
@@ -482,17 +412,12 @@ In this loop, `palindromes` is used as an **accumulator**, which is a variable t
 Now suppose we want to select only palindromes with seven or more letters.
 We can loop through `palindromes` and make a new list that contains only long palindromes.
 
-```python
-long_palindromes = []
-
-for word in palindromes:
-    if len(word) >= 7:
-        long_palindromes.append(word)
-
-long_palindromes
-```
-
 ```text
+>>> long_palindromes = []
+>>> for word in palindromes:
+...     if len(word) >= 7:
+...         long_palindromes.append(word)
+>>> long_palindromes
 ['deified', 'halalah', 'reifier', 'repaper', 'reviver', 'rotator', 'sememes']
 ```
 
@@ -516,7 +441,26 @@ def fibonacci(n: int) -> int:
 Furthermore, the run time increases quickly.
 To understand why, consider the following figure, which shows the **call graph** for `fibonacci` with `n=4`:
 
-![Call graph for fibonacci(4) showing recursive calls branching to fibonacci(3) and fibonacci(2), and so on, with fibonacci(0) and fibonacci(1) called multiple times](images/call-graph-fibonacci.svg)
+```mermaid
+flowchart TB
+    f4["fibonacci<br/>n = 4"]
+    f3["fibonacci<br/>n = 3"]
+    f2a["fibonacci<br/>n = 2"]
+    f2b["fibonacci<br/>n = 2"]
+    f1a["fibonacci<br/>n = 1"]
+    f1b["fibonacci<br/>n = 1"]
+    f0a["fibonacci<br/>n = 0"]
+    f1c["fibonacci<br/>n = 1"]
+    f0b["fibonacci<br/>n = 0"]
+    f4 --> f3
+    f4 --> f2a
+    f3 --> f2b
+    f3 --> f1a
+    f2a --> f1b
+    f2a --> f0a
+    f2b --> f1c
+    f2b --> f0b
+```
 
 A call graph shows a set of function frames, with lines connecting each frame to the frames of the functions it calls.
 At the top of the graph, `fibonacci` with `n=4` calls `fibonacci` with `n=3` and `n=2`.
@@ -613,7 +557,7 @@ As you work with bigger datasets it can become unwieldy to debug by printing and
 
 ## Exercises
 
-For practice, ask your coding assistant why dictionary keys must be hashable, and try creating a set from a list of strings. Full interactive prompts are in your Copilot instructions.
+**Warm-up (coding assistant):** For practice, ask your coding assistant why dictionary keys must be hashable, and try creating a set from a list of strings. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise 1: value_counts with get
 
@@ -621,27 +565,21 @@ Dictionaries have a method called `get` that takes a key and a default value.
 If the key appears in the dictionary, `get` returns the corresponding value; otherwise it returns the default value.
 For example, here's a dictionary that maps from the letters in a string to the number of times they appear.
 
-```python
-counter = value_counts('brontosaurus')
+```text
+>>> counter = value_counts('brontosaurus')
 ```
 
 If we look up a letter that appears in the word, `get` returns the number of times it appears.
 
-```python
-counter.get('b', 0)
-```
-
 ```text
+>>> counter.get('b', 0)
 1
 ```
 
 If we look up a letter that doesn't appear, we get the default value, `0`.
 
-```python
-counter.get('c', 0)
-```
-
 ```text
+>>> counter.get('c', 0)
 0
 ```
 
@@ -684,36 +622,27 @@ Open [`exercises/ex03_find_repeats.py`](exercises/ex03_find_repeats.py) and comp
 You can use the following examples to test your code.
 First, we'll make a dictionary that maps from letters to counts.
 
-```python
-counter1 = value_counts('banana')
-counter1
-```
-
 ```text
+>>> counter1 = value_counts('banana')
+>>> counter1
 {'b': 1, 'a': 3, 'n': 2}
 ```
 
 The result from `find_repeats` should be `['a', 'n']`.
 
-```python
-repeats = find_repeats(counter1)
-repeats
-```
-
 ```text
+>>> repeats = find_repeats(counter1)
+>>> repeats
 ['a', 'n']
 ```
 
 Here's another example that starts with a list of numbers.
 The result should be `[1, 2]`.
 
-```python
-counter1 = value_counts([1, 2, 3, 2, 1])
-repeats = find_repeats(counter1)
-repeats
-```
-
 ```text
+>>> counter1 = value_counts([1, 2, 3, 2, 1])
+>>> repeats = find_repeats(counter1)
+>>> repeats
 [1, 2]
 ```
 
@@ -721,9 +650,9 @@ repeats
 
 Suppose you run `value_counts` with two different words and save the results in two dictionaries.
 
-```python
-counter1 = value_counts('brontosaurus')
-counter2 = value_counts('apatosaurus')
+```text
+>>> counter1 = value_counts('brontosaurus')
+>>> counter2 = value_counts('apatosaurus')
 ```
 
 Open [`exercises/ex04_add_counters.py`](exercises/ex04_add_counters.py) and complete the function.
@@ -742,26 +671,20 @@ In the following slice, the first component is `0`, so we start with the first l
 The second component is `None`, which means we should go all the way to the end of the string.
 And the third component is `2`, so there are two steps between the letters we select.
 
-```python
-word = 'schooled'
-first = word[0:None:2]
-first
-```
-
 ```text
-'soed'
+>>> word = 'schooled'
+>>> first = word[0:None:2]
+>>> first
+'shoe'
 ```
 
 Instead of providing `None` as the second component, we can get the same effect by leaving it out altogether.
 For example, the following slice selects alternating letters, starting with the second letter.
 
-```python
-second = word[1::2]
-second
-```
-
 ```text
-'chol'
+>>> second = word[1::2]
+>>> second
+'cold'
 ```
 
 Open [`exercises/ex05_is_interlocking.py`](exercises/ex05_is_interlocking.py) and complete the function.
@@ -778,7 +701,7 @@ for word in word_list:
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 10 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 
