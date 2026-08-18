@@ -26,8 +26,8 @@ Defining a class creates a **class object**.
 The class object is like a factory for creating objects.
 To create a `Time` object, you call `Time` as if it were a function.
 
-```python
-lunch = Time()
+```text
+>>> lunch = Time()
 ```
 
 The result is a new object whose type is `__main__.Time`, where `__main__` is the name of the module where `Time` is defined.
@@ -51,17 +51,23 @@ Creating a new object is called **instantiation**, and the object is an **instan
 An object can contain variables, which are called [**attributes**](../chapter10/reading-10-lists.md) and pronounced with the emphasis on the first syllable, like "AT-trib-ute", rather than the second syllable, like "a-TRIB-ute".
 We can create attributes using dot notation.
 
-```python
-lunch.hour = 11
-lunch.minute = 59
-lunch.second = 1
+```text
+>>> lunch.hour = 11
+>>> lunch.minute = 59
+>>> lunch.second = 1
 ```
 
 This example creates attributes called `hour`, `minute`, and `second`, which contain the hours, minutes, and seconds of the time `11:59:01`, which is lunch time as far as I am concerned.
 
 The following diagram shows the state of `lunch` and its attributes after these assignments.
 
-![Object diagram showing lunch referring to a Time object with attributes hour=11, minute=59, second=1](images/object-diagram.svg)
+```mermaid
+flowchart LR
+    lunch["lunch"] --> t["Time"]
+    t --> hour["hour"] --> h["11"]
+    t --> minute["minute"] --> m["59"]
+    t --> second["second"] --> s["1"]
+```
 
 The variable `lunch` refers to a `Time` object, which contains three attributes.
 Each attribute refers to an integer.
@@ -111,11 +117,8 @@ def print_time(time: Time) -> None:
 
 When we call it, we can pass `lunch` as an argument.
 
-```python
-print_time(lunch)
-```
-
 ```text
+>>> print_time(lunch)
 11:59:01
 ```
 
@@ -135,12 +138,9 @@ def make_time(hour: int, minute: int, second: int) -> Time:
 It might be surprising that the parameters have the same names as the attributes, but that's a common way to write a function like this.
 Here's how we use `make_time` to create a `Time` object.
 
-```python
-time = make_time(11, 59, 1)
-print_time(time)
-```
-
 ```text
+>>> time = make_time(11, 59, 1)
+>>> print_time(time)
 11:59:01
 ```
 
@@ -151,24 +151,18 @@ What time will the movie end?
 
 First, we'll create a `Time` object that represents the start time.
 
-```python
-start = make_time(9, 20, 0)
-print_time(start)
-```
-
 ```text
+>>> start = make_time(9, 20, 0)
+>>> print_time(start)
 09:20:00
 ```
 
 To find the end time, we can modify the attributes of the `Time` object, adding the duration of the movie.
 
-```python
-start.hour += 1
-start.minute += 32
-print_time(start)
-```
-
 ```text
+>>> start.hour += 1
+>>> start.minute += 32
+>>> print_time(start)
 10:52:00
 ```
 
@@ -185,19 +179,29 @@ def increment_time(time: Time, hours: int, minutes: int, seconds: int) -> None:
 
 Here is an example that demonstrates the effect.
 
-```python
-start = make_time(9, 20, 0)
-increment_time(start, 1, 32, 0)
-print_time(start)
-```
-
 ```text
+>>> start = make_time(9, 20, 0)
+>>> increment_time(start, 1, 32, 0)
+>>> print_time(start)
 10:52:00
 ```
 
 The following stack diagram shows the state of the program just before `increment_time` modifies the object. Both `start` (in `__main__`) and `time` (in the `increment_time` frame) refer to the same `Time` object.
 
-![Stack diagram showing __main__ frame with start, and increment_time frame with time (alias for start), hours=1, minutes=32, seconds=0](images/stack-diagram-increment.svg)
+```mermaid
+flowchart LR
+    subgraph main["__main__"]
+        start["start"]
+    end
+    subgraph inc["increment_time"]
+        time["time"]
+        hours["hours: 1"]
+        minutes["minutes: 32"]
+        seconds["seconds: 0"]
+    end
+    start --> obj["Time<br/>hour=9<br/>minute=20<br/>second=0"]
+    time --> obj
+```
 
 Inside the function, `time` is an alias for `start`, so when `time` is modified, `start` changes.
 
@@ -210,30 +214,27 @@ We can do that by copying `start` and modifying the copy.
 The `copy` module provides a function called `copy` that can duplicate any object.
 We can import it like this.
 
-```python
-from copy import copy
+```text
+>>> from copy import copy
 ```
 
 To see how it works, let's start with a new `Time` object that represents the start time of the movie.
 
-```python
-start = make_time(9, 20, 0)
+```text
+>>> start = make_time(9, 20, 0)
 ```
 
 And make a copy.
 
-```python
-end = copy(start)
+```text
+>>> end = copy(start)
 ```
 
 Now `start` and `end` contain the same data.
 
-```python
-print_time(start)
-print_time(end)
-```
-
 ```text
+>>> print_time(start)
+>>> print_time(end)
 09:20:00
 09:20:00
 ```
@@ -272,23 +273,17 @@ def add_time(time: Time, hours: int, minutes: int, seconds: int) -> Time:
 
 Here's how we use it.
 
-```python
-end = add_time(start, 1, 32, 0)
-print_time(end)
-```
-
 ```text
+>>> end = add_time(start, 1, 32, 0)
+>>> print_time(end)
 10:52:00
 ```
 
 The return value is a new object representing the end time of the movie.
 And we can confirm that `start` is unchanged.
 
-```python
-print_time(start)
-```
-
 ```text
+>>> print_time(start)
 09:20:00
 ```
 
@@ -308,13 +303,10 @@ In the previous example, `increment_time` and `add_time` seem to work, but if we
 Suppose you arrive at the theater and discover that the movie starts at `9:40`, not `9:20`.
 Here's what happens when we compute the updated end time.
 
-```python
-start = make_time(9, 40, 0)
-end = add_time(start, 1, 32, 0)
-print_time(end)
-```
-
 ```text
+>>> start = make_time(9, 40, 0)
+>>> end = add_time(start, 1, 32, 0)
+>>> print_time(end)
 10:72:00
 ```
 
@@ -341,12 +333,9 @@ def increment_time(time: Time, hours: int, minutes: int, seconds: int) -> None:
 Fixing `increment_time` also fixes `add_time`, which uses it.
 So now the previous example works correctly.
 
-```python
-end = add_time(start, 1, 32, 0)
-print_time(end)
-```
-
 ```text
+>>> end = add_time(start, 1, 32, 0)
+>>> print_time(end)
 11:12:00
 ```
 
@@ -354,25 +343,19 @@ But this function is still not correct, because the arguments might be bigger th
 For example, suppose we are given the run time as `92` minutes, rather than `1` hours and `32` minutes.
 We might call `add_time` like this.
 
-```python
-end = add_time(start, 0, 92, 0)
-print_time(end)
-```
-
 ```text
-09:132:00
+>>> end = add_time(start, 0, 92, 0)
+>>> print_time(end)
+10:72:00
 ```
 
 The result is not a valid time.
 So let's try a different approach, using the `divmod` function.
 We'll make a copy of `start` and modify it by incrementing the `minute` attribute.
 
-```python
-end = copy(start)
-end.minute = start.minute + 92
-```
-
 ```text
+>>> end = copy(start)
+>>> end.minute = start.minute + 92
 >>> end.minute
 132
 ```
@@ -388,12 +371,9 @@ We can use `divmod` to divide by `60` and return the number of whole hours and t
 
 Now `minute` is correct, and we can add the hours to `hour`.
 
-```python
-end.hour += carry
-print_time(end)
-```
-
 ```text
+>>> end.hour += carry
+>>> print_time(end)
 11:12:00
 ```
 
@@ -413,18 +393,15 @@ def increment_time(time: Time, hours: int, minutes: int, seconds: int) -> None:
 
 With this version of `increment_time`, `add_time` works correctly, even if the arguments exceed `60`.
 
-```python
-end = add_time(start, 0, 90, 120)
-print_time(end)
-```
-
 ```text
+>>> end = add_time(start, 0, 90, 120)
+>>> print_time(end)
 11:12:00
 ```
 
 This section demonstrates a program development plan I call **prototype and patch**.
 We started with a simple prototype that worked correctly for the first example.
-Then we tested it with more difficult examples — when we found an error, we modified the program to fix it, like putting a patch on tire with a puncture.
+Then we tested it with more difficult examples — when we found an error, we modified the program to fix it, like putting a patch on a tire with a puncture.
 
 This approach can be effective, especially if you don't yet have a deep understanding of the problem.
 But incremental corrections can generate code that is unnecessarily complicated — since it deals with many special cases — and unreliable — since it is hard to know if you have found all the errors.
@@ -452,14 +429,11 @@ def time_to_int(time: Time) -> int:
 The result is the number of seconds since the beginning of the day.
 For example, `01:01:01` is `1` hour, `1` minute and `1` second from the beginning of the day, which is the sum of `3600` seconds, `60` seconds, and `1` second.
 
-```python
-time = make_time(1, 1, 1)
-print_time(time)
-time_to_int(time)
-```
-
 ```text
+>>> time = make_time(1, 1, 1)
+>>> print_time(time)
 01:01:01
+>>> time_to_int(time)
 3661
 ```
 
@@ -474,12 +448,9 @@ def int_to_time(seconds: int) -> Time:
 
 We can test it by converting the previous example back to a `Time`.
 
-```python
-time = int_to_time(3661)
-print_time(time)
-```
-
 ```text
+>>> time = int_to_time(3661)
+>>> print_time(time)
 01:01:01
 ```
 
@@ -498,14 +469,11 @@ The third line converts the sum to a `Time` object and returns it.
 
 Here's how it works.
 
-```python
-start = make_time(9, 40, 0)
-end = add_time(start, 1, 32, 0)
-print_time(end)
-```
-
 ```text
-10:52:00
+>>> start = make_time(9, 40, 0)
+>>> end = add_time(start, 1, 32, 0)
+>>> print_time(end)
+11:12:00
 ```
 
 In some ways, converting from base 60 to base 10 and back is harder than
@@ -590,9 +558,21 @@ A way of developing programs by starting with a rough draft and gradually adding
 **design-first development:**
 A way of developing programs with more careful planning than prototype and patch.
 
+## Code Exploration
+
+If you want to see all the concepts from this chapter in one place, run the file [`demo_classes_and_functions.py`](demo_classes_and_functions.py). It demonstrates class definitions and instantiation, attributes, pure vs. impure functions, copying, the prototype-and-patch and design-first approaches, and the debugging helpers. Note that it also contains complete solutions to the exercises below — work through the exercises first, then run the demo to compare.
+
 ## Exercises
 
-For practice, ask your coding assistant about OOP vocabulary: class vs type, object vs instance, variable vs attribute, and pure vs impure functions. You'll likely see `__init__` methods — if they make sense to you, use them; otherwise, we'll cover them in upcoming chapters. Also try asking about f-string format specifiers. Full interactive prompts are in your Copilot instructions.
+### Virtual assistant exercises
+
+These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+
+1. **OOP vocabulary.** Ask about class vs type, object vs instance, variable vs attribute, and pure vs impure functions. You'll likely see `__init__` methods — if they make sense to you, use them; otherwise, we'll cover them in upcoming chapters.
+2. **f-string format specifiers.** Ask what format specifiers can be used in a Python f-string, and explore examples like `{x:.2f}`, `{x:>10}`, and `{name:^20}` in the REPL.
+3. **`__init__` awareness.** If you get stuck in the exercises below, the assistant will likely suggest an `__init__` method. That's a special method we'll cover in the next chapter — for now, stick with `make_time`-style constructors.
+
+Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: subtract_time
 
@@ -624,9 +604,19 @@ Open [`exercises/ex03_date_class.py`](exercises/ex03_date_class.py) and complete
 
 Hint: You might find it useful to write a function called `date_to_tuple` that takes a `Date` object and returns a tuple that contains its attributes in year, month, day order.
 
+### Exercise 4: make_copy and add_seconds
+
+1. Write a function called `make_copy` that takes a `Time` object and returns a copy of it — a different object with the same attribute values — using `copy.copy`.
+
+2. Write a function called `add_seconds` that takes a `Time` object and an integer number of seconds and returns a new `Time` object that is that many seconds later. The original must not be modified. You may assume the result is fewer than 24 hours.
+
+Open [`exercises/ex04_make_copy_add_seconds.py`](exercises/ex04_make_copy_add_seconds.py) and complete the functions (the file includes the chapter's `Time`, `make_time`, `time_to_int`, and `int_to_time` helpers, plus a `copy` import).
+
+Hint: `add_seconds` is a one-liner if you convert to seconds with `time_to_int`, add, and convert back with `int_to_time`.
+
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 14 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

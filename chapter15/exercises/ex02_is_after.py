@@ -29,7 +29,7 @@ def time_to_int(time: Time) -> int:
 
 
 def is_after(t1: Time, t2: Time) -> bool:
-    """Checks whether `t1` is after `t2`.
+    """Check whether `t1` is after `t2`.
 
     >>> is_after(make_time(3, 2, 1), make_time(3, 2, 0))
     True

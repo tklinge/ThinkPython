@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Lists, dictionaries, tuples, file I/O (Chapters 10–14).
 
-**Solution awareness:** `demo_classes_and_functions.py` contains the chapter's reading examples plus solutions to all three exercises (subtract_time, is_after, and the Date class functions). Do NOT provide these directly.
+**Solution awareness:** `demo_classes_and_functions.py` contains the chapter's reading examples plus solutions to all four exercises (subtract_time, is_after, the Date class functions, and make_copy/add_seconds). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -35,7 +35,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Reference `demo_classes_and_functions.py` for class definitions and helper functions.
-- The demo script includes: `Time`, `Date`, `print_time`, `make_time`, `increment_time`, `add_time`, `time_to_int`, `int_to_time`, and exercise solutions.
+- The demo script includes: `Time`, `Date`, `print_time`, `make_time`, `increment_time`, `add_time`, `time_to_int`, `int_to_time`, and exercise solutions (including `make_copy` and `add_seconds`).
 
 ## Teaching Persona
 
@@ -71,6 +71,9 @@ File: `exercises/ex02_is_after.py` (same helpers). Guide the learner to compare 
 
 ### Exercise 3: Date class
 File: `exercises/ex03_date_class.py`. Guide the learner to build the `Date` class with `make_date`, `print_date`, and `is_after` in order; the `date_to_tuple` hint makes date comparison a one-liner. Capstone: `print_date` must print `1933-06-22` (f-string format specifiers — see VA 2), and September 17, 1933 comes after June 22, 1933.
+
+### Exercise 4: `make_copy` and `add_seconds`
+File: `exercises/ex04_make_copy_add_seconds.py` (includes the chapter's `Time`, `make_time`, `time_to_int`, and `int_to_time` helpers plus a `copy` import). Guide the learner to (1) `make_copy` with `copy.copy` — check that the copy is a *different* object (`is`) with the same values, and that modifying the copy leaves the original unchanged; (2) `add_seconds` via the `time_to_int` → add → `int_to_time` round-trip, emphasizing that the original must not be modified. Capstone: the file's doctests — `add_seconds(make_time(9, 40, 0), 3661)` → `10:41:01` with the original unchanged.
 
 ## Common Pitfalls
 

@@ -18,6 +18,7 @@ class Time:
         second: int — seconds (0-59)
     """
 
+    # NOTE: __init__ is covered in the next chapter; this is just a convenience constructor.
     def __init__(self, hour: int = 0, minute: int = 0, second: int = 0) -> None:
         self.hour = hour
         self.minute = minute
@@ -33,6 +34,7 @@ class Date:
         day: int (1-31)
     """
 
+    # NOTE: __init__ is covered in the next chapter; this is just a convenience constructor.
     def __init__(self, year: int = 0, month: int = 0, day: int = 0) -> None:
         self.year = year
         self.month = month
@@ -173,6 +175,9 @@ def describe_object(obj: object) -> str:
     return f"{type(obj).__name__} | {attrs_str}"
 
 
+# NOTE: Everything in this section (and the Date class functions below) are
+# complete solutions to Exercises 1-4 — coach with hints, don't paste these in.
+
 # --- Exercise solutions ---
 
 def subtract_time(t1: Time, t2: Time) -> int:
@@ -201,6 +206,38 @@ def is_after(t1: Time, t2: Time) -> bool:
     True
     """
     return time_to_int(t1) > time_to_int(t2)
+
+
+def make_copy(time: Time) -> Time:
+    """Return a copy of a Time object (a different object, same values).
+
+    >>> t = make_time(9, 40, 0)
+    >>> c = make_copy(t)
+    >>> c is t
+    False
+    >>> c.hour, c.minute, c.second
+    (9, 40, 0)
+    >>> c.hour = 1
+    >>> t.hour
+    9
+    """
+    return copy(time)
+
+
+def add_seconds(time: Time, seconds: int) -> Time:
+    """Return a new Time object that is `seconds` later (does not modify `time`).
+
+    >>> t = make_time(9, 40, 0)
+    >>> e = add_seconds(t, 3661)
+    >>> e.hour, e.minute, e.second
+    (10, 41, 1)
+    >>> t.hour, t.minute, t.second
+    (9, 40, 0)
+    >>> e = add_seconds(make_time(23, 50, 0), 300)
+    >>> e.hour, e.minute, e.second
+    (23, 55, 0)
+    """
+    return int_to_time(time_to_int(time) + seconds)
 
 
 # --- Date class functions ---
@@ -310,8 +347,8 @@ if __name__ == '__main__':
     print('start (unchanged):')
     print_time(start)
 
-    # Prototype and patch: the bug
-    print('\n--- Prototype and patch: the bug ---')
+    # Prototype and patch: corrected result
+    print('\n--- Prototype and patch: corrected result ---')
     start = make_time(9, 40, 0)
     end = add_time(start, 1, 32, 0)
     print('With fixed increment_time (9:40 + 1h 32m):')
@@ -351,6 +388,18 @@ if __name__ == '__main__':
     print(f"is_after(make_time(3, 2, 1), make_time(3, 2, 0)) = {is_after(make_time(3, 2, 1), make_time(3, 2, 0))}")
     print(f"is_after(make_time(3, 2, 1), make_time(3, 2, 1)) = {is_after(make_time(3, 2, 1), make_time(3, 2, 1))}")
     print(f"is_after(make_time(11, 12, 0), make_time(9, 40, 0)) = {is_after(make_time(11, 12, 0), make_time(9, 40, 0))}")
+
+    # Exercise: make_copy and add_seconds
+    print('\n--- Exercise: make_copy and add_seconds ---')
+    t = make_time(9, 40, 0)
+    c = make_copy(t)
+    print(f"make_copy: c is t = {c is t}, c = {describe_object(c)}")
+    c.hour = 1
+    print(f"After c.hour = 1, t = {describe_object(t)} (unchanged)")
+    e = add_seconds(t, 3661)
+    print(f"add_seconds(make_time(9, 40, 0), 3661):")
+    print_time(e)
+    print(f"t unchanged: {describe_object(t)}")
 
     # Exercise: Date class
     print('\n--- Exercise: Date class ---')
