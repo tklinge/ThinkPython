@@ -109,6 +109,27 @@ consistently to later chapters.
    from `random.choice(dict)` are non-deterministic across runs (hash
    randomization) — show bare `KeyError` with a note. Apply the same
    treatment in later chapters.
+13. **ch14 report — all five open questions resolved (author approved the
+    editor's leans, 2026-08-17):**
+   - **OQ1 (VA subsection):** YES — retrofit ch14 to a named "Virtual
+     assistant exercises" subsection (ch13 style) with the topic list aligned
+     1:1 with the instructions file (10 topics). **Also retrofit ch12** (its
+     Exercises-intro one-liner becomes the same subsection; align its topic
+     list with ch12's instructions file) so topic-list chapters are
+     consistent. Apply the same pattern in ch15–20.
+   - **OQ2 (shelve layout):** rewrite the `os.listdir` transcript to the
+     Python 3.14 sqlite3 reality (single `captions` file) with a short
+     legacy-backend footnote (gdbm/ndbm → `.dat`/`.dir` pairs, as in the
+     book). Verify by running, not from the book.
+   - **OQ3 (scaffold shape):** keep comment-stub + REPL-capstone style for
+     ex01/ex02 (no doctests that write files into the chapter dir); keep all
+     three ch14 scaffolds consistent in that style.
+   - **OQ4 (`with` statement):** YES — add a short passage to the reading
+     introducing `with open(…)` as the preferred idiom (explicit `close()`
+     used in-chapter to keep mechanics visible); soften the instructions'
+     file-closing pitfall accordingly.
+   - **OQ5 (repo hygiene):** delete the untracked `dr_jekyll.txt` from the
+     repo root and add it to `.gitignore` during the front-matter pass.
 
 ## Tracker
 
@@ -136,32 +157,37 @@ the book-chapter offset actually applied in footers is repo ch − 1
 commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
 is stale (corrected in the front-matter pass).
 
-**Next:** **discuss the ch14 report** (`editorial-pass/reports/chapter14.md`,
-written 2026-08-17, report-only — nothing fixed yet; 5 open questions at its
-end), then continue ch15–20 (report → stop → discuss), then front matter
-(item 21), then final Step-0 re-sweep + CHANGELOG entry.
+**Next:** **apply the ch14 fixes** (report + all five OQ rulings approved —
+Decisions Log item 13), then continue ch15–20 (report → stop → discuss),
+then front matter (item 21), then final Step-0 re-sweep + CHANGELOG entry.
 
-**Session handoff (2026-08-17, updated after ch14 report):** the next agent
+**Session handoff (2026-08-17, updated after ch14 rulings):** the next agent
 should
-1. **Discuss the ch14 report with the author** and apply the agreed fixes
-   (one commit, "Editorial pass ch14: apply discussed fixes"), then mark
-   tracker item 14 `✅`. Headline findings: 🔴 shelve `.dat`/`.dir` transcript
-   is stale on Python 3.14 (sqlite3 backend → single `captions` file);
-   whole reading still needs the G1 two-fence→`>>>` conversion; missing
-   footer book-chapter ref (book Ch. 13), Code Exploration section, demo
-   solutions NOTE marker; `pickle` promised in instructions but absent from
-   reading; `with`-statement gap (author call). Open questions 1–5 in the
-   report need author rulings (record them in the Decisions Log).
+1. **Apply the ch14 fixes** per `editorial-pass/reports/chapter14.md` and
+   Decisions Log item 13 (author approved all editor leans, so every finding
+   is green-lit unless the author says otherwise mid-session): A.1 shelve
+   layout rewrite (sqlite3 single file + legacy-backend footnote), A.2
+   listdir order note, A.3 md5-security sentence, A.4 demo pyyaml wording,
+   B.1 G1 two-fence→`>>>` conversion of the whole reading, B.2 footer (book
+   Ch. 13), B.3 Code Exploration section, B.4 demo solutions NOTE marker,
+   B.5 VA subsection + 1:1 topic alignment with the instructions file —
+   **including the ch12 retrofit** the ruling implies (do it in the same
+   commit), B.6 keep the stub style consistent across all three scaffolds,
+   B.7 `shelve.Shelf` annotations, C.1 `with` passage + soften the
+   instructions' file-closing pitfall, C.2 short pickle note in the reading,
+   C.4 capstone reword, C.5 add jpeg doctest to ex03, D.1–D.3 prose fixes.
+   One commit: "Editorial pass ch14: apply discussed fixes"; then mark
+   tracker item 14 `✅` (note the ch12 retrofit in the commit message).
 2. **Continue ch15–20** (report → stop → discuss), applying the already-ruled
    conventions: G1 (`>>>` single-fence transcripts — `def` blocks stay in
    `python` fences, REPL sessions become `text` fences with `>>>`/`...`),
    G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG state/object/stack/
    call diagrams to Mermaid — ch15 and ch17 have several; keep turtle-output
-   PNGs), G3 (VA exercises in-reading, ch04/ch13 style: a named "Virtual
-   assistant exercises" subsection — pending ch14 OQ1 ruling on
-   topic-list-style chapters like ch12), G4 (NO next-chapter links), G5 (keep
-   flat `demo_*.py`; add a "Code Exploration" section linking the demo, with
-   a solutions warning if the demo contains exercise solutions), G6 (footers —
+   PNGs), G3 (VA exercises in-reading: named "Virtual assistant exercises"
+   subsection, ch04/ch13 style — now confirmed for topic-list chapters too,
+   Decisions Log item 13), G4 (NO next-chapter links), G5 (keep flat
+   `demo_*.py`; add a "Code Exploration" section linking the demo, with a
+   solutions warning if the demo contains exercise solutions), G6 (footers —
    book ch = repo ch − 1; ch15–20 footers still need the book-chapter
    reference), plus Decisions Log items 11–12 (demo-solutions marker pattern;
    random-output re-run + version caveat; bare `KeyError` for dict-choice
@@ -171,7 +197,7 @@ should
    AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1),
    fixing AGENTS.md's demo-solutions wording per Decisions Log item 11, and
    the ch14 report's repo-hygiene note (untracked `dr_jekyll.txt` at repo
-   root — delete and/or gitignore).
+   root — delete and add to `.gitignore`, per Decisions Log item 13 OQ5).
 4. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
    below).
 
