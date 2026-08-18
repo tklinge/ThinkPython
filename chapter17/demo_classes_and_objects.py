@@ -2,7 +2,7 @@
 
 Run this script in VS Code to see examples of geometric objects (Point, Line,
 Rectangle, Circle), shallow vs. deep copy, equivalence vs. identity, and
-polymorphism. For drawing exercises, run the turtle scripts in chapter17/.
+polymorphism. For visual output, run draw_shapes.py in this folder.
 """
 
 from copy import copy, deepcopy
@@ -105,6 +105,8 @@ class Line:
         pendown()
         goto(self.p2.x, self.p2.y)
 
+    # NOTE: Complete solution to Exercise 1 (`Line.__eq__`) — coach with
+    # hints, don't paste this in.
     def __eq__(self, other: object) -> bool:
         """Two Lines are equal if their endpoints match, in either order.
 
@@ -124,6 +126,8 @@ class Line:
         return (self.p1 == other.p1 and self.p2 == other.p2) or \
                (self.p1 == other.p2 and self.p2 == other.p1)
 
+    # NOTE: Complete solution to Exercise 2 (`Line.midpoint`) — coach with
+    # hints, don't paste this in.
     def midpoint(self) -> Point:
         """Return the midpoint of the line segment as a Point.
 
@@ -229,6 +233,8 @@ class Rectangle:
         """
         self.corner.translate(dx, dy)
 
+    # NOTE: Complete solution to Exercise 3 (`Rectangle.midpoint`) — coach
+    # with hints, don't paste this in.
     def midpoint(self) -> Point:
         """Return the center point of the rectangle.
 
@@ -240,6 +246,8 @@ class Rectangle:
         y = self.corner.y + self.height / 2
         return Point(x, y)
 
+    # NOTE: Complete solution to Exercise 4 (`Rectangle.make_cross`) — coach
+    # with hints, don't paste this in.
     def make_cross(self) -> tuple[Line, Line]:
         """Return two Line objects connecting opposite midpoints of the sides,
         forming a cross through the middle of the rectangle.
@@ -257,6 +265,9 @@ class Rectangle:
         # midpoints[2] = bottom side, midpoints[3] = left side
         return Line(midpoints[0], midpoints[2]), Line(midpoints[1], midpoints[3])
 
+
+# NOTE: The Circle class below is the complete solution to Exercise 5 —
+# coach with hints, don't paste it in.
 
 class Circle:
     """Represents a circle by center Point and radius.
@@ -420,4 +431,4 @@ if __name__ == '__main__':
         print(f"  {line}")
 
     print('\n=== Demo complete ===')
-    print('For visual output, run draw_shapes.py or draw_axes.py in this folder.')
+    print('For visual output, run draw_shapes.py in this folder.')

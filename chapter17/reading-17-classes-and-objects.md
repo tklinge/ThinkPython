@@ -40,18 +40,18 @@ The `__str__` method returns a string representation of the `Point`.
 
 Now we can instantiate and display a `Point` object like this.
 
-```python
-start = Point(0, 0)
-print(start)
-```
-
 ```text
+>>> start = Point(0, 0)
+>>> print(start)
 Point(0, 0)
 ```
 
 The following diagram shows the state of the new object.
 
-![State diagram showing variable `start` referring to a Point object with attributes x=0, y=0](images/state-diagram-point.svg)
+```mermaid
+flowchart LR
+    start["start"] --> p["Point(x=0, y=0)"]
+```
 
 As usual, a programmer-defined type is represented by a box with the name of the type outside and the attributes inside.
 
@@ -66,15 +66,11 @@ def translate(self, dx: float, dy: float) -> None:
 This method translates the `Point` from one location in the plane to another.
 If we don't want to modify an existing `Point`, we can use `copy` to copy the original object and then modify the copy.
 
-```python
-from copy import copy
-
-end1 = copy(start)
-end1.translate(300, 0)
-print(end1)
-```
-
 ```text
+>>> from copy import copy
+>>> end1 = copy(start)
+>>> end1.translate(300, 0)
+>>> print(end1)
 Point(300, 0)
 ```
 
@@ -91,12 +87,9 @@ In the same way that the `sort` method modifies a list and the `sorted` function
 
 Here's an example:
 
-```python
-end2 = start.translated(0, 150)
-print(end2)
-```
-
 ```text
+>>> end2 = start.translated(0, 150)
+>>> print(end2)
 Point(0, 150)
 ```
 
@@ -119,17 +112,14 @@ class Line:
 
 With those two methods, we can instantiate and display a `Line` object we'll use to represent the `x` axis.
 
-```python
-line1 = Line(start, end1)
-print(line1)
-```
-
 ```text
+>>> line1 = Line(start, end1)
+>>> print(line1)
 Line(Point(0, 0), Point(300, 0))
 ```
 
-When we call `print` and pass `line` as a parameter, `print` invokes `__str__` on `line`.
-The `__str__` method uses an f-string to create a string representation of the `line`.
+When we call `print` and pass `line1` as a parameter, `print` invokes `__str__` on `line1`.
+The `__str__` method uses an f-string to create a string representation of the `line1`.
 
 The f-string contains two expressions in curly braces, `self.p1` and `self.p2`.
 When those expressions are evaluated, the results are `Point` objects.
@@ -139,7 +129,12 @@ That's why, when we display a `Line`, the result contains the string representat
 
 The following object diagram shows the state of this `Line` object.
 
-![Object diagram showing `line1` referring to a Line object with attributes p1 and p2, each referring to a Point object](images/object-diagram-line.svg)
+```mermaid
+flowchart LR
+    line1["line1"] --> line["Line"]
+    line -->|p1| p1["Point(0, 0)"]
+    line -->|p2| p2["Point(300, 0)"]
+```
 
 String representations and object diagrams are useful for debugging, but the point of this example is to generate graphics, not text!
 So we'll use the `turtle` module to draw lines on the screen.
@@ -162,12 +157,9 @@ def draw(self) -> None:
 
 To show how it's used, we'll create a second line that represents the `y` axis.
 
-```python
-line2 = Line(start, end2)
-print(line2)
-```
-
 ```text
+>>> line2 = Line(start, end2)
+>>> print(line2)
 Line(Point(0, 0), Point(0, 150))
 ```
 
@@ -188,9 +180,9 @@ But first let's talk about object equivalence and identity.
 
 Suppose we create two points with the same coordinates.
 
-```python
-p1 = Point(200, 100)
-p2 = Point(200, 100)
+```text
+>>> p1 = Point(200, 100)
+>>> p2 = Point(200, 100)
 ```
 
 If we use the `==` operator to compare them, we get the default behavior for programmer-defined types — the result is `True` only if they are the same object, which they are not.
@@ -246,7 +238,7 @@ class Rectangle:
 
     attributes: width, height, corner.
     """
-    def __init__(self, width, height, corner):
+    def __init__(self, width: float, height: float, corner: Point) -> None:
         self.width = width
         self.height = height
         self.corner = corner
@@ -258,19 +250,20 @@ class Rectangle:
 As usual, the `__init__` method assigns the parameters to attributes and the `__str__` returns a string representation of the object.
 Now we can instantiate a `Rectangle` object, using a `Point` as the location of the upper-left corner.
 
-```python
-corner = Point(30, 20)
-box1 = Rectangle(100, 50, corner)
-print(box1)
-```
-
 ```text
+>>> corner = Point(30, 20)
+>>> box1 = Rectangle(100, 50, corner)
+>>> print(box1)
 Rectangle(100, 50, Point(30, 20))
 ```
 
 The following diagram shows the state of this object.
 
-![Object diagram showing `box1` referring to a Rectangle (width=100, height=50, corner→) which points to a Point (x=30, y=20)](images/object-diagram-rectangle.svg)
+```mermaid
+flowchart LR
+    box1["box1"] --> rect["Rectangle(width=100, height=50)"]
+    rect -->|corner| corner["Point(30, 20)"]
+```
 
 To draw a rectangle, we'll use the following method to make four `Point` objects to represent the corners.
 
@@ -329,13 +322,10 @@ def grow(self, dwidth: float, dheight: float) -> None:
 
 Here's an example that demonstrates the effect by making a copy of `box1` and invoking `grow` on the copy.
 
-```python
-box2 = copy(box1)
-box2.grow(60, 40)
-print(box2)
-```
-
 ```text
+>>> box2 = copy(box1)
+>>> box2.grow(60, 40)
+>>> print(box2)
 Rectangle(160, 90, Point(30, 20))
 ```
 
@@ -361,12 +351,9 @@ def translate(self, dx: float, dy: float) -> None:
 
 To demonstrate the effect, we'll translate `box2` to the right and down.
 
-```python
-box2.translate(30, 20)
-print(box2)
-```
-
 ```text
+>>> box2.translate(30, 20)
+>>> print(box2)
 Rectangle(160, 90, Point(60, 40))
 ```
 
@@ -404,7 +391,13 @@ True
 
 The following diagram shows the state of these objects.
 
-![Diagram showing box1 and box2 as separate Rectangle objects, both sharing the same Point object as their corner attribute](images/shallow-copy-diagram.svg)
+```mermaid
+flowchart LR
+    box1["box1"] --> r1["Rectangle(width=100, height=50)"]
+    box2["box2"] --> r2["Rectangle(width=160, height=90)"]
+    r1 -->|corner| shared["Point(60, 40)"]
+    r2 -->|corner| shared
+```
 
 What `copy` does is called a **shallow copy** because it copies the object but not the objects it contains.
 As a result, changing the `width` or `height` of one `Rectangle` does not affect the other, but changing the attributes of the shared `Point` affects both!
@@ -415,22 +408,18 @@ This operation is called a **deep copy**.
 
 To demonstrate, let's start with a new `Rectangle` that contains a new `Point`.
 
-```python
-corner = Point(20, 20)
-box3 = Rectangle(100, 50, corner)
-print(box3)
-```
-
 ```text
+>>> corner = Point(20, 20)
+>>> box3 = Rectangle(100, 50, corner)
+>>> print(box3)
 Rectangle(100, 50, Point(20, 20))
 ```
 
 And we'll make a deep copy.
 
-```python
-from copy import deepcopy
-
-box4 = deepcopy(box3)
+```text
+>>> from copy import deepcopy
+>>> box4 = deepcopy(box3)
 ```
 
 We can confirm that the two `Rectangle` objects refer to different `Point` objects.
@@ -443,9 +432,9 @@ False
 Because `box3` and `box4` are completely separate objects, we can modify one without affecting the other.
 To demonstrate, we'll move `box3` and grow `box4`.
 
-```python
-box3.translate(50, 30)
-box4.grow(100, 60)
+```text
+>>> box3.translate(50, 30)
+>>> box4.grow(100, 60)
 ```
 
 And we can confirm that the effect is as expected.
@@ -465,8 +454,8 @@ turtle.screen.exitonclick()
 In the previous example, we invoked the `draw` method on two `Line` objects and two `Rectangle` objects.
 We can do the same thing more concisely by making a list of objects.
 
-```python
-shapes = [line1, line2, box3, box4]
+```text
+>>> shapes = [line1, line2, box3, box4]
 ```
 
 The elements of this list are different types, but they all provide a `draw` method, so we can loop through the list and invoke `draw` on each one.
@@ -527,9 +516,22 @@ A copy operation that also copies nested objects.
 **polymorphism:**
 The ability of a method or operator to work with multiple types of objects.
 
+## Code Exploration
+
+If you want to see all the concepts from this chapter in one place, run the file [`demo_classes_and_objects.py`](demo_classes_and_objects.py). It demonstrates the `Point`, `Line`, `Rectangle`, and `Circle` classes, shallow vs. deep copy, equivalence vs. identity, and polymorphism. Note that it also contains complete solutions to the exercises below — work through the exercises first, then run the demo to compare.
+
+If you'd like to see the shapes on screen, run [`draw_shapes.py`](draw_shapes.py) in the same folder — a visual `turtle` version of the reading's axes and rectangle. One wrinkle: the reading's inline turtle calls use raw coordinates for simplicity, while `draw_shapes.py` flips the y-axis to match the "y grows down" screen convention, so its pictures line up with the object diagrams.
+
 ## Exercises
 
-For these exercises, consider asking your coding assistant for help — include the class definitions for `Point`, `Line`, and `Rectangle` in your prompt so it generates code that matches your API. Full interactive prompts are in your Copilot instructions.
+### Virtual assistant exercises
+
+These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+
+1. **Making objects immutable.** Ask "How do I make a Python object immutable?" and discuss the options (such as `namedtuple` or `dataclasses(frozen=True)`) — they're beyond the book's scope, but good to know.
+2. **Getting help with the Point/Line/Rectangle exercises.** When you ask the VA for help with these exercises, include the class definitions for `Point`, `Line`, and `Rectangle` in your prompt so it generates code that matches your API.
+
+Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Line.__eq__
 
@@ -570,7 +572,7 @@ Open [`exercises/ex05_circle_class.py`](exercises/ex05_circle_class.py) and comp
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 16 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

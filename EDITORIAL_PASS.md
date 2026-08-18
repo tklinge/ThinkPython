@@ -228,7 +228,26 @@ while `draw_shapes.py` flips y (editor leans yes)? (2) demo's `isinstance`
 guard in `Point.__eq__` — leave as-is or add to reading (editor leans
 leave)?: author rulings go in a new Decisions Log item 16.
 
-**Next:** **discuss the ch17 report**, apply the fixes, then
+**Session handoff (2026-08-18, ch17 closed):** ch17 is fully applied and
+committed ("Editorial pass ch17: apply discussed fixes"): A.1 dropped the
+dangling `draw_axes.py` from the demo's final print (and aligned the demo
+module docstring, which said "turtle scripts" plural), A.3 `Rectangle.__init__`
+annotations added to the reading (the demo already had them — A.2 needed no
+change), A.4 `line` → `line1` (×3), all 9 two-fence pairs → single `text`
+`>>>` fences plus the no-output statement blocks (`p1`/`p2`, `from copy import
+depcopy`, `box3.translate`/`box4.grow`, `shapes = …`) converted the same way
+so only `def`/`class`/turtle blocks stay `python` (ch16 precedent), B.2 footer
+→ book Ch. 16, B.3 new Code Exploration section (both demos linked; complete-
+solutions warning on `demo_classes_and_objects.py`; B.7 coordinate-flip note
+ruled yes lives here), B.4 five `# NOTE` solution markers in the demo (`Line.__eq__`,
+`Line.midpoint`, `Rectangle.midpoint`, `Rectangle.make_cross`, whole `Circle`
+class), B.5 VA subsection (2 topics 1:1 with instructions), B.6 all 4 SVGs →
+Mermaid `flowchart LR` and `images/` deleted (last G2 batch — repo is now
+SVG-free for state/object/stack/call diagrams). C.3 left as-is per ruling
+16; D.1 skipped (optional). Demo re-ran exit 0, 52/52 doctests, all links
+resolve.
+
+**Next:**
 1. **Start the ch18 report** (`editorial-pass/reports/chapter18.md` —
    Inheritance; 1 demo, 7 exercises per the tracker), applying the
    already-ruled conventions: G1 (`>>>` single-fence transcripts — `def`
@@ -267,7 +286,7 @@ leave)?: author rulings go in a new Decisions Log item 16.
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
-| 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | 🔄 |
+| 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ✅ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises | ⬜ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |
