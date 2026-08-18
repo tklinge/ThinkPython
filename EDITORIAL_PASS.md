@@ -63,8 +63,38 @@ consistently to later chapters.
    "With the test script still open"; headless-display note added to the
    turtle test; Summary Checklist now includes the two verification outcomes;
    trailing comma removed from `.vscode/extensions.json`.
-5. **Pending author decision (do not apply until ruled):** next-chapter
-   navigation links (open question 1) — no links added yet in any chapter.
+5. **Next-chapter navigation links (open question 1): SKIPPED for now**
+   (ruled 2026-08-17) — no links added in any chapter. Revisit after
+   publishing if desired.
+6. **Rendering & diagrams (ruled 2026-08-17):** Mermaid and LaTeX math
+   both render in **vanilla VS Code markdown preview — no extensions
+   needed**. Author **prefers Mermaid over the SVG state/object/stack/call
+   diagrams** (SVGs look poor; Mermaid looks clean). **Action: convert
+   SVG state/object/stack/call diagrams to Mermaid during each chapter's
+   fix pass**; keep an SVG only if Mermaid cannot represent it well. Turtle
+   *output* PNGs (ch05 pie/flower) are program screenshots — keep them.
+   In current pass: ch05, ch07, ch08, ch09, ch10, ch11. Deferred to their
+   own passes: ch15 (object, stack), ch17 (object×2, shallow-copy, state).
+7. **Two-fence transcript style (ruled 2026-08-17):** batch-convert
+   ch07–12 to the standard single-`text`-fence `>>>` style (AGENTS.md
+   convention). Do this as part of each chapter's fix pass.
+8. **VA (agent-assisted) exercises (ruled 2026-08-17):** in-reading is
+   canonical — the reading must show the full exercise set (ch05 style).
+   **Action: retrofit ch04** (its VA exercises currently live only in the
+   instructions file) so the reading lists them; keep the 1:1
+   reading↔instructions↔scaffold mapping.
+9. **`demo_*.py` → `examples/` dirs (open question 2): NO** (ruled
+   2026-08-17) — keep flat `demo_*.py` naming. **But** add reading links to
+   demos that are currently only discoverable via the agent (ch05
+   `draw_shapes.py`/`draw_snail.py`; check others in their passes).
+10. **Part 2 local fixes (approved in bulk, 2026-08-17):** apply all
+   per-chapter fixes listed in the reports for ch02–12 (transcript
+   corrections, ch09 Dracula re-run, ch10 phantom Exercise 6 added to
+   reading, ch11 three 🔴 transcript errors + two annotations, ch12
+   `type(t1)`, ch02 modulus/error-kinds, ch03 instructions rebuild, ch04
+   ex01 col-40 + ex09 tuple hint, ch05 delete `jump` + helper-marker +
+   demo links, ch06 condense both review sections, ch07 `repeat -> None`,
+   ch08 `round(x,2)` + doctest-runner sentence).
 
 ## Tracker
 
@@ -72,25 +102,51 @@ consistently to later chapters.
 |---|------|----------------|--------|
 | 0 | Automated pre-pass sweep (once, before ch. 1) | all `.py`, all `.md` | ✅ |
 | 1 | chapter01 — Setup | `reading-01-setup.md`, `test_setup.py` | ✅ |
-| 2 | chapter02 — Programming as a Way of Thinking | `reading-02-*.md`, `chaos.py` | 📝 |
-| 3 | chapter03 — Variables and Statements | `reading-03-*.md`, `demo_input.py`, `demo_print.py` | 📝 |
-| 4 | chapter04 — Functions | `reading-04-*.md`, `demo_functions.py`, 6 exercises | 📝 |
-| 5 | chapter05 — Functions and Interfaces | `reading-05-*.md`, 3 demos, 5 exercises, images | 📝 |
-| 6 | chapter06 — Conditionals and Recursion | `reading-06-*.md`, 2 demos, 4 exercises | 📝 |
-| 7 | chapter07 — Return Values | `reading-07-*.md`, `demo_return_values.py`, 5 exercises | 📝 |
+| 2 | chapter02 — Programming as a Way of Thinking | `reading-02-*.md`, `chaos.py` | ✅ |
+| 3 | chapter03 — Variables and Statements | `reading-03-*.md`, `demo_input.py`, `demo_print.py` | ✅ |
+| 4 | chapter04 — Functions | `reading-04-*.md`, `demo_functions.py`, 6 exercises | ✅ |
+| 5 | chapter05 — Functions and Interfaces | `reading-05-*.md`, 3 demos, 5 exercises, images | ✅ |
+| 6 | chapter06 — Conditionals and Recursion | `reading-06-*.md`, 2 demos, 4 exercises | ✅ |
+| 7 | chapter07 — Return Values | `reading-07-*.md`, `demo_return_values.py`, 5 exercises | ✅ |
 | 8 | chapter08 — Iteration and Search | `reading-08-*.md`, `demo_iteration_search.py`, 6 exercises, `words.txt` | 📝 |
 | 9 | chapter09 — Strings and Regular Expressions | `reading-09-*.md`, `demo_strings_re.py`, 4 exercises, 4 txt data files | 📝 |
 | 10 | chapter10 — Lists | `reading-10-*.md`, `demo_lists.py`, 4 exercises | 📝 |
 | 11 | chapter11 — Dictionaries | `reading-11-*.md`, `demo_dictionaries.py`, 5 exercises | 📝 |
 
-**Checkpoint note (2026-08-17):** ch01–12 reported; ch01 fixes applied
-and committed. A decision session is **required before ch13–20** — the
-pending-questions list (in each chapter report) now includes global
-conventions (transcript fence style, rendering extensions, VA-exercise
-policy, helper markers, footer policy already ruled) that affect how
-remaining chapters are judged. Queued local fixes: ch11's three 🔴
-transcript errors + two wrong annotations, ch12's `type(t1)` transcript,
-ch10's phantom Exercise 6 (recommend: add to reading).
+**Checkpoint note (2026-08-17):** ch01–12 reported; **ch01–07 fixes
+applied and committed** (one commit per chapter). All global questions
+ruled (Decisions Log items 5–10) — the decision session is DONE.
+
+**Session handoff (2026-08-17, context reset):** the next agent should
+1. Continue the fix pass: ch08, ch09, ch10, ch11, ch12 — each report in
+   `editorial-pass/reports/chapterXX.md` lists every finding; apply the
+   approved fixes (Part 2 in Decisions Log item 10 covers all of them),
+   one commit per chapter. ch09's Dracula re-run is the largest single
+   fix (re-run all Dracula transcripts against the bundled `dracula.txt`).
+   ch08/ch10 need the two-fence→`>>>` conversion (G1); ch08/ch10/ch11/
+   ch12 need the footer book-chapter reference (G6, approved phrasing in
+   item 1: book ch = repo ch − 2).
+2. Then start the editorial pass on **ch13–20** (report → stop → discuss),
+   applying the already-ruled conventions: G1 (`>>>` single-fence
+   transcripts), G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG
+   state/object/stack/call diagrams to Mermaid — ch15 and ch17 have
+   several; keep turtle-output PNGs), G3 (VA exercises in-reading),
+   G4 (NO next-chapter links), G5 (keep flat `demo_*.py`; add reading
+   links to demos that are only agent-discoverable), G6 (footers).
+3. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
+   instructions/.vscode), then the final Step-0 re-sweep + CHANGELOG
+   entry (see Process section below).
+
+**Lessons learned (avoid re-litigating):**
+- ch04's "ex01 column 44" finding was a FALSE POSITIVE (doctest strips
+  the 4-space docstring margin) — annotated in that report.
+- When counting doctest output columns, always verify by running a
+  reference solution in `/tmp`, not by counting raw docstring spaces.
+- `.vscode/` is gitignored but `.vscode/extensions.json` is tracked —
+  use `git add -f` for it.
+- Consecutive single `>>>` text fences are fine (not the two-fence
+  anti-pattern); the anti-pattern is a `python` fence for input +
+  separate `text` fence for output.
 | 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | 📝 |
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ⬜ |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ⬜ |
