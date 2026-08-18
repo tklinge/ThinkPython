@@ -125,3 +125,36 @@ random values + mechanical convention edits).
 4. **Demo exercise solutions (B.4):** keep in `demo_text_analysis.py` with the
    instructions warning + an in-file marker, or move them out (same decision
    shape as ch09's Wordle solutions)?
+
+## Resolution (2026-08-17, author approved all recommendations)
+
+1. **Q1 → (a):** re-ran all transcripts against the bundled `pg43.txt`.
+   Punctuation display is now `.'’;,-“”:?—‘!()_`; longest-words line shows
+   `superiors—behold!”` (curly); the `clean_word` example now uses
+   `“Behold!”` (curly quotes) and correctly strips to `'behold'`.
+2. **Q2 → (a) + caveat:** `random_words` is now `['mended', 'room', 'i',
+   'in', 'like', 'i']` (matches the reading's own 4003-word counter, fixing
+   the demo-vs-reading inconsistency); bigram sample is now `begun to after
+   this well hosts is if or above the laboratory`; a parenthetical note
+   explains that exact random output varies by Python version.
+   **New finding during the fix:** the `KeyError` index is *non-deterministic
+   across runs* (dict key order depends on per-process string-hash
+   randomization) — the reading now shows bare `KeyError` with a note that
+   the index varies run to run.
+3. **Q3 → retrofit:** the two VA prompts are now a named
+   "Virtual assistant exercises" subsection in the reading (ch04 style),
+   mapping 1:1 to the instructions' VA 1 / VA 2.
+4. **Q4 → keep + marker:** added the ch09-style NOTE comment above the
+   exercise-solution functions in `demo_text_analysis.py`. Companion action
+   recorded in Decisions Log item 11 (AGENTS.md wording fixed in the
+   front-matter pass).
+
+**Convention items applied:** G1 (all 100 two-fence blocks converted to
+single `>>>` text fences; `def` blocks stay `python`), G6 (footer now
+"Adapted from Chapter 12"), G5 (new "Code Exploration" section links
+`demo_text_analysis.py` with a solutions warning).
+
+**Verification:** full reading sequence re-run end-to-end in a fresh process
+against the bundled data — every transcript value asserted and passing;
+demo `py_compile` clean; scaffold doctests unchanged (verified achievable
+in the report).

@@ -95,6 +95,20 @@ consistently to later chapters.
    ex01 col-40 + ex09 tuple hint, ch05 delete `jump` + helper-marker +
    demo links, ch06 condense both review sections, ch07 `repeat -> None`,
    ch08 `round(x,2)` + doctest-runner sentence).
+11. **Demo exercise solutions (ch13 discussion, 2026-08-17):** demos MAY
+   contain complete exercise solutions, provided (a) the solution functions
+   are marked with a `# NOTE: … complete solutions to Exercises … — coach
+   with hints, don't paste these in.` comment (ch09/ch13 style) and
+   (b) the chapter's instructions file carries the do-not-provide warning.
+   **Action: fix AGENTS.md's "demos don't carry exercise solutions"
+   wording to match during the front-matter pass** (item 21); apply the
+   same keep-and-mark pattern in ch14–20 where demos contain solutions.
+12. **Random-output transcripts (ch13 discussion, 2026-08-17):** re-run
+   seeded `random` outputs against the current Python (3.14) and add a
+   short note that exact values vary by Python version. `KeyError` indices
+   from `random.choice(dict)` are non-deterministic across runs (hash
+   randomization) — show bare `KeyError` with a note. Apply the same
+   treatment in later chapters.
 
 ## Tracker
 
@@ -113,45 +127,38 @@ consistently to later chapters.
 | 10 | chapter10 — Lists | `reading-10-*.md`, `demo_lists.py`, 4 exercises | ✅ |
 | 11 | chapter11 — Dictionaries | `reading-11-*.md`, `demo_dictionaries.py`, 5 exercises | ✅ |
 
-**Checkpoint note (2026-08-17):** ch01–12 reported; **ch01–12 fixes
+**Checkpoint note (2026-08-17):** ch01–13 reported; **ch01–13 fixes
 applied and committed** (one commit per chapter: ch08 `09d1385`, ch09
-`279f346`, ch10 `5681c64`, ch11 `7034a4b`, ch12 `bccaec4`). All global
-questions ruled (Decisions Log items 5–10) — the decision session is
-DONE. Note: the book-chapter offset actually applied in footers is
-repo ch − 1 (ch02 → book Ch. 1 … ch12 → book Ch. 11), consistent with
-the ch02–07 commits and the ch08–12 reports; the "N−2" in AGENTS.md
-and this file is stale.
+`279f346`, ch10 `5681c64`, ch11 `7034a4b`, ch12 `bccaec4`, ch13 in this
+session). All global questions ruled (Decisions Log items 5–12). Note:
+the book-chapter offset actually applied in footers is repo ch − 1
+(ch02 → book Ch. 1 … ch13 → book Ch. 12), consistent with the ch02–07
+commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
+is stale (corrected in the front-matter pass).
 
-**Next:** discuss the ch13 report → apply approved fixes → then fresh
-editorial reports for ch14–20 (report-only), then front matter (item 21),
-then final Step-0 re-sweep + CHANGELOG entry.
+**Next:** fresh editorial reports for ch14–20 (report-only), then front
+matter (item 21), then final Step-0 re-sweep + CHANGELOG entry.
 
-**Session handoff (2026-08-17, updated after ch13 report):** the next agent
+**Session handoff (2026-08-17, updated after ch13 fixes):** the next agent
 should
-1. **Finish ch13:** the report (`editorial-pass/reports/chapter13.md`) is
-   written and verified. It is **report-only — nothing is fixed yet.**
-   Discuss the 4 open questions with the author, then apply the approved
-   fixes in one commit. The two substantive findings: (🔴) the reading's
-   transcripts assume *straight-ASCII quotes* but the bundled `pg43.txt` uses
-   *curly Unicode quotes* — the `clean_word('"Behold!"')` example returns
-   ` '"behold!"'` not `'behold'`, and the punctuation-set + longest-words
-   displays show straight quotes (re-run against the bundled file, ch09-style);
-   (🟡) the seeded `random.choices` outputs (weighted words, bigram sample,
-   `KeyError` index) don't reproduce on Python 3.14.4 + bundled data. Plus the
-   standing convention items: G1 two-fence→`>>>` conversion, G6 footer
-   ("Adapted from Chapter 12"), G5 add a reading link to `demo_text_analysis.py`.
-2. **Continue ch14–20** (report → stop → discuss), applying the already-ruled
-   conventions: G1 (`>>>` single-fence transcripts), G2 (Mermaid/LaTeX fine in
-   vanilla preview; convert SVG state/object/stack/call diagrams to Mermaid —
-   ch15 and ch17 have several; keep turtle-output PNGs), G3 (VA exercises
-   in-reading), G4 (NO next-chapter links), G5 (keep flat `demo_*.py`; add
-   reading links to demos that are only agent-discoverable), G6 (footers —
+1. **Continue ch14–20** (report → stop → discuss), applying the already-ruled
+   conventions: G1 (`>>>` single-fence transcripts — `def` blocks stay in
+   `python` fences, REPL sessions become `text` fences with `>>>`/`...`),
+   G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG state/object/stack/
+   call diagrams to Mermaid — ch15 and ch17 have several; keep turtle-output
+   PNGs), G3 (VA exercises in-reading, ch04/ch13 style: a named "Virtual
+   assistant exercises" subsection), G4 (NO next-chapter links), G5 (keep flat
+   `demo_*.py`; add a "Code Exploration" section linking the demo, with a
+   solutions warning if the demo contains exercise solutions), G6 (footers —
    book ch = repo ch − 1; ch14–20 footers still need the book-chapter
-   reference).
-3. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
+   reference), plus Decisions Log items 11–12 (demo-solutions marker pattern;
+   random-output re-run + version caveat; bare `KeyError` for dict-choice
+   errors).
+2. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
    instructions/.vscode) — includes correcting the stale "N−2" offset in
-   AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1).
-4. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
+   AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1), and
+   fixing AGENTS.md's demo-solutions wording per Decisions Log item 11.
+3. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
    below).
 
 **Lessons learned (avoid re-litigating):**
@@ -165,7 +172,7 @@ should
   anti-pattern); the anti-pattern is a `python` fence for input +
   separate `text` fence for output.
 | 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | ✅ |
-| 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | 📝 |
+| 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ✅ |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ⬜ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises | ⬜ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | ⬜ |

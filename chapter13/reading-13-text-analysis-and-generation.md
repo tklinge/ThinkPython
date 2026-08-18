@@ -43,25 +43,22 @@ def clean_file(input_file: str, output_file: str) -> None:
 
 Here's how we use it.
 
-```python
-filename = 'dr_jekyll.txt'
-clean_file('pg43.txt', filename)
+```text
+>>> filename = 'dr_jekyll.txt'
+>>> clean_file('pg43.txt', filename)
 ```
 
 We'll use a `for` loop to read lines from the file and `split` to divide the lines into words.
 Then, to keep track of unique words, we'll store each word as a key in a dictionary.
 
-```python
-unique_words = {}
-for line in open(filename):
-    seq = line.split()
-    for word in seq:
-        unique_words[word] = 1
-
-len(unique_words)
-```
-
 ```text
+>>> unique_words = {}
+>>> for line in open(filename):
+...     seq = line.split()
+...     for word in seq:
+...         unique_words[word] = 1
+...
+>>> len(unique_words)
 6039
 ```
 
@@ -71,12 +68,9 @@ But if we inspect them, we'll see that some are not valid words.
 For example, let's look at the longest words in `unique_words`.
 We can use `sorted` to sort the words, passing the `len` function as a keyword argument so the words are sorted by length.
 
-```python
-sorted(unique_words, key=len)[-5:]
-```
-
 ```text
-['chocolate-coloured', 'superiors—behold!"', 'coolness—frightened',
+>>> sorted(unique_words, key=len)[-5:]
+['chocolate-coloured', 'superiors—behold!”', 'coolness—frightened',
  'gentleman—something', 'pocket-handkerchief.']
 ```
 
@@ -106,11 +100,8 @@ def split_line(line: str) -> list[str]:
 Notice that `split_line` only replaces em dashes, not hyphens.
 Here's an example.
 
-```python
-split_line('coolness—frightened')
-```
-
 ```text
+>>> split_line('coolness—frightened')
 ['coolness', 'frightened']
 ```
 
@@ -120,13 +111,9 @@ Characters in Python strings are in Unicode, which is an international standard 
 The `unicodedata` module provides a `category` function we can use to tell which characters are punctuation.
 Given a letter, it returns a string with information about the character.
 
-```python
-import unicodedata
-
-unicodedata.category('A')
-```
-
 ```text
+>>> import unicodedata
+>>> unicodedata.category('A')
 'Lu'
 ```
 
@@ -134,35 +121,29 @@ The category string of `'A'` is `'Lu'` — the `'L'` means it is a letter and th
 
 The category string of `'.'` is `'Po'` — the `'P'` means it is punctuation and the `'o'` means its subcategory is "other".
 
-```python
-unicodedata.category('.')
-```
-
 ```text
+>>> unicodedata.category('.')
 'Po'
 ```
 
 We can find the punctuation marks in the book by checking for characters with categories that begin with `'P'`.
 The following loop stores the unique punctuation marks in a dictionary.
 
-```python
-punc_marks = {}
-for line in open(filename):
-    for char in line:
-        category = unicodedata.category(char)
-        if category.startswith('P'):
-            punc_marks[char] = 1
+```text
+>>> punc_marks = {}
+>>> for line in open(filename):
+...     for char in line:
+...         category = unicodedata.category(char)
+...         if category.startswith('P'):
+...             punc_marks[char] = 1
 ```
 
 To make a list of punctuation marks, we can join the keys of the dictionary into a string.
 
-```python
-punctuation = ''.join(punc_marks)
-print(punctuation)
-```
-
 ```text
-'.',;,-""":?—'!()_
+>>> punctuation = ''.join(punc_marks)
+>>> print(punctuation)
+.'’;,-“”:?—‘!()_
 ```
 
 Now that we know which characters in the book are punctuation, we can write a function that takes a word, strips punctuation from the beginning and end, and converts it to lower case.
@@ -174,48 +155,36 @@ def clean_word(word: str) -> str:
 
 Here's an example.
 
-```python
-clean_word('"Behold!"')
-```
-
 ```text
+>>> clean_word('“Behold!”')
 'behold'
 ```
 
 Because `strip` removes characters from the beginning and end, it leaves hyphenated words alone.
 
-```python
-clean_word('pocket-handkerchief')
-```
-
 ```text
+>>> clean_word('pocket-handkerchief')
 'pocket-handkerchief'
 ```
 
 Now here's a loop that uses `split_line` and `clean_word` to identify the unique words in the book.
 
-```python
-unique_words2 = {}
-for line in open(filename):
-    for word in split_line(line):
-        word = clean_word(word)
-        unique_words2[word] = 1
-
-len(unique_words2)
-```
-
 ```text
+>>> unique_words2 = {}
+>>> for line in open(filename):
+...     for word in split_line(line):
+...         word = clean_word(word)
+...         unique_words2[word] = 1
+...
+>>> len(unique_words2)
 4003
 ```
 
 With this stricter definition of what a word is, there are about 4000 unique words.
 And we can confirm that the list of longest words has been cleaned up.
 
-```python
-sorted(unique_words2, key=len)[-5:]
-```
-
 ```text
+>>> sorted(unique_words2, key=len)[-5:]
 ['circumscription', 'unimpressionable', 'fellow-creatures',
  'chocolate-coloured', 'pocket-handkerchief']
 ```
@@ -226,15 +195,15 @@ Now let's see how many times each word is used.
 
 The following loop computes the frequency of each unique word.
 
-```python
-word_counter = {}
-for line in open(filename):
-    for word in split_line(line):
-        word = clean_word(word)
-        if word not in word_counter:
-            word_counter[word] = 1
-        else:
-            word_counter[word] += 1
+```text
+>>> word_counter = {}
+>>> for line in open(filename):
+...     for word in split_line(line):
+...         word = clean_word(word)
+...         if word not in word_counter:
+...             word_counter[word] = 1
+...         else:
+...             word_counter[word] += 1
 ```
 
 The first time we see a word, we initialize its frequency to `1`. If we see the same word again later, we increment its frequency.
@@ -253,18 +222,15 @@ Now we can use `sorted` with two keyword arguments:
 
 * `reverse=True` means the items will be sorted in reverse order, with the most frequent words first.
 
-```python
-items = sorted(word_counter.items(), key=second_element, reverse=True)
+```text
+>>> items = sorted(word_counter.items(), key=second_element, reverse=True)
 ```
 
 Here are the five most frequent words.
 
-```python
-for word, freq in items[:5]:
-    print(freq, word, sep='\t')
-```
-
 ```text
+>>> for word, freq in items[:5]:
+...     print(freq, word, sep='\t')
 1614	the
 972	and
 941	of
@@ -280,11 +246,8 @@ And we'll use it to demonstrate a new feature — optional parameters.
 We've used built-in functions that take optional parameters.
 For example, `round` takes an optional parameter called `ndigits` that indicates how many decimal places to keep.
 
-```python
-round(3.141592653589793, ndigits=3)
-```
-
 ```text
+>>> round(3.141592653589793, ndigits=3)
 3.142
 ```
 
@@ -303,11 +266,8 @@ The second parameter looks like an assignment statement, but it's not — it's a
 
 If you call this function with one argument, `num` gets the **default value**, which is `5`.
 
-```python
-print_most_common(word_counter)
-```
-
 ```text
+>>> print_most_common(word_counter)
 1614	the
 972	and
 941	of
@@ -317,11 +277,8 @@ print_most_common(word_counter)
 
 If you call this function with two arguments, the second argument gets assigned to `num` instead of the default value.
 
-```python
-print_most_common(word_counter, 3)
-```
-
 ```text
+>>> print_most_common(word_counter, 3)
 1614	the
 972	and
 941	of
@@ -352,16 +309,16 @@ We can think of this problem as set subtraction — that is, we want to find all
 The word list is at `words.txt`.
 As we've done before, we can read the contents of `words.txt` and split it into a list of strings.
 
-```python
-word_list = open('words.txt').read().split()
+```text
+>>> word_list = open('words.txt').read().split()
 ```
 
 Then we'll store the words as keys in a dictionary so we can use the `in` operator to check quickly whether a word is valid.
 
-```python
-valid_words = {}
-for word in word_list:
-    valid_words[word] = 1
+```text
+>>> valid_words = {}
+>>> for word in word_list:
+...     valid_words[word] = 1
 ```
 
 Now, to identify words that appear in the book but not in the word list, we'll use `subtract`, which takes two dictionaries as parameters and returns a new dictionary that contains all the keys from one that are not in the other.
@@ -377,17 +334,14 @@ def subtract(d1: dict, d2: dict) -> dict:
 
 Here's how we use it.
 
-```python
-diff = subtract(word_counter, valid_words)
+```text
+>>> diff = subtract(word_counter, valid_words)
 ```
 
 To get a sample of words that might be misspelled, we can print the most common words in `diff`.
 
-```python
-print_most_common(diff)
-```
-
 ```text
+>>> print_most_common(diff)
 640	i
 628	a
 128	utterson
@@ -400,20 +354,17 @@ The most common "misspelled" words are mostly names and a few single-letter word
 If we select words that only appear once, they are more likely to be actual misspellings.
 We can do that by looping through the items and making a list of words with frequency `1`.
 
-```python
-singletons = []
-for word, freq in diff.items():
-    if freq == 1:
-        singletons.append(word)
+```text
+>>> singletons = []
+>>> for word, freq in diff.items():
+...     if freq == 1:
+...         singletons.append(word)
 ```
 
 Here are the last few elements of the list.
 
-```python
-singletons[-5:]
-```
-
 ```text
+>>> singletons[-5:]
 ['gesticulated', 'abjection', 'circumscription', 'reindue', 'fearstruck']
 ```
 
@@ -435,34 +386,28 @@ For most purposes, they're close enough to random.
 
 The `random` module provides functions for generating pseudorandom numbers.
 
-```python
-import random
+```text
+>>> import random
 ```
 
 For reproducibility, we'll seed the random number generator so it generates the same sequence each time.
 
-```python
-random.seed(4)
+```text
+>>> random.seed(4)
 ```
 
 The `random` module provides a function called `choice` that chooses an element from a list at random, with every element having the same probability of being chosen.
 
-```python
-t = [1, 2, 3]
-random.choice(t)
-```
-
 ```text
+>>> t = [1, 2, 3]
+>>> random.choice(t)
 1
 ```
 
 If you call the function again, you might get the same element again, or a different one.
 
-```python
-random.choice(t)
-```
-
 ```text
+>>> random.choice(t)
 2
 ```
 
@@ -470,27 +415,26 @@ In the long run, we expect to get every element about the same number of times.
 
 If you use `choice` with a dictionary, you get a `KeyError`.
 
-```python
-random.choice(word_counter)
+```text
+>>> random.choice(word_counter)
+KeyError
 ```
 
-```text
-KeyError: 422
-```
+(The index in the error message varies from run to run — Python randomizes string hashing — but the important part is that a `KeyError` is raised at all.)
 
 To choose a random key, you have to put the keys in a list and then call `choice`.
 
-```python
-words = list(word_counter)
-random.choice(words)
+```text
+>>> words = list(word_counter)
+>>> random.choice(words)
 ```
 
 If we generate a random sequence of words, it doesn't make much sense.
 
-```python
-for i in range(6):
-    word = random.choice(words)
-    print(word, end=' ')
+```text
+>>> for i in range(6):
+...     word = random.choice(words)
+...     print(word, end=' ')
 ```
 
 Part of the problem is that we are not taking into account that some words are more common than others.
@@ -498,36 +442,32 @@ The results will be better if we choose words with different "weights", so that 
 
 If we use the values from `word_counter` as weights, each word is chosen with a probability that depends on its frequency.
 
-```python
-weights = word_counter.values()
+```text
+>>> weights = word_counter.values()
 ```
 
 The `random` module provides another function called `choices` that takes weights as an optional argument.
 
-```python
-random.choices(words, weights=weights)
+```text
+>>> random.choices(words, weights=weights)
 ```
 
 And it takes another optional argument, `k`, that specifies the number of words to select.
 
-```python
-random.seed(0)
-random_words = random.choices(words, weights=weights, k=6)
-random_words
+```text
+>>> random.seed(0)
+>>> random_words = random.choices(words, weights=weights, k=6)
+>>> random_words
+['mended', 'room', 'i', 'in', 'like', 'i']
 ```
 
-```text
-['painfully', 'room', 'i', 'in', 'like', 'i']
-```
+(If you're running a different version of Python, you might get different words — the `random` module's algorithms change between versions. The pattern is what matters: common words are more likely to be chosen.)
 
 The result is a list of strings that we can join into something that looks more like a sentence.
 
-```python
-' '.join(random_words)
-```
-
 ```text
-'painfully room i in like i'
+>>> ' '.join(random_words)
+'mended room i in like i'
 ```
 
 If you choose words from the book at random, you get a sense of the vocabulary, but a series of random words seldom makes sense because there is no relationship between successive words.
@@ -546,8 +486,8 @@ To store the results, we'll use a dictionary where:
 
 * The values are integers that represent frequencies.
 
-```python
-bigram_counter = {}
+```text
+>>> bigram_counter = {}
 ```
 
 The following function takes a list of two strings as a parameter.
@@ -569,8 +509,8 @@ So if we see the sequence "man is not truly one", we would add the bigrams "man 
 To keep track of these bigrams, we'll use a list called `window`, because it is like a window that slides over the pages of the book, showing only two words at a time.
 Initially, `window` is empty.
 
-```python
-window = []
+```text
+>>> window = []
 ```
 
 We'll use the following function to process the words one at a time.
@@ -593,21 +533,18 @@ Then it uses `pop` to remove the first word from the window.
 
 The following program loops through the words in the book.
 
-```python
-for line in open(filename):
-    for word in split_line(line):
-        word = clean_word(word)
-        process_word(word)
+```text
+>>> for line in open(filename):
+...     for word in split_line(line):
+...         word = clean_word(word)
+...         process_word(word)
 ```
 
 The result is a dictionary that maps from each bigram to the number of times it appears.
 We can use `print_most_common` to see the most common bigrams.
 
-```python
-print_most_common(bigram_counter)
-```
-
 ```text
+>>> print_most_common(bigram_counter)
 178	('of', 'the')
 139	('in', 'the')
 94	('it', 'was')
@@ -618,11 +555,11 @@ print_most_common(bigram_counter)
 Looking at these results, we can get a sense of which pairs of words are most likely to appear together.
 We can also use the results to generate random text, like this.
 
-```python
-random.seed(0)
-bigrams = list(bigram_counter)
-weights = bigram_counter.values()
-random_bigrams = random.choices(bigrams, weights=weights, k=6)
+```text
+>>> random.seed(0)
+>>> bigrams = list(bigram_counter)
+>>> weights = bigram_counter.values()
+>>> random_bigrams = random.choices(bigrams, weights=weights, k=6)
 ```
 
 `bigrams` is a list of the bigrams that appear in the book.
@@ -630,13 +567,10 @@ random_bigrams = random.choices(bigrams, weights=weights, k=6)
 
 Here are the results.
 
-```python
-for pair in random_bigrams:
-    print(' '.join(pair), end=' ')
-```
-
 ```text
-to suggest this preface liked well fact is above all goes by
+>>> for pair in random_bigrams:
+...     print(' '.join(pair), end=' ')
+begun to after this well hosts is if or above the laboratory
 ```
 
 This way of generating text is better than choosing random words, but still doesn't make a lot of sense.
@@ -646,50 +580,43 @@ This way of generating text is better than choosing random words, but still does
 We can do better with Markov chain text analysis, which computes, for each word in a text, the list of words that come next.
 As an example, we'll analyze these lyrics from the Monty Python song *Eric, the Half a Bee*:
 
-```python
-song = """
-Half a bee, philosophically,
-Must, ipso facto, half not be.
-But half the bee has got to be
-Vis a vis, its entity. D'you see?
-"""
+```text
+>>> song = """
+... Half a bee, philosophically,
+... Must, ipso facto, half not be.
+... But half the bee has got to be
+... Vis a vis, its entity. D'you see?
+... """
 ```
 
 To store the results, we'll use a dictionary that maps from each word to the list of words that follow it.
 
-```python
-successor_map = {}
+```text
+>>> successor_map = {}
 ```
 
 As an example, let's start with the first two words of the song.
 
-```python
-first = 'half'
-second = 'a'
+```text
+>>> first = 'half'
+>>> second = 'a'
 ```
 
 If the first word is not in `successor_map`, we have to add a new item that maps from the first word to a list containing the second word.
 
-```python
-successor_map[first] = [second]
-successor_map
-```
-
 ```text
+>>> successor_map[first] = [second]
+>>> successor_map
 {'half': ['a']}
 ```
 
 If the first word is already in the dictionary, we can look it up to get the list of successors we've seen so far, and append the new one.
 
-```python
-first = 'half'
-second = 'not'
-
-successor_map[first].append(second)
-successor_map
-```
-
 ```text
+>>> first = 'half'
+>>> second = 'not'
+>>> successor_map[first].append(second)
+>>> successor_map
 {'half': ['a', 'not']}
 ```
 
@@ -722,22 +649,18 @@ def process_word_bigram(word: str) -> None:
 
 Here's how we use it to process the words in the song.
 
-```python
-successor_map = {}
-window = []
-
-for word in song.split():
-    word = clean_word(word)
-    process_word_bigram(word)
+```text
+>>> successor_map = {}
+>>> window = []
+>>> for word in song.split():
+...     word = clean_word(word)
+...     process_word_bigram(word)
 ```
 
 And here are the results.
 
-```python
-successor_map
-```
-
 ```text
+>>> successor_map
 {'half': ['a', 'not', 'the'],
  'a': ['bee', 'vis'],
  'bee': ['philosophically', 'has'],
@@ -764,23 +687,19 @@ Most of the other words appear only once, so they are followed by only a single 
 
 Now let's analyze the book.
 
-```python
-successor_map = {}
-window = []
-
-for line in open(filename):
-    for word in split_line(line):
-        word = clean_word(word)
-        process_word_bigram(word)
+```text
+>>> successor_map = {}
+>>> window = []
+>>> for line in open(filename):
+...     for word in split_line(line):
+...         word = clean_word(word)
+...         process_word_bigram(word)
 ```
 
 We can look up any word and find the words that can follow it.
 
-```python
-successor_map['going']
-```
-
 ```text
+>>> successor_map['going']
 ['east', 'in', 'to', 'to', 'up', 'to', 'of']
 ```
 
@@ -798,28 +717,22 @@ Here's how it works:
 We can repeat this process to generate as many words as we want.
 As an example, let's start with the word `'although'`.
 
-```python
-word = 'although'
-successors = successor_map[word]
-successors
-```
-
 ```text
+>>> word = 'although'
+>>> successors = successor_map[word]
+>>> successors
 ['i', 'a', 'it', 'the', 'we', 'they', 'i']
 ```
 
-```python
-random.seed(2)
+```text
+>>> random.seed(2)
 ```
 
 We can use `choice` to choose from the list with equal probability.
 
-```python
-word = random.choice(successors)
-word
-```
-
 ```text
+>>> word = random.choice(successors)
+>>> word
 'i'
 ```
 
@@ -827,14 +740,11 @@ If the same word appears more than once in the list, it is more likely to be sel
 
 Repeating these steps, we can use the following loop to generate a longer series.
 
-```python
-for i in range(10):
-    successors = successor_map[word]
-    word = random.choice(successors)
-    print(word, end=' ')
-```
-
 ```text
+>>> for i in range(10):
+...     successors = successor_map[word]
+...     word = random.choice(successors)
+...     print(word, end=' ')
 continue to hesitate and swallowed the smile withered from that
 ```
 
@@ -843,7 +753,6 @@ The result sounds more like a real sentence, but it still doesn't make much sens
 We can do better using more than one word as a key in `successor_map`.
 For example, we can make a dictionary that maps from each bigram — or trigram — to the list of words that come next.
 As an exercise, you'll have a chance to implement this analysis and see what the results look like.
-
 ## Debugging
 
 At this point we are writing more substantial programs, and you might find that you are spending more time debugging.
@@ -899,9 +808,20 @@ A sequence of three elements.
 **n-gram:**
 A sequence with some unspecified number of elements.
 
+## Code Exploration
+
+If you want to see all the concepts from this chapter in one place, run the file [`demo_text_analysis.py`](demo_text_analysis.py). It demonstrates file cleaning, word and bigram counting, spell-checking with dictionary subtraction, weighted random selection, Markov analysis, and text generation. Note that it also contains complete solutions to the exercises below — work through the exercises first, then run the demo to compare.
+
 ## Exercises
 
-For practice, ask your coding assistant about the `setdefault` method (try having it rewrite `add_bigram` using `setdefault`), or about how Markov chain text generation works — the algorithms coding assistants use are similar in many ways to what we've done here, at a much larger scale. Full interactive prompts are in your Copilot instructions.
+### Virtual assistant exercises
+
+These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the algorithms in this chapter precisely.
+
+1. **Rewrite `add_bigram` with `setdefault`.** Copy the `add_bigram` function and ask: "Can you rewrite this using the `setdefault` method?" Discuss how `d.setdefault(key, []).append(value)` replaces the `if key not in d: d[key] = []` pattern.
+2. **How does Markov generation work?** Ask: "How does Markov chain text generation work?" Connect the answer to this chapter's implementation, and discuss how the algorithms coding assistants use are similar in many ways — at a much larger scale.
+
+Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Trigram counting
 
@@ -913,20 +833,19 @@ If you test your function with the text of *Dr. Jekyll and Mr. Hyde*, you should
 
 You can use the following loop to read the book and process the words.
 
-```python
-trigram_counter = {}
-window = []
-
-for line in open(filename):
-    for word in split_line(line):
-        word = clean_word(word)
-        process_word_trigram(word)
+```text
+>>> trigram_counter = {}
+>>> window = []
+>>> for line in open(filename):
+...     for word in split_line(line):
+...         word = clean_word(word)
+...         process_word_trigram(word)
 ```
 
 Then use `print_most_common` to find the most common trigrams in the book.
 
-```python
-print_most_common(trigram_counter)
+```text
+>>> print_most_common(trigram_counter)
 ```
 
 ### Exercise 2: Markov with bigram keys
@@ -937,16 +856,15 @@ Open [`exercises/ex02_markov_bigram_keys.py`](exercises/ex02_markov_bigram_keys.
 
 You can use the following loop to test your function with the lyrics of "Eric, the Half a Bee".
 
-```python
-successor_map = {}
-window = []
-
-for string in song.split():
-    word = string.strip(punctuation).lower()
-    window.append(word)
-    if len(window) == 3:
-        add_trigram(window)
-        window.pop(0)
+```text
+>>> successor_map = {}
+>>> window = []
+>>> for string in song.split():
+...     word = string.strip(punctuation).lower()
+...     window.append(word)
+...     if len(window) == 3:
+...         add_trigram(window)
+...         window.pop(0)
 ```
 
 If your function works as intended, the predecessor `('half', 'a')` should map to a list with the single element `'bee'`.
@@ -954,17 +872,16 @@ In fact, as it happens, each bigram in this song appears only once, so all of th
 
 You can use the following loop to test your function with the words from the book.
 
-```python
-successor_map = {}
-window = []
-
-for line in open(filename):
-    for word in split_line(line):
-        word = clean_word(word)
-        window.append(word)
-        if len(window) == 3:
-            add_trigram(window)
-            window.pop(0)
+```text
+>>> successor_map = {}
+>>> window = []
+>>> for line in open(filename):
+...     for word in split_line(line):
+...         word = clean_word(word)
+...         window.append(word)
+...         if len(window) == 3:
+...             add_trigram(window)
+...             window.pop(0)
 ```
 
 In the next exercise, you'll use the results to generate new random text.
@@ -981,7 +898,7 @@ As a bonus exercise, modify your solution to the last two exercises to use trigr
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 12 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

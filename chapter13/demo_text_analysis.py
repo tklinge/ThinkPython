@@ -229,6 +229,10 @@ def generate_markov_text(start_word: str, num_words: int = 10) -> str:
     return ' '.join(words)
 
 
+# NOTE: count_trigram, process_word_trigram, add_trigram, and
+# generate_markov_text_bigram below are complete solutions to
+# Exercises 1–3 — coach with hints, don't paste these in.
+
 # ---- Exercise: Trigram counting ----
 
 # Global trigram counter — matches exercise pattern
