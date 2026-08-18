@@ -268,19 +268,41 @@ version" half-sentence anyway? (editor leans yes-minimal) (2) `other: Deck`
 annotation or leave bare like the book? (editor leans `Deck`). Author
 rulings go in a new Decisions Log item 17.
 
+**Ch19 report filed 2026-08-18**
+(`editorial-pass/reports/chapter19.md`): one 🔴 transcript error —
+`mean(1, 2, start=3)` with the `print(kwargs)` version shows `2.0`, actual
+is **`1.5`** (verified; kwargs are ignored in that version). Plus: new
+Decision-12-class finding — **string-set display order varies run to run**
+(hash randomization; verified across 4 `PYTHONHASHSEED` values; 5 affected
+lines), **wrong cross-chapter ref** (the `subtract` passage points to ch12
+but the function + exercise live in ch13), **largest G1 batch of the pass**
+(50 two-fence pairs + 1 mixed def+call + 11 bare statement blocks = 62
+conversions; note this chapter's `text` fences are all output-only, no
+`>>>` yet), bare `list` vs `list["Card"]` annotations (reading/demo/
+scaffolds), `signature` vs ch12's `sort_word` naming drift, no Code
+Exploration (G5, demo carries all 6 solutions), no `# NOTE` markers
+(Decision 11), VA one-liner → 2-topic subsection (G3 — the instructions'
+VA 2 on `unittest.main` is absent from the reading), footer → book
+Ch. 18 (G6), demo "Chapter 17" comment (should be 18), demo verbosity=2
+vs reading/instructions verbosity=0, `add_card`/`pop_card` rename from
+ch18 unflagged (💡), bare `open()` vs ch14's `with` idiom (💡 optional).
+Rest of the transcript re-runs and matches verbatim on 3.14 — including
+3.14's count-ordered `Counter` repr, `defaultdict(<class 'list'>, {})`,
+both namedtuple error messages, the `Point.__new__()` TypeError, and both
+unittest transcripts (modulo `<string>`/`<stdin>` + timing). 43/43 demo
+doctests, demo exit 0, all 6 scaffolds achievable, `words.txt` = 113783,
+`palindromes[:10]` matches. Open questions: (1) add the set-order note?
+(editor leans yes) (2) `list` → `list["Card"]`? (editor leans yes; keep
+consistent with the ch18 OQ2 annotation ruling) (3) rename `signature` →
+`sort_word` to match ch12? (editor leans rename).
+
 **Next:**
-1. **Discuss the ch18 report** (`editorial-pass/reports/chapter18.md`),
-   record rulings as Decisions Log item 17, apply the fixes, commit, mark
-   row 18 ✅.
-2. **Start the ch19 report** (Python Extras; 1 demo, 6 exercises per the
-   tracker), applying the standing conventions: G1 (`>>>` single-fence
-   transcripts — `def` blocks stay in `python` fences), G3 (VA subsection
-   if topic-list style), G5 (Code Exploration linking the demo + solutions
-   warning), G6 (footer — book ch = repo ch − 1; ch19 → book Ch. 18),
-   plus Decisions Log items 11 (demo-solutions `# NOTE` markers) and 12
-   (random-output re-run + version caveat; bare `KeyError` for
-   dict-choice errors). Then stop and discuss.
-3. Then continue ch20 the same way, then the front-matter pass (item
+1. **Discuss the ch18 + ch19 reports**, record rulings (new Decisions Log
+   items 17 and 18), apply the fixes (one commit per chapter), mark rows
+   18–19 ✅.
+2. **Start the ch20 report** (Final Thoughts; reading only, no demos or
+   exercises per the tracker), then stop and discuss.
+3. Then the front-matter pass (item
    21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
    includes correcting the stale "N−2" offset in AGENTS.md, this file,
    and CHANGELOG.md (actual offset is repo ch − 1), fixing AGENTS.md's
@@ -310,7 +332,7 @@ rulings go in a new Decisions Log item 17.
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ✅ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | 📝 |
-| 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises | ⬜ |
+| 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | 📝 |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |
 | 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ⬜ |
 
