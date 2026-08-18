@@ -44,11 +44,11 @@ consistently to later chapters.
    adapted from Chapter 1 of the original book). Chapters written for this
    edition (ch01) carry only the adaptation copyright/license + code license.
    **Action: apply the book-chapter reference to footers in chapters 02–20
-   during their respective passes** (repo ch N = book ch N−2). Ch01 footer
+   during their respective passes** (repo ch N = book ch N−1). Ch01 footer
    already rewritten.
    **Approved footer phrasing (author OK'd 2026-08-17):** replace the bare
    "Original copyright: Copyright 2024 Allen B. Downey" line with:
-   > Adapted from Chapter {N−2} of *Think Python: How to Think Like a
+   > Adapted from Chapter {N−1} of *Think Python: How to Think Like a
    > Computer Scientist*, 3rd edition, by Allen B. Downey
    > ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
    Keep the remaining footer lines (code license, text license, adaptation
@@ -108,34 +108,39 @@ consistently to later chapters.
 | 5 | chapter05 — Functions and Interfaces | `reading-05-*.md`, 3 demos, 5 exercises, images | ✅ |
 | 6 | chapter06 — Conditionals and Recursion | `reading-06-*.md`, 2 demos, 4 exercises | ✅ |
 | 7 | chapter07 — Return Values | `reading-07-*.md`, `demo_return_values.py`, 5 exercises | ✅ |
-| 8 | chapter08 — Iteration and Search | `reading-08-*.md`, `demo_iteration_search.py`, 6 exercises, `words.txt` | 📝 |
-| 9 | chapter09 — Strings and Regular Expressions | `reading-09-*.md`, `demo_strings_re.py`, 4 exercises, 4 txt data files | 📝 |
-| 10 | chapter10 — Lists | `reading-10-*.md`, `demo_lists.py`, 4 exercises | 📝 |
-| 11 | chapter11 — Dictionaries | `reading-11-*.md`, `demo_dictionaries.py`, 5 exercises | 📝 |
+| 8 | chapter08 — Iteration and Search | `reading-08-*.md`, `demo_iteration_search.py`, 6 exercises, `words.txt` | ✅ |
+| 9 | chapter09 — Strings and Regular Expressions | `reading-09-*.md`, `demo_strings_re.py`, 4 exercises, 4 txt data files | ✅ |
+| 10 | chapter10 — Lists | `reading-10-*.md`, `demo_lists.py`, 4 exercises | ✅ |
+| 11 | chapter11 — Dictionaries | `reading-11-*.md`, `demo_dictionaries.py`, 5 exercises | ✅ |
 
-**Checkpoint note (2026-08-17):** ch01–12 reported; **ch01–07 fixes
-applied and committed** (one commit per chapter). All global questions
-ruled (Decisions Log items 5–10) — the decision session is DONE.
+**Checkpoint note (2026-08-17):** ch01–12 reported; **ch01–12 fixes
+applied and committed** (one commit per chapter: ch08 `09d1385`, ch09
+`279f346`, ch10 `5681c64`, ch11 `7034a4b`, ch12 `bccaec4`). All global
+questions ruled (Decisions Log items 5–10) — the decision session is
+DONE. Note: the book-chapter offset actually applied in footers is
+repo ch − 1 (ch02 → book Ch. 1 … ch12 → book Ch. 11), consistent with
+the ch02–07 commits and the ch08–12 reports; the "N−2" in AGENTS.md
+and this file is stale.
 
-**Session handoff (2026-08-17, context reset):** the next agent should
-1. Continue the fix pass: ch08, ch09, ch10, ch11, ch12 — each report in
-   `editorial-pass/reports/chapterXX.md` lists every finding; apply the
-   approved fixes (Part 2 in Decisions Log item 10 covers all of them),
-   one commit per chapter. ch09's Dracula re-run is the largest single
-   fix (re-run all Dracula transcripts against the bundled `dracula.txt`).
-   ch08/ch10 need the two-fence→`>>>` conversion (G1); ch08/ch10/ch11/
-   ch12 need the footer book-chapter reference (G6, approved phrasing in
-   item 1: book ch = repo ch − 2).
-2. Then start the editorial pass on **ch13–20** (report → stop → discuss),
+**Next:** fresh editorial reports for ch13–20 (report-only), then
+front matter (item 21), then final Step-0 re-sweep + CHANGELOG entry.
+
+**Session handoff (2026-08-17, updated after ch08–12 commits):** the next
+agent should
+1. Start the editorial pass on **ch13–20** (report → stop → discuss),
    applying the already-ruled conventions: G1 (`>>>` single-fence
    transcripts), G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG
    state/object/stack/call diagrams to Mermaid — ch15 and ch17 have
    several; keep turtle-output PNGs), G3 (VA exercises in-reading),
    G4 (NO next-chapter links), G5 (keep flat `demo_*.py`; add reading
-   links to demos that are only agent-discoverable), G6 (footers).
-3. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
-   instructions/.vscode), then the final Step-0 re-sweep + CHANGELOG
-   entry (see Process section below).
+   links to demos that are only agent-discoverable), G6 (footers — book
+   ch = repo ch − 1; ch13–20 footers still need the book-chapter
+   reference).
+2. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
+   instructions/.vscode) — includes correcting the stale "N−2" offset in
+   AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1).
+3. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
+   below).
 
 **Lessons learned (avoid re-litigating):**
 - ch04's "ex01 column 44" finding was a FALSE POSITIVE (doctest strips
@@ -147,7 +152,7 @@ ruled (Decisions Log items 5–10) — the decision session is DONE.
 - Consecutive single `>>>` text fences are fine (not the two-fence
   anti-pattern); the anti-pattern is a `python` fence for input +
   separate `text` fence for output.
-| 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | 📝 |
+| 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | ✅ |
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ⬜ |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ⬜ |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises | ⬜ |
