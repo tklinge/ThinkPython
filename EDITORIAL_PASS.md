@@ -136,29 +136,43 @@ the book-chapter offset actually applied in footers is repo ch − 1
 commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
 is stale (corrected in the front-matter pass).
 
-**Next:** fresh editorial reports for ch14–20 (report-only), then front
-matter (item 21), then final Step-0 re-sweep + CHANGELOG entry.
+**Next:** **discuss the ch14 report** (`editorial-pass/reports/chapter14.md`,
+written 2026-08-17, report-only — nothing fixed yet; 5 open questions at its
+end), then continue ch15–20 (report → stop → discuss), then front matter
+(item 21), then final Step-0 re-sweep + CHANGELOG entry.
 
-**Session handoff (2026-08-17, updated after ch13 fixes):** the next agent
+**Session handoff (2026-08-17, updated after ch14 report):** the next agent
 should
-1. **Continue ch14–20** (report → stop → discuss), applying the already-ruled
+1. **Discuss the ch14 report with the author** and apply the agreed fixes
+   (one commit, "Editorial pass ch14: apply discussed fixes"), then mark
+   tracker item 14 `✅`. Headline findings: 🔴 shelve `.dat`/`.dir` transcript
+   is stale on Python 3.14 (sqlite3 backend → single `captions` file);
+   whole reading still needs the G1 two-fence→`>>>` conversion; missing
+   footer book-chapter ref (book Ch. 13), Code Exploration section, demo
+   solutions NOTE marker; `pickle` promised in instructions but absent from
+   reading; `with`-statement gap (author call). Open questions 1–5 in the
+   report need author rulings (record them in the Decisions Log).
+2. **Continue ch15–20** (report → stop → discuss), applying the already-ruled
    conventions: G1 (`>>>` single-fence transcripts — `def` blocks stay in
    `python` fences, REPL sessions become `text` fences with `>>>`/`...`),
    G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG state/object/stack/
    call diagrams to Mermaid — ch15 and ch17 have several; keep turtle-output
    PNGs), G3 (VA exercises in-reading, ch04/ch13 style: a named "Virtual
-   assistant exercises" subsection), G4 (NO next-chapter links), G5 (keep flat
-   `demo_*.py`; add a "Code Exploration" section linking the demo, with a
-   solutions warning if the demo contains exercise solutions), G6 (footers —
-   book ch = repo ch − 1; ch14–20 footers still need the book-chapter
+   assistant exercises" subsection — pending ch14 OQ1 ruling on
+   topic-list-style chapters like ch12), G4 (NO next-chapter links), G5 (keep
+   flat `demo_*.py`; add a "Code Exploration" section linking the demo, with
+   a solutions warning if the demo contains exercise solutions), G6 (footers —
+   book ch = repo ch − 1; ch15–20 footers still need the book-chapter
    reference), plus Decisions Log items 11–12 (demo-solutions marker pattern;
    random-output re-run + version caveat; bare `KeyError` for dict-choice
    errors).
-2. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
+3. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
    instructions/.vscode) — includes correcting the stale "N−2" offset in
-   AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1), and
-   fixing AGENTS.md's demo-solutions wording per Decisions Log item 11.
-3. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
+   AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1),
+   fixing AGENTS.md's demo-solutions wording per Decisions Log item 11, and
+   the ch14 report's repo-hygiene note (untracked `dr_jekyll.txt` at repo
+   root — delete and/or gitignore).
+4. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
    below).
 
 **Lessons learned (avoid re-litigating):**
@@ -171,9 +185,13 @@ should
 - Consecutive single `>>>` text fences are fine (not the two-fence
   anti-pattern); the anti-pattern is a `python` fence for input +
   separate `text` fence for output.
+- `shelve`/`dbm` physical file layout depends on the dbm backend: on
+  Python 3.14 the default is `dbm.sqlite3` → a single file with no suffix
+  (the book's `.dat`/`.dir` pair is the gdbm/ndbm layout). Always verify
+  db/shelve transcripts by running them, not from the book.
 | 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | ✅ |
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ✅ |
-| 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ⬜ |
+| 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | 📝 |
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises | ⬜ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | ⬜ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ⬜ |
