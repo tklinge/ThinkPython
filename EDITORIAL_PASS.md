@@ -157,8 +157,21 @@ the book-chapter offset actually applied in footers is repo ch − 1
 commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
 is stale (corrected in the front-matter pass).
 
-**Next:** **continue ch15–20** (report → stop → discuss), then front matter
-(item 21), then final Step-0 re-sweep + CHANGELOG entry.
+**Next:** **ch15 report written (2026-08-18) — stop and discuss**, then
+continue ch16–20 (report → stop → discuss), then front matter (item 21),
+then final Step-0 re-sweep + CHANGELOG entry.
+
+**Session handoff (2026-08-18, ch15 report filed):** `editorial-pass/reports/chapter15.md` is
+written (report-only, tracker row 15 = 📝). Headline findings to discuss:
+**two 🔴 incorrect transcripts** (A.1 `09:132:00` should be `10:72:00`; A.2
+design-first `10:52:00` should be `11:12:00` — both in the
+prototype-and-patch → design-first sequence, both verified against the
+demo which is correct), plus the standing retrofit items already ruled
+global (G1 two-fence ×17, G2 object + stack SVGs → Mermaid, G5 Code
+Exploration, G6 footer → book Ch. 14, G3 VA subsection, Decision-11 demo
+solutions NOTE marker). Open questions 1–3 in the report are: retrofit VA
+subsection (lean yes), add a copy/int_to_time exercise (author call), add
+a demo `__init__` NOTE (lean yes). Nothing fixed yet — await author rulings.
 
 **Session handoff (2026-08-18, after ch14 fixes applied):** the ch14 fixes
 are done (commit "Editorial pass ch14: apply discussed fixes" — all findings
@@ -206,7 +219,7 @@ agent should
 | 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | ✅ |
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ✅ |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
-| 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises | ⬜ |
+| 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises, 2 SVGs | 📝 |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | ⬜ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ⬜ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
