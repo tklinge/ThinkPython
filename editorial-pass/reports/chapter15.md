@@ -81,6 +81,10 @@ the mechanical G1 conversion and two diagram rewrites.
 
 ## Open questions
 
+**Resolved 2026-08-18:** the author approved all three — see Decisions Log
+item 14 in `EDITORIAL_PASS.md` (OQ1 yes, OQ2 yes with the proposed
+`make_copy` + `add_seconds` shape, OQ3 yes add the NOTE).
+
 1. **VA subsection (B.5):** retrofit ch15 to the named "Virtual assistant
    exercises" subsection (ch13/ch14 style) with the topic list aligned 1:1
    with the instructions (VA 1 OOP vocabulary, VA 2 f-string format

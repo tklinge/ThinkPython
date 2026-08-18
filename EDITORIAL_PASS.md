@@ -130,6 +130,24 @@ consistently to later chapters.
      file-closing pitfall accordingly.
    - **OQ5 (repo hygiene):** delete the untracked `dr_jekyll.txt` from the
      repo root and add it to `.gitignore` during the front-matter pass.
+14. **ch15 report — all three open questions resolved (author approved,
+    2026-08-18):**
+    - **OQ1 (VA subsection):** YES — add the named "Virtual assistant
+      exercises" subsection, topic list aligned 1:1 with the instructions
+      file (VA 1 OOP vocabulary, VA 2 f-string format specifiers, VA 3
+      `__init__` awareness).
+    - **OQ2 (new exercise):** YES — add **Exercise 4: `make_copy` and
+      `add_seconds`** (`exercises/ex04_make_copy_add_seconds.py`): (1)
+      `make_copy` uses `copy.copy`; (2) `add_seconds(time, seconds)`
+      returns a new `Time` that many seconds later without modifying the
+      original (one-liner via `time_to_int`/`int_to_time` round-trip;
+      may assume < 24 h). Covers the two unexercised helpers (`copy`,
+      `int_to_time`). Update reading, instructions, and demo to keep the
+      1:1 mapping.
+    - **OQ3 (demo `__init__` NOTE):** YES — add a one-line `# NOTE`
+      above the demo's `Time`/`Date` `__init__` constructors: `__init__`
+      is covered in the next chapter; this is just a convenience
+      constructor.
 
 ## Tracker
 
@@ -157,50 +175,42 @@ the book-chapter offset actually applied in footers is repo ch − 1
 commits and the ch08–13 reports; the "N−2" in AGENTS.md and this file
 is stale (corrected in the front-matter pass).
 
-**Next:** **ch15 report written (2026-08-18) — stop and discuss**, then
-continue ch16–20 (report → stop → discuss), then front matter (item 21),
-then final Step-0 re-sweep + CHANGELOG entry.
+**Next:** **start the ch16 report** (report → stop → discuss), then
+continue ch17–20, then front matter (item 21), then final Step-0 re-sweep
++ CHANGELOG entry.
 
-**Session handoff (2026-08-18, ch15 report filed):** `editorial-pass/reports/chapter15.md` is
-written (report-only, tracker row 15 = 📝). Headline findings to discuss:
-**two 🔴 incorrect transcripts** (A.1 `09:132:00` should be `10:72:00`; A.2
-design-first `10:52:00` should be `11:12:00` — both in the
-prototype-and-patch → design-first sequence, both verified against the
-demo which is correct), plus the standing retrofit items already ruled
-global (G1 two-fence ×17, G2 object + stack SVGs → Mermaid, G5 Code
-Exploration, G6 footer → book Ch. 14, G3 VA subsection, Decision-11 demo
-solutions NOTE marker). Open questions 1–3 in the report are: retrofit VA
-subsection (lean yes), add a copy/int_to_time exercise (author call), add
-a demo `__init__` NOTE (lean yes). Nothing fixed yet — await author rulings.
-
-**Session handoff (2026-08-18, after ch14 fixes applied):** the ch14 fixes
-are done (commit "Editorial pass ch14: apply discussed fixes" — all findings
-A.1–A.4, B.1–B.7, C.1–C.5, D.1–D.3 per the report + Decisions Log item 13,
-including the ch12 VA-subsection retrofit in the same commit). The next
-agent should
-1. **Continue ch15–20** (report → stop → discuss), applying the already-ruled
-   conventions: G1 (`>>>` single-fence transcripts — `def` blocks stay in
-   `python` fences, REPL sessions become `text` fences with `>>>`/`...`),
-   G2 (Mermaid/LaTeX fine in vanilla preview; convert SVG state/object/stack/
-   call diagrams to Mermaid — ch15 and ch17 have several; keep turtle-output
-   PNGs), G3 (VA exercises in-reading: named "Virtual assistant exercises"
-   subsection, ch04/ch13 style — now confirmed for topic-list chapters too,
-   Decisions Log item 13), G4 (NO next-chapter links), G5 (keep flat
-   `demo_*.py`; add a "Code Exploration" section linking the demo, with a
-   solutions warning if the demo contains exercise solutions), G6 (footers —
-   book ch = repo ch − 1; ch15–20 footers still need the book-chapter
-   reference), plus Decisions Log items 11–12 (demo-solutions marker pattern;
-   random-output re-run + version caveat; bare `KeyError` for dict-choice
-   errors). Note: `dr_jekyll.txt` (Decisions Log item 13 OQ5) is in
-   `chapter13/`, not the repo root as the ch14 report said.
-2. Then the front-matter pass (item 21: README/CHANGELOG/AGENTS/global
-   instructions/.vscode) — includes correcting the stale "N−2" offset in
-   AGENTS.md, this file, and CHANGELOG.md (actual offset is repo ch − 1),
-   fixing AGENTS.md's demo-solutions wording per Decisions Log item 11, and
-   the ch14 report's repo-hygiene note (untracked `dr_jekyll.txt` at repo
-   root — delete and add to `.gitignore`, per Decisions Log item 13 OQ5).
-3. Then the final Step-0 re-sweep + CHANGELOG entry (see Process section
-   below).
+**Session handoff (2026-08-18, ch15 closed):** ch15 is fully applied and
+committed ("Editorial pass ch15: apply discussed fixes"): A.1/A.2
+transcript fixes (`10:72:00`, `11:12:00`), G1 single-`text`-fence
+conversion (all 17 blocks; only `def`/`class` blocks remain `python`),
+both SVGs → Mermaid (SVGs + `images/` dir deleted), G5 Code Exploration,
+G3 VA subsection (3 topics, 1:1 with instructions), G6 footer → book
+Ch. 14, Decision-11 demo solutions NOTE, demo `__init__` NOTEs ×2, demo
+"the bug" block relabeled, ex02 docstring voice, "on a tire" typo, and
+**new Exercise 4** (`exercises/ex04_make_copy_add_seconds.py` —
+`make_copy` via `copy.copy` + `add_seconds` via the
+`time_to_int`/`int_to_time` round-trip; doctests verified achievable,
+reading + instructions + demo all updated to keep the 1:1 mapping). The
+next agent should
+1. **Start the ch16 report** (`editorial-pass/reports/chapter16.md` —
+   Classes and Methods; 1 exercise per the tracker), applying the
+   already-ruled conventions: G1 (`>>>` single-fence transcripts — `def`
+   blocks stay in `python` fences), G2 (SVG state/object/stack/call
+   diagrams → Mermaid — ch16/17 may have some), G3 (VA subsection if
+   topic-list style), G4 (no next-chapter links), G5 (Code Exploration
+   section linking the demo + solutions warning if it contains
+   solutions), G6 (footer — book ch = repo ch − 1; ch16 → book Ch. 15),
+   plus Decisions Log items 11 (demo-solutions `# NOTE` marker) and 12
+   (random-output re-run + version caveat; bare `KeyError` for
+   dict-choice errors). Then stop and discuss.
+2. Then continue ch17–20 the same way, then the front-matter pass (item
+   21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
+   includes correcting the stale "N−2" offset in AGENTS.md, this file,
+   and CHANGELOG.md (actual offset is repo ch − 1), fixing AGENTS.md's
+   demo-solutions wording per Decisions Log item 11, and the repo-hygiene
+   note from Decisions Log item 13 OQ5: untracked `dr_jekyll.txt` in
+   `chapter13/` — delete and add to `.gitignore`), then the final Step-0
+   re-sweep + CHANGELOG entry.
 
 **Lessons learned (avoid re-litigating):**
 - ch04's "ex01 column 44" finding was a FALSE POSITIVE (doctest strips
@@ -219,7 +229,7 @@ agent should
 | 12 | chapter12 — Tuples | `reading-12-*.md`, `demo_tuples.py`, 6 exercises | ✅ |
 | 13 | chapter13 — Text Analysis and Generation | `reading-13-*.md`, `demo_text_analysis.py`, 3 exercises, 2 txt | ✅ |
 | 14 | chapter14 — Files and Databases | `reading-14-*.md`, `demo_files_and_databases.py`, 3 exercises, `photos/` | ✅ |
-| 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 3 exercises, 2 SVGs | 📝 |
+| 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 1 exercise | ⬜ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ⬜ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ⬜ |
