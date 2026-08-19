@@ -443,6 +443,26 @@ ruling 19 OQ3: capstone section. All cross-chapter links verified.
    fix commits so far carry no CHANGELOG entries by design).
 2. Then the final Step-0 re-sweep.
 
+**Front-matter report filed 2026-08-18**
+(`editorial-pass/reports/front-matter.md`): one 🔴 slipped past the ch14
+pass — the shelve transcript still uses the Jupyter `config['data_dir']`
+idom (`'photo_info'`, undefined in bare REPL, contradicts the
+bare-filename convention; the ch14 pass re-ran it with a stand-in
+`config`, so it never surfaced). Plus: stale "offset by 2" ×3 (AGENTS,
+global instructions, CHANGELOG — actual offset is repo ch − 1; AGENTS is
+self-contradictory: N−2 formula vs ch02=Ch.1 example), README exercise
+counts stale for ch15 (3→4) and ch16 (1→2), CHANGELOG Graphics line stale
+(SVGs → mostly Mermaid), malformed date "2026-06–08", two untracked
+`dr_jekyll.txt` (root + ch13), .gitignore gaps (`captions`,
+`anagram_map`), Decision-11 wording nudge for the global instructions,
+README doctest-tip nit (11/75 scaffolds are visual by design), missing
+dated CHANGELOG entry for the whole editorial pass. Open questions: (1)
+ch04 stack PNG → Mermaid? (editor leans yes) (2) ch09 slice SVG — keep
+under the Decision-6 exception? (editor leans keep) (3) ship
+`.vscode/ThinkPython.code-workspace` or leave local? (editor leans
+local). Overall verdicts on the two design questions recorded (both
+affirm the earlier rulings: no nav links, no examples/ dirs).
+
 **Lessons learned (avoid re-litigating):**
 - ch04's "ex01 column 44" finding was a FALSE POSITIVE (doctest strips
   the 4-space docstring margin) — annotated in that report.
@@ -466,7 +486,7 @@ ruling 19 OQ3: capstone section. All cross-chapter links verified.
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ✅ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | ✅ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ✅ |
-| 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ⬜ |
+| 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | 📝 |
 
 ## Step 0 — Automated Pre-Pass Sweep
 
