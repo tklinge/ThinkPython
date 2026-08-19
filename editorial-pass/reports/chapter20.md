@@ -87,6 +87,11 @@ glossary not applicable.
 
 ## Open questions
 
+**Resolved 2026-08-18:** the author approved all three editor leans — see
+Decisions Log item 19 in `EDITORIAL_PASS.md` (OQ1 option (a), reword ch20;
+OQ2 minimal fix; OQ3 no capstone section). The full findings list was
+approved for application in the same ruling.
+
 1. **Six R's reference (A.2):** how to reconcile the reference with ch13's
    three-and-a-half R's? Options: **(a)** reword ch20 to name the list as a
    recap without implying ch13 lists all six ("…as discussed in

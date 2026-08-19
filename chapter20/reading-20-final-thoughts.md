@@ -33,11 +33,11 @@ A free electronic version is available from Green Tea Press at <https://greentea
 
 As you work on more complex programs, you will encounter new challenges.
 You might find it helpful to review the sections in this book about debugging.
-In particular, remember the Six R's of debugging: **reading, running, ruminating, rubber-ducking, retreating, and resting** ([Chapter 13](../chapter13/reading-13-text-analysis-and-generation.md)).
+In particular, remember the debugging strategies from [Chapter 13](../chapter13/reading-13-text-analysis-and-generation.md) — **reading** your code, **running** experiments, and **ruminating** — and the two R's that round them out: **rubber-ducking** (explaining the problem out loud) and **resting** (stepping away and coming back).
 
-This book suggests tools to help with debugging, including the `print` and `repr` functions, and the built-in functions `isinstance`, `hasattr`, and `vars` in [Chapter 16](../chapter16/reading-16-classes-and-methods.md).
+This book suggests tools to help with debugging, including the `print` and `repr` functions, and the built-in functions `type`, `isinstance`, `hasattr`, and `vars` in [Chapter 15](../chapter15/reading-15-classes-and-functions.md).
 
-It also suggests tools for testing programs, including the `assert` statement, the `doctest` module, and the `unittest` module.
+It also suggests tools for testing programs, including the `assert` statement, the `doctest` module, and the `unittest` module (see [Chapter 19](../chapter19/reading-19-python-extras.md) for the testing modules).
 Including tests in your programs is one of the best ways to prevent and detect errors, and save time debugging.
 
 But the best kind of debugging is the kind you don't have to do.
@@ -49,9 +49,7 @@ Also, remember encapsulation and generalization from [Chapter 5](../chapter05/re
 Throughout this book, I've suggested ways to use virtual assistants to help you learn, program, and debug.
 I hope you are finding these tools useful.
 
-In addition to virtual assistants like ChatGPT, you might also want to use a tool like Copilot that autocompletes code as you type.
-I did not recommend using these tools initially, because they can be overwhelming for beginners.
-But you might want to explore them now.
+If you have mostly used your assistant in chat, you might also want to try an autocomplete-style tool — like Copilot's inline suggestions — that completes code as you type. It is a different way to work, and many people find that the two styles complement each other.
 
 Using AI tools effectively requires some experimentation and reflection to find a flow that works for you.
 If you think it's a nuisance to copy code from ChatGPT to an editor, you might prefer something like Copilot.
@@ -62,7 +60,7 @@ But the cognitive work you do to compose a prompt and interpret the response can
 As you gain programming experience, you might want to explore other development environments.
 Jupyter notebooks are a good place to start, but they are relatively new and not as widely-used as conventional integrated development environments (IDE).
 For Python, the most popular IDEs include PyCharm and Spyder — and Thonny, which is often recommended for beginners.
-Other IDEs, like Visual Studio Code and Eclipse, work with other programming languages as well.
+Other IDEs work with other programming languages as well — and you have already used one, Visual Studio Code, throughout this book.
 Or, as a simpler alternative, you can write Python programs using any text editor you like.
 
 As you continue your programming journey, you don't have to go alone!
@@ -82,7 +80,7 @@ Good luck!
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 19 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

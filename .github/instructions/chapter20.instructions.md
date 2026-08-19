@@ -16,7 +16,7 @@ Instructions for AI coding agents working in this chapter.
 - **Articulate** when and how to use AI coding tools effectively
 - **Locate** Python community resources (user groups, conferences, documentation)
 
-**Prerequisites:** All previous chapters (00–19). This is the final chapter.
+**Prerequisites:** All previous chapters (01–19). This is the final chapter.
 
 **Solution awareness:** No exercises or demo scripts. This is a reflection and next-steps chapter.
 

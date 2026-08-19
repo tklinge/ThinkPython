@@ -191,6 +191,24 @@ consistently to later chapters.
     section); B.5 VA subsection (3 topics 1:1 with instructions); B.7
     ex03 "reading's outline" phrasing fix; D.1 wrapped `mro()` line left
     as-is; C.2 `check_sets` greedy/descending note skipped (optional).
+19. **ch20 report — all three open questions resolved (author approved the
+    editor's leans, 2026-08-18):**
+    - **OQ1 (Six R's, A.2):** option (a) — reword the ch20 sentence so it
+      names the three ch13 R's (reading, running, ruminating) as "from
+      [Chapter 13]" and introduces rubber-ducking and resting as "the two
+      R's that round them out", with one-phrase glosses. ch13 untouched.
+    - **OQ2 (AI Tools, C.1):** minimal fix — replaced the two drifted
+      sentences ("a tool like Copilot", "I did not recommend …") with a
+      Copilot-aware version (chat → try inline autocomplete; the two styles
+      complement each other); book's paragraph shape kept.
+    - **OQ3 (capstone section, C.3):** NO — keep the reading's book shape;
+      project-suggesting stays with the agent per the instructions file.
+    **Non-open-question rulings (approved together, 2026-08-18):** apply
+    all remaining per-chapter findings — A.1 ref ch16 → ch15 (also added
+    `type` to the tool list, since ch15's section teaches all four), B.1
+    footer → book Ch. 19 (last G6), B.2 instructions "00–19" → "01–19",
+    C.2 VS Code one-liner ("you have already used one … throughout this
+    book"), D.1 optional ch19 pointer for the testing-modules sentence.
 18. **ch19 report — all three open questions resolved (author approved,
     2026-08-18):**
     - **OQ1 (set display-order note):** YES — add a short note after the
@@ -400,16 +418,30 @@ Open questions: (1) Six R's — reword ch20 (editor leans) / extend ch13 /
 leave? (2) AI Tools — minimal fix (editor leans) vs fuller reframe? (3) add
 capstone section? (editor leans no).
 
+**Resolved 2026-08-18:** all three approved per the editor's leans — see
+Decisions Log item 19.
+
+**Session handoff (2026-08-18, ch20 closed):** ch20 is fully applied and
+committed ("Editorial pass ch20: apply discussed fixes"): A.1 `isinstance`/
+`hasattr`/`vars` ref ch16 → ch15 (+ `type` added to the list — ch15's
+Debugging section teaches all four), A.2 Six R's sentence reworded (three
+ch13 R's linked, rubber-ducking + resting introduced as "the two R's that
+round them out" with glosses; ch13 untouched), B.1 footer → book Ch. 19
+(last G6 — all footers now current), B.2 instructions "00–19" → "01–19",
+C.1 AI Tools minimal rewrite (Copilot-aware; no "did not recommend"),
+C.2 VS Code one-liner, D.1 ch19 pointer for testing modules. Skipped per
+ruling 19 OQ3: capstone section. All cross-chapter links verified.
+
 **Next:**
-1. **Discuss the ch20 report**, apply rulings, close ch20.
-2. Then the front-matter pass (item
-   21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
-   includes correcting the stale "N−2" offset in AGENTS.md, this file,
-   and CHANGELOG.md (actual offset is repo ch − 1), fixing AGENTS.md's
-   demo-solutions wording per Decisions Log item 11, and the repo-hygiene
-   note from Decisions Log item 13 OQ5: untracked `dr_jekyll.txt` in
-   `chapter13/` — delete and add to `.gitignore`), then the final Step-0
-   re-sweep + CHANGELOG entry.
+1. **Front-matter pass (item 21)**: README/CHANGELOG/AGENTS/global
+   instructions/.gitignore/.vscode — includes correcting the stale "N−2"
+   offset in AGENTS.md, this file, and CHANGELOG.md (actual offset is repo
+   ch − 1), fixing AGENTS.md's demo-solutions wording per Decisions Log
+   item 11, the repo-hygiene note from Decisions Log item 13 OQ5 (untracked
+   `dr_jekyll.txt` in `chapter13/` — delete and add to `.gitignore`), and
+   the final dated CHANGELOG entry for the whole editorial pass (per-chapter
+   fix commits so far carry no CHANGELOG entries by design).
+2. Then the final Step-0 re-sweep.
 
 **Lessons learned (avoid re-litigating):**
 - ch04's "ex01 column 44" finding was a FALSE POSITIVE (doctest strips
@@ -433,7 +465,7 @@ capstone section? (editor leans no).
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ✅ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ✅ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | ✅ |
-| 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | 📝 |
+| 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ✅ |
 | 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ⬜ |
 
 ## Step 0 — Automated Pre-Pass Sweep
