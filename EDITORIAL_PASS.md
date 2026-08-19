@@ -457,11 +457,16 @@ C.1 AI Tools minimal rewrite (Copilot-aware; no "did not recommend"),
 C.2 VS Code one-liner, D.1 ch19 pointer for testing modules. Skipped per
 ruling 19 OQ3: capstone section. All cross-chapter links verified.
 
-**Next:**
-1. ~~ch09 diagram comparison~~ **resolved 2026-08-18: A2 Markdown table**
-   (Decisions Log 20 OQ2); SVG + compare file deleted.
-2. Then the final Step-0 re-sweep (zero-regression check) — then the pass
-   is closed.
+**Final Step-0 re-sweep (2026-08-18, post-fix):** all green — py_compile
+on all `.py`; no syntax/import failures in scaffold as-shipped runs; 0
+broken markdown links + `File:` refs repo-wide; no `python` fence with
+`>>>`; no `data/`/ipynb/`thinkpython` content refs (only the AGENTS.md
+checklist's own mention); **repo is SVG-free**; 0 two-fence anti-patterns;
+all 20 readings have Attribution, all 19 book-derived use the approved
+"Adapted from Chapter N−1" first line (ch01 adaptation-only); bare data
+filenames all resolve in-chapter; all referenced images exist; README
+exercise counts all match the filesystem (75 scaffolds); `git status`
+clean. **Editorial pass complete (items 0–21 all ✅).**
 
 **Front-matter report filed 2026-08-18**
 (`editorial-pass/reports/front-matter.md`): one 🔴 slipped past the ch14
@@ -506,7 +511,7 @@ affirm the earlier rulings: no nav links, no examples/ dirs).
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ✅ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | ✅ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ✅ |
-| 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | 📝 (ch09 diagram comparison pending) |
+| 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ✅ |
 
 ## Step 0 — Automated Pre-Pass Sweep
 
