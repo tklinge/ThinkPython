@@ -109,16 +109,15 @@ slice diagram), and the untracked `.code-workspace` file. Effort: **low** —
 1. **ch04 (OQ1): YES, converted.** `images/stack-diagram.png` replaced with
    a Mermaid `flowchart TB` frame stack matching the PNG's four frames and
    call order exactly (ch07 style); image + empty `images/` dir deleted.
-2. **ch09 (OQ2): conversion attempted, comparison pending.** Round 1 put a
-   Mermaid `flowchart` attempt in the reading; the author rejected its
-   look (2026-08-18). Round 2 candidates are filed in
-   `editorial-pass/ch09-diagram-compare.md` (temporary; delete after the
-   decision): **A/A2** Markdown tables (indices row above the characters
-   row; A2 bolds `ana` to mark `[3:6]`), **B** Mermaid `block-beta` grid
-   (pixel-accurate gaps, most renderer-brittle), **C** the rejected
-   flowchart, **D** the original SVG (still on disk at
-   `chapter09/images/string-slice-diagram.svg`). The author picks the
-   winner; the reading then gets exactly that figure.
+2. **ch09 (OQ2): RESOLVED — Option A2 (Markdown table).** Round 1's
+   Mermaid `flowchart` was rejected by the author; round-2 candidates
+   (A/A2 tables, B block-beta, C flowchart, D SVG) were compared in a
+   temporary compare file (deleted after the decision). The reading now
+   uses the two-row table (indices row above the characters row, `ana`
+   bolded to mark `[3:6]`) plus a one-sentence reading of it. The SVG and
+   `chapter09/images/` were deleted — the repo remains SVG-free and the
+   figure now renders identically in every renderer (and stays readable
+   as plain text for the agent).
 3. **`.vscode/ThinkPython.code-workspace` (OQ3): leave local.** Not
    force-tracked; repo opens fine as a folder.
 4. **Full findings list approved** (A.1–A.5, B.1–B.5, D.1–D.2) and applied

@@ -195,16 +195,15 @@ consistently to later chapters.
     - **OQ1 (ch04 stack PNG):** YES — converted to Mermaid `flowchart TB`
       (four frames + call chain, ch07 style); PNG + empty `images/` deleted.
       "Mermaid for structure diagrams" is now a blanket rule.
-    - **OQ2 (ch09 slice SVG):** conversion **attempted, comparison
-      pending.** Round 1: a Mermaid `flowchart` attempt went into the
-      reading — the author rejected its look (2026-08-18). Round 2
-      candidates filed in `editorial-pass/ch09-diagram-compare.md`
-      (temporary file, delete after decision): Option A/A2 Markdown
-      tables (indices row above characters row; `[3:6]` variant bolds
-      `ana`), Option B Mermaid `block-beta` grid (pixel-accurate gaps,
-      most brittle), Option C the rejected flowchart, Option D the
-      original SVG (still on disk). Author picks the winner; the reading
-      gets that figure, the rest are removed.
+    - **OQ2 (ch09 slice SVG):** **RESOLVED 2026-08-18 — Option A2
+      (Markdown table) wins.** Round 1 Mermaid `flowchart` attempt was
+      rejected by the author; round-2 candidates (A/A2 tables, B
+      block-beta, C flowchart, D SVG) were compared in
+      `editorial-pass/ch09-diagram-compare.md`. The reading now uses the
+      two-row table (indices row above characters row, `ana` bolded to
+      mark `[3:6]`) plus a one-sentence reading of the table; the SVG and
+      `chapter09/images/` were deleted (repo remains SVG-free) and the
+      compare file was deleted after the decision.
     - **OQ3 (`.code-workspace`):** leave local (not force-tracked).
     - **Full findings list approved and applied:** A.1 ch14 shelve rebase
       (🔴→🟡 correction: `config` *is* defined in the YAML section's plain
@@ -459,9 +458,8 @@ C.2 VS Code one-liner, D.1 ch19 pointer for testing modules. Skipped per
 ruling 19 OQ3: capstone section. All cross-chapter links verified.
 
 **Next:**
-1. **ch09 diagram comparison (pending author):** Mermaid attempt is in the
-   reading; SVG kept at `chapter09/images/string-slice-diagram.svg`. Author
-   compares and picks (Decisions Log 20 OQ2).
+1. ~~ch09 diagram comparison~~ **resolved 2026-08-18: A2 Markdown table**
+   (Decisions Log 20 OQ2); SVG + compare file deleted.
 2. Then the final Step-0 re-sweep (zero-regression check) — then the pass
    is closed.
 
