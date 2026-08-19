@@ -29,7 +29,7 @@ class Card:
 import random
 
 class Deck:
-    def __init__(self, cards: list) -> None:
+    def __init__(self, cards: list["Card"]) -> None:
         self.cards = cards
 
     def __str__(self) -> str:
@@ -39,7 +39,7 @@ class Deck:
         return '\n'.join(res)
 
     @staticmethod
-    def make_cards() -> list:
+    def make_cards() -> list["Card"]:
         cards = []
         for suit in range(4):
             for rank in range(2, 15):
@@ -64,64 +64,51 @@ class Hand(Deck):
         self.cards = []
 ```
 
-Note that `Hand` overrides `Deck.__init__` — it doesn't require a `cards` argument and starts with an empty hand.
+Note that `Hand` overrides `Deck.__init__` — it doesn't require a `cards` argument and starts with an empty hand. Also note that this edition renames Chapter 18's `take_card` and `put_card` to `pop_card` and `add_card` — same behavior, new names.
 
 ## Sets
 
 Python provides a class called `set` that represents a collection of unique elements.
 To create an empty set, we can use the class object like a function.
 
-```python
-s1 = set()
-s1
-```
-
 ```text
+>>> s1 = set()
+>>> s1
 set()
 ```
 
 We can use the `add` method to add elements.
 
-```python
-s1.add('a')
-s1.add('b')
-s1
-```
-
 ```text
+>>> s1.add('a')
+>>> s1.add('b')
+>>> s1
 {'a', 'b'}
 ```
 
+Note that the order elements appear in a set's display varies from run to run — sets are unordered, so never rely on display order.
+
 Or we can pass any kind of sequence to `set`.
 
-```python
-s2 = set('acd')
-s2
-```
-
 ```text
+>>> s2 = set('acd')
+>>> s2
 {'a', 'c', 'd'}
 ```
 
 An element can only appear once in a `set`.
 If you add an element that's already there, it has no effect.
 
-```python
-s1.add('a')
-s1
-```
-
 ```text
+>>> s1.add('a')
+>>> s1
 {'a', 'b'}
 ```
 
 Or if you create a set with a sequence that contains duplicates, the result contains only unique elements.
 
-```python
-set('banana')
-```
-
 ```text
+>>> set('banana')
 {'a', 'b', 'n'}
 ```
 
@@ -145,11 +132,8 @@ def has_duplicates(t: list) -> bool:
     return len(s) < len(t)
 ```
 
-```python
-has_duplicates('abba')
-```
-
 ```text
+>>> has_duplicates('abba')
 True
 ```
 
@@ -159,26 +143,20 @@ If there are no duplicates, the set will be the same size as `t`.
 `set` objects provide methods that perform set operations.
 For example, `union` computes the union of two sets, which is a new set that contains all elements that appear in either set.
 
-```python
-s1.union(s2)
-```
-
 ```text
+>>> s1.union(s2)
 {'a', 'b', 'c', 'd'}
 ```
 
 Some arithmetic operators work with sets.
 For example, the `-` operator performs set subtraction — the result is a new set that contains all elements from the first set that are *not* in the second set.
 
-```python
-s1 - s2
-```
-
 ```text
+>>> s1 - s2
 {'b'}
 ```
 
-In [Chapter 12](../chapter12/reading-12-tuples.md) we used dictionaries to find the words that appear in a document but not in a word list.
+In [Chapter 13](../chapter13/reading-13-text-analysis-and-generation.md) we used dictionaries to find the words that appear in a document but not in a word list.
 We used the following function, which takes two dictionaries and returns a new dictionary that contains only the keys from the first that don't appear in the second.
 
 ```python
@@ -193,17 +171,11 @@ def subtract(d1: dict, d2: dict) -> dict:
 With sets, we don't have to write this function ourselves.
 If `word_counter` is a dictionary that contains the unique words in the document and `word_list` is a list of valid words, we can compute the set difference like this.
 
-```python
-# this example creates a small test so we can run without loading the actual data
-word_counter = {'word': 1}
-word_list = ['word']
-```
-
-```python
-set(word_counter) - set(word_list)
-```
-
 ```text
+# this example creates a small test so we can run without loading the actual data
+>>> word_counter = {'word': 1}
+>>> word_list = ['word']
+>>> set(word_counter) - set(word_list)
 set()
 ```
 
@@ -212,11 +184,8 @@ The result is a set that contains the words in the document that don't appear in
 The relational operators work with sets.
 For example, `<=` checks whether one set is a subset of another, including the possibility that they are equal.
 
-```python
-set('ab') <= set('abc')
-```
-
 ```text
+>>> set('ab') <= set('abc')
 True
 ```
 
@@ -249,26 +218,18 @@ If you are familiar with the mathematical idea of a "multiset", a `Counter` is a
 The `Counter` class is defined in a module called `collections`, so you have to import it.
 Then you can use the class object as a function and pass as an argument a string, list, or any other kind of sequence.
 
-```python
-from collections import Counter
-
-counter = Counter('banana')
-counter
-```
-
 ```text
+>>> from collections import Counter
+>>> counter = Counter('banana')
+>>> counter
 Counter({'a': 3, 'n': 2, 'b': 1})
 ```
 
-```python
-from collections import Counter
-
-t = (1, 1, 1, 2, 2, 3)
-counter = Counter(t)
-counter
-```
-
 ```text
+>>> from collections import Counter
+>>> t = (1, 1, 1, 2, 2, 3)
+>>> counter = Counter(t)
+>>> counter
 Counter({1: 3, 2: 2, 3: 1})
 ```
 
@@ -278,11 +239,8 @@ As in dictionaries, the keys have to be hashable.
 Unlike dictionaries, `Counter` objects don't raise an exception if you access an element that doesn't appear.
 Instead, they return `0`.
 
-```python
-counter['d']
-```
-
 ```text
+>>> counter['d']
 0
 ```
 
@@ -299,13 +257,10 @@ If two words are anagrams, they contain the same letters with the same counts, s
 
 `Counter` provides a method called `most_common` that returns a list of value-frequency pairs, sorted from most common to least.
 
-```python
-# Using the Counter from 'banana'
-counter = Counter('banana')
-counter.most_common()
-```
-
 ```text
+# Using the Counter from 'banana'
+>>> counter = Counter('banana')
+>>> counter.most_common()
 [('a', 3), ('n', 2), ('b', 1)]
 ```
 
@@ -314,12 +269,9 @@ For example, the `+` operator combines two `Counter` objects and creates a new `
 
 We can test it by making a `Counter` with the letters from `'bans'` and adding it to the letters from `'banana'`.
 
-```python
-counter2 = Counter('bans')
-counter + counter2
-```
-
 ```text
+>>> counter2 = Counter('bans')
+>>> counter + counter2
 Counter({'a': 4, 'n': 3, 'b': 2, 's': 1})
 ```
 
@@ -335,38 +287,28 @@ The built-in functions that create lists, sets, and other types can be used as f
 
 For example, here's a `defaultdict` that creates a new `list` when needed.
 
-```python
-from collections import defaultdict
-
-d = defaultdict(list)
-d
-```
-
 ```text
+>>> from collections import defaultdict
+>>> d = defaultdict(list)
+>>> d
 defaultdict(<class 'list'>, {})
 ```
 
 Notice that the argument is `list`, which is a class object, not `list()`, which is a function call that creates a new list.
 The factory function doesn't get called unless we access a key that doesn't exist.
 
-```python
-t = d['new key']
-t
-```
-
 ```text
+>>> t = d['new key']
+>>> t
 []
 ```
 
 The new list, which we're calling `t`, is also added to the dictionary.
 So if we modify `t`, the change appears in `d`:
 
-```python
-t.append('new value')
-d['new key']
-```
-
 ```text
+>>> t.append('new value')
+>>> d['new key']
 ['new value']
 ```
 
@@ -381,7 +323,7 @@ def all_anagrams(filename: str) -> dict:
     d = {}
     for line in open(filename):
         word = line.strip().lower()
-        t = signature(word)
+        t = sort_word(word)
         if t not in d:
             d[t] = [word]
         else:
@@ -396,23 +338,19 @@ def all_anagrams(filename: str) -> dict:
     d = defaultdict(list)
     for line in open(filename):
         word = line.strip().lower()
-        t = signature(word)
+        t = sort_word(word)
         d[t].append(word)
     return d
 ```
 
 In the exercises at the end of the chapter, you'll have a chance to practice using `defaultdict` objects.
 
-```python
-from collections import defaultdict
-
-d = defaultdict(list)
-key = ('into', 'the')
-d[key].append('woods')
-d[key]
-```
-
 ```text
+>>> from collections import defaultdict
+>>> d = defaultdict(list)
+>>> key = ('into', 'the')
+>>> d[key].append('woods')
+>>> d[key]
 ['woods']
 ```
 
@@ -420,23 +358,14 @@ d[key]
 
 Conditional statements are often used to choose one of two values, like this:
 
-```python
-import math
-x = 5
-```
-
-```python
-if x > 0:
-    y = math.log(x)
-else:
-    y = float('nan')
-```
-
-```python
-y
-```
-
 ```text
+>>> import math
+>>> x = 5
+>>> if x > 0:
+...     y = math.log(x)
+... else:
+...     y = float('nan')
+>>> y
 1.6094379124341003
 ```
 
@@ -446,15 +375,9 @@ To avoid stopping the program, we generate a `NaN`, which is a special floating-
 
 We can write this statement more concisely using a **conditional expression**.
 
-```python
-y = math.log(x) if x > 0 else float('nan')
-```
-
-```python
-y
-```
-
 ```text
+>>> y = math.log(x) if x > 0 else float('nan')
+>>> y
 1.6094379124341003
 ```
 
@@ -505,33 +428,25 @@ In general, you can replace a conditional statement with a conditional expressio
 In previous chapters, we've seen a few examples where we start with an empty list and add elements, one at a time, using the `append` method.
 For example, suppose we have a string that contains the title of a movie, and we want to capitalize all of the words.
 
-```python
-title = 'monty python and the holy grail'
+```text
+>>> title = 'monty python and the holy grail'
 ```
 
 We can split it into a list of strings, loop through the strings, capitalize them, and append them to a list.
 
-```python
-t = []
-for word in title.split():
-    t.append(word.capitalize())
-
-' '.join(t)
-```
-
 ```text
+>>> t = []
+>>> for word in title.split():
+...     t.append(word.capitalize())
+>>> ' '.join(t)
 'Monty Python And The Holy Grail'
 ```
 
 We can do the same thing more concisely using a **list comprehension**:
 
-```python
-t = [word.capitalize() for word in title.split()]
-
-' '.join(t)
-```
-
 ```text
+>>> t = [word.capitalize() for word in title.split()]
+>>> ' '.join(t)
 'Monty Python And The Holy Grail'
 ```
 
@@ -543,33 +458,20 @@ But you get used to it.
 
 As another example, in [Chapter 9](../chapter09/reading-09-strings-and-regular-expressions.md) we used this loop to read words from a file and append them to a list.
 
-```python
-word_list = []
-
-for line in open('words.txt'):
-    word = line.strip()
-    word_list.append(word)
-```
-
-```python
-len(word_list)
-```
-
 ```text
+>>> word_list = []
+>>> for line in open('words.txt'):
+...     word = line.strip()
+...     word_list.append(word)
+>>> len(word_list)
 113783
 ```
 
 Here's how we can write that as a list comprehension.
 
-```python
-word_list = [line.strip() for line in open('words.txt')]
-```
-
-```python
-len(word_list)
-```
-
 ```text
+>>> word_list = [line.strip() for line in open('words.txt')]
+>>> len(word_list)
 113783
 ```
 
@@ -581,33 +483,20 @@ def is_palindrome(word: str) -> bool:
     return list(reversed(word)) == list(word)
 ```
 
-```python
-palindromes = []
-
-for word in word_list:
-    if is_palindrome(word):
-        palindromes.append(word)
-```
-
-```python
-palindromes[:10]
-```
-
 ```text
+>>> palindromes = []
+>>> for word in word_list:
+...     if is_palindrome(word):
+...         palindromes.append(word)
+>>> palindromes[:10]
 ['aa', 'aba', 'aga', 'aha', 'ala', 'alula', 'ama', 'ana', 'anna', 'ava']
 ```
 
 Here's how we can do the same thing with a list comprehension.
 
-```python
-palindromes = [word for word in word_list if is_palindrome(word)]
-```
-
-```python
-palindromes[:10]
-```
-
 ```text
+>>> palindromes = [word for word in word_list if is_palindrome(word)]
+>>> palindromes[:10]
 ['aa', 'aba', 'aga', 'aha', 'ala', 'alula', 'ama', 'ana', 'anna', 'ava']
 ```
 
@@ -615,21 +504,15 @@ When a list comprehension is used as an argument to a function, we can often omi
 For example, suppose we want to add up $1 / 2^n$ for values of $n$ from 0 to 9.
 We can use a list comprehension like this.
 
-```python
-sum([1/2**n for n in range(10)])
-```
-
 ```text
+>>> sum([1/2**n for n in range(10)])
 1.998046875
 ```
 
 Or we can leave out the brackets like this.
 
-```python
-sum(1/2**n for n in range(10))
-```
-
 ```text
+>>> sum(1/2**n for n in range(10))
 1.998046875
 ```
 
@@ -648,21 +531,15 @@ Or consider writing and debugging a `for` loop and then converting it to a list 
 
 Python provides a built-in function, `any`, that takes a sequence of boolean values and returns `True` if any of the values are `True`.
 
-```python
-any([False, False, True])
-```
-
 ```text
+>>> any([False, False, True])
 True
 ```
 
 `any` is often used with generator expressions.
 
-```python
-any(letter == 't' for letter in 'monty')
-```
-
 ```text
+>>> any(letter == 't' for letter in 'monty')
 True
 ```
 
@@ -675,19 +552,13 @@ def uses_none(word: str, forbidden: str) -> bool:
     return not any(letter in forbidden for letter in word)
 ```
 
-```python
-uses_none('banana', 'xyz')
-```
-
 ```text
+>>> uses_none('banana', 'xyz')
 True
 ```
 
-```python
-uses_none('apple', 'efg')
-```
-
 ```text
+>>> uses_none('apple', 'efg')
 False
 ```
 
@@ -703,19 +574,13 @@ def uses_all(word: str, required: str) -> bool:
     return all(letter in word for letter in required)
 ```
 
-```python
-uses_all('banana', 'ban')
-```
-
 ```text
+>>> uses_all('banana', 'ban')
 True
 ```
 
-```python
-uses_all('apple', 'api')
-```
-
 ```text
+>>> uses_all('apple', 'api')
 False
 ```
 
@@ -742,10 +607,9 @@ class Point:
 That's a lot of code to convey a small amount of information.
 `namedtuple` provides a more concise way to define classes like this.
 
-```python
-from collections import namedtuple
-
-Point = namedtuple('Point', ['x', 'y'])
+```text
+>>> from collections import namedtuple
+>>> Point = namedtuple('Point', ['x', 'y'])
 ```
 
 The first argument is the name of the class you want to create. The
@@ -755,70 +619,49 @@ The result is a class object, which is why it is assigned to a capitalized varia
 A class created with `namedtuple` provides an `__init__` method that assigns values to the attributes and a `__str__` that displays the object in a readable form.
 So we can create and display a `Point` object like this.
 
-```python
-p = Point(1, 2)
-p
-```
-
 ```text
+>>> p = Point(1, 2)
+>>> p
 Point(x=1, y=2)
 ```
 
 `Point` also provides an `__eq__` method that checks whether two `Point` objects are equivalent — that is, whether their attributes are the same.
 
-```python
-p == Point(1, 2)
-```
-
 ```text
+>>> p == Point(1, 2)
 True
 ```
 
 You can access the elements of a named tuple by name or by index.
 
-```python
-p.x, p.y
-```
-
 ```text
+>>> p.x, p.y
 (1, 2)
 ```
 
-```python
-p[0], p[1]
-```
-
 ```text
+>>> p[0], p[1]
 (1, 2)
 ```
 
 You can also treat a named tuple as a tuple, as in this assignment.
 
-```python
-x, y = p
-x, y
-```
-
 ```text
+>>> x, y = p
+>>> x, y
 (1, 2)
 ```
 
 But `namedtuple` objects are immutable.
 After the attributes are initialized, they can't be changed.
 
-```python
-p[0] = 3
-```
-
 ```text
+>>> p[0] = 3
 TypeError: 'Point' object does not support item assignment
 ```
 
-```python
-p.x = 3
-```
-
 ```text
+>>> p.x = 3
 AttributeError: can't set attribute
 ```
 
@@ -845,22 +688,16 @@ def mean(*args: float) -> float:
 
 You can call this function with any number of arguments.
 
-```python
-mean(1, 2, 3)
-```
-
 ```text
+>>> mean(1, 2, 3)
 2.0
 ```
 
 But the `*` operator doesn't pack keyword arguments.
 So calling this function with a keyword argument causes an error.
 
-```python
-mean(1, 2, start=3)
-```
-
 ```text
+>>> mean(1, 2, start=3)
 TypeError: mean() got an unexpected keyword argument 'start'
 ```
 
@@ -875,13 +712,10 @@ def mean(*args: float, **kwargs) -> float:
 The keyword-packing parameter can have any name, but `kwargs` is a common choice.
 The result is a dictionary that maps from keywords to values.
 
-```python
-mean(1, 2, start=3)
-```
-
 ```text
+>>> mean(1, 2, start=3)
 {'start': 3}
-2.0
+1.5
 ```
 
 In this example, the value of `kwargs` is printed, but otherwise it has no effect.
@@ -897,33 +731,24 @@ def mean(*args: float, **kwargs) -> float:
 Now if we call `mean` with `start` as a keyword argument, it gets passed along to sum, which uses it as the starting point of the summation.
 In the following example `start=3` adds `3` to the sum before computing the mean, so the sum is `6` and the result is `3`.
 
-```python
-mean(1, 2, start=3)
-```
-
 ```text
+>>> mean(1, 2, start=3)
 3.0
 ```
 
 As another example, if we have a dictionary with keys `x` and `y`, we can use it with the unpack operator to create a `Point` object.
 
-```python
-d = dict(x=1, y=2)
-Point(**d)
-```
-
 ```text
+>>> d = dict(x=1, y=2)
+>>> Point(**d)
 Point(x=1, y=2)
 ```
 
 Without the unpack operator, `d` is treated as a single positional argument, so it gets assigned to `x`, and we get a `TypeError` because there's no second argument to assign to `y`.
 
-```python
-d = dict(x=1, y=2)
-Point(d)
-```
-
 ```text
+>>> d = dict(x=1, y=2)
+>>> Point(d)
 TypeError: Point.__new__() missing 1 required positional argument: 'y'
 ```
 
@@ -932,11 +757,10 @@ When you are working with functions that have a large number of keyword argument
 ```python
 def pack_and_print(**kwargs) -> None:
     print(kwargs)
-
-pack_and_print(a=1, b=2)
 ```
 
 ```text
+>>> pack_and_print(a=1, b=2)
 {'a': 1, 'b': 2}
 ```
 
@@ -967,8 +791,8 @@ def run_doctests(func: object) -> None:
 
 So we can test `add` like this.
 
-```python
-run_doctests(add)
+```text
+>>> run_doctests(add)
 ```
 
 There's no output, which means all tests passed.
@@ -1009,11 +833,8 @@ This process is called **test discovery**.
 
 Here's what happens when we call `run_unittest`.
 
-```python
-run_unittest()
-```
-
 ```text
+>>> run_unittest()
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s
 
@@ -1039,11 +860,8 @@ class TestExample(TestCase):
 
 Here's what happens when we run the tests.
 
-```python
-run_unittest()
-```
-
 ```text
+>>> run_unittest()
 ======================================================================
 FAIL: test_add_broken (__main__.TestExample.test_add_broken)
 ----------------------------------------------------------------------
@@ -1078,11 +896,20 @@ Similar to a list comprehension except that it does not create a list.
 **test discovery:**
 A process used to find and run tests.
 
+## Code Exploration
+
+If you want to see all the concepts from this chapter in one place, run the file [`demo_python_extras.py`](demo_python_extras.py). It demonstrates sets, `Counter` and `defaultdict`, conditional expressions, list comprehensions and generator expressions, `any`/`all`, namedtuples, and keyword-argument packing — and it also contains complete solutions to all six exercises below. Work through the exercises first, then run the demo to compare.
+
 ## Exercises
 
-### Exercise: Ask a Virtual Assistant (topics exploration)
+### Virtual assistant exercises
 
-For practice, ask your coding assistant about any of these topics: set and Counter methods/operations, list comprehensions vs generator expressions, `namedtuple` vs classes, packing/unpacking keyword arguments, `unittest` test discovery, common `unittest.TestCase` methods, and doctest vs unittest pros/cons. Full interactive prompts are in your Copilot instructions.
+These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+
+1. **Topic exploration.** Ask about any of these topics: set and `Counter` methods/operations, list comprehensions vs generator expressions, `namedtuple` vs classes, packing/unpacking keyword arguments, `unittest` test discovery, common `unittest.TestCase` methods, and doctest vs `unittest` pros and cons.
+2. **Understanding `unittest.main`.** Ask the assistant to explain how `unittest.main(argv=[''], verbosity=0, exit=False)` works — why each of those arguments is there (no `sys.argv` parsing, silent output, and no exiting the script).
+
+Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Set-based `uses_none`
 
@@ -1200,7 +1027,7 @@ Open [`exercises/ex06_deck_str.py`](exercises/ex06_deck_str.py) and complete the
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 18 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

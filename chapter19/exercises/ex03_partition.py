@@ -30,7 +30,7 @@ class Card:
 
 
 class Deck:
-    def __init__(self, cards: list) -> None:
+    def __init__(self, cards: list["Card"]) -> None:
         self.cards = cards
 
     def __str__(self) -> str:
@@ -40,7 +40,7 @@ class Deck:
         return '\n'.join(res)
 
     @staticmethod
-    def make_cards() -> list:
+    def make_cards() -> list["Card"]:
         cards = []
         for suit in range(4):
             for rank in range(2, 15):

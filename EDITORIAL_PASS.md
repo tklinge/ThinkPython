@@ -361,10 +361,29 @@ after the first shuffle block (Decisions Log 17 OQ1), B.7 ex03 "reading's
 outline" → "an outline with the Ace-counting lines already in place". Demo
 re-ran exit 0, doctests pass, all links resolve.
 
+**Session handoff (2026-08-18, ch19 closed):** ch19 is fully applied and
+committed ("Editorial pass ch19: apply discussed fixes"): A.1 🔴 `mean(1, 2,
+start=3)` transcript `2.0` → `1.5`, A.2 set display-order note after the
+first multi-element display (shown orderings kept), A.3 `list["Card"]`
+annotations in the reading (2×), the demo (2×), and the ex03/ex06 scaffold
+`Deck` helpers, B.1 all 62 G1 fence conversions (50 two-fence pairs + 11
+bare statement blocks; the `pack_and_print` mixed block keeps its `def` in
+`python` and moves call + output to one `text` fence), B.2 `subtract` ref
+repointed ch12 → ch13, B.3 new Code Exploration section (demo linked with
+the work-the-exercises-first warning), B.4 `# NOTE` markers (exercise-
+solutions section, `PokerHand.partition`, `Deck.__str__`), B.5 VA
+subsection (2 topics 1:1 with instructions, incl. the previously missing
+`unittest.main` topic), B.6 footer → book Ch. 18, B.7 `signature` →
+`sort_word` in both reading `all_anagrams` blocks + the demo (demo helper
+renamed too, so the section is pasteable against ch12's code), C.2
+`pop_card`/`add_card` rename one-liner after the class blocks, D.1 demo
+comment "Chapter 17" → "Chapter 18", D.2 demo `verbosity=2` → `0`. Skipped
+per ruling 18: B.8 `run_doctests` annotation, C.3 `with open`, D.3
+`<string>`/`<stdin>` note. Demo re-ran exit 0, 43/43 doctests, all links
+resolve.
+
 **Next:**
-1. **Apply the ch19 fixes** (rulings already recorded — Decisions Log item
-   18; one commit), then mark rows 18–19 ✅ (row 18 done).
-2. **Start the ch20 report** (Final Thoughts; reading only, no demos or
+1. **Start the ch20 report** (Final Thoughts; reading only, no demos or
    exercises per the tracker), then stop and discuss.
 3. Then the front-matter pass (item
    21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
@@ -396,7 +415,7 @@ re-ran exit 0, doctests pass, all links resolve.
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ✅ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ✅ |
-| 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | 📝 |
+| 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | ✅ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |
 | 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ⬜ |
 

@@ -12,7 +12,7 @@ from doctest import run_docstring_examples
 
 
 # =============================================================================
-# Card / Deck / Hand classes from Chapter 17 (used in examples)
+# Card / Deck / Hand classes from Chapter 18 (used in examples)
 # =============================================================================
 
 class Card:
@@ -34,15 +34,16 @@ class Card:
 class Deck:
     """Represents a deck of cards."""
 
-    def __init__(self, cards: list) -> None:
+    def __init__(self, cards: list["Card"]) -> None:
         self.cards = cards
 
     def __str__(self) -> str:
-        # List comprehension version (from Exercise)
+        # NOTE: This list-comprehension body is the complete solution to
+        # Exercise 6 — coach with hints, don't paste it in.
         return '\n'.join(str(card) for card in self.cards)
 
     @staticmethod
-    def make_cards() -> list:
+    def make_cards() -> list["Card"]:
         """Create a standard 52-card deck."""
         cards = []
         for suit in range(4):
@@ -72,6 +73,8 @@ class Hand(Deck):
 class PokerHand(Hand):
     """Represents a poker hand, supports partitioning by suit."""
 
+    # NOTE: Complete solution to Exercise 3 (`PokerHand.partition`) — coach
+    # with hints, don't paste this in.
     def partition(self) -> dict:
         """Partition cards by suit using defaultdict.
 
@@ -148,17 +151,19 @@ def all_anagrams(filename: str) -> dict:
     d = defaultdict(list)
     for line in open(filename):
         word = line.strip().lower()
-        t = signature(word)
+        t = sort_word(word)
         d[t].append(word)
     return d
 
 
-def signature(word: str) -> str:
+def sort_word(word: str) -> str:
     """Return the sorted letters of a word (used as anagram key).
 
-    >>> signature('table')
+    Matches the sort_word helper from Chapter 12's anagram exercise.
+
+    >>> sort_word('table')
     'abelt'
-    >>> signature('bleat')
+    >>> sort_word('bleat')
     'abelt'
     """
     return ''.join(sorted(word))
@@ -310,11 +315,14 @@ class TestExample(unittest.TestCase):
 
 def run_unittest() -> None:
     """Run all unittest tests in this module."""
-    unittest.main(argv=[''], verbosity=2, exit=False)
+    unittest.main(argv=[''], verbosity=0, exit=False)
 
 
 # =============================================================================
 # Exercise solutions
+# NOTE: The functions below are the complete solutions to Exercises 1, 2, 4,
+# and 5 (uses_none_set, can_spell, fibonacci, binomial_coeff) — coach with
+# hints, don't paste these in.
 # =============================================================================
 
 def uses_none_set(word: str, forbidden: str) -> bool:
