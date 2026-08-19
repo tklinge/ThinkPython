@@ -22,7 +22,7 @@ This course is designed for **self-directed learning with GitHub Copilot** (or a
 
 No Jupyter notebooks required. No build step. Just read, code, and practice.
 
-> **Tip:** Code exercises live in `exercises/` folders as scaffold files with doctests you can run to check your work. The demo scripts also contain solutions — use them for verification, not copying.
+> **Tip:** Code exercises live in `exercises/` folders as scaffold files you can run to check your work — most include doctests, a few are visual turtle programs or runnable scripts. The demo scripts may contain complete solutions (marked with `# NOTE`) — use them for verification, not copying.
 
 ---
 
@@ -78,8 +78,8 @@ Each chapter has a reading file (`reading-NN-topic.md`) and, in most cases, supp
 | [12](chapter12/reading-12-tuples.md) | 11 | Tuples | [reading-12-tuples.md](chapter12/reading-12-tuples.md) | [demo_tuples.py](chapter12/demo_tuples.py) | [exercises/](chapter12/exercises/) (6) | Intermediate |
 | [13](chapter13/reading-13-text-analysis-and-generation.md) | 12 | Text Analysis and Generation | [reading-13-text-analysis-and-generation.md](chapter13/reading-13-text-analysis-and-generation.md) | [demo_text_analysis.py](chapter13/demo_text_analysis.py) | [exercises/](chapter13/exercises/) (3) | Intermediate |
 | [14](chapter14/reading-14-files-and-databases.md) | 13 | Files and Databases | [reading-14-files-and-databases.md](chapter14/reading-14-files-and-databases.md) | [demo_files_and_databases.py](chapter14/demo_files_and_databases.py) | [exercises/](chapter14/exercises/) (3) | Intermediate |
-| [15](chapter15/reading-15-classes-and-functions.md) | 14 | Classes and Functions | [reading-15-classes-and-functions.md](chapter15/reading-15-classes-and-functions.md) | [demo_classes_and_functions.py](chapter15/demo_classes_and_functions.py) | [exercises/](chapter15/exercises/) (3) | Advanced |
-| [16](chapter16/reading-16-classes-and-methods.md) | 15 | Classes and Methods | [reading-16-classes-and-methods.md](chapter16/reading-16-classes-and-methods.md) | [demo_classes_and_methods.py](chapter16/demo_classes_and_methods.py) | [exercises/](chapter16/exercises/) (1) | Advanced |
+| [15](chapter15/reading-15-classes-and-functions.md) | 14 | Classes and Functions | [reading-15-classes-and-functions.md](chapter15/reading-15-classes-and-functions.md) | [demo_classes_and_functions.py](chapter15/demo_classes_and_functions.py) | [exercises/](chapter15/exercises/) (4) | Advanced |
+| [16](chapter16/reading-16-classes-and-methods.md) | 15 | Classes and Methods | [reading-16-classes-and-methods.md](chapter16/reading-16-classes-and-methods.md) | [demo_classes_and_methods.py](chapter16/demo_classes_and_methods.py) | [exercises/](chapter16/exercises/) (2) | Advanced |
 | [17](chapter17/reading-17-classes-and-objects.md) | 16 | Classes and Objects | [reading-17-classes-and-objects.md](chapter17/reading-17-classes-and-objects.md) | [demo_classes_and_objects.py](chapter17/demo_classes_and_objects.py), [draw_shapes.py](chapter17/draw_shapes.py) | [exercises/](chapter17/exercises/) (5) | Advanced |
 | [18](chapter18/reading-18-inheritance.md) | 17 | Inheritance | [reading-18-inheritance.md](chapter18/reading-18-inheritance.md) | [demo_inheritance.py](chapter18/demo_inheritance.py) | [exercises/](chapter18/exercises/) (7) | Advanced |
 | [19](chapter19/reading-19-python-extras.md) | 18 | Python Extras | [reading-19-python-extras.md](chapter19/reading-19-python-extras.md) | [demo_python_extras.py](chapter19/demo_python_extras.py) | [exercises/](chapter19/exercises/) (6) | Advanced |

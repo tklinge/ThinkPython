@@ -35,7 +35,7 @@ slice diagram), and the untracked `.code-workspace` file. Effort: **low** —
 
 | # | Sev | Location | Issue | Suggested fix |
 |---|-----|----------|-------|---------------|
-| A.1 | 🔴 | `chapter14/reading-14-files-and-databases.md`, "Shelve" (lines ~286–302, 377–380) | Jupyter leftover missed by the ch14 pass: `>>> config['data_dir']` → `'photo_info'`, `os.makedirs(config['data_dir'], exist_ok=True)`, `db_file = os.path.join(config['data_dir'], 'captions')`, and `os.listdir(config['data_dir'])`. `config` is **undefined** in the bare-REPL context this edition targets (NameError on the first line), and `photo_info/` doesn't exist — the chapter's data lives in `photos/`, and AGENTS.md mandates bare filenames. The ch14 pass fixed the surrounding `.dat`/`.dir` layout (OQ2) but re-ran with a stand-in `config`, so this never surfaced. It's the only `config[` occurrence in the whole repo. | Rebase the transcript on a bare filename: drop the "`config` dictionary" sentence and the `config['data_dir']` block; keep the `os.makedirs` teaching if it earns its place, otherwise fold it into one sentence; `db_file = 'captions'` (created in the chapter dir, matching the rest of the chapter); final check becomes `os.path.exists('captions')` → `True` (or keep an `os.listdir` on `'.'` only if it still reads well). Add `captions` and `anagram_map` to `.gitignore` (B.2). Re-run the whole section in a bare 3.14 REPL to verify. |
+| A.1 | 🟡 | `chapter14/reading-14-files-and-databases.md`, "Shelve" (lines ~284–302, 377–380) | Jupyter-flavored carryover missed by the ch14 pass: the shelve transcript reads `config['data_dir']` (`'photo_info'`), runs `os.makedirs` on it, and builds `db_file = os.path.join(config['data_dir'], 'captions')`. **Correction to the initial report:** `config` *is* defined earlier — in the YAML section (line ~220) — but in a plain `python` block, not a `>>>` transcript, so the dependency crosses sections (NameError for anyone running sections separately, e.g. via Copilot in one shot). It also leaves a `photo_info/` artifact that `.gitignore` didn't cover, and it's the one place in the repo that deviates from the chapter-local bare-filename convention (AGENTS.md; every other file reference in ch14 is a bare name). `os.path.join` is already taught properly earlier (line 94); `os.makedirs` appears nowhere else. | Rebase on a bare filename: `db_file = 'captions'` in the chapter folder (drop the `config`/`makedirs`/`join` mechanics); final check becomes `os.path.exists(db_file)` → `True` (teaches the `os.path.exists` introduced at line 63). Add `captions`, `anagram_map`, `config.yaml` to `.gitignore` (B.2). **Applied and verified** in a bare 3.14 REPL: the whole section re-runs, single extensionless `captions` file created, all outputs match. |
 | A.2 | 🟡 | `AGENTS.md` line 20; `.github/copilot-instructions.md` line 93; `CHANGELOG.md` line 25 | **Stale offset** (flagged in the tracker + checkpoint note): all three say the repo chapters are "offset by **2**" from the book. Actual offset is **repo ch − 1** (ch02 = book Ch. 1 … ch20 = book Ch. 19 — as the footers, README "Book" column, and instructions files all say). AGENTS.md is self-contradictory: "N = N−2 (e.g., `chapter02` = book Ch. 1)" — the example is N−1. | Change all three to "offset by 1" (AGENTS: "repo chapter N = book chapter N−1"). |
 | A.3 | 🟡 | `README.md`, Chapter Guide table | Exercise counts stale after the editorial pass: ch15 says **(3)** but the folder has **4** (Exercise 4 added, Decisions Log 14); ch16 says **(1)** but has **2** (Exercise 2 added, Decisions Log 15). All 15 other counts verified correct against the filesystem (total 75 scaffolds). | Update the two counts to (4) and (2). |
 | A.4 | 🟡 | `CHANGELOG.md`, "What This Adaptation Changes", Graphics line | "…replaced dynamic `thinkpython.diagram` diagrams with static SVGs" — since the editorial pass (Decision 6) the state/object/stack/call diagrams are **Mermaid** in 8 readings; the only images left are 3 PNGs (ch04 stack, ch05 turtle screenshots ×2) and 1 SVG (ch09 slice diagram). | "…replaced dynamic `thinkpython.diagram` diagrams with Mermaid flowcharts (plus a few PNGs for program output and figures Mermaid can't represent)." |
@@ -46,7 +46,7 @@ slice diagram), and the untracked `.code-workspace` file. Effort: **low** —
 | # | Sev | Location | Issue | Suggested fix |
 |---|-----|----------|-------|---------------|
 | B.1 | 🟡 | Repo root + `chapter13/` | Two **untracked** `dr_jekyll.txt` files (demo output; both already gitignored, so invisible to `git status`). Decision 13 OQ5 ruled: delete the root copy — the chapter13 copy is the same artifact class. | Delete both; they regenerate on demo run. |
-| B.2 | 🟡 | `.gitignore` | The shelve section (post-A.1 fix) and the anagram section make readers create **`captions`** and **`anagram_map`** in the chapter dir — neither is covered (only `*.db*` patterns exist; 3.14's sqlite3 backend creates a single extensionless file, per the ch14 reading's own note). A learner who follows the transcripts gets untracked-file surprise. | Add `captions` and `anagram_map` under the shelve comment (keep the existing `*.db*` lines for legacy backends). |
+| B.2 | 🟡 | `.gitignore` | The transcripts make readers create three artifacts in the chapter dir, none covered (only `*.db*` patterns exist; 3.14's sqlite3 backend creates single extensionless files, per the ch14 reading's own note): **`captions`** and **`anagram_map`** (shelve) and **`config.yaml`** (the YAML section's `yaml.dump` example). A learner who follows the transcripts gets untracked-file surprise. | Add `captions`, `anagram_map`, `config.yaml` (keep the existing `*.db*` lines for legacy backends). |
 | B.3 | 🔵 | `.github/copilot-instructions.md`, Project Constraints | "**Demo scripts contain solutions** — never leak solutions…" — stronger than reality (several demos contain none) and missing the marker convention. Decision 11: demos *may* contain complete solutions, marked `# NOTE`. | "**Demo scripts may contain complete exercise solutions** (marked with `# NOTE`) — never leak solutions to learners; coach with hints and use demos for verification." |
 | B.4 | 🔵 | `README.md`, Tip box | "scaffold files with doctests you can run to check your work" — 11 of the 75 scaffolds are intentionally *not* doctested (ch05's 5 turtle exercises, ch06 ex05/06, ch13 ex03, ch14 ex01/02, ch17 ex05, ch18 ex07 — runnable/visual by design). | "…as scaffold files you can run to check your work (most include doctests; a few are visual turtle programs)." |
 | B.5 | 💡 | `AGENTS.md`, Structure / Key Conventions | AGENTS.md's demo line ("some contain exercise solutions") is already Decision-11-compliant — the tracker's "fix the wording" note is satisfied. But the **`# NOTE` marker convention** itself (Decision 11, now used in ch09–19 demos) is documented nowhere a future editor would find it. | One bullet under Key Conventions: "Demos that contain exercise solutions mark them with a `# NOTE: …` comment (coach with hints, don't paste)." |
@@ -104,12 +104,25 @@ slice diagram), and the untracked `.code-workspace` file. Effort: **low** —
    Mermaid for consistency with the other 8 readings' stacks (ch07's style
    transfers directly)? Editor leans **yes** — one block, one image
    deletion, and "Mermaid for structure diagrams" becomes a blanket rule.
-2. **ch09 slice diagram SVG (C.2):** keep as the repo's single SVG under
-   Decision 6's "Mermaid can't represent it well" exception, or attempt a
-   Mermaid rendering (indices-between-characters geometry)? Editor leans
-   **keep** — the SVG is clean, purpose-built, and the exact point of the
-   figure (indices point *between* letters) is what Mermaid handles worst.
-3. **`.vscode/ThinkPython.code-workspace` (C.4):** force-track it (plus a
-   `.gitignore` exception) so fresh clones get the `__pycache__` hide, or
-   leave it as a local convenience? Editor leans **leave local** — the
-   repo opens fine as a folder and the file changes nothing learner-facing.
+
+**Resolved 2026-08-18 (author rulings):**
+1. **ch04 (OQ1): YES, converted.** `images/stack-diagram.png` replaced with
+   a Mermaid `flowchart TB` frame stack matching the PNG's four frames and
+   call order exactly (ch07 style); image + empty `images/` dir deleted.
+2. **ch09 (OQ2): conversion attempted, comparison pending.** The reading
+   now shows the Mermaid attempt (dashed edges from each index to the two
+   characters it points *between*; `==>` edges marking `[3:6] → 'ana'`),
+   and the SVG file `images/string-slice-diagram.svg` is **kept on disk**
+   for side-by-side comparison (VS Code preview of the reading vs. the SVG
+   file). Author will pick the pedagogically better one; if the SVG wins,
+   the image reference goes back and the Mermaid block is removed.
+3. **`.vscode/ThinkPython.code-workspace` (OQ3): leave local.** Not
+   force-tracked; repo opens fine as a folder.
+4. **Full findings list approved** (A.1–A.5, B.1–B.5, D.1–D.2) and applied
+   in the same session: A.1 ch14 shelve rebase (verified in bare 3.14 REPL),
+   A.2 offset → 1 in AGENTS/global instructions/CHANGELOG, A.3 README counts
+   ch15 (4)/ch16 (2), A.4 CHANGELOG Graphics line → Mermaid, A.5 date fixed,
+   B.1 both `dr_jekyll.txt` deleted, B.2 `.gitignore` +3, B.3/B.5 decision-11
+   wording (global instructions + AGENTS `# NOTE` bullet), B.4 README tip,
+   D.1 new 2026-08-18 CHANGELOG entry, D.2 global-instructions status line
+   left as-is (undersell acceptable).

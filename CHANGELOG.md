@@ -10,7 +10,8 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 - **Format:** Converted from Jupyter notebooks (`.ipynb`) to standalone markdown
   readings + `.py` demo scripts — no Jupyter required
 - **Graphics:** Replaced `jupyturtle` with standard `turtle` module; replaced
-  dynamic `thinkpython.diagram` diagrams with static SVGs
+  dynamic `thinkpython.diagram` diagrams with Mermaid flowcharts (plus a few
+  PNGs for program output and figures Mermaid can't represent)
 - **Exercises:** Restructured for AI pair-programming; added demo scripts with
   exercise scaffolds and doctests for self-checking
 - **Coaching:** Per-chapter Copilot instructions (`.github/instructions/`) guide
@@ -22,10 +23,39 @@ AI-assisted, instructor-free learning. Key differences from the upstream
   with plain-text REPL transcript examples
 - **File I/O:** Converted Jupyter shell commands (`!head`, `!tail`) to VS Code
   terminal examples
-- **Numbering:** Repository chapter numbers are offset by 2 from book chapter
+- **Numbering:** Repository chapter numbers are offset by 1 from book chapter
   numbers (e.g., `chapter02` = book Chapter 1)
 
 ## Release History
+
+### 2026-08-18 — Expert Editorial Pass
+
+A full expert-editor pass over all 20 chapters plus front matter
+(one report per chapter in `editorial-pass/reports/`, rulings in
+`EDITORIAL_PASS.md`). Highlights:
+
+- **Technical fixes** per chapter: transcript errors corrected and
+  re-verified against Python 3.14 (incl. ch19 `mean` keyword output, ch11
+  transcript errors, ch09 data-file re-run), wrong cross-chapter references
+  (ch19 `subtract` → ch13, ch20 debugging tools → ch15), ch14 shelve
+  transcript rebased from the Jupyter `config['data_dir']` idiom to the
+  bare-`captions` filename
+- **Convention normalization:** all REPL transcripts use single `text`
+  fences with `>>>` prompts; state/object/stack/call SVGs converted to
+  Mermaid (incl. the ch04 stack diagram); attribution footers standardized
+  ("Adapted from Chapter N−1 …") across ch02–20
+- **New exercises:** ch15 Exercise 4 (`make_copy`/`add_seconds`) and ch16
+  Exercise 2 (`add_time` as a method) — total 75 scaffold files
+- **Pedagogy:** named "Virtual assistant exercises" subsections added where
+  missing (ch04, ch12, ch14–20), "Code Exploration" sections linking demo
+  scripts from the readings, `# NOTE` solution markers in demos that carry
+  complete solutions
+- **Front matter:** README exercise counts and tips updated, numbering
+  offset corrected (repo ch = book ch + 1), `.gitignore` covers learner
+  artifacts (`captions`, `anagram_map`, `config.yaml`), stale
+  `dr_jekyll.txt` artifacts removed
+- **Deferred by author ruling:** next-chapter navigation links (revisit
+  after publishing)
 
 ### 2026-08-17 — Structural Restructuring
 
@@ -65,7 +95,7 @@ All 20 chapters migrated, edited, and polished.
 - **Cleanup:** Removed Jupyter notebooks, `thinkpython/` package, empty directories
 - **Docs:** Added AGENTS.md tracking document; fixed CHANGELOG placeholder date
 
-### 2026-06–08 — Chapter Migration (Incremental)
+### 2026-06–2026-08 — Chapter Migration (Incremental)
 
 All 19 book chapters migrated to markdown plus a new Setup chapter.
 

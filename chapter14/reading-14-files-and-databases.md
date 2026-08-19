@@ -281,25 +281,10 @@ Others are organized like a dictionary that maps from keys to values; they are s
 
 The `shelve` module provides functions for creating and updating a key-value store called a "shelf".
 As an example, we'll create a shelf to contain captions for the figures in the `photos` directory.
-We'll use the `config` dictionary to get the name of the directory where we should put the shelf.
+To keep things simple, we'll store the shelf in the current directory — your chapter folder — under the name `captions`.
 
 ```text
->>> config['data_dir']
-'photo_info'
-```
-
-We can use `os.makedirs` to create this directory, if it doesn't already exist.
-
-```text
->>> os.makedirs(config['data_dir'], exist_ok=True)
-```
-
-And `os.path.join` to make a path that includes the name of the directory and the name of the shelf file, `captions`.
-
-```text
->>> db_file = os.path.join(config['data_dir'], 'captions')
->>> db_file
-'photo_info/captions'
+>>> db_file = 'captions'
 ```
 
 Now we can use `shelve.open` to open the shelf file.
@@ -372,11 +357,11 @@ As with other files, you should close the database when you are done.
 >>> db.close()
 ```
 
-Now if we list the contents of the data directory, we see the shelf file.
+Now we can check that the shelf file was created.
 
 ```text
->>> os.listdir(config['data_dir'])
-['captions']
+>>> os.path.exists(db_file)
+True
 ```
 
 The file contains the data we just stored, along with the information about the organization of the database that makes it more efficient to access.
@@ -784,7 +769,7 @@ As an example, we'll work with image files in the `photos` directory.
 
 Here's how it will work:
 
-* We'll use the `walk` function from [Walking directories](#walking-directories) to search this directory for files that end with one of the extensions in `config['extensions']`.
+* We'll use the `walk` function from [Walking directories](#walking-directories) to search this directory for files that end with `.jpg` or `.jpeg`.
 * For each file, we'll use `md5_digest` from [Checking for equivalent files](#checking-for-equivalent-files) to compute a digest of the contents.
 * Using a shelf, we'll make a mapping from each digest to a list of paths with that digest.
 * Finally, we'll search the shelf for any digests that map to multiple files.
@@ -796,7 +781,7 @@ When everything is working, you can use the following program to create the shel
 
 ```text
 >>> db = shelve.open('photos/digests', 'n')
->>> walk_images('photos', db, config['extensions'])
+>>> walk_images('photos', db, ['jpg', 'jpeg'])
 >>> for digest, paths in db.items():
 ...     if len(paths) > 1:
 ...         print(paths)

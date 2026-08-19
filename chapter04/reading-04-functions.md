@@ -252,7 +252,14 @@ A frame is a box with the name of a function on the outside and its parameters a
 
 Here's the stack diagram for the previous example:
 
-![Stack diagram for line1, line2, cat_twice, print_twice, and print](images/stack-diagram.png)
+```mermaid
+flowchart TB
+    main["__main__<br/>line1 = 'Always look on the '<br/>line2 = 'bright side of life.'"]
+    ct["cat_twice<br/>part1 = 'Always look on the '<br/>part2 = 'bright side of life.'<br/>cat = 'Always look on the bright side of life.'"]
+    pt["print_twice<br/>string = 'Always look on the bright side of life.'"]
+    pr["print<br/>? = 'Always look on the bright side of life.'"]
+    main --> ct --> pt --> pr
+```
 
 The top frame is `__main__`, where the program starts.
 Each lower frame shows a function that was called by the frame above it.

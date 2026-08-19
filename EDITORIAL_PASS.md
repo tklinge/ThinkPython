@@ -191,6 +191,27 @@ consistently to later chapters.
     section); B.5 VA subsection (3 topics 1:1 with instructions); B.7
     ex03 "reading's outline" phrasing fix; D.1 wrapped `mro()` line left
     as-is; C.2 `check_sets` greedy/descending note skipped (optional).
+20. **Front-matter report — rulings (author, 2026-08-18):**
+    - **OQ1 (ch04 stack PNG):** YES — converted to Mermaid `flowchart TB`
+      (four frames + call chain, ch07 style); PNG + empty `images/` deleted.
+      "Mermaid for structure diagrams" is now a blanket rule.
+    - **OQ2 (ch09 slice SVG):** conversion **attempted, comparison
+      pending** — the reading temporarily shows the Mermaid attempt; the
+      SVG file is kept on disk for side-by-side comparison. Author picks;
+      if the SVG wins, the reference goes back and the Mermaid block is
+      removed.
+    - **OQ3 (`.code-workspace`):** leave local (not force-tracked).
+    - **Full findings list approved and applied:** A.1 ch14 shelve rebase
+      (🔴→🟡 correction: `config` *is* defined in the YAML section's plain
+      `python` block, so the issue is cross-section dependency + `photo_info/`
+      artifact + bare-filename-convention drift; re-ran bare 3.14 REPL
+      clean), A.2 "offset by 1" in AGENTS/global instructions/CHANGELOG,
+      A.3 README counts ch15 (4)/ch16 (2), A.4 Graphics line → Mermaid,
+      A.5 date "2026-06–2026-08", B.1 both `dr_jekyll.txt` deleted, B.2
+      `.gitignore` + `captions`/`anagram_map`/`config.yaml`, B.3 Decision-11
+      wording in global instructions, B.4 README tip, B.5 AGENTS `# NOTE`
+      bullet + attribution bullet now reflects Decision 1, D.1 new
+      2026-08-18 CHANGELOG entry, D.2 status line left as-is.
 19. **ch20 report — all three open questions resolved (author approved the
     editor's leans, 2026-08-18):**
     - **OQ1 (Six R's, A.2):** option (a) — reword the ch20 sentence so it
@@ -433,15 +454,11 @@ C.2 VS Code one-liner, D.1 ch19 pointer for testing modules. Skipped per
 ruling 19 OQ3: capstone section. All cross-chapter links verified.
 
 **Next:**
-1. **Front-matter pass (item 21)**: README/CHANGELOG/AGENTS/global
-   instructions/.gitignore/.vscode — includes correcting the stale "N−2"
-   offset in AGENTS.md, this file, and CHANGELOG.md (actual offset is repo
-   ch − 1), fixing AGENTS.md's demo-solutions wording per Decisions Log
-   item 11, the repo-hygiene note from Decisions Log item 13 OQ5 (untracked
-   `dr_jekyll.txt` in `chapter13/` — delete and add to `.gitignore`), and
-   the final dated CHANGELOG entry for the whole editorial pass (per-chapter
-   fix commits so far carry no CHANGELOG entries by design).
-2. Then the final Step-0 re-sweep.
+1. **ch09 diagram comparison (pending author):** Mermaid attempt is in the
+   reading; SVG kept at `chapter09/images/string-slice-diagram.svg`. Author
+   compares and picks (Decisions Log 20 OQ2).
+2. Then the final Step-0 re-sweep (zero-regression check) — then the pass
+   is closed.
 
 **Front-matter report filed 2026-08-18**
 (`editorial-pass/reports/front-matter.md`): one 🔴 slipped past the ch14
@@ -486,7 +503,7 @@ affirm the earlier rulings: no nav links, no examples/ dirs).
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ✅ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | ✅ |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ✅ |
-| 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | 📝 |
+| 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | 📝 (ch09 diagram comparison pending) |
 
 ## Step 0 — Automated Pre-Pass Sweep
 

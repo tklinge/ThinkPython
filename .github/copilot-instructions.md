@@ -90,8 +90,8 @@ Default interaction shape:
 - **No build/packaging** — this is a learning resource, not a library
 - **All links should be relative** where possible (self-contained repo)
 - **Attribution preserved** — all content retains CC BY-NC-SA 4.0 licensing
-- **Numbering offset** — repo chapter numbers are offset by 2 from book chapter numbers (e.g., `chapter02` = book Ch. 1)
-- **Demo scripts contain solutions** — never leak solutions to learners; use only for verification
+- **Numbering offset** — repo chapter numbers are offset by 1 from book chapter numbers (e.g., `chapter02` = book Ch. 1)
+- **Demo scripts may contain complete exercise solutions** (marked with `# NOTE`) — never leak solutions to learners; coach with hints and use demos for verification
 - **Exercise scaffolds are the learner's files** — `chapterXX/exercises/exNN_name.py` files contain doctests and stubs; when coaching an exercise, work in the scaffold file, never copy solution code from the demo into it
 
 ## Attribution and Licensing

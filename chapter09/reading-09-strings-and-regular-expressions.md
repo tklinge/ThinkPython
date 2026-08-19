@@ -107,7 +107,32 @@ The operator `[n:m]` returns the part of the string from the `n`th
 character to the `m`th character, including the first but excluding the second.
 This behavior is counterintuitive, but it might help to imagine the indices pointing *between* the characters, as in this figure:
 
-![String slice diagram](images/string-slice-diagram.svg)
+```mermaid
+flowchart TB
+    subgraph s["string"]
+        direction LR
+        c0["b"] --- c1["a"] --- c2["n"] --- c3["a"] --- c4["n"] --- c5["a"]
+    end
+    subgraph i["indices"]
+        direction LR
+        i0["0"] ~~~ i1["1"] ~~~ i2["2"] ~~~ i3["3"] ~~~ i4["4"] ~~~ i5["5"] ~~~ i6["6"]
+    end
+    i0 -.-> c0
+    i1 -.-> c0
+    i1 -.-> c1
+    i2 -.-> c1
+    i2 -.-> c2
+    i3 -.-> c2
+    i3 -.-> c3
+    i4 -.-> c3
+    i4 -.-> c4
+    i5 -.-> c4
+    i5 -.-> c5
+    i6 -.-> c5
+    sl["fruit[3:6] → 'ana'"]
+    i3 ==> sl
+    i6 ==> sl
+```
 
 For example, the slice `[3:6]` selects the letters `ana`, which means that `6` is legal as part of a slice, but not legal as an index.
 
