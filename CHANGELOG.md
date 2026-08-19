@@ -31,8 +31,9 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 ### 2026-08-18 — Expert Editorial Pass
 
 A full expert-editor pass over all 20 chapters plus front matter
-(one report per chapter in `editorial-pass/reports/`, rulings in
-`EDITORIAL_PASS.md`). Highlights:
+(per-chapter reports and author rulings were kept in `editorial-pass/`
+during the pass and removed from the working tree afterward; they
+remain in the git history). Highlights:
 
 - **Technical fixes** per chapter: transcript errors corrected and
   re-verified against Python 3.14 (incl. ch19 `mean` keyword output, ch11
