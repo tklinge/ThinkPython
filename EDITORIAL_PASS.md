@@ -196,10 +196,15 @@ consistently to later chapters.
       (four frames + call chain, ch07 style); PNG + empty `images/` deleted.
       "Mermaid for structure diagrams" is now a blanket rule.
     - **OQ2 (ch09 slice SVG):** conversion **attempted, comparison
-      pending** — the reading temporarily shows the Mermaid attempt; the
-      SVG file is kept on disk for side-by-side comparison. Author picks;
-      if the SVG wins, the reference goes back and the Mermaid block is
-      removed.
+      pending.** Round 1: a Mermaid `flowchart` attempt went into the
+      reading — the author rejected its look (2026-08-18). Round 2
+      candidates filed in `editorial-pass/ch09-diagram-compare.md`
+      (temporary file, delete after decision): Option A/A2 Markdown
+      tables (indices row above characters row; `[3:6]` variant bolds
+      `ana`), Option B Mermaid `block-beta` grid (pixel-accurate gaps,
+      most brittle), Option C the rejected flowchart, Option D the
+      original SVG (still on disk). Author picks the winner; the reading
+      gets that figure, the rest are removed.
     - **OQ3 (`.code-workspace`):** leave local (not force-tracked).
     - **Full findings list approved and applied:** A.1 ch14 shelve rebase
       (🔴→🟡 correction: `config` *is* defined in the YAML section's plain
