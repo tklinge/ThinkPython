@@ -382,10 +382,27 @@ per ruling 18: B.8 `run_doctests` annotation, C.3 `with open`, D.3
 `<string>`/`<stdin>` note. Demo re-ran exit 0, 43/43 doctests, all links
 resolve.
 
+**Ch20 report filed 2026-08-18**
+(`editorial-pass/reports/chapter20.md`): the lightest chapter of the pass —
+prose-only reading, no code/demos/exercises to verify; all four cross-
+chapter links resolve. Findings: 🟡 **wrong chapter ref** (`isinstance`/
+`hasattr`/`vars` were introduced in **ch15**, not the ch16 the reading
+links — grep-verified `hasattr`/`vars` absent from ch16), 🟡 **"Six R's"
+ref to ch13 whose Debugging section lists only 3½ of the R's**
+(rubber-ducking/resting appear nowhere else in the book), 🟡 **stale
+pre-Decision-1 footer** (→ book Ch. 19, the last G6 in the set), 🟡
+**"AI Tools" drift** (reading says the author "did not recommend" AI tools
+initially and presents Copilot as unfamiliar — this edition made the
+learner sign up for Copilot in ch01), 🔵 instructions "00–19" →
+01–19, 💡 VS Code filed under "Other IDEs" despite being the book's editor,
+💡 optional capstone-project section, 💡 optional ch19 ref for `unittest`.
+Open questions: (1) Six R's — reword ch20 (editor leans) / extend ch13 /
+leave? (2) AI Tools — minimal fix (editor leans) vs fuller reframe? (3) add
+capstone section? (editor leans no).
+
 **Next:**
-1. **Start the ch20 report** (Final Thoughts; reading only, no demos or
-   exercises per the tracker), then stop and discuss.
-3. Then the front-matter pass (item
+1. **Discuss the ch20 report**, apply rulings, close ch20.
+2. Then the front-matter pass (item
    21: README/CHANGELOG/AGENTS/global instructions/.gitignore/.vscode —
    includes correcting the stale "N−2" offset in AGENTS.md, this file,
    and CHANGELOG.md (actual offset is repo ch − 1), fixing AGENTS.md's
@@ -416,7 +433,7 @@ resolve.
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ✅ |
 | 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ✅ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | ✅ |
-| 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |
+| 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | 📝 |
 | 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ⬜ |
 
 ## Step 0 — Automated Pre-Pass Sweep
