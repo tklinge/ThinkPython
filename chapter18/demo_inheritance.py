@@ -2,7 +2,7 @@
 
 Run this script in VS Code to see examples of playing cards, decks, hands,
 inheritance (Hand -> Deck, BridgeHand -> Hand, PokerHand -> Hand), and
-exercise solutions (Trick, poker hand classification, Kangaroo bug).
+exercise solutions (Trick, poker hand classification, the fixed Kangaroo).
 """
 import random
 from copy import deepcopy
@@ -113,7 +113,6 @@ class Deck:
         self.cards = cards
 
     @staticmethod
-    @staticmethod
     def make_cards() -> list["Card"]:
         """Create a list of all 52 playing cards (ranks 2-14 for each suit).
 
@@ -183,7 +182,7 @@ class Deck:
         """
         self.cards.sort()
 
-    def move_cards(self, other, num: int) -> None:
+    def move_cards(self, other: Deck, num: int) -> None:
         """Move num cards from this deck to another deck or hand.
 
         This method is polymorphic — other can be a Deck, Hand, or any
@@ -284,6 +283,8 @@ def find_defining_class(obj: object, method_name: str) -> str | type:
 
 
 # --- Exercise solutions ---
+# NOTE: The Trick and PokerHand classes below are the complete solutions to
+# Exercises 1-6 — coach with hints, don't paste these in.
 
 class Trick(Deck):
     """Represents a trick in contract bridge.
@@ -536,13 +537,17 @@ class PokerHand(Hand):
         return self.check_sets(3, 2)
 
 
-# --- Cautionary tale: Kangaroo (demonstrates mutable default argument bug) ---
+# --- Cautionary tale: Kangaroo (the fix for Exercise 7's mutable default bug) ---
+# NOTE: The Kangaroo class below is the solution to Exercise 7 — the buggy
+# version (contents=[] default, shared across instances) is in
+# exercises/ex07_kangaroo.py; this one shows the fix.
 
 class Kangaroo:
-    """A Kangaroo is a marsupial — demonstrates the mutable default argument bug.
+    """A Kangaroo is a marsupial — the fixed version of Exercise 7's class.
 
-    BUG: Using contents=[] as a default argument means all Kangaroo
-    instances share the same list. See __init__ for the fix.
+    FIX: Using contents=None as a default argument and creating a new list
+    inside __init__ avoids the shared-list bug; the buggy contents=[]
+    version is in exercises/ex07_kangaroo.py.
     """
 
     def __init__(self, name: str, contents: list | None = None) -> None:
@@ -569,7 +574,7 @@ class Kangaroo:
             t.append(s)
         return '\n'.join(t)
 
-    def put_in_pouch(self, item) -> None:
+    def put_in_pouch(self, item: object) -> None:
         """Add a new item to the pouch contents."""
         self.contents.append(item)
 

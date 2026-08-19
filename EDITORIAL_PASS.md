@@ -345,10 +345,25 @@ annotation ruling) (3) rename `signature` → `sort_word` to match ch12?
 
 **Resolved 2026-08-18:** all three approved — see Decisions Log item 18.
 
+**Session handoff (2026-08-18, ch18 closed):** ch18 is fully applied and
+committed ("Editorial pass ch18: apply discussed fixes"): A.1 duplicated
+`@staticmethod` on `Deck.make_cards` deleted, A.2 `move_cards(self, other: Deck, …)`
+(reading + demo), A.3 `put_in_pouch(self, item: object)` (demo + ex07 — the
+buggy `contents=[]` default in the scaffold is intentionally preserved),
+A.4 Kangaroo section reworded as the *fix* for Exercise 7's bug (section
+header, class docstring, module docstring), B.1 all 18 two-fence pairs + 2
+bare statement blocks merged into single `text` `>>>` fences, B.2 footer →
+book Ch. 17, B.3 new Code Exploration section (demo linked with the
+work-the-exercises-first warning), B.4 `# NOTE` markers above the
+exercise-solutions section and the Kangaroo section, B.5/D.1 VA subsection
+(3 topics 1:1 with instructions), B.6 seeded-random version caveat added
+after the first shuffle block (Decisions Log 17 OQ1), B.7 ex03 "reading's
+outline" → "an outline with the Ace-counting lines already in place". Demo
+re-ran exit 0, doctests pass, all links resolve.
+
 **Next:**
-1. **Discuss the ch18 + ch19 reports**, record rulings (new Decisions Log
-   items 17 and 18), apply the fixes (one commit per chapter), mark rows
-   18–19 ✅.
+1. **Apply the ch19 fixes** (rulings already recorded — Decisions Log item
+   18; one commit), then mark rows 18–19 ✅ (row 18 done).
 2. **Start the ch20 report** (Final Thoughts; reading only, no demos or
    exercises per the tracker), then stop and discuss.
 3. Then the front-matter pass (item
@@ -380,7 +395,7 @@ annotation ruling) (3) rename `signature` → `sort_word` to match ch12?
 | 15 | chapter15 — Classes and Functions | `reading-15-*.md`, `demo_classes_and_functions.py`, 4 exercises | ✅ |
 | 16 | chapter16 — Classes and Methods | `reading-16-*.md`, `demo_classes_and_methods.py`, 2 exercises | ✅ |
 | 17 | chapter17 — Classes and Objects | `reading-17-*.md`, 2 demos, 5 exercises | ✅ |
-| 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | 📝 |
+| 18 | chapter18 — Inheritance | `reading-18-*.md`, `demo_inheritance.py`, 7 exercises | ✅ |
 | 19 | chapter19 — Python Extras | `reading-19-*.md`, `demo_python_extras.py`, 6 exercises, `words.txt` | 📝 |
 | 20 | chapter20 — Final Thoughts | `reading-20-final-thoughts.md` | ⬜ |
 | 21 | Front matter | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.gitignore`, `.vscode/` | ⬜ |

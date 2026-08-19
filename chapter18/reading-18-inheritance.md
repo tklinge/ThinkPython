@@ -77,8 +77,8 @@ def __init__(self, suit: int, rank: int) -> None:
 
 Now we can create a `Card` object like this.
 
-```python
-queen = Card(1, 12)
+```text
+>>> queen = Card(1, 12)
 ```
 
 We can use the new instance to access the attributes.
@@ -110,11 +110,8 @@ def __str__(self) -> str:
 
 When we print a `Card`, Python calls the `__str__` method to get a human-readable representation of the card.
 
-```python
-print(queen)
-```
-
 ```text
+>>> print(queen)
 Queen of Diamonds
 ```
 
@@ -124,12 +121,9 @@ Every `Card` instance has its own `suit` and `rank` attributes, but there is onl
 
 Suppose we create a second `Card` object with the same suit and rank.
 
-```python
-queen2 = Card(1, 12)
-print(queen2)
-```
-
 ```text
+>>> queen2 = Card(1, 12)
+>>> print(queen2)
 Queen of Diamonds
 ```
 
@@ -158,12 +152,9 @@ True
 
 As a second test, let's create a card with the same suit and a different rank.
 
-```python
-six = Card(1, 6)
-print(six)
-```
-
 ```text
+>>> six = Card(1, 6)
+>>> print(six)
 6 of Diamonds
 ```
 
@@ -186,11 +177,8 @@ True
 
 Now suppose we want to compare two cards to see which is bigger. If we use one of the relational operators without defining `__lt__`, we get a `TypeError`.
 
-```python
-queen < queen2
-```
-
 ```text
+>>> queen < queen2
 TypeError: '<' not supported between instances of 'Card' and 'Card'
 ```
 
@@ -285,13 +273,10 @@ In `make_cards`, the outer loop enumerates the suits from `0` to `3`. The inner 
 
 Here's how we make a list of cards and a `Deck` object that contains it.
 
-```python
-cards = Deck.make_cards()
-deck = Deck(cards)
-len(deck.cards)
-```
-
 ```text
+>>> cards = Deck.make_cards()
+>>> deck = Deck(cards)
+>>> len(deck.cards)
 52
 ```
 
@@ -313,27 +298,21 @@ This method demonstrates an efficient way to accumulate a large string — build
 
 We'll test this method with a deck that only contains two cards.
 
-```python
-small_deck = Deck([queen, six])
+```text
+>>> small_deck = Deck([queen, six])
 ```
 
 If we call `str`, it invokes `__str__`.
 
-```python
-str(small_deck)
-```
-
 ```text
+>>> str(small_deck)
 'Queen of Diamonds\n6 of Diamonds'
 ```
 
 When we display a string, it shows the "representational" form of the string, which represents a newline with the sequence `\n`. However, if we print the result, the newline is rendered as whitespace.
 
-```python
-print(small_deck)
-```
-
 ```text
+>>> print(small_deck)
 Queen of Diamonds
 6 of Diamonds
 ```
@@ -351,12 +330,9 @@ def take_card(self) -> "Card":
 
 Here's how we use it.
 
-```python
-card = deck.take_card()
-print(card)
-```
-
 ```text
+>>> card = deck.take_card()
+>>> print(card)
 Ace of Spades
 ```
 
@@ -376,12 +352,9 @@ def put_card(self, card: "Card") -> None:
 
 As an example, we can put back the card we just popped.
 
-```python
-deck.put_card(card)
-len(deck.cards)
-```
-
 ```text
+>>> deck.put_card(card)
+>>> len(deck.cards)
 52
 ```
 
@@ -396,19 +369,18 @@ def shuffle(self) -> None:
 
 If we shuffle the deck and print the first few cards, we can see that they are in no apparent order.
 
-```python
-random.seed(3)
-deck.shuffle()
-for card in deck.cards[:4]:
-    print(card)
-```
-
 ```text
+>>> random.seed(3)
+>>> deck.shuffle()
+>>> for card in deck.cards[:4]:
+...     print(card)
 2 of Diamonds
 4 of Hearts
 5 of Clubs
 8 of Diamonds
 ```
+
+Note that the seed makes the shuffle order repeatable, not universal — the exact order depends on your Python version.
 
 To sort the cards, we can use the list method `sort`, which sorts the elements "in place" — that is, it modifies the list rather than creating a new list.
 
@@ -419,13 +391,10 @@ def sort(self) -> None:
 
 When we invoke `sort`, it uses the `__lt__` method to compare cards.
 
-```python
-deck.sort()
-for card in deck.cards[:4]:
-    print(card)
-```
-
 ```text
+>>> deck.sort()
+>>> for card in deck.cards[:4]:
+...     print(card)
 2 of Clubs
 3 of Clubs
 4 of Clubs
@@ -460,32 +429,26 @@ This definition indicates that `Hand` inherits from `Deck`, which means that `Ha
 
 When we create a `Hand`, Python invokes this method, not the one in `Deck` — which we can confirm by checking that the result has a `label` attribute.
 
-```python
-hand = Hand('player 1')
-hand.label
-```
-
 ```text
+>>> hand = Hand('player 1')
+>>> hand.label
 'player 1'
 ```
 
 To deal a card, we can use `take_card` to remove a card from a `Deck`, and `put_card` to add the card to a `Hand`.
 
-```python
-deck = Deck(cards)
-card = deck.take_card()
-hand.put_card(card)
-print(hand)
-```
-
 ```text
+>>> deck = Deck(cards)
+>>> card = deck.take_card()
+>>> hand.put_card(card)
+>>> print(hand)
 Ace of Spades
 ```
 
 Let's encapsulate this code in a `Deck` method called `move_cards`.
 
 ```python
-def move_cards(self, other, num: int) -> None:
+def move_cards(self, other: Deck, num: int) -> None:
     """Move num cards from this deck to another deck or hand."""
     for i in range(num):
         card = self.take_card()
@@ -541,17 +504,14 @@ Given the rank of a card, like `12`, we can use `Card.rank_names` to get the str
 
 The following method loops through the cards in a `BridgeHand` and adds up their scores. To test it, we'll deal a hand with five cards — a bridge hand usually has thirteen, but it's easier to test code with small examples.
 
-```python
-cards = Deck.make_cards()
-deck = Deck(cards)
-random.seed(3)
-hand = BridgeHand('player 2')
-deck.shuffle()
-deck.move_cards(hand, 5)
-print(hand)
-```
-
 ```text
+>>> cards = Deck.make_cards()
+>>> deck = Deck(cards)
+>>> random.seed(3)
+>>> hand = BridgeHand('player 2')
+>>> deck.shuffle()
+>>> deck.move_cards(hand, 5)
+>>> print(hand)
 4 of Diamonds
 King of Hearts
 10 of Hearts
@@ -591,12 +551,9 @@ def find_defining_class(obj: object, method_name: str) -> str | type:
 
 As an example, let's instantiate a `BridgeHand` and then find the defining class of `shuffle`.
 
-```python
-hand = BridgeHand('player 3')
-find_defining_class(hand, 'shuffle')
-```
-
 ```text
+>>> hand = BridgeHand('player 3')
+>>> find_defining_class(hand, 'shuffle')
 <class '__main__.Deck'>
 ```
 
@@ -641,9 +598,21 @@ A class that inherits from another class.
 **specialization:**
 A way of using inheritance to create a new class that is a specialized version of an existing class.
 
+## Code Exploration
+
+If you want to see all the concepts from this chapter in one place, run the file [`demo_inheritance.py`](demo_inheritance.py). It demonstrates the class hierarchy `Card` → `Deck` → `Hand` → `BridgeHand`, the card comparison operators, and MRO-based debugging with `find_defining_class` — and it also contains complete solutions to all seven exercises below. Work through the exercises first, then run the demo to compare.
+
 ## Exercises
 
-For practice, ask your coding assistant about pros and cons of OOP, "favor composition over inheritance," the Liskov substitution principle, or whether Python is truly object-oriented. Full interactive prompts are in your Copilot instructions.
+### Virtual assistant exercises
+
+These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+
+1. **OOP pros and cons.** Ask about the pros and cons of object-oriented programming, what "favor composition over inheritance" means, the Liskov substitution principle, and whether Python is truly object-oriented.
+2. **Totally ordered sets.** Ask "What are the requirements for a set to be totally ordered?" and connect the answer to the comparison methods you defined on `Card` (`__eq__`, `__lt__`, `__le__`, …).
+3. **Debugging the Kangaroo bug.** Ask "What's wrong with the following program?" and paste in the `Kangaroo` class with the mutable default argument.
+
+Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Trick.find_winner
 
@@ -656,16 +625,13 @@ class Trick(Deck):
 
 As an example, consider this trick, where the first player leads with the 3 of Diamonds, which means that Diamonds are the "led suit". The second and third players "follow suit", which means they play a card with the led suit. The fourth player plays a card of a different suit, which means they cannot win the trick. So the winner of this trick is the third player, because they played the highest card in the led suit.
 
-```python
-cards = [Card(1, 3),
-         Card(1, 10),
-         Card(1, 12),
-         Card(2, 13)]
-trick = Trick(cards)
-print(trick)
-```
-
 ```text
+>>> cards = [Card(1, 3),
+...          Card(1, 10),
+...          Card(1, 12),
+...          Card(2, 13)]
+>>> trick = Trick(cards)
+>>> print(trick)
 3 of Diamonds
 10 of Diamonds
 Queen of Diamonds
@@ -690,7 +656,7 @@ Write a method called `has_straight` that checks whether a hand contains a strai
 
 An Ace can come before a two or after a King, so `Ace`, `2`, `3`, `4`, `5` is a straight and so is `10`, `Jack`, `Queen`, `King`, `Ace`. But a straight cannot "wrap around", so `King`, `Ace`, `2`, `3`, `4` is not a straight.
 
-Open [`exercises/ex03_has_straight.py`](exercises/ex03_has_straight.py) and complete the method. The file starts from the reading's outline (the Ace-counting lines are already in place), and its doctests use a 10-to-Ace hand (a straight) and the mixed hand from the previous exercise (not a straight).
+Open [`exercises/ex03_has_straight.py`](exercises/ex03_has_straight.py) and complete the method. The file starts from an outline with the Ace-counting lines already in place, and its doctests use a 10-to-Ace hand (a straight) and the mixed hand from the previous exercise (not a straight).
 
 ### Exercise 4: PokerHand.has_straightflush
 
@@ -731,11 +697,8 @@ kanga.put_in_pouch(roo)
 
 If we print `kanga`, it seems like everything worked.
 
-```python
-print(kanga)
-```
-
 ```text
+>>> print(kanga)
 Kanga has pouch contents:
     'wallet'
     'car keys'
@@ -744,11 +707,8 @@ Kanga has pouch contents:
 
 But what happens if we print `roo`?
 
-```python
-print(roo)
-```
-
 ```text
+>>> print(roo)
 Roo has pouch contents:
     'wallet'
     'car keys'
@@ -761,7 +721,7 @@ See if you can figure out what went wrong. Then ask your coding assistant, "What
 
 ## Attribution
 
-Original copyright: Copyright 2024 [Allen B. Downey](https://allendowney.com)
+Adapted from Chapter 17 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
 Code license: [MIT License](https://mit-license.org/)
 

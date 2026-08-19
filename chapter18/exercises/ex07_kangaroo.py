@@ -42,7 +42,7 @@ class Kangaroo:
             t.append(s)
         return '\n'.join(t)
 
-    def put_in_pouch(self, item) -> None:
+    def put_in_pouch(self, item: object) -> None:
         """Add a new item to the pouch contents."""
         self.contents.append(item)
 
