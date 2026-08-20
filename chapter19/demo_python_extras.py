@@ -292,7 +292,7 @@ def add(a: float, b: float) -> float:
     return a + b
 
 
-def run_doctests(func) -> None:
+def run_doctests(func: object) -> None:
     """Run doctest examples for a function."""
     run_docstring_examples(func, globals(), name=func.__name__)
 
@@ -300,15 +300,15 @@ def run_doctests(func) -> None:
 class TestExample(unittest.TestCase):
     """Example unittest test cases for the add function."""
 
-    def test_add(self):
+    def test_add(self) -> None:
         result = add(2, 2)
         self.assertEqual(result, 4)
 
-    def test_add_negative(self):
+    def test_add_negative(self) -> None:
         result = add(-1, 1)
         self.assertEqual(result, 0)
 
-    def test_add_floats(self):
+    def test_add_floats(self) -> None:
         result = add(0.1, 0.2)
         self.assertAlmostEqual(result, 0.3, places=6)
 

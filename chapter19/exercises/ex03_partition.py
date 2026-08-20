@@ -9,6 +9,7 @@ To test your code beyond the doctests, create a deck, shuffle it, make
 a PokerHand and add seven cards to it. If you invoke partition and
 print the results, each hand should contain cards of one suit only.
 """
+import random
 from collections import defaultdict
 
 
@@ -47,6 +48,9 @@ class Deck:
                 card = Card(suit, rank)
                 cards.append(card)
         return cards
+
+    def shuffle(self) -> None:
+        random.shuffle(self.cards)
 
     def pop_card(self) -> "Card":
         return self.cards.pop()

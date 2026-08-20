@@ -679,7 +679,7 @@ Or at that point you could switch to a conventional class definition.
 
 ## Packing keyword arguments
 
-In [Chapter 13](../chapter13/reading-13-text-analysis-and-generation.md), we wrote a function that packs its arguments into a tuple.
+In [Chapter 12](../chapter12/reading-12-tuples.md), we wrote a function that packs its arguments into a tuple.
 
 ```python
 def mean(*args: float) -> float:
@@ -866,7 +866,7 @@ Here's what happens when we run the tests.
 FAIL: test_add_broken (__main__.TestExample.test_add_broken)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<string>", line 4, in test_add_broken
+  File "<stdin>", line 4, in test_add_broken
 AssertionError: 4 != 100
 ----------------------------------------------------------------------
 Ran 2 tests in 0.001s
