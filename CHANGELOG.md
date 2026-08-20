@@ -28,6 +28,18 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-20 — Chapter 11 Deep Pass
+
+Targeted review of `chapter11/` (dictionaries) and its Copilot instructions.
+
+- **Demo:** Added the missing `# NOTE:` solution markers on all five
+  exercise solutions (`value_counts_get`, `has_duplicates`, `find_repeats`,
+  `add_counters`, `is_interlocking`); removed an unused `import os`
+- **Transcript:** Updated the list-as-key `TypeError` message in the reading
+  to the Python 3.11+ wording (`cannot use 'list' as a dict key (unhashable
+  type: 'list')`); matched the instructions' hashability coaching note and
+  added a Common Pitfalls note about the version-dependent wording
+
 ### 2026-08-18 — Expert Editorial Pass
 
 A full expert-editor pass over all 20 chapters plus front matter

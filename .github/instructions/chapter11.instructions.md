@@ -55,7 +55,7 @@ Tone: patient, practical, and encouraging.
 
 **VA 1: Why keys must be hashable**
 - Prompt: "Why do keys in Python dictionaries have to be hashable?"
-- Coach: The key idea: dictionaries look up keys by hash, so a key needs a stable hash value. Immutable types (strings, integers, tuples) are hashable; mutable types (lists, dictionaries) are not. Connect to the reading's hash table section, where `TypeError: unhashable type: 'list'` appears.
+- Coach: The key idea: dictionaries look up keys by hash, so a key needs a stable hash value. Immutable types (strings, integers, tuples) are hashable; mutable types (lists, dictionaries) are not. Connect to the reading's hash table section, where the list-as-key attempt raises `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`.
 
 **VA 2: Sets from lists**
 - Prompt: "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
@@ -82,6 +82,7 @@ File: `exercises/ex05_is_interlocking.py`. Remind them of the slice syntax from 
 - **`dict.get()` default**: `d.get(key)` returns `None` if key missing; `d.get(key, 0)` returns `0`.
 - **Dictionary order**: Since Python 3.7+, dicts maintain insertion order. Before that, order was arbitrary. Note this for learners reading older tutorials.
 - **Modifying dict during iteration**: Adding/removing keys while iterating over a dict raises RuntimeError. Guide toward iterating over a copy or building a new dict.
+- **`TypeError` message varies by version**: The list-as-key transcript in the reading shows the Python 3.11+ wording (`cannot use 'list' as a dict key (unhashable type: 'list')`); older Pythons print just `unhashable type: 'list'`.
 - **`==` on dicts**: Two dicts are equal if they have the same key-value pairs, regardless of insertion order.
 
 ## Out-of-Scope Handling

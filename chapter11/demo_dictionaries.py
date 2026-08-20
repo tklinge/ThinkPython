@@ -4,8 +4,6 @@ Run this script in VS Code to see examples of dictionary creation,
 lookup, counting, memoization, and word puzzle exercises.
 """
 
-import os
-
 
 def reverse_word(word: str) -> str:
     """Reverse the letters in a word.
@@ -35,6 +33,8 @@ def value_counts(string: str) -> dict[str, int]:
     return counter
 
 
+# NOTE: Complete solution to Exercise 1 (`value_counts_get`) — coach with
+# hints, don't paste this in.
 def value_counts_get(string: str) -> dict[str, int]:
     """Count using the dict.get method (more concise version).
 
@@ -60,6 +60,8 @@ def is_palindrome(word: str) -> bool:
     return reverse_word(word) == word
 
 
+# NOTE: Complete solution to Exercise 2 (`has_duplicates`) — coach with
+# hints, don't paste this in.
 def has_duplicates(t: list) -> bool:
     """Check whether any element in a sequence appears more than once.
 
@@ -80,6 +82,8 @@ def has_duplicates(t: list) -> bool:
     return False
 
 
+# NOTE: Complete solution to Exercise 3 (`find_repeats`) — coach with
+# hints, don't paste this in.
 def find_repeats(counter: dict) -> list:
     """Makes a list of keys with values greater than 1.
 
@@ -99,6 +103,8 @@ def find_repeats(counter: dict) -> list:
     return repeats
 
 
+# NOTE: Complete solution to Exercise 4 (`add_counters`) — coach with
+# hints, don't paste this in.
 def add_counters(counter1: dict, counter2: dict) -> dict:
     """Add two counter dictionaries together.
 
@@ -115,6 +121,8 @@ def add_counters(counter1: dict, counter2: dict) -> dict:
     return result
 
 
+# NOTE: Complete solution to Exercise 5 (`is_interlocking`) — coach with
+# hints, don't paste this in.
 def is_interlocking(word: str, word_set: dict | None = None) -> bool:
     """Check if a word can be split into two words by alternating letters.
 
