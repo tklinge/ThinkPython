@@ -28,6 +28,20 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-20 — Chapter 13 Deep Pass
+
+Targeted review of `chapter13/` (text analysis and generation) and its Copilot
+instructions. Every reading snippet was executed against the chapter-local
+data files; all counts, top-word/bigram/trigram lists, and seeded random
+outputs were verified exact.
+
+- **Transcript:** Corrected the `print(punctuation)` output — the local copy
+  of the book (`pg43.txt`) contains no straight apostrophes, so the
+  punctuation string has one fewer character than the book's original
+  transcript
+- **Demo:** Tightened the `bigram_counter` and `trigram_counter` global
+  annotations to parameterized generics, matching the scaffold files
+
 ### 2026-08-20 — Chapter 11 Deep Pass
 
 Targeted review of `chapter11/` (dictionaries) and its Copilot instructions.

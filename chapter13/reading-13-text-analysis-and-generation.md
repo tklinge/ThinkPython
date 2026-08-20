@@ -143,7 +143,7 @@ To make a list of punctuation marks, we can join the keys of the dictionary into
 ```text
 >>> punctuation = ''.join(punc_marks)
 >>> print(punctuation)
-.'’;,-“”:?—‘!()_
+.’;,-“”:?—‘!()_
 ```
 
 Now that we know which characters in the book are punctuation, we can write a function that takes a word, strips punctuation from the beginning and end, and converts it to lower case.
