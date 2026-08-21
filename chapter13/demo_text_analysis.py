@@ -134,7 +134,7 @@ def subtract(d1: dict, d2: dict) -> dict:
 # ---- Bigram counting (globals match reading API) ----
 
 # Global counter — matches reading's REPL-style usage
-bigram_counter: dict = {}
+bigram_counter: dict[tuple[str, str], int] = {}
 
 
 def count_bigram(bigram: list[str]) -> None:
@@ -236,7 +236,7 @@ def generate_markov_text(start_word: str, num_words: int = 10) -> str:
 # ---- Exercise: Trigram counting ----
 
 # Global trigram counter — matches exercise pattern
-trigram_counter: dict = {}
+trigram_counter: dict[tuple[str, str, str], int] = {}
 
 
 def count_trigram(trigram: list[str]) -> None:

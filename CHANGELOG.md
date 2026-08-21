@@ -28,6 +28,52 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-20 — Chapter 19 Deep Pass
+
+Targeted review of `chapter19/` (python extras) and its Copilot
+instructions. Every reading snippet was executed against the chapter-local
+`words.txt`; all counts, lists, Counter displays, and error messages were
+verified on Python 3.14 (set display order varies by run, as the reading
+notes).
+
+- **Reference:** The "Packing keyword arguments" section's cross-reference
+  to the argument-packing `mean` function pointed to Chapter 13; the
+  function is defined in Chapter 12 ("Argument packing") — link corrected
+- **Scaffold:** `exercises/ex03_partition.py`'s working `Deck` helper was
+  missing the `shuffle` method that the exercise text and the chapter's
+  `Deck` class both rely on — added it (plus `import random`)
+- **Transcript:** The failing-`unittest` traceback now shows `File
+  "<stdin>"` instead of `File "<string>"` (what an interactive REPL
+  actually reports)
+- **Demo:** Tightened annotations to match the reading (`run_doctests(func
+  : object)`, `-> None` on the `TestExample` test methods)
+
+### 2026-08-20 — Chapter 13 Deep Pass
+
+Targeted review of `chapter13/` (text analysis and generation) and its Copilot
+instructions. Every reading snippet was executed against the chapter-local
+data files; all counts, top-word/bigram/trigram lists, and seeded random
+outputs were verified exact.
+
+- **Transcript:** Corrected the `print(punctuation)` output — the local copy
+  of the book (`pg43.txt`) contains no straight apostrophes, so the
+  punctuation string has one fewer character than the book's original
+  transcript
+- **Demo:** Tightened the `bigram_counter` and `trigram_counter` global
+  annotations to parameterized generics, matching the scaffold files
+
+### 2026-08-20 — Chapter 11 Deep Pass
+
+Targeted review of `chapter11/` (dictionaries) and its Copilot instructions.
+
+- **Demo:** Added the missing `# NOTE:` solution markers on all five
+  exercise solutions (`value_counts_get`, `has_duplicates`, `find_repeats`,
+  `add_counters`, `is_interlocking`); removed an unused `import os`
+- **Transcript:** Updated the list-as-key `TypeError` message in the reading
+  to the Python 3.11+ wording (`cannot use 'list' as a dict key (unhashable
+  type: 'list')`); matched the instructions' hashability coaching note and
+  added a Common Pitfalls note about the version-dependent wording
+
 ### 2026-08-18 — Expert Editorial Pass
 
 A full expert-editor pass over all 20 chapters plus front matter
