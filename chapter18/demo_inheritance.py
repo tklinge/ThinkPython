@@ -550,7 +550,7 @@ class Kangaroo:
     version is in exercises/ex07_kangaroo.py.
     """
 
-    def __init__(self, name: str, contents: list | None = None) -> None:
+    def __init__(self, name: str, contents: list[object] | None = None) -> None:
         """Initialize the pouch contents.
 
         name: string

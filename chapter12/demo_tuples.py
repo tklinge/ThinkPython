@@ -97,6 +97,13 @@ def invert_dict(d: dict) -> dict:
 
 # --- Exercise solutions ---
 
+# NOTE: The functions below are complete solutions to Exercises 2-7
+# (shift_word; most_frequent_letters; build_anagram_dict and
+# find_anagram_groups; word_distance; find_metathesis_pairs; and the
+# reducible-words helpers get_children/is_reducible/find_reducible_words)
+# -- coach with hints, don't paste these in. sort_word and value_length
+# are helpers provided in the reading, not solutions.
+
 def shift_word(word: str, n: int) -> str:
     """Shift the letters of `word` by `n` places (Caesar cipher).
 
@@ -286,7 +293,7 @@ def get_children(word: str) -> list[str]:
     return children
 
 
-def is_reducible(word: str, word_dict: dict | None = None, memo: dict | None = None) -> bool:
+def is_reducible(word: str, word_set: set[str] | None = None, memo: dict[str, bool] | None = None) -> bool:
     """Check if a word is reducible (can be reduced to single letters by removing one at a time).
 
     A word is reducible if removing any one letter produces another valid
@@ -294,7 +301,7 @@ def is_reducible(word: str, word_dict: dict | None = None, memo: dict | None = N
 
     Args:
         word: string to check
-        word_dict: dict of valid words (defaults to words.txt + 'a', 'I')
+        word_set: set of valid words (defaults to words.txt + 'a', 'I')
         memo: dict for memoization (created if not provided)
 
     Returns:
@@ -312,16 +319,13 @@ def is_reducible(word: str, word_dict: dict | None = None, memo: dict | None = N
     if len(word) <= 1:
         memo[word] = True
         return True
-    if word_dict is None:
-        word_dict = {}
+    if word_set is None:
         with open('words.txt') as f:
-            for w in f:
-                word_dict[w.strip()] = True
-        word_dict['a'] = True
-        word_dict['I'] = True
+            word_set = set(f.read().split())
+        word_set.update({'a', 'I'})
 
     for child in get_children(word):
-        if child in word_dict and is_reducible(child, word_dict, memo):
+        if child in word_set and is_reducible(child, word_set, memo):
             memo[word] = True
             return True
     memo[word] = False
@@ -348,17 +352,15 @@ def find_reducible_words(min_length: int = 3, word_list: list[str] | None = None
         with open('words.txt') as f:
             word_list = f.read().split()
 
-    word_dict: dict[str, bool] = {}
+    word_set: set[str]
     with open('words.txt') as f:
-        for w in f:
-            word_dict[w.strip()] = True
-    word_dict['a'] = True
-    word_dict['I'] = True
+        word_set = set(f.read().split())
+    word_set.update({'a', 'I'})
 
     memo: dict[str, bool] = {}
     reducible: list[str] = []
     for word in word_list:
-        if len(word) >= min_length and is_reducible(word, word_dict, memo):
+        if len(word) >= min_length and is_reducible(word, word_set, memo):
             reducible.append(word)
 
     return sorted(reducible, key=len, reverse=True)
@@ -393,7 +395,7 @@ if __name__ == '__main__':
     # Tuples are immutable
     print('\n--- Tuples are immutable ---')
     print("t[0] = 'L' -> TypeError: 'tuple' object does not support item assignment")
-    print("t.remove('l') -> AttributeError: 'tuple' has no attribute 'remove'")
+    print("t.remove('l') -> AttributeError: 'tuple' object has no attribute 'remove'")
 
     # Tuples as dictionary keys
     print('\n--- Tuples as dictionary keys ---')

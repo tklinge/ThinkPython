@@ -5,7 +5,7 @@ mutability, aliasing, string/list conversions, and word list processing.
 """
 
 
-def pop_first(lst: list) -> object:
+def pop_first(lst: list[str]) -> object:
     """Remove and return the first element of a list.
 
     >>> pop_first(['a', 'b', 'c'])
@@ -27,7 +27,9 @@ def make_word_list() -> list[str]:
     return word_list
 
 
-# --- Exercise helper functions (outlines for the learner) ---
+# NOTE: is_anagram, is_palindrome, reverse_sentence, and total_length below
+# are complete solutions to Exercises 2-5 -- coach with hints, don't paste
+# these in.
 
 def is_anagram(word1: str, word2: str) -> bool:
     """Checks whether two words are anagrams.

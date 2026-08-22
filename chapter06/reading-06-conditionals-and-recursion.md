@@ -353,7 +353,7 @@ Traceback (most recent call last):
 
 *(traceback truncated for brevity)*
 
-The traceback indicates that there were almost 3000 frames on the stack when the error occurred.
+The traceback indicates that there were almost 1000 frames on the stack when the error occurred.
 
 If you encounter an infinite recursion by accident, review your function to confirm that there is a base case that does not make a recursive call. And if there is a base case, check whether you are guaranteed to reach it.
 
@@ -394,9 +394,8 @@ x = 5
 ```
 
 ```text
-  File "example.py", line 2
+File "example.py", line 2
     y = 6
-    ^
 IndentationError: unexpected indent
 ```
 
@@ -419,12 +418,12 @@ decibels = 10 * math.log10(ratio)
 Traceback (most recent call last):
   File "example.py", line 5, in <module>
     decibels = 10 * math.log10(ratio)
-ValueError: math domain error
+ValueError: expected a positive input
 ```
 
 The error message indicates line 5, but there is nothing wrong with that line.
 The problem is in line 4, which uses integer division instead of floating-point division — as a result, the value of `ratio` is `0`.
-When we call `math.log10`, we get a `ValueError` with the message `math domain error`, because `0` is not in the "domain" of valid arguments for `math.log10`, because the logarithm of `0` is undefined.
+When we call `math.log10`, we get a `ValueError` because `0` is not in the "domain" of valid arguments for `math.log10` — the logarithm of `0` is undefined.
 
 In general, you should take the time to read error messages carefully, but don't assume that everything they say is correct.
 

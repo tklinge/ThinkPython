@@ -131,7 +131,7 @@ def is_image(path: str, extensions: list[str]) -> bool:
     return ext in extensions
 
 
-def add_path(path: str, db) -> None:
+def add_path(path: str, db: shelve.Shelf) -> None:
     """Compute MD5 digest of path and add it to shelf db.
 
     Maps digest -> list of paths with that digest.
@@ -146,7 +146,7 @@ def add_path(path: str, db) -> None:
         db[digest] = [path]
 
 
-def walk_images(dirname: str, db, extensions: list[str]) -> None:
+def walk_images(dirname: str, db: shelve.Shelf, extensions: list[str]) -> None:
     """Walk directory tree, adding image file digests to shelf db.
 
     Uses is_image to filter files and add_path to store digests.

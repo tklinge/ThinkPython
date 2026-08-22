@@ -12,8 +12,6 @@ need to figure out how to use get_rank_counts to implement this.
 Then has_pair is already written below — it composes check_sets.
 """
 
-from copy import deepcopy
-
 
 # ---- Working helpers from the chapter's reading (not part of the exercise) ----
 

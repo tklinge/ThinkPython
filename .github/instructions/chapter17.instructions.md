@@ -77,7 +77,7 @@ File: `exercises/ex05_circle_class.py` (includes working `Point`, `Line`, and `R
 
 - **Shallow copy with nested objects**: `copy.copy(rect)` copies the Rectangle but not its corner Point. Modifying the copied rect's corner modifies the original.
 - **Method chaining**: `p1.translate(1, 2).translate(3, 4)` doesn't work if `translate` returns `None`. Guide toward methods that return `self` or separate calls.
-- **`turtle` coordinate system**: This chapter's coordinates (and the turtle screen) have `(0, 0)` at the upper-left, with positive y going DOWN — upside-down compared to the Cartesian plane from math class. This causes confusion when predicting where objects will draw.
+- **`turtle` coordinate system**: This chapter's coordinates follow the screen convention — `(0, 0)` at the upper-left, with positive y going DOWN, upside-down compared to the Cartesian plane from math class. The turtle screen, however, has its origin at the center of the window with positive y going UP, so the reading's raw-coordinate turtle calls draw pictures that appear flipped relative to the object diagrams (`draw_shapes.py` flips the y-axis to line them up). This causes confusion when predicting where objects will draw.
 - **Object diagram complexity**: When multiple objects reference each other, diagrams get complex. Guide learners to trace references step by step.
 
 ## Out-of-Scope Handling

@@ -40,6 +40,9 @@ def count_matches(pattern: str, filename: str = 'pg345_cleaned.txt') -> int:
     return count
 
 
+# NOTE: head below is a complete solution to Exercise 2 — coach with
+# hints, don't paste it in.
+
 def head(filename: str, num_lines: int, outfilename: str | None = None) -> None:
     """Read the first num_lines from a file. Write to outfilename or print.
 
@@ -125,7 +128,7 @@ def check_word(word: str) -> bool:
 def check_word2(word: str) -> bool:
     """Extended Wordle check: also TOTEM guess.
 
-    TOTEM: T-O-T-E-M. E is still not in right place (index 2),
+    TOTEM: T-O-T-E-M. E is still not in right place (index 3),
     M IS in right place (index 4).
 
     >>> check_word2('FEMES')
@@ -140,8 +143,8 @@ def check_word2(word: str) -> bool:
     if lowercase[4] != 'm':
         return False
 
-    # E is still not in right place (index 2 from TOTEM)
-    if lowercase[2] == 'e':
+    # From TOTEM: E is still not in right place (index 3)
+    if lowercase[3] == 'e':
         return False
 
     # T and O are not in the word (from TOTEM, only E and M had results)

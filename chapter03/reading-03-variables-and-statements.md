@@ -174,13 +174,15 @@ When you evaluate an expression, the result is displayed:
 18
 ```
 
-But if you evaluate more than one expression in the same code block, only the value of the last one is displayed:
+That only happens in the REPL, though. In a script, bare expressions are evaluated but not displayed — no matter how many you write, none of them produce output:
 
-```text
->>> n + 2
->>> n + 3
-20
+```python
+n = 17
+n + 2
+n + 3
 ```
+
+Running that script prints nothing at all. In script mode, only `print(...)` calls display values — you'll explore this in Exercise 3.
 
 To display more than one value, you can use the `print` function:
 

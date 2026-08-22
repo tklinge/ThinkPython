@@ -28,6 +28,206 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-22 — Chapter 12: demo/scaffold signature alignment
+
+Aligned `demo_tuples.py`'s `is_reducible` to the scaffold spec in
+`exercises/ex07_reducible_words.py`: the demo now takes
+`word_set: set[str]` (the scaffold's signature and parameter name) instead
+of a `word_dict` mapping to `True`, with memoization kept as an optional
+third argument; `find_reducible_words` builds a `set` accordingly. Verified:
+demo doctests 40/40, the scaffold's two-argument call shape, and a full
+`words.txt` scan (5,541 reducible words of length ≥ 5, longest
+`carrousels`).
+
+### 2026-08-21 — Chapter 20 Deep Pass
+
+Final review of `chapter20/` (Final Thoughts) and its Copilot
+instructions. The reading contains no code blocks, exercises, scaffolds,
+scripts, or data files, so execution and doctest checks are N/A; verified
+that all internal and cross-chapter links resolve (Ch. 5, 7, 13, 15, 19),
+that the reading carries no numbered exercises, and that the opening and
+the trailing Attribution section match the house format (repo Ch. 20 =
+book Ch. 19). Fixed the chapter's instructions file, which referenced
+"Six R's" debugging strategies although the canonical reading presents
+five (reading, running, ruminating, rubber-ducking, resting).
+
+### 2026-08-21 — Chapter 18 Deep Pass
+
+Targeted review of `chapter18/` (inheritance) and its Copilot
+instructions. Every reading `python` snippet was executed and every
+`text` REPL transcript simulated with exact-output assertions — all
+outputs match on Python 3.14, including the seeded (3) deck shuffles
+and the Kangaroo pouch prints. All seven scaffolds follow the house
+shape (ex01–ex06 doctest shape; ex07 a program-style `main()` block
+that reproduces the mutable-default bug), and ex01–ex06 doctests were
+verified achievable via throwaway reference solutions in `/tmp`.
+Fixed: `exercises/ex05_check_sets.py` had an unused `from copy import
+deepcopy` import (removed); `exercises/ex07_kangaroo.py` and
+demo_inheritance.py used a bare `list` annotation for the Kangaroo
+pouch (now `list[object]`); the instructions described the ex03
+scaffold as starting from "the reading's outline", but the adapted
+reading contains no such outline (reworded). The reading itself needed
+no changes; all exercise solutions in the demo carry `# NOTE:`
+markers, the instructions map 1:1 to the reading's exercises (VA 1–3,
+Exercises 1–7), and all `File:` refs resolve.
+
+### 2026-08-21 — Chapter 17 Deep Pass
+
+Targeted review of `chapter17/` (classes and objects) and its Copilot
+instructions. Every reading `python` snippet was executed (turtle snippets
+compiled and reviewed, not executed) and every adjacent REPL transcript was
+simulated with exact-output assertions — all outputs match. All five
+scaffolds follow the house shape (ex01–ex04 doctest shape, ex05 a visual
+`__main__` turtle block), and ex01–ex04 doctests were verified achievable
+via throwaway reference solutions in `/tmp`; the ex05 circle-inside-square
+geometry was verified numerically (inscribed 30-gon fits within 0.09 units
+of the square's sides). Fixed `demo_classes_and_objects.py`: the
+polymorphism demo used a bare `list` annotation (now
+`list[Line | Rectangle]`). Fixed the instructions' `turtle` coordinate-
+system pitfall, which incorrectly claimed the turtle screen has `(0, 0)`
+at the upper-left with y down — the turtle screen's origin is at the
+window center with y up, so the reading's raw-coordinate calls draw
+flipped relative to the diagrams. The reading itself needed no changes;
+all exercise solutions in the demo carry `# NOTE:` markers, all `File:`
+refs resolve 1:1, and no `data/` or Jupyter references exist.
+
+### 2026-08-21 — Chapter 14 Deep Pass
+
+Targeted review of `chapter14/` (files and databases) and its Copilot
+instructions. Resolved the t1 conventions-audit finding:
+`exercises/ex01_replace_all.py` was converted from inline comment stubs to
+the house doctest shape — a `tempfile`-based doctest is now the spec (no
+repo files are touched), with a `# YOUR CODE HERE` stub, the
+doctest.testmod runner, and a commented capstone test. Every reading
+`python` snippet and `text` REPL transcript was executed and verified
+against the chapter-local data (MD5 digests, `walk` output order, the
+`db['opst']` lookup and large anagram sets over the full `words.txt`, and
+the single duplicate photo pair). Fixed `exercises/ex03_duplicate_files.py`
+and `demo_files_and_databases.py`: `add_path` and `walk_images` used bare
+or `object` annotations for the shelf (now `shelve.Shelf`). The reading
+and instructions needed no changes; all scaffolds' doctests were verified
+achievable via throwaway reference solutions in `/tmp`, and the demo runs
+cleanly (its 12 doctests pass).
+
+### 2026-08-21 — Chapter 12 Deep Pass
+
+Targeted review of `chapter12/` (tuples) and its Copilot instructions. All
+reading `python` snippets were executed, and all `text` REPL transcripts were
+re-verified against Python 3.14 (including the two anagram loops, run once
+over the full chapter-local `words.txt`). Fixed `reading-12-tuples.md` and
+`demo_tuples.py`: the quoted `t.remove('l')` error message was out of date
+(`'tuple' has no attribute 'remove'` → `'tuple' object has no attribute
+'remove'`). Fixed `demo_tuples.py`: the complete solutions to Exercises 2-7
+were missing `# NOTE:` solution markers (added per house style, per the t1
+audit finding). All six scaffolds follow the house shape and their doctests
+are achievable (verified via throwaway reference solutions in `/tmp`); the
+instructions map 1:1 to the reading's exercises and all `File:` refs resolve.
+
+### 2026-08-21 — Chapter 10 Deep Pass
+
+Targeted review of `chapter10/` (lists) and its Copilot instructions. All
+reading snippets and quoted counts were executed against the chapter-local
+`words.txt` (verified exact: 113,783 words, 1,016,511 characters, total
+length 902,728, and the 7+ letter palindrome list). All four scaffolds
+follow the house shape and their doctests are achievable (verified via
+throwaway reference solutions in `/tmp`). Fixed `demo_lists.py`: the
+complete solutions to Exercises 2-5 were missing `# NOTE:` solution markers
+(added per house style), and `pop_first`'s parameter used a bare `list`
+annotation in the reading's snippet and the demo (now `list[str]`).
+
+### 2026-08-21 — Chapter 9 Deep Pass
+
+Targeted review of `chapter09/` (strings and regular expressions) and its
+Copilot instructions. Every reading snippet and REPL transcript was executed
+on Python 3.14 against the chapter-local data files (all verified exact:
+the `pg345_cleaned.txt` regeneration, line count 15,475, Jonathan counts
+199/200, Thomas count 207, and every `find_first`/`count_matches` quoted
+output and count). All four scaffolds follow the house shape (ex02 is the
+program-style exercise with no doctests by design; ex03–ex05 verified
+achievable via throwaway reference solutions in `/tmp`, incl. the 223/226
+Monte Cristo counts and the two-word Wordle survivor set). Exercise list
+maps 1:1 to the reading's five numbered exercises; all `File:` refs resolve;
+Exercise 1 is coding-assistant-only and carries no `File:` ref.
+
+- **Demo bug:** `check_word2` enforced "E not at index 2" — a duplicate of
+  `check_word`'s CLERK constraint — instead of TOTEM's actual new constraint
+  (E not at index 3), so it wrongly accepted words like `BEGEM`; constraint
+  and comments corrected
+- **Demo markers:** `head` (complete solution to Exercise 2) was unmarked —
+  added a `# NOTE:` marker alongside the existing Exercises 3–4 marker
+
+### 2026-08-21 — Chapter 8 Deep Pass
+
+Targeted review of `chapter08/` (iteration and search) and its Copilot
+instructions. Every reading snippet was executed on Python 3.14 against
+the chapter-local `words.txt` (word count 113,783, e-count 76,162, and
+the doctest-failure transcript all verified against real output). All six
+scaffolds follow the house shape and their doctests were verified
+achievable via throwaway reference solutions in `/tmp` (ex04 is the
+program-style exercise; its two functions are still doctest-specified).
+Exercise list maps 1:1 to the reading's seven numbered exercises; all
+`File:` refs resolve; Exercise 6 is scaffold-less by design and carries
+no `File:` ref. `demo_iteration_search.py` runs end to end and its
+doctests pass.
+
+- **Demo markers:** added `# NOTE:` markers on the complete solutions to
+  Exercises 1-3 (`uses_none`, `uses_only`, `uses_all`) and Exercise 4
+  (`check_word`, `word_score`) — they were unmarked
+- **Demo annotations:** `run_doctests` parameter was unannotated; now
+  `func: object` to match the reading
+
+### 2026-08-21 — Chapter 6 Deep Pass
+
+Targeted review of `chapter06/` (conditionals and recursion) and its Copilot
+instructions. Every reading snippet was executed on Python 3.14 (turtle
+demos compiled + reviewed); the `ex02_is_triangle.py` doctests were
+verified achievable via a throwaway reference solution in `/tmp`. Scaffolds
+follow the house shape (ex05/ex06 are turtle; ex01 is a program exercise
+with no doctest by design; ex02 uses a doctest runner). Exercise list maps
+1:1 to the reading's six numbered exercises; all `File:` refs resolve.
+`countdown.py` and `draw_tree.py` contain no numbered exercise solutions
+(demos of reading material / the Exercise 4 script itself) — no NOTE
+markers needed.
+
+- **Transcript:** The `math.log10(0)` traceback showed
+  `ValueError: math domain error`; Python 3.14 reports
+  `ValueError: expected a positive input` — updated to match (prose
+  adjusted accordingly)
+- **Transcript:** The `IndentationError` transcript showed a `^` caret
+  line and an indented `File` line; Python 3.14 prints neither — updated
+  to match actual output
+- **Text:** The infinite-recursion section claimed "almost 3000 frames"
+  on the stack; the default recursion limit is ~1000 frames — updated
+
+### 2026-08-21 — Chapter 4 Deep Pass
+
+Targeted review of `chapter04/` (functions) and its Copilot instructions.
+Every reading snippet and REPL transcript was executed on Python 3.14;
+all six scaffold doctests were verified achievable via throwaway reference
+solutions in `/tmp`. Scaffolds follow the house shape (none are turtle
+exercises — all six use doctest runners). Exercise list maps 1:1 to the
+reading's 5 VA exercises plus 9 numbered exercises; all six `File:` refs
+resolve. `demo_functions.py` runs end-to-end and contains no numbered
+exercise solutions (no NOTE markers needed).
+
+- **Transcript:** The `math.sqrt(5)` REPL transcript showed
+  `2.2360679774997898` (pre-3.11 17-digit repr); modern Python displays
+  `2.23606797749979` — updated to match
+
+### 2026-08-21 — Chapter 3 Deep Pass
+
+Targeted review of `chapter03/` (variables and statements) and its Copilot
+instructions. Every reading snippet and REPL transcript was executed on
+Python 3.14; all values and error types verified. Exercise list maps 1:1 to
+the reading's four numbered exercises; all `File:` refs resolve.
+
+- **Transcript:** The "print function" section claimed that in a code block
+  "only the value of the last one is displayed" and showed a REPL
+  transcript (`>>> n + 2` with no output). Both REPL and script mode behave
+  differently: a REPL prints every bare expression, and a script prints
+  none. Replaced with the true script-mode behavior (no output), which is
+  also the premise of Exercise 3
+
 ### 2026-08-20 — Chapter 19 Deep Pass
 
 Targeted review of `chapter19/` (python extras) and its Copilot

@@ -72,7 +72,7 @@ File: `exercises/ex01_find_winner.py`. Guide toward tracking the led suit (the f
 File: `exercises/ex02_has_flush.py`. Guide toward checking for 5+ cards of the same suit using `get_suit_counts()`.
 
 ### Exercise 3: `PokerHand.has_straight`
-File: `exercises/ex03_has_straight.py`. The scaffold starts from the reading's outline (the Ace-counting lines are pre-filled). Guide toward checking windows of `n` consecutive ranks — and toward filtering to ranks with nonzero counts, since the outline stores `0` for absent Ace positions.
+File: `exercises/ex03_has_straight.py`. The scaffold starts from an outline (the Ace-counting lines are pre-filled). Guide toward checking windows of `n` consecutive ranks — and toward filtering to ranks with nonzero counts, since the outline stores `0` for absent Ace positions.
 
 ### Exercise 4: `PokerHand.has_straightflush`
 File: `exercises/ex04_has_straightflush.py` (includes a working `has_straight` from Exercise 3). Emphasize that the SAME five cards must be both a straight and a flush — checking `has_straight()` and `has_flush()` separately is not enough (the `straight_and_flush` doctest hand shows why).

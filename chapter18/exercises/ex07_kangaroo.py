@@ -25,7 +25,7 @@ program?" and paste in the definition of Kangaroo.
 class Kangaroo:
     """A Kangaroo is a marsupial."""
 
-    def __init__(self, name: str, contents: list = []) -> None:
+    def __init__(self, name: str, contents: list[object] = []) -> None:
         """Initialize the pouch contents.
 
         name: string

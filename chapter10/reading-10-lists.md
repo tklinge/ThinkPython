@@ -456,7 +456,7 @@ list. If the function modifies the list, the caller sees the change. For
 example, `pop_first` uses the list method `pop` to remove the first element from a list.
 
 ```python
-def pop_first(lst: list) -> object:
+def pop_first(lst: list[str]) -> object:
     return lst.pop(0)
 ```
 

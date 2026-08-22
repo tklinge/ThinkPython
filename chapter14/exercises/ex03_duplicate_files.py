@@ -28,6 +28,7 @@ the photos directory, and prints digests that map to multiple files.
 """
 
 import os
+import shelve
 
 
 def is_image(path: str, extensions: list[str]) -> bool:
@@ -48,7 +49,7 @@ def is_image(path: str, extensions: list[str]) -> bool:
     pass
 
 
-def add_path(path: str, db: object) -> None:
+def add_path(path: str, db: shelve.Shelf) -> None:
     """Compute MD5 digest of path and add it to shelf db.
 
     Maps digest -> list of paths with that digest.
@@ -61,7 +62,7 @@ def add_path(path: str, db: object) -> None:
     pass
 
 
-def walk_images(dirname: str, db: object, extensions: list[str]) -> None:
+def walk_images(dirname: str, db: shelve.Shelf, extensions: list[str]) -> None:
     """Walk directory tree, adding image file digests to shelf db."""
     # YOUR CODE HERE
     pass

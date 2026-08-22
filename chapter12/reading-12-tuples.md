@@ -129,7 +129,7 @@ And tuples don't have any of the methods that modify lists, like `append` and `r
 
 ```text
 >>> t.remove('l')
-AttributeError: 'tuple' has no attribute 'remove'
+AttributeError: 'tuple' object has no attribute 'remove'
 ```
 
 Recall that an "attribute" is a variable or method associated with an object -- this error message means that tuples don't have a method named `remove`.

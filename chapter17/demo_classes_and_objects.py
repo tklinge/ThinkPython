@@ -384,7 +384,7 @@ if __name__ == '__main__':
     corner = Point(20, 20)
     box3 = Rectangle(100, 50, corner)
     box4 = deepcopy(box3)
-    shapes: list = [line1, line2, box3, box4]
+    shapes: list[Line | Rectangle] = [line1, line2, box3, box4]
     for shape in shapes:
         print(f"  {type(shape).__name__}: {shape} — has .draw(): {hasattr(shape, 'draw')}")
 

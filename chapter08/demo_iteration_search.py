@@ -6,7 +6,7 @@ variable updates, counters, the `in` operator, linear search, and doctests.
 from doctest import run_docstring_examples
 
 
-def run_doctests(func) -> None:
+def run_doctests(func: object) -> None:
     """Run the doctests in a function's docstring."""
     run_docstring_examples(func, globals(), name=func.__name__)
 
@@ -58,6 +58,10 @@ def uses_any_incorrect(word: str, letters: str) -> bool:
             return False     # INCORRECT! Only checks first letter
 
 
+# NOTE: uses_none, uses_only, and uses_all below are complete solutions to
+# Exercises 1-3 (and the basis for the composed solutions to Exercises 5-7)
+# -- coach with hints, don't paste these in.
+
 def uses_none(word: str, forbidden: str) -> bool:
     """Check whether a word avoids forbidden letters.
 
@@ -98,6 +102,9 @@ def uses_all(word: str, required: str) -> bool:
             return False
     return True
 
+
+# NOTE: check_word and word_score below are complete solutions to Exercise 4
+# (Spelling Bee) -- coach with hints, don't paste these in.
 
 def check_word(word: str, available: str, required: str) -> bool:
     """Check whether a word is acceptable for Spelling Bee.

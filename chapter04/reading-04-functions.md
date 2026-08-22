@@ -398,7 +398,7 @@ When you call a function in interactive mode, Python displays the result:
 
 ```text
 >>> math.sqrt(5)
-2.2360679774997898
+2.23606797749979
 ```
 
 But in a script, if you call a fruitful function all by itself, the return value is lost forever!
