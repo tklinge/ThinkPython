@@ -17,11 +17,27 @@ and the expected result of looking up the key 'opst':
 """
 
 
+import os
 import shelve
+import tempfile
 
 
 def add_word(word: str, db: shelve.Shelf) -> None:
     """Add word to the shelf db under its sorted-letter key.
+
+    >>> tempdir = tempfile.mkdtemp()
+    >>> db = shelve.open(os.path.join(tempdir, 'anagram_map'), 'n')
+    >>> add_word('pots', db)
+    >>> add_word('spot', db)
+    >>> add_word('stop', db)
+    >>> db['opst']
+    ['pots', 'spot', 'stop']
+    >>> add_word('hello', db)
+    >>> db['ehllo']
+    ['hello']
+    >>> db.close()
+    >>> import shutil
+    >>> shutil.rmtree(tempdir)
     """
     # sort the letters of the word to make a key
 
@@ -30,16 +46,18 @@ def add_word(word: str, db: shelve.Shelf) -> None:
     # if so, append the new word to the existing value
     # (remember: mutating the list alone does not update the shelf —
     #  see the reading's "Storing data structures" section)
+    # YOUR CODE HERE
     pass
 
 
 if __name__ == '__main__':
-    # Test from the chapter14 folder (see the reading's test loop):
-    # import shelve
+    import doctest
+    doctest.testmod(verbose=True)
+
+    # Capstone test from the reading (run from the chapter14 folder):
     # word_list = open('words.txt').read().split()
     # db = shelve.open('anagram_map', 'n')
     # for word in word_list:
     #     add_word(word, db)
     # print(db['opst'])
     # db.close()
-    pass

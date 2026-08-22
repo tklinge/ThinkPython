@@ -99,10 +99,18 @@ def add_word(word: str, db: shelve.Shelf) -> None:
 def replace_all(old: str, new: str, source_path: str, dest_path: str) -> None:
     """Read source_path, replace all occurrences of `old` with `new`, write to dest_path.
 
-    >>> # Creates photos/new_notes_demo.txt
-    ... replace_all('photos', 'images', 'photos/notes.txt', 'photos/new_notes_demo.txt')
-    >>> open('photos/new_notes_demo.txt').read()
+    >>> import tempfile
+    >>> tempdir = tempfile.mkdtemp()
+    >>> source_path = os.path.join(tempdir, 'notes.txt')
+    >>> dest_path = os.path.join(tempdir, 'new_notes.txt')
+    >>> with open(source_path, 'w') as writer:
+    ...     writer.write('These photos are from Lorem Picsum at https://picsum.photos\\n')
+    60
+    >>> replace_all('photos', 'images', source_path, dest_path)
+    >>> open(dest_path).read()
     'These images are from Lorem Picsum at https://picsum.images\\n'
+    >>> import shutil
+    >>> shutil.rmtree(tempdir)
     """
     reader = open(source_path)
     contents = reader.read()

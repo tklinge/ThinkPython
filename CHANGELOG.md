@@ -28,6 +28,33 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-22 — Chapter 14: ex02 converted to doctest shape (author decision)
+
+`exercises/ex02_add_word.py` converted from program-style `__main__` stubs
+to the house doctest shape (matching `ex01_replace_all.py`): a
+tempfile-based doctest spec opens a throwaway shelf, adds words, and
+asserts `db['opst']` and a fresh key; `# YOUR CODE HERE` and the
+`doctest.testmod` runner added; the words.txt capstone loop kept as the
+commented test. Verified 11/11 doctests via throwaway reference solution,
+plus the reading's capstone claim (`db['opst'] == ['opts', 'post', 'pots',
+'spot', 'stop', 'tops']`) on the full chapter `words.txt`. Also moved the
+demo's `replace_all` doctest to a `tempfile` dir (it previously wrote
+`photos/new_notes_demo.txt` into the cwd); demo doctests 19/19 on a /tmp
+copy.
+
+### 2026-08-22 — Chapter 8: instructions aligned with the reading (author decision)
+
+`.github/instructions/chapter08.instructions.md` contained residue from the
+book's while-loop chapter that the adapted reading does not cover (the
+reading has zero `while` loops and no recursion): the "write while
+loops" and "for vs while" learning outcomes, the recursion prerequisite
+(recursion is chapter 6, and ch08 never uses it), the while-loop
+vocabulary line, and the "infinite while loops" / "for vs while" pitfall
+entries were removed; learning outcomes and vocabulary now track the
+reading's actual sections and glossary (`for` loops over strings and
+collections, counting/accumulator patterns, the `in` operator, linear
+search, doctest).
+
 ### 2026-08-22 — Chapter 12: demo/scaffold signature alignment
 
 Aligned `demo_tuples.py`'s `is_reducible` to the scaffold spec in

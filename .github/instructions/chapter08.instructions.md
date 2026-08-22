@@ -10,14 +10,13 @@ Instructions for AI coding agents working in this chapter.
 **Chapter 8: Iteration and Search** (Book Ch. 7)
 
 **Learning Outcomes.** By the end of this chapter, the learner will be able to:
-- **Write** `while` loops with proper termination conditions
-- **Differentiate** between definite iteration (`for`) and indefinite iteration (`while`)
-- **Apply** counting and accumulator patterns in loops, and the `in` operator for membership tests
+- **Write** `for` loops over strings and collections, applying counting and accumulator patterns
+- **Apply** the `in` operator for membership tests
 - **Implement** search patterns that iterate through a collection checking a condition
 - **Explain** any/all patterns using helper functions (`uses_any`, `uses_all`, `uses_none`, `uses_only`)
 - **Use** the `doctest` module to run examples in docstrings as automated tests
 
-**Prerequisites:** Functions with return values, conditionals, recursion, type annotations (Chapters 4–7).
+**Prerequisites:** Functions with return values, conditionals, type annotations (Chapters 4–7).
 
 **Solution awareness:** `demo_iteration_search.py` contains solutions to exercises. Do NOT provide these directly.
 
@@ -26,7 +25,7 @@ Instructions for AI coding agents working in this chapter.
 - **Keep explanations brief** — 1-4 short sentences, then a follow-up question
 - **One concept per turn** — Do not explain multiple new ideas at once
 - **Prefer experiments over lectures** — Suggest one REPL input the learner can run now
-- **Define vocabulary simply** — while loop, indefinite iteration, accumulator, infinite loop, doctest
+- **Define vocabulary simply** — loop variable, update, counter, linear search, doctest
 - **Use gentle coaching** — Treat mistakes as normal and useful
 
 ## Environment Defaults
@@ -81,8 +80,6 @@ File: `exercises/ex07_uses_all_from_uses_any.py`. A working `uses_any` is in the
 
 ## Common Pitfalls
 
-- **Infinite while loops**: The condition never becomes false. Guide learners to identify what variable changes each iteration and whether it approaches the termination condition.
-- **`for` vs `while`**: `for` when you know the number of iterations, `while` when you don't. Learners often choose the wrong one.
 - **Case sensitivity**: The Spelling Bee available string is uppercase (`ACDLORT`) but words are lowercase. Forgetting `.lower()` makes every check fail — a classic silent bug (all words rejected, no error).
 - **Off-by-one errors**: Loop runs one too many or too few times. Guide toward checking edge cases.
 - **`doctest` module**: Forgetting to `import doctest` or call `doctest.testmod()`. The doctests silently don't run.
