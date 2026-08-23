@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** While loops, search patterns, return values (Chapters 7–8).
 
-**Solution awareness:** `demo_strings_re.py` contains solutions to exercises. Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -34,7 +34,8 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_strings_re.py` for helper functions and exercise solutions.
+- `examples/dracula_report.py` and `examples/regex_report.py` are complete worked programs for this chapter — reference them for patterns, but they do not contain exercise solutions.
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
 - The `re` module must be imported: `import re`.
 
 ## Teaching Persona
@@ -95,3 +96,110 @@ File: `exercises/ex05_monte_cristo.py`. The learner must first run the reading's
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (lists, dictionaries, file I/O), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+Extracted from the chapter's former demo script.
+
+### Exercise 2: `head` (`exercises/ex02_head.py`)
+
+No doctests — check against the test examples in the module docstring (`head('pg345_cleaned.txt', 10)` and the variant writing 100 lines to a new file). Respect the exercise's no-`with`/no-`try` constraint:
+
+```python
+def head(filename: str, n: int, out: str | None = None) -> None:
+    """Display (or write to out) the first n lines of filename."""
+    if out is None:
+        for i, line in enumerate(open(filename)):
+            if i >= n:
+                break
+            print(line, end='')
+    else:
+        writer = open(out, 'w')
+        for i, line in enumerate(open(filename)):
+            if i >= n:
+                break
+            writer.write(line)
+        writer.close()
+```
+
+Equally valid: an explicit line counter instead of `enumerate`.
+
+### Exercise 3: `check_word` (`exercises/ex03_wordle_check_word.py`)
+
+```python
+def check_word(word: str) -> bool:
+    """Return True if the five-letter word could be the target word,
+    given the SPADE and CLERK guesses described in the module docstring.
+
+    >>> check_word('emmet')
+    True
+    >>> check_word('emote')
+    False
+    >>> check_word('enemy')
+    False
+    >>> check_word('bingo')
+    False
+    """
+    if len(word) != 5:
+        return False
+
+    lowercase = word.lower()
+
+    # Must contain 'e'
+    if 'e' not in lowercase:
+        return False
+
+    # E cannot be at index 2 (CLERK) or index 4 (SPADE)
+    if lowercase[2] == 'e' or lowercase[4] == 'e':
+        return False
+
+    # None of the other guessed letters appear in the word
+    if uses_any(word, 'spadclrk'):
+        return False
+
+    return True
+```
+
+### Exercise 4: `check_word2` (`exercises/ex04_wordle_check_word2.py`)
+
+Note: `check_word2` composes the Exercise 3 solution, so `check_word` must be in scope for verification (include the version above when checking).
+
+```python
+def check_word2(word: str) -> bool:
+    """Return True if the five-letter word could be the target word,
+    given the SPADE, CLERK, and TOTEM guesses.
+
+    >>> check_word2('begum')
+    True
+    >>> check_word2('enzym')
+    True
+    >>> check_word2('benny')
+    False
+    >>> check_word2('emmet')
+    False
+    """
+    if not check_word(word):
+        return False
+
+    lowercase = word.lower()
+
+    # From TOTEM: M must be at index 4 (correct place)
+    if lowercase[4] != 'm':
+        return False
+
+    # From TOTEM: E is still not in place (index 3)
+    if lowercase[3] == 'e':
+        return False
+
+    # From TOTEM: T and O are not in the word
+    if 't' in lowercase or 'o' in lowercase:
+        return False
+
+    return True
+```
+
+### Exercise 5: _The Count of Monte Cristo_ (`exercises/ex05_monte_cristo.py`)
+
+Project-style exercise — the reference is the approach, not code. A single alternation pattern with word boundaries, e.g. `r'\bpale(s|d|ness)?\b|\bpallor\b'` (case-sensitive), used with `re.search` in a loop over the lines of `pg1184_cleaned.txt` (the counting pattern from the reading's regex section). With a case-sensitive pattern the count is **223** lines; with `re.IGNORECASE` it is 226. The `\b` boundaries are what keep `impale` out.

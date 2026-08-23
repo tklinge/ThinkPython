@@ -368,6 +368,10 @@ When this expression is evaluated, it does not produce an error message, so ther
 
 **semantic error:** An error that causes a program to do the wrong thing, but not to display an error message.
 
+## Code Exploration
+
+If you want to see this chapter's concepts as a runnable program, try [unit_conversion_desk.py](examples/unit_conversion_desk.py): it reads one value with `input()` and `float()`, evaluates three conversion expressions against named constants, and prints a report using string concatenation and multi-argument `print`. It's a worked example, not an exercise solution — work through the exercises below in their scaffold files.
+
 ## Exercises
 
 Complete Chapter 3 exercises with a coding agent as your learning partner.
@@ -414,7 +418,7 @@ For each prompt, predict first, then test in the REPL:
 
 ### Exercise 3: Script mode and `print` behavior
 
-Open and run [chapter03/demo_print.py](demo_print.py).
+Open and run [ex03_script_print.py](exercises/ex03_script_print.py).
 
 Then complete these prompts:
 
@@ -427,7 +431,7 @@ Then complete these prompts:
 
 The built-in `input(...)` function pauses the program, shows a prompt, and returns whatever the user types **as a string**. You'll learn more about `input` in [Chapter 4](../chapter04/reading-04-functions.md) — for now, just know that it always returns a string.
 
-Open and run [chapter03/demo_input.py](demo_input.py).
+Open and run [ex04_input_types.py](exercises/ex04_input_types.py).
 
 Then complete these prompts:
 
@@ -436,6 +440,18 @@ Then complete these prompts:
 3. Fix the program by converting inputs to numbers before addition.
 4. Test with a non-numeric input and describe the error.
 5. Add a small improvement: either clearer prompt text or a comment explaining your conversion step.
+
+### Exercise 5: `total_bill`
+
+Open [ex05_bill_total.py](exercises/ex05_bill_total.py). Write a function called `total_bill` that takes a subtotal, a tax rate, and a tip rate (all floats between 0 and 1) and returns the total amount owed as a float. For example, `total_bill(20.0, 0.10, 0.15)` is `25.0` (20 + 2 tax + 3 tip). The doctests in the file are the spec — fill in the function body and run the file to check your work.
+
+### Exercise 6: `make_greeting`
+
+Open [ex06_greeting.py](exercises/ex06_greeting.py). Write a function called `make_greeting` that takes a name (a string) and returns the string `"Hello, <name>!"` (note the comma and the exclamation mark). For example, `make_greeting("Ada")` is `"Hello, Ada!"`. The doctests in the file are the spec — fill in the function body and run the file to check your work.
+
+### Exercise 7: `celsius_to_fahrenheit`
+
+Open [ex07_celsius_to_fahrenheit.py](exercises/ex07_celsius_to_fahrenheit.py). Write a function called `celsius_to_fahrenheit` that takes a temperature in degrees Celsius (a float) and returns the equivalent temperature in degrees Fahrenheit (a float). The conversion is `Fahrenheit = Celsius * 9 / 5 + 32`. For example, `celsius_to_fahrenheit(0)` is `32.0`. The doctests in the file are the spec — fill in the function body and run the file to check your work.
 
 The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 

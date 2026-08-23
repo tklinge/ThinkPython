@@ -19,7 +19,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Functions, conditionals, recursion, boolean expressions (Chapters 4–6).
 
-**Solution awareness:** `demo_return_values.py` shows functions that return values (including the chapter's `distance` and `factorial`, plus a few others). It does not contain solutions to the chapter's exercises, but do NOT provide exercise solutions directly.
+**Solution awareness:** The worked programs in `examples/` (`geometry_helpers.py`, `recursive_math.py`, `leap_year.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions.
 
 ## Core Response Style (Required)
 
@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_return_values.py` for helper functions (it does not contain exercise solutions).
+- Examples: `examples/geometry_helpers.py` (pure functions with return values), `examples/recursive_math.py` (recursion with return values, `isinstance` input validation), `examples/leap_year.py` (boolean functions, conditionals + `input()`).
 - Do not rely on notebook-only magics.
 
 ## Teaching Persona

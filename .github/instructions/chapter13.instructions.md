@@ -19,7 +19,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Dictionaries, tuples, lists, string methods (Chapters 8–12).
 
-**Solution awareness:** `demo_text_analysis.py` contains the chapter's reading examples plus solutions to all three exercises (trigram counting, bigram-keyed Markov, text generation). Do NOT provide these directly.
+**Solution awareness:** The `## Reference Solutions` section at the end of this file contains solutions to all three exercises (trigram counting, bigram-keyed Markov, text generation). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + Python scripts** (text analysis requires file I/O).
 
-- Reference `demo_text_analysis.py` for helper functions and exercise solutions.
+- Reference the `examples/` programs (`top_words_report.py`, `vocabulary_stats.py`, `markov_pipeline.py`) for the reading's helper functions; the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 - Data files: `words.txt`, `pg43.txt` (public domain texts, in this chapter directory). The exercises run on `dr_jekyll.txt`, which the chapter generates from `pg43.txt` via `clean_file`.
 
 ## Teaching Persona
@@ -80,3 +80,67 @@ File: `exercises/ex03_text_generation.py`. A 50-word generation loop starting fr
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (classes, file persistence, OOP), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+### Exercise 1: Trigram counting (`exercises/ex01_trigram_counting.py`)
+
+Two functions on the scaffold's module-level `trigram_counter` and `window` — the reading's bigram pattern (`count_bigram` / `process_word_bigram`) with a 3-word window:
+
+```python
+def count_trigram(trigram: list[str]) -> None:
+    key = tuple(trigram)
+    if key not in trigram_counter:
+        trigram_counter[key] = 1
+    else:
+        trigram_counter[key] += 1
+
+
+def process_word_trigram(word: str) -> None:
+    window.append(word)
+
+    if len(window) == 3:
+        count_trigram(window)
+        window.pop(0)
+```
+
+Capstone: the reading's loop over `dr_jekyll.txt` + `print_most_common(trigram_counter)`; the most common trigram is `('said', 'the', 'lawyer')`.
+
+### Exercise 2: Markov with bigram keys (`exercises/ex02_markov_bigram_keys.py`)
+
+`add_trigram` on the scaffold's `successor_map`, using the first two words as the tuple key (the reading's `add_bigram` check-and-append pattern):
+
+```python
+def add_trigram(trigram: list[str]) -> None:
+    first, second, third = trigram
+    key = (first, second)
+
+    if key not in successor_map:
+        successor_map[key] = [third]
+    else:
+        successor_map[key].append(third)
+```
+
+Capstone: the song loop gives `successor_map[('half', 'a')] == ['bee']` (every bigram in the song appears once); then the book loop (reading's loop + this function) builds the bigram-keyed `successor_map` that Exercise 3 consumes.
+
+### Exercise 3: Text generation with bigram keys (`exercises/ex03_text_generation.py`)
+
+Pipeline, not a new function: a program block in the scaffold that runs on top of Exercise 2's `successor_map` (built from the book):
+
+```python
+successors = list(successor_map)
+bigram = random.choice(successors)
+words = list(bigram)
+
+for _ in range(50):
+    next_words = successor_map[bigram]
+    word = random.choice(next_words)
+    words.append(word)
+    bigram = (bigram[1], word)
+
+print(' '.join(words))
+```
+
+Set `random.seed(...)` first if you want the same text on re-runs.

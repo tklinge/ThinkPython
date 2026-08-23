@@ -810,7 +810,7 @@ A sequence with some unspecified number of elements.
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in one place, run the file [`demo_text_analysis.py`](demo_text_analysis.py). It demonstrates file cleaning, word and bigram counting, spell-checking with dictionary subtraction, weighted random selection, Markov analysis, and text generation. Note that it also contains complete solutions to the exercises below — work through the exercises first, then run the demo to compare.
+If you want to see the chapter's concepts as runnable programs, try the three programs in the [`examples/`](examples/) folder: [`top_words_report.py`](examples/top_words_report.py) (the word-frequency counter, `subtract` to remove a stopword set, and top-N ranking with `second_element` as a sort key), [`vocabulary_stats.py`](examples/vocabulary_stats.py) (the vocabulary as a set, a word-length histogram, and a seeded weighted `random.choices` sample), and [`markov_pipeline.py`](examples/markov_pipeline.py) (building the `successor_map` and generating random text from it). These are worked examples, not exercise solutions — work through the exercises below in their scaffold files.
 
 ## Exercises
 

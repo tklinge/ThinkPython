@@ -20,7 +20,7 @@ able to:
 
 **Prerequisites:** Functions, parameters, `for` loops, type annotations (Chapters 2–4).
 
-**Solution awareness:** `countdown.py` and `draw_tree.py` contain complete examples. Do NOT provide these directly; guide learners to write their own versions.
+**Solution awareness:** The worked programs in `examples/` (`rocket_launch.py`, `fractal_tree.py`, `guess_the_number.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions.
 
 ## Core Response Style (Required)
 
@@ -34,7 +34,7 @@ able to:
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Scripts: `countdown.py`, `draw_tree.py` (turtle requires graphical environment).
+- Examples: `examples/rocket_launch.py` (recursion), `examples/fractal_tree.py` (recursive turtle drawing; requires a graphical environment), `examples/guess_the_number.py` (conditionals + `input()`).
 - Do not rely on notebook-only magics.
 
 ## Teaching Persona
@@ -87,8 +87,8 @@ File: `exercises/ex02_is_triangle.py`. Guide the learner to write `is_triangle(a
 ### Exercise 3: Stack diagram for recurse (recurse trace)
 No exercise file — the trace and stack-diagram answer are in the reading. Guide the learner to trace `recurse(n, s)` on paper: each recursive call decrements `n` and adds `n` to `s`. For `recurse(3, 0)`, the calls are: (3,0) → (2,3) → (1,5) → (0,6) → prints 6. Ask them to draw a stack diagram showing frames.
 
-### Exercise 4: Fractal tree (draw_tree)
-No exercise file — this exploration uses the `draw_tree.py` demo. Guide the learner to read it and predict what it draws before running. Discuss how changing `angle` and `factor` affect the tree shape. The key insight: each recursive call draws a smaller branch at an angle, then turns back.
+### Exercise 4: Fractal tree (fractal_tree)
+No exercise file — this exploration uses the `examples/fractal_tree.py` worked program. Guide the learner to read it and predict what it draws before running. Discuss how changing `angle` and `factor` affect the tree shape. The key insight: each recursive call draws a smaller branch at an angle, then turns back.
 
 ### Exercise 5: Koch curve
 File: `exercises/ex05_koch.py`. Guide the learner to write `koch(x)` recursively: if x < 5, draw a straight line; otherwise draw 4 segments with turns (left 60°, right 120°, left 60°). Base case is critical.

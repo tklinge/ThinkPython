@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Variables, assignment, `print()`, `input()`, type conversion (Chapters 2–3).
 
-**Solution awareness:** `demo_functions.py` contains worked examples of the chapter's concepts (not exercise solutions). The exercise solutions live only in the learner's scaffold files — give hints, not solutions.
+**Solution awareness:** The programs in `examples/` are worked examples of the chapter's concepts only — they contain NO exercise solutions. The exercise solutions live only in the learner's scaffold doctests — coach with hints, never paste solutions.
 
 ## Core Response Style (Required)
 
@@ -37,7 +37,7 @@ When responding in this chapter:
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_functions.py` in the chapter folder for helper functions and exercise solutions.
+- Reference the `examples/` folder in the chapter for worked programs covering the chapter's concepts (they contain no exercise solutions).
 - Do not rely on notebook-only magics.
 
 ## Teaching Persona

@@ -560,7 +560,7 @@ A way of developing programs with more careful planning than prototype and patch
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in one place, run the file [`demo_classes_and_functions.py`](demo_classes_and_functions.py). It demonstrates class definitions and instantiation, attributes, pure vs. impure functions, copying, the prototype-and-patch and design-first approaches, and the debugging helpers. Note that it also contains complete solutions to the exercises below — work through the exercises first, then run the demo to compare.
+The worked examples in [examples/](examples/) combine this chapter's concepts with earlier material. [`time_library.py`](examples/time_library.py) is a small time-arithmetic library built on the chapter's `Time` class — `make_time`-style construction, `print_time` with f-string formatting, base-60 conversion to and from integers (Chapters 7 and 12 combined), a design-first pure `add_time`, a `check_time` validator that returns error strings, and the `describe_object` debugging helper. [`copy_semantics.py`](examples/copy_semantics.py) shows aliasing, `copy.copy` (shallow), and `deepcopy` on a class with a nested list attribute, and [`pure_vs_impure.py`](examples/pure_vs_impure.py) pairs a pure and an impure function over one small class. Run each with `python3 examples/<filename>`.
 
 ## Exercises
 

@@ -21,7 +21,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Strings, slicing, while loops, search patterns (Chapters 7–9).
 
-**Solution awareness:** `demo_lists.py` contains solutions to exercises (is_anagram, is_palindrome, reverse_sentence, etc.). Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -35,7 +35,8 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_lists.py` for helper functions and exercise solutions.
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
+- The chapter's worked examples are in `examples/` (`word_filter.py`, `shopping_list.py`, `list_chunks.py`) — they contain no exercise solutions.
 - The word list is at `words.txt` (113,783 words, in this chapter directory).
 
 ## Teaching Persona
@@ -93,3 +94,92 @@ REPL experiments: `append` vs `extend`, `pop` returns value, `remove` returns No
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (dictionaries, tuples, classes, file I/O), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+Extracted from the chapter's former `demo_lists.py` script. None of these solutions depends on the demo's helper functions (`pop_first`, `make_word_list`, `reverse_word`), so no helpers are included.
+
+### Exercise 2: `is_anagram` (`exercises/ex02_anagrams.py`)
+
+```python
+def is_anagram(word1: str, word2: str) -> bool:
+    """Checks whether two words are anagrams.
+
+    >>> is_anagram('tops', 'stop')
+    True
+    >>> is_anagram('skate', 'takes')
+    True
+    >>> is_anagram('tops', 'takes')
+    False
+    >>> is_anagram('skate', 'stop')
+    False
+    """
+    return sorted(word1) == sorted(word2)
+```
+
+Capstone: the anagrams of `takes` in the word list are `skate`, `stake`, `steak`, `takes`, `teaks`.
+
+### Exercise 3: `is_palindrome` (`exercises/ex03_palindromes.py`)
+
+```python
+def is_palindrome(word: str) -> bool:
+    """Check if a word is a palindrome.
+
+    >>> is_palindrome('bob')
+    True
+    >>> is_palindrome('alice')
+    False
+    >>> is_palindrome('a')
+    True
+    >>> is_palindrome('')
+    True
+    """
+    return word == ''.join(reversed(word))
+```
+
+Capstone: the reading's loop finds 7 palindromes with at least 7 letters in the word list.
+
+### Exercise 4: `reverse_sentence` (`exercises/ex04_reverse_sentence.py`)
+
+```python
+def reverse_sentence(input_string: str) -> str:
+    '''Reverse the words in a string and capitalize the first.
+
+    >>> reverse_sentence('Reverse this sentence')
+    'Sentence this reverse'
+
+    >>> reverse_sentence('Python')
+    'Python'
+
+    >>> reverse_sentence('')
+    ''
+
+    >>> reverse_sentence('One for all and all for one')
+    'One for all and all for one'
+    '''
+    if not input_string:
+        return ''
+    words = input_string.split()[::-1]
+    words[0] = words[0].capitalize()
+    for i in range(1, len(words)):
+        words[i] = words[i].lower()
+    return ' '.join(words)
+```
+
+### Exercise 5: `total_length` (`exercises/ex05_total_length.py`)
+
+```python
+def total_length(str_list: list[str]) -> int:
+    """Return the total length of the strings in a list.
+
+    >>> total_length(['a', 'bb', 'ccc'])
+    6
+    >>> total_length([])
+    0
+    """
+    return sum(len(s) for s in str_list)
+```
+
+Capstone: `total_length(word_list)` for the 113,783-word list is 902,728.

@@ -17,7 +17,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Dictionaries, tuples, text analysis (Chapters 11–13).
 
-**Solution awareness:** `demo_files_and_databases.py` contains solutions to exercises. Do NOT provide these directly.
+**Solution awareness:** The `## Reference Solutions` section at the end of this file contains solutions to all three exercises (`replace_all`, `add_word`, and the duplicate-file functions `is_image`/`add_path`/`walk_images`). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -31,7 +31,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + Python scripts** (file I/O requires running scripts, not REPL).
 
-- Reference `demo_files_and_databases.py` for helper functions and exercise solutions.
+- Reference the `examples/` programs (`find_duplicates.py`, `load_config.py`, `word_counter_shelf.py`) for the reading's helper functions (e.g. `md5_digest`); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 - Data files: `words.txt`, `photos/` directory (in this chapter directory).
 
 ## Teaching Persona
@@ -84,3 +84,71 @@ File: `exercises/ex03_duplicate_files.py`. Three functions in order: is_image (d
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (classes, OOP, databases), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+### Exercise 1: Replace all (`exercises/ex01_replace_all.py`)
+
+```python
+def replace_all(old: str, new: str, source_path: str, dest_path: str) -> None:
+    reader = open(source_path)
+    contents = reader.read()
+    reader.close()
+    contents = contents.replace(old, new)
+    writer = open(dest_path, 'w')
+    writer.write(contents)
+    writer.close()
+```
+
+Capstone: `replace_all('photos', 'images', 'photos/notes.txt', 'photos/new_notes.txt')`; reading the output back gives `'These images are from Lorem Picsum at https://picsum.images\n'`.
+
+### Exercise 2: Add word (`exercises/ex02_add_word.py`)
+
+Helper (also in the reading): `sort_word(word)` returns `''.join(sorted(word))`.
+
+```python
+def add_word(word: str, db: shelve.Shelf) -> None:
+    key = ''.join(sorted(word))
+    if key in db:
+        anagram_list = db[key]
+        anagram_list.append(word)
+        db[key] = anagram_list
+    else:
+        db[key] = [word]
+```
+
+Capstone: build the shelf from `words.txt` with `add_word(word, db)` in a loop; `db['opst']` is `['opts', 'post', 'pots', 'spot', 'stop', 'tops']`.
+
+### Exercise 3: Finding duplicate files (`exercises/ex03_duplicate_files.py`)
+
+`add_path` depends on `md5_digest` from the reading (and `examples/find_duplicates.py`).
+
+```python
+def is_image(path: str, extensions: list[str]) -> bool:
+    ext = os.path.splitext(path)[1].lstrip('.').lower()
+    return ext in extensions
+
+
+def add_path(path: str, db: shelve.Shelf) -> None:
+    digest = md5_digest(path)
+    if digest in db:
+        paths = db[digest]
+        paths.append(path)
+        db[digest] = paths
+    else:
+        db[digest] = [path]
+
+
+def walk_images(dirname: str, db: shelve.Shelf, extensions: list[str]) -> None:
+    for name in os.listdir(dirname):
+        path = os.path.join(dirname, name)
+        if os.path.isfile(path):
+            if is_image(path, extensions):
+                add_path(path, db)
+        elif os.path.isdir(path):
+            walk_images(path, db, extensions)
+```
+
+Capstone: `db = shelve.open('digests', 'c')`; `walk_images('photos', db, ['jpg', 'jpeg'])`; the digest `aa1d2fc2...` maps to `photos/jan-2023/photo1.jpg` and `photos/mar-2023/photo2.jpg`.

@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** All previous chapters (01–19). This is the final chapter.
 
-**Solution awareness:** No exercises or demo scripts. This is a reflection and next-steps chapter.
+**Solution awareness:** No exercises or example scripts. This is a reflection and next-steps chapter.
 
 ## Core Response Style (Required)
 

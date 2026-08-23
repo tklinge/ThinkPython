@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Basic expression evaluation (Chapter 2). Understanding of types (`int`, `float`, `str`).
 
-**Solution awareness:** Exercises 1–2 are REPL-based. Exercises 3–4 work in `demo_print.py` and `demo_input.py`, which are intentionally minimal — each contains the small bug its exercise asks the learner to find and fix, with no hidden solution to protect.
+**Solution awareness:** Exercises 1–2 are REPL-based. Exercises 3–4 are bug hunts in `exercises/ex03_script_print.py` and `exercises/ex04_input_types.py`; the bugs are intentional, and the one-line fixes live in this file's `## Reference Solutions` section at the end. Exercises 5–7 are scaffold files in `exercises/` whose doctests are the executable spec; their reference solutions also live in `## Reference Solutions`. Check learner work against those solutions but NEVER show or paste them — coach with hints. The `examples/` folder holds the chapter's worked example script (`unit_conversion_desk.py`) for exploration; it contains no exercise solutions and may be run and discussed freely.
 
 ## Core Response Style (Required)
 
@@ -60,7 +60,7 @@ Default interaction shape:
 
 ### Exercise Set
 
-> The Exercise Set below maps 1:1 to the reading's four numbered exercises. Keep the same order and sub-prompts.
+> The Exercise Set below maps 1:1 to the reading's seven numbered exercises. Keep the same order and sub-prompts.
 
 #### Exercise 1: Assignment and variable experiments
 
@@ -95,10 +95,10 @@ Interaction requirements:
 
 #### Exercise 3: Script mode and `print` behavior
 
-File-based. `File: chapter03/demo_print.py`
+File-based. `File: chapter03/exercises/ex03_script_print.py`
 
 Prompt sequence:
-1. Run `demo_print.py`. Why does script mode show output only for `print(...)` calls?
+1. Run `ex03_script_print.py`. Why does script mode show output only for `print(...)` calls?
 2. Modify the script so the arithmetic expression is displayed.
 3. Compare `print("This", "print", "has", "multiple", "values")` against string concatenation with `+`.
 4. Add one comment that explains *why* a line exists, not just *what* it does.
@@ -109,7 +109,7 @@ Interaction requirements:
 
 #### Exercise 4: `input`, types, and fixing a bug
 
-File-based. `File: chapter03/demo_input.py`
+File-based. `File: chapter03/exercises/ex04_input_types.py`
 
 Prompt sequence:
 1. Enter two numbers. Why does the program concatenate instead of adding numerically?
@@ -122,6 +122,38 @@ Interaction requirements:
 - Emphasize that `input()` always returns a string.
 - Hints before the fix; let the learner make the edit.
 
+#### Exercise 5: `total_bill`
+
+File-based. `File: chapter03/exercises/ex05_bill_total.py`
+
+Coach the learner to fill in `total_bill(subtotal, tax_rate, tip_rate)` so it returns `subtotal + subtotal * tax_rate + subtotal * tip_rate`. The doctests in the file are the spec.
+
+Interaction requirements:
+- Ask the learner to predict the doctest results before filling in the body.
+- Steer them to reuse the subtotal and add tax and tip to it; hint toward `*` before they write the sum.
+- Have them run the file and read the doctest output rather than pasting the solution.
+
+#### Exercise 6: `make_greeting`
+
+File-based. `File: chapter03/exercises/ex06_greeting.py`
+
+Coach the learner to fill in `make_greeting(name)` so it returns `"Hello, " + name + "!"`. The doctests in the file are the spec.
+
+Interaction requirements:
+- Ask the learner to predict the returned string for each doctest before writing code.
+- Remind them that string concatenation is `+` and the result must be a single string.
+- Have them run the file and read the doctest output rather than pasting the solution.
+
+#### Exercise 7: `celsius_to_fahrenheit`
+
+File-based. `File: chapter03/exercises/ex07_celsius_to_fahrenheit.py`
+
+Coach the learner to fill in `celsius_to_fahrenheit(celsius)` so it returns `celsius * 9 / 5 + 32`. The doctests in the file are the spec.
+
+Interaction requirements:
+- Ask the learner to predict each doctest result before writing code, and to respect operator precedence (`*` and `/` before `+`).
+- Have them run the file and read the doctest output rather than pasting the solution.
+
 ## Common Pitfalls
 
 - **Assignment vs equality**: Learners treat `=` like mathematical `=` (bidirectional). Show that `a = 3; b = a; a = 4` makes `b` still `3`.
@@ -132,3 +164,33 @@ Interaction requirements:
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (functions, loops, conditionals), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+Agent-only. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec.
+
+### Exercise 3 — `ex03_script_print.py` bug
+
+The arithmetic line `(5 + 25) / 2` is a bare expression, so in script mode it is evaluated but never displayed. One-line fix: wrap it in `print` → `print((5 + 25) / 2)`.
+
+### Exercise 4 — `ex04_input_types.py` bug
+
+`input(...)` returns a string, so `x + y` concatenates the two strings instead of adding them. One-line fix: convert before adding → `print("The sum of the numbers is ", float(x) + float(y))` (or `int(x) + int(y)`).
+
+### Exercise 5 — `total_bill`
+
+```python
+return subtotal + subtotal * tax_rate + subtotal * tip_rate
+```
+
+### Exercise 6 — `make_greeting`
+
+```python
+return "Hello, " + name + "!"
+```
+
+### Exercise 7 — `celsius_to_fahrenheit`
+
+```python
+return celsius * 9 / 5 + 32
+```

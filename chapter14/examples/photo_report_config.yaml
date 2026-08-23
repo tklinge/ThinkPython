@@ -1,0 +1,5 @@
+photo_dir: photos
+data_dir: photo_info
+extensions:
+- jpg
+- jpeg

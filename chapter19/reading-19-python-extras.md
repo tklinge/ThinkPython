@@ -877,6 +877,14 @@ FAILED (failures=1)
 The report includes the test method that failed and an error message showing where.
 The summary indicates that two tests ran and one failed.
 
+This mini-demo is worth seeing at full scale: the chapter ships a complete test suite, [`examples/test_word_extras.py`](examples/test_word_extras.py), with several `unittest.TestCase` classes testing the `word_extras` example module. From the chapter19 folder, run it with test discovery:
+
+```bash
+python3 -m unittest discover -s examples -v
+```
+
+The report lists every test method by name and ends with a summary like `Ran 18 tests in 0.000s` and `OK`.
+
 In the exercises below, I'll suggest some prompts you can use to ask your coding assistant for more information about `unittest`.
 
 ## Glossary
@@ -898,7 +906,7 @@ A process used to find and run tests.
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in one place, run the file [`demo_python_extras.py`](demo_python_extras.py). It demonstrates sets, `Counter` and `defaultdict`, conditional expressions, list comprehensions and generator expressions, `any`/`all`, namedtuples, and keyword-argument packing — and it also contains complete solutions to all six exercises below. Work through the exercises first, then run the demo to compare.
+If you want to see all the concepts from this chapter in action, run the example programs in the [`examples/`](examples/) folder: [`word_extras.py`](examples/word_extras.py) applies sets, `Counter`, `defaultdict`, comprehensions, and `any`/`all` to the chapter's word list; [`invoice_builder.py`](examples/invoice_builder.py) builds `Product` and `Invoice` records with namedtuples and packed keyword arguments; [`poker_card_stats.py`](examples/poker_card_stats.py) analyzes seeded card deals with set and `Counter` statistics; and [`test_word_extras.py`](examples/test_word_extras.py) is a classic `unittest` suite for the `word_extras` module. The examples do not contain the exercise solutions — work through the exercises below on your own first.
 
 ## Exercises
 

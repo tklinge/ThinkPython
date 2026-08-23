@@ -4,7 +4,7 @@ This chapter introduces a module called `turtle`, which allows you to create sim
 
 We will use this module to write functions that draw squares, polygons, and circles — and to demonstrate **interface design**, which is a way of designing functions that work together.
 
-> **Tip:** Open the Python REPL in VS Code now to follow along with the short examples. For the full turtle drawing scripts, run the provided `.py` files directly: [draw_square.py](draw_square.py), [draw_shapes.py](draw_shapes.py), and [draw_snail.py](draw_snail.py).
+> **Tip:** Open the Python REPL in VS Code now to follow along with the short examples. For the full turtle drawing scripts, run the programs in the [examples/](examples/) folder directly: [shapes_kit.py](examples/shapes_kit.py) and [snail.py](examples/snail.py).
 
 ## The turtle module
 

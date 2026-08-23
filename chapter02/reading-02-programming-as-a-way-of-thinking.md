@@ -372,7 +372,7 @@ Use Python as a calculator:
 
 ### Exercise 3: Explore a complete program (`chaos.py`)
 
-In this exercise, you will run and explore a complete Python program in [chapter02/chaos.py](chaos.py).
+In this exercise, you will run and explore a complete Python program in [chapter02/examples/chaos.py](examples/chaos.py).
 
 Run it in VS Code and explore the following prompts:
 

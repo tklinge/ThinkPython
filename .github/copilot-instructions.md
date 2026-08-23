@@ -7,7 +7,7 @@ All content is in markdown chapter folders — **no Jupyter notebooks**.
 
 Structure:
 - `chapterXX/reading-XX-topic.md` — Main chapter readings (canonical content)
-- `chapterXX/demo_*.py` — Supporting scripts (some contain exercise solutions)
+- `chapterXX/examples/` — 1–3 practical, production-style example programs (never exercise solutions)
 - `chapterXX/exercises/exNN_name.py` — Exercise scaffold files: doctests + `# YOUR CODE HERE` stubs; the learner's working files
 - `chapterXX/images/` — Chapter-specific diagrams and figures
 - `.github/instructions/chapterXX.instructions.md` — Per-chapter Copilot coaching flows
@@ -91,8 +91,8 @@ Default interaction shape:
 - **All links should be relative** where possible (self-contained repo)
 - **Attribution preserved** — all content retains CC BY-NC-SA 4.0 licensing
 - **Numbering offset** — repo chapter numbers are offset by 1 from book chapter numbers (e.g., `chapter02` = book Ch. 1)
-- **Demo scripts may contain complete exercise solutions** (marked with `# NOTE`) — never leak solutions to learners; coach with hints and use demos for verification
-- **Exercise scaffolds are the learner's files** — `chapterXX/exercises/exNN_name.py` files contain doctests and stubs; when coaching an exercise, work in the scaffold file, never copy solution code from the demo into it
+- **Exercise solutions are agent-only** — they live in each chapter's `.github/instructions/chapterXX.instructions.md` under a `## Reference Solutions` heading; never show or paste them to learners — coach with hints and check learner work against them
+- **Exercise scaffolds are the learner's files** — `chapterXX/exercises/exNN_name.py` files contain doctests and stubs; the doctests are the executable spec. When coaching an exercise, work in the scaffold file and never copy solution code into it
 
 ## Attribution and Licensing
 

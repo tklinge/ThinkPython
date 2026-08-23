@@ -477,7 +477,7 @@ A character that creates a line break between two parts of a string.
 
 ## Code Exploration
 
-If you want to see the recursion concepts from this chapter in one place, run the file [chapter06/countdown.py](countdown.py). It demonstrates the `countdown` and `print_n_times` recursive functions.
+If you want to see the recursion concepts from this chapter in one place, run the file [examples/rocket_launch.py](examples/rocket_launch.py). It demonstrates the `countdown` and `print_n_times` recursive functions.
 
 ## Exercises
 
@@ -540,12 +540,12 @@ __main__
 Each recursive call decrements `n` by 1 and adds the current `n` to `s`. So `s` accumulates 3 + 2 + 1 = 6.
 </details>
 
-### Exercise 4: Fractal tree (draw_tree)
+### Exercise 4: Fractal tree (fractal_tree)
 
 The following exercises use the `turtle` module, described in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
 
 Read the following function and see if you can figure out what it does.
-Then run the script [chapter06/draw_tree.py](draw_tree.py) and see if you got it right.
+Then run the script [examples/fractal_tree.py](examples/fractal_tree.py) and see if you got it right.
 Adjust the values of `length`, `angle` and `factor` and see what effect they have on the result.
 If you are not sure you understand how it works, try asking your coding assistant.
 

@@ -8,16 +8,16 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 [AllenDowney/ThinkPython](https://github.com/AllenDowney/ThinkPython) repository:
 
 - **Format:** Converted from Jupyter notebooks (`.ipynb`) to standalone markdown
-  readings + `.py` demo scripts — no Jupyter required
+  readings + per-chapter example programs — no Jupyter required
 - **Graphics:** Replaced `jupyturtle` with standard `turtle` module; replaced
   dynamic `thinkpython.diagram` diagrams with Mermaid flowcharts (plus a few
   PNGs for program output and figures Mermaid can't represent)
-- **Exercises:** Restructured for AI pair-programming; added demo scripts with
-  exercise scaffolds and doctests for self-checking
+- **Exercises:** Restructured for AI pair-programming; added per-chapter example
+  programs, exercise scaffolds, and doctests for self-checking
 - **Coaching:** Per-chapter Copilot instructions (`.github/instructions/`) guide
   learners through exercises using a Socratic approach
 - **Code style:** Added full type annotations (`list[str]`, `-> None`) throughout
-  reading examples and demo scripts
+  reading examples and example programs
 - **Setup:** Added Chapter 1 (Setup) covering VS Code + Python + Copilot configuration
 - **Transcripts:** Replaced Jupyter magics (`%%expect`, `%xmode`, `%%add_method_to`)
   with plain-text REPL transcript examples
@@ -27,6 +27,392 @@ AI-assisted, instructor-free learning. Key differences from the upstream
   numbers (e.g., `chapter02` = book Chapter 1)
 
 ## Release History
+
+### 2026-08-22 — Chapter 3: added missing worked example (M7 t24)
+
+New `chapter03/examples/unit_conversion_desk.py`: a flat, production-style
+script (no functions, no f-strings) that reads one value with `input()` and
+`float()`, evaluates three conversion expressions (km→miles, kg→pounds,
+liters→gallons) against named constants, and prints a report using string
+concatenation and multi-argument `print`. The reading gains a short
+`## Code Exploration` pointer to the script, `chapter03.instructions.md`
+states the examples/ folder holds the chapter's worked example (no exercise
+solutions), and the README chapter-guide row for ch3 now links it.
+
+### 2026-08-22 — Chapter 19: demo script replaced by examples/ (M7 t21)
+
+`chapter19/demo_python_extras.py` deleted; three new production-style worked
+examples added under `chapter19/examples/`: `word_extras.py` (set operations,
+`Counter`, `defaultdict`, comprehensions, conditional expressions, and
+`any`/`all` re-homed from the reading and applied to the chapter-local
+`words.txt`), `invoice_builder.py` (`Product`/`Invoice` namedtuples with a
+`**kwargs`-packing builder, a validating factory, and a summary renderer),
+and `poker_card_stats.py` (the reading's `Card` and `Deck` classes — keeping
+the loop-based `Deck.__str__`, since the comprehension version is the
+Exercise 6 solution — with a seeded deal and rank/suit statistics via
+`Counter` and set operations). Also shipped `test_word_extras.py`, the
+chapter's classic `unittest` suite: `unittest.TestCase` classes over
+`word_extras` with happy-path and error-path tests, run from the chapter19
+folder with `python3 -m unittest discover -s examples -v` (all 18 tests pass);
+the reading's unittest section and the chapter instructions now point at it.
+The demo's exercise-solution code — `uses_none_set` (Exercise 1), `can_spell`
+(Exercise 2), `PokerHand.partition` (Exercise 3), `fibonacci` (Exercise 4),
+`binomial_coeff` (Exercise 5), and `Deck.__str__` (Exercise 6) — was extracted
+into a new agent-only `## Reference Solutions` section in
+`chapter19.instructions.md` (each verified against its scaffold's doctests);
+the reading's Code Exploration section, the chapter instructions'
+solution-awareness lines, and the README Chapter Guide row now point at
+`examples/` instead of the demo.
+
+### 2026-08-22 — Chapter 18: demo script replaced by examples/ (M7 t20)
+
+`chapter18/demo_inheritance.py` deleted; three new production-style worked
+examples added under `chapter18/examples/`: `deck_report.py` (the
+reading's `Card` and `Deck` classes re-homed as a self-contained card
+library — class variables, the comparison methods that make sorting work,
+a seeded shuffle for deterministic output, and a suit/rank summary
+report built from loops and a dict counter), `bridge_hand_deal.py`
+(inheritance in action — the full `Deck` → `Hand` → `BridgeHand`
+hierarchy, `isinstance` vs. `type` checks, polymorphic `move_cards`
+dealing 13-card bridge hands, and high card point counting), and
+`mro_report.py` (a small MRO inspector applying the reading's
+`find_defining_class` to a `Vehicle` → `Car` → `ElectricCar` hierarchy,
+including an overridden method and a missing-method case). The demo's
+exercise-solution code — `Trick.find_winner` (Exercise 1), the six
+`PokerHand` classification methods (Exercises 2–6), and the fixed
+`Kangaroo` class (Exercise 7) — was extracted into a new agent-only
+`## Reference Solutions` section in `chapter18.instructions.md` (each
+verified against its scaffold's doctests); the reading's Code Exploration
+section, the chapter instructions' solution-awareness lines, and the
+README Chapter Guide row now point at `examples/` instead of the demo.
+
+### 2026-08-22 — Chapter 17: demo scripts replaced by examples/ (M7 t19)
+
+`chapter17/demo_classes_and_objects.py` and `chapter17/draw_shapes.py`
+deleted; two new production-style worked examples added under
+`chapter17/examples/`: `shape_library.py` (the reading's `Point`, `Line`,
+and `Rectangle` classes re-homed as a self-contained geometry library —
+`__init__`/`__str__`/`__eq__` from Chapters 15–16, an `assert`-checked
+invariant in `Rectangle`, impure `translate`/`grow` vs. pure `translated`,
+and a `render_shapes` function showing polymorphism across the shape
+types) and `axes_and_rectangle.py` (the former `draw_shapes.py` turtle
+program re-homed as-is — raw-coordinate Point/Line/Rectangle drawing
+with the y-axis flipped so the pictures line up with the object
+diagrams' "y grows down" convention). The demo's exercise-solution code
+(`Line.__eq__`, `Line.midpoint`, `Rectangle.midpoint`,
+`Rectangle.make_cross`, and the `Circle` class) was extracted into a new
+agent-only `## Reference Solutions` section in `chapter17.instructions.md`
+(each verified against its scaffold's doctests); the reading's Code
+Exploration section, the chapter instructions' solution-awareness lines,
+and the README Chapter Guide row now point at `examples/` instead of the
+demos.
+
+### 2026-08-22 — Chapter 16: demo_classes_and_methods.py replaced by examples/ (M7 t18)
+
+`chapter16/demo_classes_and_methods.py` deleted; two new production-style
+worked examples added under `chapter16/examples/`: `time_methods.py` (the
+reading's `Time` class re-homed as a self-contained library — both calling
+syntaxes for methods, the static `int_to_time` factory, `__init__` with
+field validation, `__str__`, the `is_after` comparison method, and
+invariant debugging with `is_valid` plus `assert`/`try-except`) and
+`money_arithmetic.py` (a new `Money` class applying the same
+special-method pattern to a new domain, with operator overloading via
+`__add__`, a static `from_cents` factory using `divmod`, and an
+`is_valid` invariant with `assert` checks). The demo's exercise-solution
+code (the `Date` class suite for Exercise 1 and the
+`Time.add_time`/`Time.__add__` methods for Exercise 2) was extracted into
+a new agent-only `## Reference Solutions` section in
+`chapter16.instructions.md` (each verified against its scaffold's
+doctests); the reading's Code Exploration section, the chapter
+instructions' solution-awareness lines, and the README Chapter Guide row
+now point at `examples/` instead of the demo.
+
+### 2026-08-22 — Chapter 15: demo_classes_and_functions.py replaced by examples/ (M7 t17)
+
+`chapter15/demo_classes_and_functions.py` deleted; three new production-style
+worked examples added under `chapter15/examples/`: `time_library.py` (the
+reading's `Time` material re-homed as a small time-arithmetic library —
+`make_time`-style construction, `print_time` with f-string formatting,
+`time_to_int`/`int_to_time` base-60 conversion combining Chapters 7 and 12,
+a design-first pure `add_time`, a `check_time` field-range validator that
+returns error strings, and the `describe_object` debugging helper),
+`copy_semantics.py` (aliasing vs `copy.copy` shallow copy vs `deepcopy`
+on a `Sensor` class with a nested list attribute — the case the reading
+defers to Chapter 17), and `pure_vs_impure.py` (a pure `scale_prices` vs
+an impure `apply_fee` over one small `Ticket` class). The demo's
+exercise-solution functions (`subtract_time`, `is_after`, the `Date` class
+functions, and `make_copy`/`add_seconds`) were extracted into a new
+agent-only `## Reference Solutions` section in `chapter15.instructions.md`
+(each verified against its scaffold's doctests); the reading's Code
+Exploration section, the chapter instructions' solution-awareness lines,
+and the README Chapter Guide row now point at `examples/` instead of the demo.
+
+### 2026-08-22 — Chapter 14: demo_files_and_databases.py replaced by examples/ (M7 t16)
+
+`chapter14/demo_files_and_databases.py` deleted; three new production-style
+worked examples added under `chapter14/examples/`: `find_duplicates.py`
+(`os.walk` over the chapter-local `photos/` directory, MD5 digests with
+`hashlib`, a digest -> paths dictionary reported with f-strings, and a
+`try/except FileNotFoundError` for a missing directory),
+`load_config.py` (loading `photo_report_config.yaml` with `yaml.safe_load`,
+missing-key fallbacks with a check-before-using pattern, and graceful
+handling of a missing config file), and `word_counter_shelf.py` (a
+persistent word counter in a `shelve` store over `words.txt`, using the
+reading's read-modify-write pattern from the "Storing data structures"
+section). The demo's exercise-solution functions (`replace_all`, `add_word`,
+`is_image`/`add_path`/`walk_images`) were extracted into a new agent-only
+`## Reference Solutions` section in `chapter14.instructions.md` (each
+verified against its scaffold's doctests); the reading's Code Exploration
+section, the chapter instructions' solution-awareness lines, and the
+README Chapter Guide row now point at `examples/` instead of the demo.
+
+### 2026-08-22 — Chapter 13: demo_text_analysis.py replaced by examples/ (M7 t15)
+
+`chapter13/demo_text_analysis.py` deleted; three new production-style
+worked examples added under `chapter13/examples/`: `top_words_report.py`
+(word-frequency counter over the chapter-local `dr_jekyll.txt`, stopword
+removal via `subtract` on an indexed stopword set, top-N ranking with
+`second_element` as a sort key — Chapter 13 counters and dictionary
+subtraction combined with Chapter 12's tuple sort-key pattern),
+`vocabulary_stats.py` (the vocabulary as a set, a word-length histogram,
+and a seeded weighted `random.choices` sample), and
+`markov_pipeline.py` (the reading's unigram-keyed Markov example re-homed:
+`add_bigram`/`process_word` build the `successor_map` over the book and
+`generate_markov_text` walks it with a fixed seed — deliberately distinct
+from the bigram-keyed exercise solutions, which stay out of the examples).
+The demo's exercise-solution functions moved to a new agent-only
+`## Reference Solutions` section in
+`.github/instructions/chapter13.instructions.md`, carried over unchanged
+from the corrected demo: `count_trigram` + `process_word_trigram` (ex01),
+`add_trigram` (ex02), and the 50-word generation block (ex03 — a pipeline
+on Exercise 2's bigram-keyed `successor_map`). M5/M6 fixes preserved:
+the 2026-08-20 Chapter 13 Deep Pass's parameterized-generic counter
+annotations (`dict[tuple[str, str], int]`, `dict[tuple[str, str, str], int]`),
+its verified Markov math ("said the lawyer" trigram capstone, `('half',
+'a') -> ['bee']` song check, seeded generation outputs), and the
+punctuation-set fix for the local `pg43.txt` (no straight apostrophes) —
+the latter staying in the reading transcript. Solution-awareness and
+environment-default lines updated; README Chapter Guide row updated.
+
+### 2026-08-22 — Chapter 12: demo_tuples.py replaced by examples/ (M7 t14)
+
+`chapter12/demo_tuples.py` deleted; three new production-style worked
+examples added under `chapter12/examples/`: `stats_summary.py` (re-homing
+the reading's `min_max`/`mean`/`trimmed_mean` as a small stats module
+showing tuple returns, unpacking, and `*args` packing),
+`top_letter_report.py` (letter histogram over the chapter-local
+`words.txt` ranked via `(count, letter)` key tuples, with
+`second_element` as a sort key and `invert_dict` grouping letters by
+count — Chapter 12 tuple comparison combined with Chapter 11
+counters), and `packing_and_zip.py` (`*args` total/average, `zip`
+pairing of two score lists with unpacking, and unpacking into a
+call via `divmod(*pair)`). The demo's exercise-solution functions moved
+to a new agent-only `## Reference Solutions` section in
+`.github/instructions/chapter12.instructions.md`, adapted to the
+scaffolds' signatures: `shift_word` (ex02), `most_frequent_letters`
+plus `second_element` (ex03), `build_anagram_dict` plus `sort_word`
+and the `value_length`/`find_anagram_groups` program part (ex04),
+`word_distance` (ex05), `is_metathesis` plus an adapted
+`find_metathesis_pairs` program part (ex06 — now the two-word test the
+scaffold specifies, with an anagram check the demo's whole-list
+version got for free from its grouping), and `get_children` /
+`is_reducible` plus a longest-word driver (ex07 — now the scaffold's
+two-argument `word_set` signature; memoization noted as optional). All
+scaffold doctests verified green against these solutions (16/16
+passing); the reducible-words driver re-verified over the full
+`words.txt` (6,726 reducible words; longest 10 letters). Solution-
+awareness and environment-default lines updated to point at the new
+section and examples; README Chapter Guide row updated.
+
+### 2026-08-22 — Chapter 11: demo_dictionaries.py replaced by examples/ (M7 t13)
+
+`chapter11/demo_dictionaries.py` deleted; three new production-style
+worked examples added under `chapter11/examples/`: `word_frequency_report.py`
+(first-letter and word-length histograms over the chapter-local
+`words.txt`, built with the `get(key, 0) + 1` collection pattern and
+`key_with_max_count` scanning — Chapter 11 dictionaries combined with
+Chapter 8 file reading), `inverted_index.py` (letter → list of words,
+using the list-of-values accumulation pattern `index[first] =
+index.get(first, []) + [word]` and KeyError-safe `words_starting_with`
+lookups), and `fibonacci_memo.py` (the reading's slow vs. memoized
+fibonacci compared by counting recursive calls instead of timing). The
+demo's exercise-solution functions (`value_counts_get`, `has_duplicates`,
+`find_repeats`, `add_counters`, `is_interlocking`) moved to a new
+agent-only `## Reference Solutions` section in
+`.github/instructions/chapter11.instructions.md`, replacing the
+`# NOTE:` solution markers that the 2026-08-20 Chapter 11 deep pass had
+added to the demo (the solution code itself is carried over unchanged
+from that corrected demo; the deep pass's transcript `TypeError`
+wording fix stays in the reading and Common Pitfalls). `is_interlocking`
+now carries the scaffold's required-`word_set` signature and third
+False-doctest instead of the demo's optional-argument version. All five
+solutions verified against their scaffold doctests (13/13 passing);
+capstones re-verified (113,783 words; interlocking loop uses the
+two-argument call fixed on 2026-08-17). Solution-awareness and
+environment-default lines updated to point at the new section and
+examples; README Chapter Guide row updated.
+
+### 2026-08-22 — Chapter 10: demo_lists.py replaced by examples/ (M7 t12)
+
+`chapter10/demo_lists.py` deleted; three new production-style worked
+examples added under `chapter10/examples/`: `word_filter.py` (loading
+the chapter-local `words.txt` into a list, filtering by length range,
+counting words containing a letter — Chapter 10 lists combined with
+Chapter 8 file reading), `shopping_list.py` (an interactive manager
+wrapping `append`, `remove`, `pop`, `index`, and `count` with
+membership tests and a summary, showing mutation through list
+parameters), and `list_chunks.py` (splitting a list into chunks with
+slices and contrasting the aliasing of `b = a` with the copy made by
+`b = a[:]`). The demo's exercise-solution functions (`is_anagram`,
+`is_palindrome`, `reverse_sentence`, `total_length`) moved to a new
+agent-only `## Reference Solutions` section in
+`.github/instructions/chapter10.instructions.md`; each was verified
+against its scaffold's doctests (14/14 passing) and the capstone
+numbers (anagrams of `takes`; 7 palindromes with 7+ letters;
+total length 902,728). Solution-awareness lines updated to point
+there; README Chapter Guide row updated to the new examples.
+
+### 2026-08-22 — Chapter 9: demo_strings_re.py replaced by examples/ (M7 t11)
+
+`chapter09/demo_strings_re.py` deleted; two new production-style
+worked examples added under `chapter09/examples/`: `dracula_report.py`
+(line/mention counts over the chapter-local `pg345_cleaned.txt` using
+Chapter 8 counters and search patterns combined with Chapter 9 string
+methods and slicing) and `regex_report.py` (`re.search`, `re.match`,
+and `re.sub` over a built-in sample text, including alternation,
+optional characters, a phone-number pattern, and British-to-American
+spelling substitution). The demo's exercise-solution functions
+(`head`, `check_word`, `check_word2`) moved to a new agent-only
+`## Reference Solutions` section in
+`.github/instructions/chapter09.instructions.md`, with the Monte
+Cristo project noted as an approach-level reference (pattern
+`\bpale(s|d|ness)?\b|\bpallor\b`, 223 case-sensitive lines); each
+solution was verified against its scaffold's doctests. Solution-
+awareness lines updated to point there.
+
+### 2026-08-22 — Chapter 8: demo_iteration_search.py replaced by examples/ (M7 t10)
+
+`chapter08/demo_iteration_search.py` deleted; three new production-style
+worked examples added under `chapter08/examples/`: `word_list_report.py`
+(counting words in `words.txt`, longest/shortest via running max/min
+accumulators, percentage containing "e"), `collatz_counter.py` (`while`
+loops with step counters and conditional updates, plus a hardest-number
+search), and `letter_counter.py` (linear search over a string with an
+index variable and `len`, combined with Chapter 7 return-value design
+including a sentinel index). The demo's exercise-solution functions
+(`uses_none`, `uses_only`, `uses_all`, `check_word`, `word_score`,
+`uses_all` composed from `uses_any`) moved to a new agent-only
+`## Reference Solutions` section in
+`.github/instructions/chapter08.instructions.md`; solution-awareness
+lines updated to point there.
+
+### 2026-08-22 — Chapter 7: demo_return_values.py replaced by examples/ (M7 t9)
+
+`chapter07/demo_return_values.py` deleted; three new production-style
+worked examples added under `chapter07/examples/`: `geometry_helpers.py`
+(the reading's `circle_area` and incrementally developed `distance` as
+pure functions with doctests, plus `is_same_point` composing one
+function's return value in an expression), `recursive_math.py` (the
+demo's `factorial` with `isinstance` input validation, `fibonacci`, and
+a `factorial_verbose` scaffolding variant showing the flow of execution
+with a doctest on its printed output), and `leap_year.py` (new: boolean
+functions in the concise `return x % y == 0` form — `is_divisible` and
+`is_leap_year` with conditional returns — plus a `leap_years` for-loop
+printer and an `input()` + `int()` conversion in `main`). None contain
+exercise solutions; only chapters 7 and earlier concepts are used (no
+`while`, no lists/dicts). Refs updated in
+`.github/instructions/chapter07.instructions.md` (solution awareness
+rewritten to the new convention — examples/ = worked programs, no
+exercise solutions; coach with hints, never paste; scaffold doctests are
+the executable spec; this pure worked-example chapter gets no
+`## Reference Solutions` section) and the README Chapter Guide row.
+The reading contained no references to the demo script, so it is
+unchanged.
+
+### 2026-08-22 — Chapter 6: demo scripts replaced by examples/ (M7 t8)
+
+The two demo scripts (`countdown.py`, `draw_tree.py`) deleted; three new
+production-style worked examples added under `chapter06/examples/`:
+`rocket_launch.py` (the old recursive `countdown`/`print_n_times` demo
+re-cast as a launch countdown with base-case/recursive-case docstrings
+and a `main()` guard), `fractal_tree.py` (the old recursive turtle tree
+with the same window/`exitonclick` pattern, now under an `if __name__ ==
+"__main__":` guard), and `guess_the_number.py` (new: a fixed-tries
+number-guessing game combining `input()` + `int()` conversion, chained
+conditionals for feedback, a boolean `won` flag, a top-level `for` loop,
+and a final win/lose conditional — no `while` loops, no later-chapter
+concepts). None contain exercise solutions. Refs updated in the reading
+(Code Exploration section and Exercise 4), `.github/instructions/chapter06.instructions.md`
+(solution awareness rewritten to the new convention — examples/ = worked
+programs, no exercise solutions; coach with hints, never paste; Exercise 4
+now points at `examples/fractal_tree.py`), and the README Chapter Guide row.
+
+### 2026-08-22 — Chapter 5: turtle demo scripts replaced by examples/ (M7 t7)
+
+The three demo scripts (`draw_square.py`, `draw_shapes.py`, `draw_snail.py`)
+deleted; two new production-style worked examples added under
+`chapter05/examples/`: `shapes_kit.py` (the chapter's generalization chain —
+`square`, `polyline`, `polygon`, `arc`, `circle` — composed in a `main()`
+that draws a square, heptagon, circle, and half-circle arc, with a `hop()`
+pen-up/pen-down repositioning helper) and `snail.py` (the old snail shape:
+`polygon` + `arc` + `circle` composed into one continuous drawing). Both
+carry over the demo scripts' worked content unchanged — the π-based arc
+step math (`arc_length = 2 * pi * r * angle / 360`, `length = arc_length /
+n`, `step_angle = angle / n`) and the pen-up/pen-down move handling — plus
+the original `speed`/`exitonclick` window pattern, now under `if __name__
+== "__main__":` guards. No exercise solutions appear in the examples (the
+pie/flower code stays only in the scaffolds). Refs updated in the reading
+tip, `.github/instructions/chapter05.instructions.md` (solution awareness
+rewritten to the new convention — examples/ = worked turtle programs, no
+exercise solutions; coach with hints), and the README Chapter Guide row.
+
+### 2026-08-22 — Chapter 4: demo_functions.py replaced by examples/ (M7 t6)
+
+`chapter04/demo_functions.py` deleted; three new production-style worked
+examples added under `chapter04/examples/`: `greeting_card.py` (void
+functions, one function calling another, string repetition, `input()`),
+`recipe_scaler.py` (`input()` + `int()`, arithmetic, small functions), and
+`countdown_timer.py` (`for` loops with `range()`, parameterized void
+functions). None contain exercise solutions — the demo's worked content was
+re-cast as standalone programs. Refs updated in the reading (Code
+Exploration section) and `.github/instructions/chapter04.instructions.md`
+(solution-awareness line rewritten; the stale "exercise solutions" wording
+in the Environment Defaults bullet fixed). Pure worked-example chapter — no
+`## Reference Solutions` section created. README Chapter Guide row now links
+the three example files.
+
+### 2026-08-22 — Chapter 3: bug-hunt scripts moved to exercises/ + new practice exercises (M7 t5)
+
+The two bug-hunt scripts `demo_print.py` and `demo_input.py` moved from the
+chapter root into `chapter03/exercises/` as `ex03_script_print.py` and
+`ex04_input_types.py` (intentional bugs preserved; short "find the bug"
+module docstrings added). Three new house-shape scaffold exercises added to
+close the chapter's zero-scaffold gap: `ex05_bill_total.py`,
+`ex06_greeting.py`, `ex07_celsius_to_fahrenheit.py` (arithmetic, string
+concatenation, and conversion/precedence respectively; doctests are the spec).
+Reading exercise list (now 7 numbered exercises), `.github/instructions/
+chapter03.instructions.md` (solution-awareness line rewritten, Exercise 5–7
+coaching flows, and a new agent-only `## Reference Solutions` section), and the
+README Chapter Guide row all updated to the new paths and counts.
+
+### 2026-08-22 — Chapter 2: chaos.py re-homed to examples/ (M7 t4)
+
+`chapter02/chaos.py` moved to `chapter02/examples/chaos.py`, gaining a short
+module docstring (Chapter 2's single worked example; code otherwise
+unchanged). No new exercise scaffolds — the chapter's exercises remain
+REPL drills plus the chaos.py exploration. Refs updated in the reading
+(Exercise 3), `.github/instructions/chapter02.instructions.md`
+(solution-awareness line and Exercise 3 flow), and the README Chapter
+Guide.
+
+### 2026-08-22 — M7 examples restructure: global convention changes
+
+M7 examples restructure begins: global convention changes — per-chapter
+`examples/` directories replace demo scripts; exercise solutions move from
+demo files into per-chapter instructions' agent-only `## Reference Solutions`
+sections; the `# NOTE:` demo solution-marker convention is retired. Affected
+files: AGENTS.md, README.md, .github/copilot-instructions.md. Per-chapter
+content changes follow in subsequent tasks.
 
 ### 2026-08-22 — Chapter 14: ex02 converted to doctest shape (author decision)
 

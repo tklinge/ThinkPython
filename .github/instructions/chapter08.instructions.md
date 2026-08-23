@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Functions with return values, conditionals, type annotations (Chapters 4–7).
 
-**Solution awareness:** `demo_iteration_search.py` contains solutions to exercises. Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -32,7 +32,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_iteration_search.py` for helper functions and exercise solutions.
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
 
 ## Teaching Persona
 
@@ -87,3 +87,157 @@ File: `exercises/ex07_uses_all_from_uses_any.py`. A working `uses_any` is in the
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (strings in depth, lists, file I/O), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+Extracted from the chapter's former demo script. Note that `check_word` and `word_score` assume the learner's `uses_only` and `uses_all` from earlier exercises are in scope (standalone versions are included below for verification).
+
+### Exercise 1: uses_none (`exercises/ex01_uses_none.py`)
+
+```python
+def uses_none(word: str, forbidden: str) -> bool:
+    """Check whether a word avoids forbidden letters.
+
+    >>> uses_none('banana', 'xyz')
+    True
+    >>> uses_none('apple', 'efg')
+    False
+    >>> uses_none('', 'abc')
+    True
+    """
+    for letter in word.lower():
+        if letter in forbidden.lower():
+            return False
+    return True
+```
+
+Equally valid (composed, as shown in Exercise 5 of the reading): `return not uses_any(word, forbidden)` once `uses_any` exists.
+
+### Exercise 2: uses_only (`exercises/ex02_uses_only.py`)
+
+```python
+def uses_only(word: str, available: str) -> bool:
+    """Check whether a word uses only the available letters.
+
+    >>> uses_only('banana', 'ban')
+    True
+    >>> uses_only('apple', 'apl')
+    False
+    """
+    for letter in word.lower():
+        if letter not in available.lower():
+            return False
+    return True
+```
+
+### Exercise 3: uses_all (`exercises/ex03_uses_all.py`)
+
+```python
+def uses_all(word: str, required: str) -> bool:
+    """Check whether a word uses all required letters.
+
+    >>> uses_all('banana', 'ban')
+    True
+    >>> uses_all('apple', 'api')
+    False
+    """
+    for letter in required.lower():
+        if letter not in word.lower():
+            return False
+    return True
+```
+
+The loop is over the REQUIRED letters, not the word.
+
+### Exercise 4: Spelling Bee (`exercises/ex04_spelling_bee.py`)
+
+```python
+def check_word(word: str, available: str, required: str) -> bool:
+    """Check whether a word is acceptable for Spelling Bee.
+
+    Must be at least 4 letters, use only available letters,
+    and include the required letter.
+
+    >>> check_word('color', 'ACDLORT', 'R')
+    True
+    >>> check_word('ratatat', 'ACDLORT', 'R')
+    True
+    >>> check_word('rat', 'ACDLORT', 'R')
+    False
+    >>> check_word('told', 'ACDLORT', 'R')
+    False
+    >>> check_word('bee', 'ACDLORT', 'R')
+    False
+    """
+    if len(word) < 4:
+        return False
+    if not uses_all(word, required):
+        return False
+    return uses_only(word, available)
+
+
+def word_score(word: str, available: str) -> int:
+    """Compute the score for an acceptable Spelling Bee word.
+
+    Four-letter words: 1 point.
+    Longer words: 1 point per letter.
+    Pangrams (use all available letters): +7 bonus.
+
+    >>> word_score('card', 'ACDLORT')
+    1
+    >>> word_score('color', 'ACDLORT')
+    5
+    >>> word_score('cartload', 'ACDLORT')
+    15
+    """
+    length = len(word)
+    if length <= 4:
+        score = 1
+    else:
+        score = length
+
+    # Check for pangram
+    if uses_all(word, available):
+        score += 7
+
+    return score
+```
+
+Assumes `uses_only` (Exercise 2) and `uses_all` (Exercise 3) are in scope; both are case-sensitive here, which works because the available/required strings are uppercase in the puzzle context.
+
+### Exercise 5: uses_all from uses_only (`exercises/ex05_composing_functions.py`)
+
+```python
+def uses_all(word: str, required: str) -> bool:
+    """Checks whether a word uses all required letters.
+
+    >>> uses_all('banana', 'ban')
+    True
+    >>> uses_all('apple', 'api')
+    False
+    """
+    return uses_only(required, word)
+```
+
+Every letter of `required` is a letter available in `word` — the arguments swap.
+
+### Exercise 7: uses_all from uses_any (`exercises/ex07_uses_all_from_uses_any.py`)
+
+```python
+def uses_all(word: str, required: str) -> bool:
+    """Check whether a word uses all required letters.
+
+    >>> uses_all('banana', 'ban')
+    True
+    >>> uses_all('apple', 'api')
+    False
+    """
+    for letter in required:
+        if not uses_any(word, letter):
+            return False
+    return True
+```
+
+Every single required letter must appear in the word; `uses_any(word, letter)` checks one letter at a time (it lowercases both arguments, so case is handled).

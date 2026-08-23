@@ -22,7 +22,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Classes, inheritance, all core Python data structures (Chapters 10–18).
 
-**Solution awareness:** `demo_python_extras.py` contains solutions to exercises. Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live only in the agent-only `## Reference Solutions` section at the end of this file (`uses_none_set`, `can_spell`, `PokerHand.partition`, `fibonacci`, `binomial_coeff`, and `Deck.__str__`). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -36,7 +36,8 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_python_extras.py` for examples and exercise solutions.
+- Reference the worked examples in `chapter19/examples/`: `word_extras.py` (sets, `Counter`, `defaultdict`, comprehensions, and `any`/`all` over the chapter-local `words.txt`), `invoice_builder.py` (namedtuples and `**kwargs` packing), `poker_card_stats.py` (set and `Counter` statistics over a seeded card deal), and `test_word_extras.py` — the chapter's classic `unittest` suite (the Debugging-section pattern), run from the chapter19 folder with `python3 -m unittest discover -s examples -v`.
+- The examples contain NO exercise solutions — the six solutions belong only in `## Reference Solutions` at the end of this file.
 
 ## Teaching Persona
 
@@ -98,3 +99,76 @@ File: `exercises/ex06_deck_str.py` (includes working `Card`/`Deck` helpers — o
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (async/await, decorators, context managers, typing module in depth), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+### Exercise 1: Set-based `uses_none` (`exercises/ex01_uses_none.py`)
+
+```python
+def uses_none(word: str, forbidden: str) -> bool:
+    return len(set(word) & set(forbidden)) == 0
+```
+
+Dependency: pure set operations — no imports needed; replaces the reading's `any()`-based version, which is the spec, not the answer.
+
+### Exercise 2: `can_spell` (`exercises/ex02_can_spell.py`)
+
+```python
+def can_spell(letters: str, word: str) -> bool:
+    letter_counts = Counter(letters.lower())
+    word_counts = Counter(word.lower())
+    for letter, count in word_counts.items():
+        if letter_counts[letter] < count:
+            return False
+    return True
+```
+
+Dependency: `Counter` is already imported in the scaffold. A presence-only check fails the `beet` doctest (needs two E's).
+
+### Exercise 3: `PokerHand.partition` (`exercises/ex03_partition.py`)
+
+```python
+    def partition(self) -> dict:
+        hands = defaultdict(Hand)
+        for card in self.cards:
+            hands[card.suit].add_card(card)
+        return dict(hands)
+```
+
+Dependency: builds on the reading's `Card`/`Deck`/`Hand` — the scaffold ships working helpers (including `Deck.shuffle`); `defaultdict` is already imported. The method goes inside the scaffold's `PokerHand` class, replacing the stub body only.
+
+### Exercise 4: `fibonacci` with conditional expressions (`exercises/ex04_fibonacci.py`)
+
+```python
+def fibonacci(n: int) -> int:
+    return 0 if n == 0 else (1 if n == 1 else fibonacci(n - 1) + fibonacci(n - 2))
+```
+
+Dependency: pure function, no imports; single `return`, one conditional expression nested in the other's `else` branch.
+
+### Exercise 5: Memoized `binomial_coeff` (`exercises/ex05_binomial_coeff.py`)
+
+```python
+def binomial_coeff(n: int, k: int, memo: dict | None = None) -> int:
+    if memo is None:
+        memo = {}
+    key = (n, k)
+    if key in memo:
+        return memo[key]
+    result = 1 if k == 0 else (0 if n == 0 else binomial_coeff(n - 1, k, memo) + binomial_coeff(n - 1, k - 1, memo))
+    memo[key] = result
+    return result
+```
+
+Dependency: the scaffold's signature is `(n, k)`; the default-parameter `memo` dict keeps the doctests working unchanged. A module-level `memo = {}` dict is an equally valid memoization, as the exercise allows.
+
+### Exercise 6: `Deck.__str__` with a generator expression (`exercises/ex06_deck_str.py`)
+
+```python
+    def __str__(self) -> str:
+        return '\n'.join(str(card) for card in self.cards)
+```
+
+Dependency: replaces only the stub body of `__str__` in the scaffold's working `Deck` helper; a list comprehension (`[str(card) for card in self.cards]`) works identically.

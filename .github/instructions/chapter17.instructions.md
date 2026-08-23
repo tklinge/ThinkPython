@@ -19,7 +19,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Methods, `__init__`, `__str__`, operator overloading (Chapter 16).
 
-**Solution awareness:** `demo_classes_and_objects.py` contains the chapter's reading examples plus solutions to all five exercises (Line.__eq__, both midpoint methods, make_cross, and the Circle class). `draw_shapes.py` draws the chapter's Point/Line/Rectangle examples (no exercise solutions). Do NOT provide these directly.
+**Solution awareness:** The `## Reference Solutions` section at the end of this file contains solutions to all five exercises (Line.__eq__, both midpoint methods, make_cross, and the Circle class). The `examples/` programs (`shape_library.py`, `axes_and_rectangle.py`) contain only the reading's classes and the visual axes/rectangle demo — no exercise solutions. Do NOT provide the reference solutions directly.
 
 ## Core Response Style (Required)
 
@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + Python scripts** (turtle requires a graphical environment).
 
-- Reference `demo_classes_and_objects.py` and `draw_shapes.py` for class definitions and drawing functions.
+- Reference the `examples/` programs (`shape_library.py` for the `Point`/`Line`/`Rectangle` classes and the copy/polymorphism demo, `axes_and_rectangle.py` for the turtle drawing with the y-axis flip); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 
 ## Teaching Persona
 
@@ -77,9 +77,89 @@ File: `exercises/ex05_circle_class.py` (includes working `Point`, `Line`, and `R
 
 - **Shallow copy with nested objects**: `copy.copy(rect)` copies the Rectangle but not its corner Point. Modifying the copied rect's corner modifies the original.
 - **Method chaining**: `p1.translate(1, 2).translate(3, 4)` doesn't work if `translate` returns `None`. Guide toward methods that return `self` or separate calls.
-- **`turtle` coordinate system**: This chapter's coordinates follow the screen convention — `(0, 0)` at the upper-left, with positive y going DOWN, upside-down compared to the Cartesian plane from math class. The turtle screen, however, has its origin at the center of the window with positive y going UP, so the reading's raw-coordinate turtle calls draw pictures that appear flipped relative to the object diagrams (`draw_shapes.py` flips the y-axis to line them up). This causes confusion when predicting where objects will draw.
+- **`turtle` coordinate system**: This chapter's coordinates follow the screen convention — `(0, 0)` at the upper-left, with positive y going DOWN, upside-down compared to the Cartesian plane from math class. The turtle screen, however, has its origin at the center of the window with positive y going UP, so the reading's raw-coordinate turtle calls draw pictures that appear flipped relative to the object diagrams (`examples/axes_and_rectangle.py` flips the y-axis to line them up). This causes confusion when predicting where objects will draw.
 - **Object diagram complexity**: When multiple objects reference each other, diagrams get complex. Guide learners to trace references step by step.
 
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (inheritance, MRO, abstract classes), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+### Exercise 1: Line.__eq__ (`exercises/ex01_line_eq.py`)
+
+The scaffold provides `Point` (with the reading's `__eq__`) and a `Line` class missing `__eq__`. The method must accept the endpoints in either order, and it is transitive because it leans on `Point.__eq__`:
+
+```python
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Line):
+            return False
+        return (self.p1 == other.p1 and self.p2 == other.p2) or \
+               (self.p1 == other.p2 and self.p2 == other.p1)
+```
+
+### Exercise 2: Line.midpoint (`exercises/ex02_line_midpoint.py`)
+
+The scaffold provides `Point` and a `Line` class missing `midpoint`. True division — the doctests expect float coordinates (`Point(150.0, 0.0)`, `Point(0.0, 75.0)`):
+
+```python
+    def midpoint(self) -> Point:
+        x = (self.p1.x + self.p2.x) / 2
+        y = (self.p1.y + self.p2.y) / 2
+        return Point(x, y)
+```
+
+### Exercise 3: Rectangle.midpoint (`exercises/ex03_rectangle_midpoint.py`)
+
+The scaffold provides `Point` and a `Rectangle` class (width, height, corner) missing `midpoint`. The center is the corner offset by half the width and half the height:
+
+```python
+    def midpoint(self) -> Point:
+        x = self.corner.x + self.width / 2
+        y = self.corner.y + self.height / 2
+        return Point(x, y)
+```
+
+### Exercise 4: Rectangle.make_cross (`exercises/ex04_rectangle_make_cross.py`)
+
+The scaffold provides `Point`, `Line` (with a working `midpoint` from Exercise 2), and `Rectangle` with `make_points`/`make_lines`, missing `make_cross`. Compose: make_lines → each line's midpoint → pair opposite midpoints (make_lines runs top, right, bottom, left, so pair 0 with 2 and 1 with 3):
+
+```python
+    def make_cross(self) -> tuple[Line, Line]:
+        lines = self.make_lines()
+        midpoints = [line.midpoint() for line in lines]
+        # midpoints[0] = top side, midpoints[1] = right side
+        # midpoints[2] = bottom side, midpoints[3] = left side
+        return Line(midpoints[0], midpoints[2]), Line(midpoints[1], midpoints[3])
+```
+
+### Exercise 5: Circle class (`exercises/ex05_circle_class.py`)
+
+The scaffold provides `Point`, `Line`, and `Rectangle` (with working `midpoint`) plus an empty `Circle` class with three stubs. Fill `__init__`, `__str__`, and `draw`; the `draw` body follows the `draw_circle` guide function in the scaffold's module docstring, positioned at the top of the circle (`center.y - radius`) in raw coordinates:
+
+```python
+    def __init__(self, center: Point, radius: float) -> None:
+        self.center = center
+        self.radius = radius
+
+    def __str__(self) -> str:
+        return f'Circle({self.center}, {self.radius})'
+
+    def draw(self) -> None:
+        radius = self.radius
+        circumference = 2 * math.pi * radius
+        n = 30
+        length = circumference / n
+        angle = 360 / n
+        penup()
+        setpos(self.center.x, self.center.y - radius)
+        pendown()
+        left(angle / 2)
+        for i in range(n):
+            forward(length)
+            left(angle)
+```
+
+No doctests — the visual `__main__` test is the capstone: the circle must fit the square, touching all four sides.

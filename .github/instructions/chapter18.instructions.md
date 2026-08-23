@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Classes, methods, operators, shallow/deep copy (Chapters 15–17).
 
-**Solution awareness:** `demo_inheritance.py` contains the chapter's reading examples plus solutions to all seven exercises (Trick.find_winner and the six PokerHand methods, plus the Kangaroo bug). Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live only in the agent-only `## Reference Solutions` section at the end of this file (Trick.find_winner and the six PokerHand methods, plus the Kangaroo bug fix). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -34,8 +34,8 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_inheritance.py` for class definitions and helper functions.
-- The demo script includes: `Card`, `Deck`, `Hand`, `BridgeHand`, `PokerHand`, `Trick`, `Kangaroo`.
+- Reference `chapter18/examples/` for the chapter's class definitions and helper functions: `deck_report.py` (Card/Deck with a seeded shuffle and a summary report), `bridge_hand_deal.py` (the full `Card` → `Deck` → `Hand` → `BridgeHand` hierarchy, `isinstance` checks, `move_cards`), and `mro_report.py` (MRO debugging with `find_defining_class`).
+- The examples contain NO exercise solutions — `Trick`, `PokerHand`'s classification methods, and the fixed `Kangaroo` belong only in `## Reference Solutions`.
 
 ## Teaching Persona
 
@@ -97,3 +97,142 @@ File: `exercises/ex07_kangaroo.py`. Have the learner run it first — both pouch
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (abstract base classes, multiple inheritance depth, `super()`, descriptors, `@property`, `__slots__`, metaclasses), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+Base-class context: Exercises 1–6 build on the reading's `Card` and `Deck` classes (also in `examples/deck_report.py` and `examples/bridge_hand_deal.py`) plus the minimal `Hand` below, and exercises 2–6 add a `PokerHand(Hand)` with the two working helpers `get_suit_counts` and `get_rank_counts` (scaffolds ex02–ex06 include these):
+
+```python
+class Hand(Deck):
+    """Represents a hand of playing cards."""
+
+    def __init__(self, label: str = '') -> None:
+        self.label = label
+        self.cards = []
+
+
+class PokerHand(Hand):
+    """Represents a poker hand."""
+
+    def get_suit_counts(self) -> dict[int, int]:
+        counter = {}
+        for card in self.cards:
+            key = card.suit
+            counter[key] = counter.get(key, 0) + 1
+        return counter
+
+    def get_rank_counts(self) -> dict[int, int]:
+        counter = {}
+        for card in self.cards:
+            key = card.rank
+            counter[key] = counter.get(key, 0) + 1
+        return counter
+```
+
+### Exercise 1: `Trick.find_winner`
+
+```python
+class Trick(Deck):
+    """Represents a trick in contract bridge."""
+
+    def find_winner(self) -> int:
+        led_suit = self.cards[0].suit
+        winning_index = 0
+        for i in range(1, len(self.cards)):
+            if (self.cards[i].suit == led_suit and
+                    self.cards[i].rank > self.cards[winning_index].rank):
+                winning_index = i
+        return winning_index
+```
+
+### Exercise 2: `PokerHand.has_flush`
+
+```python
+    def has_flush(self) -> bool:
+        for count in self.get_suit_counts().values():
+            if count >= 5:
+                return True
+        return False
+```
+
+### Exercise 3: `PokerHand.has_straight`
+
+The scaffold pre-fills the Ace bookkeeping (note it stores `0` for absent Ace positions, so the rank list must be filtered to nonzero counts):
+
+```python
+    def has_straight(self, n: int = 5) -> bool:
+        counter = self.get_rank_counts()
+        aces = counter.get(1, 0) + counter.get(14, 0)
+        counter[1] = aces
+        counter[14] = aces
+
+        ranks = sorted(r for r in counter if counter[r] > 0)
+        for i in range(len(ranks) - n + 1):
+            if all(ranks[i + j] == ranks[i] + j for j in range(1, n)):
+                return True
+        return False
+```
+
+### Exercise 4: `PokerHand.has_straightflush`
+
+(scaffold includes a working `has_straight` from Exercise 3; the scaffold also imports `deepcopy`)
+
+```python
+    def has_straightflush(self) -> bool:
+        suits: dict[int, list[Card]] = {}
+        for card in self.cards:
+            suits.setdefault(card.suit, []).append(card)
+        for suit_cards in suits.values():
+            if len(suit_cards) < 5:
+                continue
+            temp_hand = PokerHand('temp')
+            for card in suit_cards:
+                temp_hand.put_card(card)
+            if temp_hand.has_straight():
+                return True
+        return False
+```
+
+### Exercise 5: `PokerHand.check_sets` (`has_pair` is pre-written in the scaffold)
+
+```python
+    def check_sets(self, *need_list: int) -> bool:
+        rank_counts = self.get_rank_counts()
+        counts = sorted(rank_counts.values(), reverse=True)
+        for need in need_list:
+            found = False
+            for count in counts:
+                if count >= need:
+                    found = True
+                    counts.remove(count)
+                    break
+            if not found:
+                return False
+        return True
+```
+
+### Exercise 6: `PokerHand.has_full_house`
+
+(scaffold includes a working `check_sets` from Exercise 5)
+
+```python
+    def has_full_house(self) -> bool:
+        return self.check_sets(3, 2)
+```
+
+### Exercise 7: Kangaroo (the fix)
+
+The bug is the mutable default argument `contents=[]` (created once at function-definition time and shared by every instance). The fix:
+
+```python
+    def __init__(self, name: str, contents: list[object] | None = None) -> None:
+        self.name = name
+        if contents is None:
+            self.contents = []
+        else:
+            self.contents = contents
+```
+
+(`__str__` and `put_in_pouch` are unchanged from the scaffold.)

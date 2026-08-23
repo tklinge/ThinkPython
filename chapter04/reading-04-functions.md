@@ -568,7 +568,13 @@ An operator, denoted with a percent sign (`%`), that works on integers and retur
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in one place, run the file [chapter04/demo_functions.py](demo_functions.py). It demonstrates function definitions, parameters, `for` loops, type conversion, fruitful vs. void functions, and floor division. You don't need to understand every line yet — the goal is to see how the pieces fit together.
+The `examples/` folder contains three small, runnable programs that combine this chapter's concepts — function definitions, parameters, void functions, `for` loops with `range()` — with earlier material like string repetition, `input()`, and type conversion:
+
+- [examples/greeting_card.py](examples/greeting_card.py) builds a greeting card from a name typed with `input()`, showing one function calling another function.
+- [examples/recipe_scaler.py](examples/recipe_scaler.py) reads a number of servings with `input()` and `int()`, then uses small functions and arithmetic to print a scaled recipe.
+- [examples/countdown_timer.py](examples/countdown_timer.py) runs a `for` loop countdown and announces the launch.
+
+You can run any of them from the VS Code terminal, for example `python3 examples/greeting_card.py`. You don't need to understand every line yet — the goal is to see how the pieces fit together. Open each file and ask your coding assistant to walk you through it, predicting what each function does before you run it.
 
 ## Exercises
 

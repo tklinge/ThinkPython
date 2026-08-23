@@ -679,7 +679,7 @@ The result of a hash function, especially when it is used to check whether two o
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in one place, run the file [`demo_files_and_databases.py`](demo_files_and_databases.py). It demonstrates file paths, f-strings, YAML serialization, shelve key-value stores, MD5 hashing and duplicate-file detection, and directory walking. Note that it also contains complete solutions to the exercises below — work through the exercises first, then run the demo to compare.
+If you want to see the chapter's concepts as runnable programs, try the three programs in the [`examples/`](examples/) folder: [`find_duplicates.py`](examples/find_duplicates.py) (walking the `photos` directory with `os.walk`, MD5 digests with `hashlib`, and a digest -> paths dictionary to report duplicates), [`load_config.py`](examples/load_config.py) (loading a YAML config file with `yaml.safe_load`, checking for missing keys, and a `try/except` for a missing file), and [`word_counter_shelf.py`](examples/word_counter_shelf.py) (a persistent word counter in a `shelve` store using the read-modify-write pattern). These are worked examples, not exercise solutions — work through the exercises below in their scaffold files.
 
 ## Exercises
 

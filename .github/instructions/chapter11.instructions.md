@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Lists, string methods, search patterns (Chapters 8–10).
 
-**Solution awareness:** `demo_dictionaries.py` contains solutions to exercises (value_counts_get, has_duplicates, find_repeats, add_counters, is_interlocking). Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -34,7 +34,9 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_dictionaries.py` for helper functions and exercise solutions.
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
+- The chapter's worked examples are in `examples/` (`word_frequency_report.py`, `inverted_index.py`, `fibonacci_memo.py`) — they contain no exercise solutions.
+- The word list is at `words.txt` (113,783 words, in this chapter directory).
 
 ## Teaching Persona
 
@@ -88,3 +90,113 @@ File: `exercises/ex05_is_interlocking.py`. Remind them of the slice syntax from 
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (tuples, classes, file I/O, sets), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+Extracted from the chapter's former `demo_dictionaries.py` script. None of these solutions depends on the demo's helper functions (`reverse_word`, `value_counts`, `is_palindrome`, `fibonacci_memo`), so no helpers are included.
+
+### Exercise 1: `value_counts_get` (`exercises/ex01_value_counts_get.py`)
+
+```python
+def value_counts_get(string: str) -> dict[str, int]:
+    """Count using the dict.get method (more concise version).
+
+    >>> value_counts_get('brontosaurus')
+    {'b': 1, 'r': 2, 'o': 2, 'n': 1, 't': 1, 's': 2, 'a': 1, 'u': 2}
+    >>> value_counts_get('a')
+    {'a': 1}
+    """
+    counter: dict[str, int] = {}
+    for letter in string:
+        counter[letter] = counter.get(letter, 0) + 1
+    return counter
+```
+
+### Exercise 2: `has_duplicates` (`exercises/ex02_has_duplicates.py`)
+
+```python
+def has_duplicates(t: list) -> bool:
+    """Check whether any element in a sequence appears more than once.
+
+    >>> has_duplicates('banana')
+    True
+    >>> has_duplicates('ambidextrously')
+    False
+    >>> has_duplicates([1, 2, 2])
+    True
+    >>> has_duplicates([1, 2, 3])
+    False
+    """
+    seen: dict = {}
+    for item in t:
+        if item in seen:
+            return True
+        seen[item] = True
+    return False
+```
+
+Capstone: the reading's loop finds words longer than 12 letters with no repeated letters (compare with the `unpredictably` guess).
+
+### Exercise 3: `find_repeats` (`exercises/ex03_find_repeats.py`)
+
+```python
+def find_repeats(counter: dict) -> list:
+    """Makes a list of keys with values greater than 1.
+
+    counter: dictionary that maps from keys to counts
+
+    returns: list of keys
+
+    >>> find_repeats({'b': 1, 'a': 3, 'n': 2})
+    ['a', 'n']
+    >>> find_repeats({1: 2, 2: 2, 3: 1})
+    [1, 2]
+    """
+    repeats: list = []
+    for key in counter:
+        if counter[key] > 1:
+            repeats.append(key)
+    return repeats
+```
+
+### Exercise 4: `add_counters` (`exercises/ex04_add_counters.py`)
+
+```python
+def add_counters(counter1: dict, counter2: dict) -> dict:
+    """Add two counter dictionaries together.
+
+    Returns a new dictionary with combined counts.
+
+    >>> add_counters({'a': 1, 'b': 2}, {'b': 3, 'c': 1})
+    {'a': 1, 'b': 5, 'c': 1}
+    >>> add_counters({'a': 1}, {'a': 2})
+    {'a': 3}
+    """
+    result = dict(counter1)
+    for key in counter2:
+        result[key] = result.get(key, 0) + counter2[key]
+    return result
+```
+
+### Exercise 5: `is_interlocking` (`exercises/ex05_is_interlocking.py`)
+
+```python
+def is_interlocking(word: str, word_set: dict[str, int]) -> bool:
+    """Return True if word can be split into two words from word_set
+    by taking alternating letters.
+
+    >>> is_interlocking('schooled', {'shoe': 1, 'cold': 1})
+    True
+    >>> is_interlocking('hello', {'hlo': 1, 'el': 1})
+    True
+    >>> is_interlocking('schooled', {'shoe': 1})
+    False
+    """
+    first = word[0::2]
+    second = word[1::2]
+    return first in word_set and second in word_set
+```
+
+Capstone: the reading's loop (len >= 8, using the chapter's `word_dict`) prints the interlocking words in the word list.

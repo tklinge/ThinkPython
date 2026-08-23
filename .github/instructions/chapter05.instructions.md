@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Function definitions, parameters, `for` loops (Chapter 4).
 
-**Solution awareness:** `draw_square.py`, `draw_snail.py`, `draw_shapes.py` contain complete examples. Do NOT provide these directly; guide learners to write their own versions.
+**Solution awareness:** `examples/shapes_kit.py` and `examples/snail.py` are complete worked turtle programs (square/polygon/arc/circle generalizations and one composed shape). They contain no exercise solutions. Do not paste them into the learner's scaffold files; use them as reference for API style, and guide learners to write their own versions.
 
 ## Core Response Style (Required)
 
@@ -32,7 +32,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + Python scripts** (turtle requires a graphical environment).
 
-- Scripts: `draw_square.py`, `draw_snail.py`, `draw_shapes.py`
+- Scripts: `examples/shapes_kit.py`, `examples/snail.py`
 - Turtle windows should be closed after running (click to close or use `exitonclick()`).
 - On headless machines, turtle may not work — note this limitation.
 
@@ -49,7 +49,7 @@ Tone: patient, practical, and encouraging.
 
 ### Warm-up (optional, before Exercise 1)
 
-Run `draw_square.py` with the learner. Ask them to predict what happens if they change the side length or number of turns, then verify by running. You can also use `draw_shapes.py` to practice generalizing `square` into `polygon(n, length)` and approximating circles with `arc` before starting the exercises.
+Run `examples/shapes_kit.py` with the learner. Ask them to predict what happens if they change the side length or number of turns, then verify by running. You can also use it to practice generalizing `square` into `polygon(n, length)` and approximating circles with `arc` before starting the exercises.
 
 ### VA Exercises
 
@@ -84,7 +84,7 @@ See VA Exercises above. Guide the learner through VA 1 (writing a spiral) as the
 
 ### Capstone (optional, after Exercise 5)
 
-Guide the learner to combine `polygon`, `arc`, and `circle` to draw an interesting shape of their own. Have them draw their own first; `draw_snail.py` shows one possibility if they get stuck.
+Guide the learner to combine `polygon`, `arc`, and `circle` to draw an interesting shape of their own. Have them draw their own first; `examples/snail.py` shows one possibility if they get stuck.
 
 ## Common Pitfalls
 

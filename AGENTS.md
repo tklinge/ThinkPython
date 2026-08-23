@@ -9,7 +9,7 @@ Conventions for editing this repository. History of completed editing/review pas
 ## Structure
 
 - `chapterXX/reading-XX-topic.md` — chapter readings (canonical content)
-- `chapterXX/demo_*.py` — supporting scripts; **some contain exercise solutions**
+- `chapterXX/examples/` — 1–3 practical, production-style example programs; **never contain exercise solutions**
 - `chapterXX/exercises/exNN_name.py` — exercise scaffold files: doctests + `# YOUR CODE HERE` stubs; the learner's working files
 - `chapterXX/*.txt`, `chapterXX/photos/` — data files, **localized in the chapter that uses them** (bare filenames in code, e.g. `words.txt`)
 - `.github/copilot-instructions.md` — global agent instructions
@@ -20,8 +20,8 @@ Conventions for editing this repository. History of completed editing/review pas
 - **Numbering offset:** repo chapter N = book chapter N−1 (e.g., `chapter02` = book Ch. 1). Cross-chapter references use repo numbering: `[Chapter X](../chapterXX/reading-XX-topic.md)`
 - **Code fences:** `python` for scripts and doctests, `text` for REPL transcripts (`>>>`), `bash` for shell. Never `python` fencing with `>>>` prompts (exception: doctests inside function docstrings)
 - **Type annotations:** full, modern syntax (`list[str]`, `-> None`)
-- **Scaffolds vs demos:** never copy solution code from a demo into a scaffold file; when coaching, work in the scaffold and give hints, not solutions
-- **Demo solution markers:** demos that contain complete exercise solutions mark them with a `# NOTE: …` comment (coach with hints, don't paste)
+- **Examples:** each chapter's `examples/` holds 1–3 practical, production-style programs bounded to that chapter's concepts (the chapter and earlier ones only): docstrings, type annotations, small functions, `if __name__ == "__main__":` guards. Examples never contain exercise solutions; when coaching, work in the learner's scaffold file and give hints, not solutions
+- **Reference Solutions:** exercise solutions live in an agent-only `## Reference Solutions` section of each chapter's `.github/instructions/chapterXX.instructions.md`; the coach may check learner work against them but never show or paste them. Scaffold doctests are the executable spec, and reference solutions must be kept in sync with the scaffolds
 - **Scaffold shape:** module docstring = exercise text; optional working helpers marked `# ---- Working helpers from the chapter's reading (not part of the exercise) ----`; doctests are the spec; `doctest.testmod(verbose=True)` runner (turtle/program exercises use a visual `__main__` block instead)
 - **Doctest state reset:** mutate shared state (`.clear()`), never rebind — doctests run in a copy of the module globals
 - **Attribution:** every chapter reading ends with the standard Attribution section; preserve it. Book-derived chapters (ch02–20) open with "Adapted from Chapter N−1 of *Think Python …*, 3rd edition, by Allen B. Downey (CC BY-NC-SA 4.0)"; ch01 (written for this edition) carries only the adaptation copyright/license + code license

@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Classes and functions, object diagrams (Chapter 15).
 
-**Solution awareness:** `demo_classes_and_methods.py` contains solutions to exercises. Do NOT provide these directly.
+**Solution awareness:** The `## Reference Solutions` section at the end of this file contains solutions to both exercises (the `Date` class suite and `Time.add_time`/`Time.__add__`). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -34,7 +34,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_classes_and_methods.py` for class definitions and helper functions.
+- Reference the `examples/` programs (`time_methods.py`, `money_arithmetic.py`) for the reading's `Time` class with its methods and for the special-method pattern on a new class; the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 
 ## Teaching Persona
 
@@ -80,3 +80,51 @@ File: `exercises/ex02_add_time_as_method.py`. Two subtasks on the provided `Time
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (inheritance, `super()`, properties, dataclasses), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+### Exercise 1: Date class with methods (`exercises/ex01_date_class_with_methods.py`)
+
+The scaffold provides an empty `Date` class. Build in order: `__init__` → `__str__` → `to_tuple` (the hint) → `is_after` (depends on `to_tuple` — it becomes a one-liner tuple comparison, reusing Chapter 12's tuple ordering):
+
+```python
+class Date:
+    """Represents a year, month, and day."""
+
+    def __init__(self, year: int, month: int, day: int) -> None:
+        self.year = year
+        self.month = month
+        self.day = day
+
+    def __str__(self) -> str:
+        return f'{self.year:04d}-{self.month:02d}-{self.day:02d}'
+
+    def to_tuple(self) -> tuple[int, int, int]:
+        return (self.year, self.month, self.day)
+
+    def is_after(self, other: Date) -> bool:
+        return self.to_tuple() > other.to_tuple()
+```
+
+Capstone: `print(birthday1)` shows `1933-06-22`; `birthday2.is_after(birthday1)` is `True` (strictly after — equal dates give `False`).
+
+### Exercise 2: add_time as a method (`exercises/ex02_add_time_as_method.py`)
+
+Builds on the scaffold's working `Time` helpers from the reading (`__init__`, `__str__`, `time_to_int`, static `int_to_time`); design-first total-seconds round trip. These must be added as indented methods inside the scaffold's `Time` class:
+
+```python
+    def add_time(self, hours: int, minutes: int, seconds: int) -> Time:
+        """Return a new Time that is the sum of self and the given duration."""
+        duration = Time(hours, minutes, seconds)
+        total = self.time_to_int() + duration.time_to_int()
+        return Time.int_to_time(total)
+
+    def __add__(self, other: Time) -> Time:
+        """Add two Time objects and return the sum as a new Time."""
+        total = self.time_to_int() + other.time_to_int()
+        return Time.int_to_time(total)
+```
+
+`__add__` delegates to the same total-seconds logic. Capstone: `start.add_time(1, 32, 0)` and `start + Time(1, 32, 0)` both print `11:12:00`, with `start` unchanged (`09:40:00`).

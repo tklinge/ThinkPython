@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Lists, dictionaries, tuples, file I/O (Chapters 10–14).
 
-**Solution awareness:** `demo_classes_and_functions.py` contains the chapter's reading examples plus solutions to all four exercises (subtract_time, is_after, the Date class functions, and make_copy/add_seconds). Do NOT provide these directly.
+**Solution awareness:** The `## Reference Solutions` section at the end of this file contains solutions to all four exercises (`subtract_time`, `is_after`, the `Date` class functions, and `make_copy`/`add_seconds`). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 
@@ -34,8 +34,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_classes_and_functions.py` for class definitions and helper functions.
-- The demo script includes: `Time`, `Date`, `print_time`, `make_time`, `increment_time`, `add_time`, `time_to_int`, `int_to_time`, and exercise solutions (including `make_copy` and `add_seconds`).
+- Reference the `examples/` programs (`time_library.py`, `copy_semantics.py`, `pure_vs_impure.py`) for the reading's helper functions (e.g. `Time`, `make_time`, `time_to_int`, `int_to_time`); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 
 ## Teaching Persona
 
@@ -86,3 +85,71 @@ File: `exercises/ex04_make_copy_add_seconds.py` (includes the chapter's `Time`, 
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (`__init__`, `__repr__`, operator overloading, inheritance), briefly answer if helpful, then reconnect to current chapter goals. Note that `__init__` and other special methods are covered in the next chapter.
+
+## Reference Solutions
+
+Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+### Exercise 1: Subtract time (`exercises/ex01_subtract_time.py`)
+
+Uses the scaffold's reading helpers (`Time`, `make_time`, `time_to_int`):
+
+```python
+def subtract_time(t1: Time, t2: Time) -> int:
+    return time_to_int(t1) - time_to_int(t2)
+```
+
+Capstone: `subtract_time(make_time(11, 12, 0), make_time(9, 40, 0))` is `5520`.
+
+### Exercise 2: is_after (`exercises/ex02_is_after.py`)
+
+Same helpers as Exercise 1:
+
+```python
+def is_after(t1: Time, t2: Time) -> bool:
+    return time_to_int(t1) > time_to_int(t2)
+```
+
+Capstone: equal times return `False` (strictly after).
+
+### Exercise 3: Date class (`exercises/ex03_date_class.py`)
+
+The scaffold provides the `Date` class. Build in order: `make_date` → `print_date` → `date_to_tuple` → `is_after` (the latter two depend on each other; `date_to_tuple` is the hint that makes comparison a one-liner). Uses the reading's Time patterns (make_*/print_*/base conversion) and VA 2's f-string format specifiers:
+
+```python
+def make_date(year: int, month: int, day: int) -> Date:
+    date = Date()
+    date.year = year
+    date.month = month
+    date.day = day
+    return date
+
+
+def print_date(date: Date) -> None:
+    print(f'{date.year:04d}-{date.month:02d}-{date.day:02d}')
+
+
+def date_to_tuple(date: Date) -> tuple[int, int, int]:
+    return (date.year, date.month, date.day)
+
+
+def is_after(date1: Date, date2: Date) -> bool:
+    return date_to_tuple(date1) > date_to_tuple(date2)
+```
+
+Capstone: `print_date(make_date(1933, 6, 22))` prints `1933-06-22`; `is_after(make_date(1933, 9, 17), make_date(1933, 6, 22))` is `True`.
+
+### Exercise 4: make_copy and add_seconds (`exercises/ex04_make_copy_add_seconds.py`)
+
+The scaffold provides `Time`, `make_time`, `time_to_int`, `int_to_time`, and `from copy import copy`:
+
+```python
+def make_copy(time: Time) -> Time:
+    return copy(time)
+
+
+def add_seconds(time: Time, seconds: int) -> Time:
+    return int_to_time(time_to_int(time) + seconds)
+```
+
+Capstone: the copy is a different object (`is` → `False`) whose mutations don't affect the original; `add_seconds(make_time(9, 40, 0), 3661)` gives `10:41:01` with the original unchanged.

@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** None. Assumes VS Code is set up (Chapter 1).
 
-**Solution awareness:** `chaos.py` is a complete example script — no exercises with hidden solutions.
+**Solution awareness:** `chapter02/examples/chaos.py` is the chapter's worked example program in the `examples/` folder — it contains NO exercise solutions. This chapter's exercises are REPL-based and exploratory; coach them with hints, never paste.
 
 ## Core Response Style (Required)
 
@@ -97,7 +97,7 @@ Interaction requirements:
 
 #### Exercise 3: Explore `chaos.py`
 
-Guide the learner through reading and running the complete program in `chapter02/chaos.py`.
+Guide the learner through reading and running the complete program in `chapter02/examples/chaos.py`.
 
 Prompt sequence:
 1. Run once with `0.1415`, then with a different value in 0–1, and compare outputs.

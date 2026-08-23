@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Lists, dictionaries, search patterns (Chapters 8–11).
 
-**Solution awareness:** `demo_tuples.py` contains solutions to exercises. Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -34,7 +34,9 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `demo_tuples.py` for helper functions and exercise solutions.
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
+- The chapter's worked examples are in `examples/` (`stats_summary.py`, `top_letter_report.py`, `packing_and_zip.py`) — they contain no exercise solutions.
+- The word list is at `words.txt` (113,783 words, in this chapter directory); `pg345.txt` holds Dracula for the capstone.
 
 ## Teaching Persona
 
@@ -94,3 +96,226 @@ File: `exercises/ex07_reducible_words.py`. Meta-exercise: guide toward the four 
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (classes, file I/O, sets, regular expressions in depth), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
+
+Extracted from the chapter's former `demo_tuples.py` script, adapted to the scaffolds' signatures (notably `is_metathesis` is the two-word test rather than the demo's whole-list scanner, and `is_reducible` takes a required `word_set` with no file reading). All bodies below were verified against their scaffold doctests.
+
+### Exercise 2: `shift_word` (`exercises/ex02_shift_word.py`)
+
+```python
+def shift_word(word: str, n: int) -> str:
+    """Shift the letters of `word` by `n` places (Caesar cipher).
+
+    Non-alphabetic characters are left unchanged.
+
+    >>> shift_word('cheer', 7)
+    'jolly'
+    >>> shift_word('melon', 16)
+    'cubed'
+    """
+    letters = 'abcdefghijklmnopqrstuvwxyz'
+    letter_map = dict(zip(letters, range(26)))
+    result: list[str] = []
+    for letter in word:
+        if letter in letter_map:
+            result.append(letters[(letter_map[letter] + n) % 26])
+        else:
+            result.append(letter)
+    return ''.join(result)
+```
+
+### Exercise 3: `most_frequent_letters` (`exercises/ex03_most_frequent_letters.py`)
+
+```python
+def second_element(t: tuple) -> int:
+    """Return the second element of a tuple (used as a sort key)."""
+    return t[1]
+
+
+def most_frequent_letters(string: str) -> None:
+    """Print the letters of string in decreasing order of frequency.
+
+    >>> most_frequent_letters('brontosaurus')
+    r 2
+    o 2
+    s 2
+    u 2
+    b 1
+    n 1
+    t 1
+    a 1
+    """
+    counter: dict[str, int] = {}
+    for letter in string:
+        counter[letter] = counter.get(letter, 0) + 1
+    items = sorted(counter.items(), key=second_element, reverse=True)
+    for letter, count in items:
+        print(f'{letter} {count}')
+```
+
+Note: `sorted` is a stable sort even with `reverse=True`, and the dictionary preserves first-appearance order — so ties keep first-seen order, which is exactly what the doctest encodes.
+
+### Exercise 4: `build_anagram_dict` (`exercises/ex04_anagram_groups.py`)
+
+`sort_word` is provided in the reading; the program part (printing groups) uses the reading's `value_length` sort key on the learner's dictionary.
+
+```python
+def sort_word(word: str) -> str:
+    """Sort the letters of a word alphabetically and return as a string."""
+    return ''.join(sorted(word))
+
+
+def build_anagram_dict(word_list: list[str] | None = None) -> dict[str, list[str]]:
+    """Return a dictionary mapping each sorted-letter string to the
+    list of words (from word_list) whose sorted letters match it.
+
+    If word_list is None, read the words from words.txt.
+
+    >>> build_anagram_dict(['stop', 'pots', 'tops', 'post'])
+    {'opst': ['stop', 'pots', 'tops', 'post']}
+    >>> build_anagram_dict(['abc'])
+    {'abc': ['abc']}
+    """
+    if word_list is None:
+        with open('words.txt') as f:
+            word_list = f.read().split()
+    anagram_dict: dict[str, list[str]] = {}
+    for word in word_list:
+        key = sort_word(word)
+        if key not in anagram_dict:
+            anagram_dict[key] = [word]
+        else:
+            anagram_dict[key].append(word)
+    return anagram_dict
+```
+
+The former demo's program part wrapped this as:
+
+```python
+def value_length(pair: tuple) -> int:
+    """Return the length of the value in a key-value pair (sort key)."""
+    key, value = pair
+    return len(value)
+
+
+def find_anagram_groups(word_list: list[str] | None = None, min_group_size: int = 2) -> list[list[str]]:
+    """Return groups of anagram words, largest groups first."""
+    anagram_dict = build_anagram_dict(word_list)
+    groups: list[list[str]] = []
+    for key, value in sorted(anagram_dict.items(), key=value_length, reverse=True):
+        if len(value) >= min_group_size:
+            groups.append(value)
+    return groups
+```
+
+### Exercise 5: `word_distance` (`exercises/ex05_word_distance.py`)
+
+```python
+def word_distance(word1: str, word2: str) -> int:
+    """Computes the number of places where two words differ.
+
+    >>> word_distance("hello", "hxllo")
+    1
+    >>> word_distance("ample", "apply")
+    2
+    >>> word_distance("kitten", "mutton")
+    3
+    """
+    count = 0
+    for c1, c2 in zip(word1, word2):
+        if c1 != c2:
+            count += 1
+    return count
+```
+
+### Exercise 6: `is_metathesis` (`exercises/ex06_metathesis.py`)
+
+Uses `word_distance` from Exercise 5. The anagram check is required: two words that are *not* anagrams can still differ in exactly two places.
+
+```python
+def is_metathesis(word1: str, word2: str) -> bool:
+    """Return True if word2 can be made from word1 by swapping exactly
+    two letters.
+
+    >>> is_metathesis('converse', 'conserve')
+    True
+    >>> is_metathesis('apple', 'papel')
+    False
+    >>> is_metathesis('abc', 'abc')
+    False
+    """
+    if len(word1) != len(word2):
+        return False
+    if ''.join(sorted(word1)) != ''.join(sorted(word2)):
+        return False
+    return word_distance(word1, word2) == 2
+```
+
+The former demo's whole-list program part, adapted to call `is_metathesis`:
+
+```python
+def find_metathesis_pairs(word_list: list[str] | None = None) -> list[tuple[str, str]]:
+    """Return all metathesis pairs in the word list as (word1, word2) tuples."""
+    anagram_dict = build_anagram_dict(word_list)
+    pairs: list[tuple[str, str]] = []
+    for key, group in anagram_dict.items():
+        for i in range(len(group)):
+            for j in range(i + 1, len(group)):
+                if is_metathesis(group[i], group[j]):
+                    pairs.append((group[i], group[j]))
+    return pairs
+```
+
+### Exercise 7: Reducible words (bonus) (`exercises/ex07_reducible_words.py`)
+
+```python
+def get_children(word: str) -> list[str]:
+    """Return a list of the words formed by removing one letter from word.
+
+    >>> get_children('cat')
+    ['at', 'ct', 'ca']
+    """
+    children: list[str] = []
+    for i in range(len(word)):
+        children.append(word[:i] + word[i + 1:])
+    return children
+
+
+def is_reducible(word: str, word_set: set[str]) -> bool:
+    """Return True if word can be reduced to a single letter by
+    repeatedly removing one letter, where every intermediate result
+    is in word_set.
+
+    >>> word_set = {'spite', 'spit', 'pit', 'it', 't', 'i', ''}
+    >>> is_reducible('sprite', word_set)
+    True
+    >>> is_reducible('zzzzz', word_set)
+    False
+    """
+    if len(word) <= 1:
+        return True
+    for child in get_children(word):
+        if child in word_set and is_reducible(child, word_set):
+            return True
+    return False
+```
+
+Note: memoization (suggestion 4) is an optional performance tweak — with this scaffold's two-argument signature it means adding an optional third `memo: dict[str, bool] = None` parameter. The full `words.txt` scan runs in well under a second either way.
+
+The program part (finding the longest reducible word):
+
+```python
+word_list = open('words.txt').read().split()
+word_set = set(word_list)
+word_set.update({'a', 'I'})
+reducible: list[str] = []
+for word in word_list:
+    if len(word) >= 3 and is_reducible(word, word_set):
+        reducible.append(word)
+longest = max(reducible, key=len)
+```
+
+Verified over the full `words.txt`: 6,726 reducible words; the longest have 10 letters (e.g. `carrousels`).
