@@ -16,27 +16,27 @@ Type `done` to finish and see the summary.
 def add_item(items: list[str], item: str) -> None:
     """Add item to the list, skipping duplicates."""
     if item in items:
-        print(f'"{item}" is already on the list.')
+        print('"' + item + '" is already on the list.')
     else:
         items.append(item)
-        print(f'Added "{item}".')
+        print('Added "' + item + '".')
 
 
 def remove_item(items: list[str], item: str) -> None:
     """Remove the first occurrence of item from the list."""
     if item in items:
         items.remove(item)
-        print(f'Removed "{item}".')
+        print('Removed "' + item + '".')
     else:
-        print(f'"{item}" is not on the list.')
+        print('"' + item + '" is not on the list.')
 
 
 def find_item(items: list[str], item: str) -> None:
     """Report the 0-based position of item on the list."""
     if item in items:
-        print(f'"{item}" is at position {items.index(item)}.')
+        print('"' + item + '" is at position ' + str(items.index(item)) + '.')
     else:
-        print(f'"{item}" is not on the list.')
+        print('"' + item + '" is not on the list.')
 
 
 def print_summary(items: list[str]) -> None:
@@ -44,9 +44,9 @@ def print_summary(items: list[str]) -> None:
     if len(items) == 0:
         print('Summary: the list is empty.')
         return
-    print(f'Summary: {len(items)} item(s) on the list')
+    print('Summary: ' + str(len(items)) + ' item(s) on the list')
     for index in range(len(items)):
-        print(f'  {index + 1}. {items[index]}')
+        print('  ' + str(index + 1) + '. ' + items[index])
 
 
 def main() -> None:
@@ -75,7 +75,7 @@ def main() -> None:
                 print('The list is empty; nothing to pop.')
             else:
                 removed = items.pop()
-                print(f'Popped "{removed}" from the end of the list.')
+                print('Popped "' + removed + '" from the end of the list.')
         elif command == 'find':
             item = input('Item: ').strip()
             if item != '':
@@ -85,7 +85,7 @@ def main() -> None:
         elif command == 'count':
             item = input('Item: ').strip()
             if item != '':
-                print(f'"{item}" appears {items.count(item)} time(s).')
+                print('"' + item + '" appears ' + str(items.count(item)) + ' time(s).')
             else:
                 print('No item entered.')
         else:

@@ -343,6 +343,15 @@ You'll want to import these alongside your other turtle functions:
 from turtle import forward, left, right, penup, pendown, Turtle
 ```
 
+## Code Exploration
+
+The `examples/` folder has two complete turtle programs built from this chapter's generalization and composition ideas:
+
+- [examples/shapes_kit.py](examples/shapes_kit.py) walks the same generalization chain as the reading — `square` → `polyline` → `polygon` → `arc` → `circle` — and then composes them into one drawing.
+- [examples/snail.py](examples/snail.py) composes the chapter's functions into a single snail-like shape, with no lifting of the pen.
+
+Run them from the VS Code terminal (turtle needs a graphical environment) and ask your coding assistant to walk you through them, predicting what each generalization changes before you run. They are worked examples, not exercise solutions.
+
 ## Exercises
 
 Complete Chapter 5 exercises with a coding agent as your learning partner.

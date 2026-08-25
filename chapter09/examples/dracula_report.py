@@ -75,19 +75,19 @@ if __name__ == '__main__':
     filename = 'pg345_cleaned.txt'
     lines = count_lines(filename)
     if lines == 0:
-        print(f'No lines found in {filename}!')
+        print('No lines found in ' + filename + '!')
     else:
         longest = longest_line(filename)
         first = first_line_with('Jonathan', filename)
         jonathan_lines = count_lines_with(filename, 'Jonathan')
         jonathan_mentions = count_mentions(filename, 'Jonathan')
-        print(f'File: {filename}')
-        print(f'Total lines: {lines}')
-        print(f'Longest line: {len(longest)} characters')
+        print('File: ' + filename)
+        print('Total lines: ' + str(lines))
+        print('Longest line: ' + str(len(longest)) + ' characters')
         if len(longest) > 60:
-            print(f'  {longest[:60]}...')
+            print('  ' + longest[:60] + '...')
         else:
-            print(f'  {longest}')
-        print(f'First line mentioning Jonathan: {first!r}')
-        print(f'Lines containing "Jonathan": {jonathan_lines}')
-        print(f'Total "Jonathan" mentions: {jonathan_mentions}')
+            print('  ' + longest)
+        print('First line mentioning Jonathan: ' + repr(first))
+        print('Lines containing "Jonathan": ' + str(jonathan_lines))
+        print('Total "Jonathan" mentions: ' + str(jonathan_mentions))

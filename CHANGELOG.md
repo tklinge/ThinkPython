@@ -28,6 +28,49 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-24 — Editorial pass across all 20 chapters + cross-cutting files (M7 t14–t20)
+
+Repo-wide editorial audit of all 20 chapters (quality, flow, pedagogy,
+consistency), applied in per-chapter batches: t14 ch01–04, t15/t16 ch05–08,
+t17 ch09–12, t18 ch13–14, t19 ch15–18, t20 ch19–20 + cross-cutting.
+
+- **Concept-boundary enforcement:** example programs in pre-ch14 chapters
+  rewritten to use only constructs taught by their chapter — f-strings (first
+  taught in `chapter14`) replaced with concatenation/`str()`/`round()`, and in
+  `chapter13` set/frozenset (first taught in `chapter19`) replaced with
+  list/dict-key equivalents. Every rewritten program's output was re-captured
+  and diffed byte-identical against the original (single exception:
+  `chapter09/examples/regex_report.py`, 2 lines, from the phone-mask bug fix).
+- **Reference Solutions:** added the missing agent-only `## Reference
+  Solutions` sections to `.github/instructions/chapter05.instructions.md`,
+  `chapter06.instructions.md`, and `chapter07.instructions.md`, each verified
+  against its scaffold's doctests.
+- **Stale references/claims fixed:** ch16 "Complete Time class" now calls
+  `Time(...)` instead of the undefined `make_time`; ch17's opening no longer
+  cites a nonexistent "day of the year" class; ch20's "five R's" corrected to
+  the three R's Chapter 13 actually teaches (reading, running, ruminating), in
+  both the reading and `chapter20.instructions.md`; ch10 and ch09
+  cross-chapter references; ch11 Exercise 1's inline solution reworded to a
+  hint (anti-spoiler); ch13's KeyError parenthetical corrected; ch19's
+  solution-awareness line updated from the demo-era `uses_none_set` to
+  `uses_none`, and its Code Exploration notes that `word_extras.uses_none`
+  is the `any()`-based reading version, not Exercise 1's set-based answer.
+- **Code Exploration:** added `## Code Exploration` sections to the ch09–12
+  readings (pattern established in ch03/ch08).
+- **Learner artifacts:** `.gitignore` extended to cover all ch14 learner
+  artifacts (`camel-spotting-book.txt`, `word_counter`, `photos/new_notes.txt`).
+- **Convention corrections (t20):** `AGENTS.md`'s Attribution bullet now
+  points at the trailing `## Attribution` section — where the "Adapted from
+  Chapter N−1 …" notice actually lives, uniformly, in all 19 book-derived
+  readings — instead of claiming the readings open with it; media-dir
+  convention unified across `AGENTS.md`, `README.md`, and
+  `.github/copilot-instructions.md` to match reality (`chapter05/images/`
+  figures, `chapter14/photos/` exercise data, present only where a chapter
+  uses them); the "1–3 example programs" wording now acknowledges a chapter's
+  `unittest` suite as a possible additional file (ch19); README's "Exercises"
+  column relabeled "Exercise files" (it counts scaffold files) and
+  `chapterNN`/`NN` placeholders unified to `chapterXX`/`XX`.
+
 ### 2026-08-22 — Chapter 3: added missing worked example (M7 t24)
 
 New `chapter03/examples/unit_conversion_desk.py`: a flat, production-style

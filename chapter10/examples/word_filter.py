@@ -49,14 +49,14 @@ if __name__ == '__main__':
     else:
         medium = words_in_range(words, 4, 8)
         z_count = count_containing(medium, 'z')
-        print(f'Word list: {len(words)} words')
-        print(f'Words of 4-8 letters: {len(medium)}')
-        print(f'Of those, containing "z": {z_count}')
+        print('Word list: ' + str(len(words)) + ' words')
+        print('Words of 4-8 letters: ' + str(len(medium)))
+        print('Of those, containing "z": ' + str(z_count))
         sample: list[str] = []
         for word in medium:
             if 'z' in word:
                 sample.append(word)
                 if len(sample) == 5:
                     break
-        print(f'Sample: {", ".join(sample)}')
-        print(f'First word: "{words[0]}"  Last word: "{words[-1]}"')
+        print('Sample: ' + ', '.join(sample))
+        print('First word: "' + words[0] + '"  Last word: "' + words[-1] + '"')

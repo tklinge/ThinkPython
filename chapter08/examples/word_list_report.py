@@ -41,10 +41,9 @@ def shortest_word(filename: str) -> str:
     shortest = ''
     for line in open(filename):
         word = line.strip()
-        if word == '':
-            continue
-        if shortest == '' or len(word) < len(shortest):
-            shortest = word
+        if word != '':
+            if shortest == '' or len(word) < len(shortest):
+                shortest = word
     return shortest
 
 
@@ -58,18 +57,18 @@ def count_with_e(filename: str) -> int:
     return count
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     filename = 'words.txt'
     total = count_words(filename)
     if total == 0:
-        print(f'No words found in {filename}!')
+        print('No words found in ' + filename + '!')
     else:
         longest = longest_word(filename)
         shortest = shortest_word(filename)
         with_e = count_with_e(filename)
-        print(f'Word list: {filename}')
-        print(f'Total words: {total}')
-        print(f'Longest word: {longest} ({len(longest)} letters)')
-        print(f'Shortest word: {shortest} ({len(shortest)} letters)')
-        print(f'Words containing "e": {with_e} '
-              f'({round(with_e / total * 100, 1)}%)')
+        print('Word list: ' + filename)
+        print('Total words: ' + str(total))
+        print('Longest word: ' + longest + ' (' + str(len(longest)) + ' letters)')
+        print('Shortest word: ' + shortest + ' (' + str(len(shortest)) + ' letters)')
+        print('Words containing "e": ' + str(with_e)
+              + ' (' + str(round(with_e / total * 100, 1)) + '%)')

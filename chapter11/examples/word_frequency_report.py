@@ -53,9 +53,9 @@ def key_with_max_count(counter: dict) -> str:
 
 def report(counter: dict[str, int], label: str) -> None:
     """Print a table of counts for every key, in sorted key order."""
-    print(f'--- {label} ---')
+    print('--- ' + label + ' ---')
     for key in sorted(counter):
-        print(f'{key}: {counter[key]}')
+        print(str(key) + ': ' + str(counter[key]))
 
 
 if __name__ == '__main__':
@@ -63,14 +63,14 @@ if __name__ == '__main__':
     if len(words) == 0:
         print('No words found in words.txt — run this from the chapter11 folder.')
     else:
-        print(f'Word list: {len(words)} words')
+        print('Word list: ' + str(len(words)) + ' words')
         first_letters = count_first_letters(words)
         report(first_letters, 'First-letter counts')
         top_letter = key_with_max_count(first_letters)
-        print(f'Most common first letter: "{top_letter}" '
-              f'({first_letters[top_letter]} words)')
+        print('Most common first letter: "' + top_letter + '" '
+              '(' + str(first_letters[top_letter]) + ' words)')
         lengths = count_lengths(words)
         report(lengths, 'Word-length counts')
         top_length = key_with_max_count(lengths)
-        print(f'Most common word length: {top_length} '
-              f'({lengths[top_length]} words)')
+        print('Most common word length: ' + str(top_length) + ' '
+              '(' + str(lengths[top_length]) + ' words)')

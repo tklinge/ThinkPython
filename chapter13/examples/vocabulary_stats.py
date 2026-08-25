@@ -1,10 +1,10 @@
 """Vocabulary statistics for Dr. Jekyll and Mr. Hyde.
 
-Chapter 13 worked example: the vocabulary as a set (sets hold only
-distinct elements, so the unique words come for free), a histogram of
-word lengths built as a counter, and a weighted random sample of
-words using `random.choices` with the frequencies as weights and a
-fixed seed, so the sample is reproducible.
+Chapter 13 worked example: the distinct vocabulary words (a counter
+is a dictionary, and its keys are the words, each exactly once), a
+histogram of word lengths built as a counter, and a weighted random
+sample of words using `random.choices` with the frequencies as
+weights and a fixed seed, so the sample is reproducible.
 
 Run from the chapter13 folder so the bare filename resolves:
 
@@ -46,13 +46,17 @@ def count_words(filename: str, punctuation: str) -> dict[str, int]:
     return counter
 
 
-def length_histogram(words: set[str]) -> dict[int, int]:
-    """Count how many words there are of each length."""
-    counter: dict[int, int] = {}
-    for word in words:
+def length_histogram(counter: dict[str, int]) -> dict[int, int]:
+    """Count how many words there are of each length.
+
+    The dictionary's keys are the distinct words, so iterating the
+    word counter visits each word exactly once.
+    """
+    lengths: dict[int, int] = {}
+    for word in counter:
         length = len(word)
-        counter[length] = counter.get(length, 0) + 1
-    return counter
+        lengths[length] = lengths.get(length, 0) + 1
+    return lengths
 
 
 def random_sample(counter: dict[str, int], k: int, seed: int) -> list[str]:
@@ -68,24 +72,20 @@ def random_sample(counter: dict[str, int], k: int, seed: int) -> list[str]:
 
 
 if __name__ == '__main__':
-    try:
-        punctuation = build_punctuation_set('dr_jekyll.txt')
-        word_counter = count_words('dr_jekyll.txt', punctuation)
-    except FileNotFoundError:
-        raise SystemExit('dr_jekyll.txt not found — run this from the chapter13 folder.')
+    punctuation = build_punctuation_set('dr_jekyll.txt')
+    word_counter = count_words('dr_jekyll.txt', punctuation)
 
-    vocabulary = set(word_counter)
-    print(f'Vocabulary size: {len(vocabulary)} words\n')
+    print('Vocabulary size: ' + str(len(word_counter)) + ' words\n')
 
-    histogram = length_histogram(vocabulary)
-    print(f'Longest word: {max(histogram)} letters\n')
+    histogram = length_histogram(word_counter)
+    print('Longest word: ' + str(max(histogram)) + ' letters\n')
 
     print('Words of each length:')
     for length in sorted(histogram):
         print(length, histogram[length], sep='\t')
 
-    print(f'\nTotal words: {sum(histogram.values())} '
-          f'(check: matches vocabulary size)')
+    print('\nTotal words: ' + str(sum(histogram.values())) + ' '
+          '(check: matches vocabulary size)')
 
     print('\nWeighted random sample (seed 0):')
     print(' '.join(random_sample(word_counter, 10, 0)))

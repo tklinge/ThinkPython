@@ -50,15 +50,15 @@ def memo_lookups_saved(n: int) -> int:
 
 if __name__ == '__main__':
     print('--- Memoized fibonacci ---')
-    print(f'fibonacci_memo(10) = {fibonacci_memo(10)}')
-    print(f'fibonacci_memo(20) = {fibonacci_memo(20)}')
-    print(f'fibonacci_memo(40) = {fibonacci_memo(40)}')
-    print(f'Memo holds {memo_lookups_saved(40)} entries after computing 40')
+    print('fibonacci_memo(10) = ' + str(fibonacci_memo(10)))
+    print('fibonacci_memo(20) = ' + str(fibonacci_memo(20)))
+    print('fibonacci_memo(40) = ' + str(fibonacci_memo(40)))
+    print('Memo holds ' + str(memo_lookups_saved(40)) + ' entries after computing 40')
 
     print('\n--- Call-count comparison (timing-free) ---')
     n = 30
     slow_calls = 0
     fibonacci_slow(n)
-    print(f'fibonacci_slow({n}) made {slow_calls} calls')
-    print(f'fibonacci_memo({n}) makes at most {2 * n} new entries, '
-          f'so roughly that many calls')
+    print('fibonacci_slow(' + str(n) + ') made ' + str(slow_calls) + ' calls')
+    print('fibonacci_memo(' + str(n) + ') makes at most ' + str(2 * n) + ' new entries, '
+          'so roughly that many calls')

@@ -11,8 +11,8 @@ Instructions for AI coding agents working in this chapter.
 
 **Learning Outcomes.** By the end of this chapter, the learner will be able to:
 - **Create** dictionaries with `{}` and `dict()`, including key-value pairs of any type
-- **Access**, **modify**, and **delete** dictionary entries by key
-- **Iterate** over keys, values, and items using `.keys()`, `.values()`, `.items()`
+- **Access** and **modify** dictionary entries by key
+- **Iterate** over the keys of a dictionary in a loop, and over values with `.values()`
 - **Apply** the `in` operator for key membership testing
 - **Use** dictionaries for counting (histogram) and mapping (word-to-definition)
 - **Explain** the concept of a histogram
@@ -27,7 +27,7 @@ Instructions for AI coding agents working in this chapter.
 - **Keep explanations brief** — 1-4 short sentences, then a follow-up question
 - **One concept per turn** — Do not explain multiple new ideas at once
 - **Prefer experiments over lectures** — Suggest one REPL input the learner can run now
-- **Define vocabulary simply** — dictionary, key, value, mapping, histogram, memoization, sparse matrix
+- **Define vocabulary simply** — dictionary, key, value, mapping, histogram, memoization
 - **Use gentle coaching** — Treat mistakes as normal and useful
 
 ## Environment Defaults
@@ -45,7 +45,7 @@ Tone: patient, practical, and encouraging.
 ## Anti-Spoiler Policy for Exercises
 
 - For exercises, prefer hints before full solutions.
-- For the value_counts-with-get exercise, guide toward `counter[letter] = counter.get(letter, 0) + 1` — that one line replaces the if statement.
+- For the value_counts-with-get exercise, guide toward using `get(letter, 0)` to collapse the if statement into a single assignment.
 - For the has_duplicates exercise, guide toward either sorting (then comparing neighbors) or a dictionary/set of seen elements.
 - For the find_repeats exercise, guide toward looping over `counter.items()` (or keys) and checking the count.
 - For the add_counters exercise, guide toward combining the two dictionaries with `get(key, 0)`; don't hand over the loop.
@@ -64,7 +64,7 @@ Tone: patient, practical, and encouraging.
 - Coach: `word_set = set(word_list)` and `word in word_set`. Connect to the reading's section that stores words as dictionary keys for an efficient `in` check — a set does the same job directly.
 
 ### Exercise 1: value_counts with get
-File: `exercises/ex01_value_counts_get.py`. Guide the learner to replace the if statement with `counter[letter] = counter.get(letter, 0) + 1`. Note the doctest expects keys in first-seen order (same as the reading's value_counts).
+File: `exercises/ex01_value_counts_get.py`. Guide the learner to replace the if statement with a single assignment built with `get(letter, 0)` (the exact line is in the Reference Solutions). Note the doctest expects keys in first-seen order (same as the reading's value_counts).
 
 ### Exercise 2: Words with no repeated letters
 File: `exercises/ex02_has_duplicates.py`. Guide toward two approaches: sort then compare adjacent elements, or track seen elements in a dict/set. Capstone: the reading's loop finds words longer than 12 letters with no repeats — compare with the `unpredictably` guess.

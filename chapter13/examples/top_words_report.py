@@ -3,10 +3,10 @@
 Chapter 13 worked example: build the word-frequency counter over the
 chapter-local `dr_jekyll.txt` (split, remove punctuation with the
 chapter's punctuation set, lowercase), then use `subtract` to remove a
-set of "stopwords" (the high-frequency function words), and rank the
+stopword list (the high-frequency function words), and rank the
 rest most frequent first with `second_element` as a sort key —
-Chapter 13 counters and dictionary subtraction combined with
-Chapter 12's tuple sort-key pattern.
+Chapter 13 counters, dictionary subtraction, and the word-frequency
+sort-key pattern.
 
 Run from the chapter13 folder so the bare filename resolves:
 
@@ -16,7 +16,7 @@ Run from the chapter13 folder so the bare filename resolves:
 import unicodedata
 
 # High-frequency function words to filter out of the report.
-STOPWORDS: frozenset[str] = frozenset({
+STOPWORDS: list[str] = [
     'a', 'about', 'above', 'after', 'again', 'all', 'and', 'an', 'any',
     'are', 'as', 'at', 'be', 'because', 'been', 'before', 'being', 'but',
     'by', 'can', 'come', 'could', 'did', 'do', 'down', 'for', 'from',
@@ -28,7 +28,7 @@ STOPWORDS: frozenset[str] = frozenset({
     'there', 'these', 'they', 'this', 'those', 'to', 'too', 'two',
     'under', 'up', 'upon', 'us', 'very', 'was', 'we', 'were', 'what',
     'when', 'which', 'while', 'who', 'will', 'with', 'you',
-})
+]
 
 
 def build_punctuation_set(filename: str) -> str:
@@ -81,8 +81,8 @@ def subtract(d1: dict, d2: dict) -> dict:
     return res
 
 
-def index_stopwords(words: frozenset[str]) -> dict[str, int]:
-    """Index a word set: a dictionary that maps each word to 1.
+def index_stopwords(words: list[str]) -> dict[str, int]:
+    """Index a word list: a dictionary that maps each word to 1.
 
     (Same shape as the reading's `valid_words` dictionary from the
     dictionary-subtraction spell check.)
@@ -111,16 +111,13 @@ def top_words(counter: dict[str, int], n: int = 10) -> list[tuple[str, int]]:
 
 
 if __name__ == '__main__':
-    try:
-        punctuation = build_punctuation_set('dr_jekyll.txt')
-        word_counter = count_words('dr_jekyll.txt', punctuation)
-    except FileNotFoundError:
-        raise SystemExit('dr_jekyll.txt not found — run this from the chapter13 folder.')
+    punctuation = build_punctuation_set('dr_jekyll.txt')
+    word_counter = count_words('dr_jekyll.txt', punctuation)
 
-    print(f'Vocabulary size: {len(word_counter)} words\n')
+    print('Vocabulary size: ' + str(len(word_counter)) + ' words\n')
 
     content = subtract(word_counter, index_stopwords(STOPWORDS))
-    print(f'After removing {len(STOPWORDS)} stopwords: {len(content)} words\n')
+    print('After removing ' + str(len(STOPWORDS)) + ' stopwords: ' + str(len(content)) + ' words\n')
 
     print('Most common content words:')
     for word, count in top_words(content, 15):

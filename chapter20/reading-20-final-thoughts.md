@@ -33,7 +33,7 @@ A free electronic version is available from Green Tea Press at <https://greentea
 
 As you work on more complex programs, you will encounter new challenges.
 You might find it helpful to review the sections in this book about debugging.
-In particular, remember the debugging strategies from [Chapter 13](../chapter13/reading-13-text-analysis-and-generation.md) — **reading** your code, **running** experiments, and **ruminating** — and the two R's that round them out: **rubber-ducking** (explaining the problem out loud) and **resting** (stepping away and coming back).
+In particular, remember the three R's of debugging from [Chapter 13](../chapter13/reading-13-text-analysis-and-generation.md): **reading** your code, **running** experiments, and **ruminating**.
 
 This book suggests tools to help with debugging, including the `print` and `repr` functions, and the built-in functions `type`, `isinstance`, `hasattr`, and `vars` in [Chapter 15](../chapter15/reading-15-classes-and-functions.md).
 
@@ -58,7 +58,7 @@ But the cognitive work you do to compose a prompt and interpret the response can
 ## Development Environments and Community
 
 As you gain programming experience, you might want to explore other development environments.
-Jupyter notebooks are a good place to start, but they are relatively new and not as widely-used as conventional integrated development environments (IDE).
+If you work with Jupyter notebooks elsewhere, they are a good place to start, but they are relatively new and not as widely-used as conventional integrated development environments (IDE).
 For Python, the most popular IDEs include PyCharm and Spyder — and Thonny, which is often recommended for beginners.
 Other IDEs work with other programming languages as well — and you have already used one, Visual Studio Code, throughout this book.
 Or, as a simpler alternative, you can write Python programs using any text editor you like.

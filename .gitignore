@@ -51,8 +51,17 @@ anagram_map
 # YAML example output from the ch14 reading
 config.yaml
 
+# Camel-spotting book written by the ch14 reading
+chapter14/camel-spotting-book.txt
+
+# Word-counter shelf created by ch14/examples/word_counter_shelf.py (sqlite3 backend: single extensionless file)
+word_counter
+
 # Digest shelf created by the ch14 Exercise 3 transcript
 chapter14/photos/digests
+
+# Output file from the ch14 Exercise 1 transcript
+chapter14/photos/new_notes.txt
 pg345_cleaned.txt
 pg345_cleaned_100_lines.txt
 pg1184_cleaned.txt

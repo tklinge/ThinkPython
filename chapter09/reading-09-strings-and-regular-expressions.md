@@ -468,7 +468,7 @@ None
 So we can check whether the search was successful by checking whether the result is `None`.
 
 ```text
->>> result == None
+>>> result is None
 True
 ```
 
@@ -614,7 +614,7 @@ This command reads the first 100 lines from `pg345_cleaned.txt` and writes them 
 
 Note: The shell commands `head` and `tail` are not available on all operating systems.
 If they don't work for you, you can write similar functions in Python.
-See the first exercise at the end of this chapter for suggestions.
+See Exercise 2 at the end of this chapter.
 
 ## Glossary
 
@@ -653,6 +653,15 @@ Replacement of a string, or part of a string, with another string.
 
 **shell command:**
 A statement in a shell language, which is a language used to interact with an operating system.
+
+## Code Exploration
+
+The `examples/` folder has two runnable programs built from this chapter's string ideas:
+
+- [examples/dracula_report.py](examples/dracula_report.py) reads `pg345_cleaned.txt` line by line and reports the total number of lines, the longest line, and where `Jonathan` appears — file reading combined with Chapter 8 counters and the search pattern. Run it from the chapter09 folder.
+- [examples/regex_report.py](examples/regex_report.py) applies `re.search` and `re.sub` to a small built-in sample text, including the find-and-replace patterns from the Dracula walkthrough.
+
+These are worked examples, not exercise solutions.
 
 ## Exercises
 

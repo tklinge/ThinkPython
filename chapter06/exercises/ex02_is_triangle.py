@@ -39,6 +39,6 @@ def is_triangle(a: int, b: int, c: int) -> None:
 # but your output looks correct, check for extra or missing spaces/lines.
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

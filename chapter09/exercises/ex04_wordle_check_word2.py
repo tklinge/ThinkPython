@@ -15,7 +15,8 @@ reading), calling check_word2 instead of check_word. How many words
 are left?
 
 You can use any of the functions from the previous chapter, like
-uses_any (a working version is included below).
+uses_any (a working version is included below). Your `check_word`
+from Exercise 3 must also be in this file for the doctests to run.
 """
 
 

@@ -67,7 +67,7 @@ Coach: Pick 2-3 topics the learner finds interesting. Have the assistant explain
 File: `exercises/ex01_replace_all.py`. Guide the learner to read the source file, apply `str.replace`, and write the result to the destination. Capstone: the photos/notes.txt → new_notes.txt test in the reading; verify by reading the output file back.
 
 ### Exercise 2: Add word
-File: `exercises/ex02_add_word.py`. Guide toward: `''.join(sorted(word))` is the key; if the key is new create a one-element list, otherwise append. Capstone: build the shelf from words.txt and check `db['opst']` returns the six stop/top words.
+File: `exercises/ex02_add_word.py`. Guide toward: `''.join(sorted(word))` is the key; if the key is new create a one-element list, otherwise append. Capstone: build the shelf from words.txt and check `db['opst']` returns the six anagrams (`opts`, `post`, `pots`, `spot`, `stop`, `tops`).
 
 ### Exercise 3: Finding duplicate files
 File: `exercises/ex03_duplicate_files.py`. Three functions in order: is_image (doctests in the file; `os.path.splitext` + case-insensitive), add_path (md5_digest + check-and-append), walk_images (like the chapter's walk, filtered by is_image). Capstone: run the reading's program on the photos directory and look at the duplicate digests it finds.
@@ -151,4 +151,4 @@ def walk_images(dirname: str, db: shelve.Shelf, extensions: list[str]) -> None:
             walk_images(path, db, extensions)
 ```
 
-Capstone: `db = shelve.open('digests', 'c')`; `walk_images('photos', db, ['jpg', 'jpeg'])`; the digest `aa1d2fc2...` maps to `photos/jan-2023/photo1.jpg` and `photos/mar-2023/photo2.jpg`.
+Capstone: `db = shelve.open('photos/digests', 'n')`; `walk_images('photos', db, ['jpg', 'jpeg'])`; the digest `aa1d2fc2...` maps to `photos/jan-2023/photo1.jpg` and `photos/mar-2023/photo2.jpg`.

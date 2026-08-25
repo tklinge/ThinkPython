@@ -1,7 +1,7 @@
 # Chapter 6: Conditionals and Recursion
 
 The main topic of this chapter is the `if` statement, which executes different code depending on the state of the program.
-And with the `if` statement we'll be able to explore one of the most powerful ideas in computing, **recursion**.
+And with the `if` statement we'll be able to explore one of the most powerful ideas in computing, **recursion** — by the end of the chapter you'll be drawing fractal trees and writing functions that call themselves.
 
 But we'll start with a review of the modulus operator (from [Chapter 4](../chapter04/reading-04-functions.md)), and two new features: boolean expressions and logical operators.
 
@@ -478,6 +478,8 @@ A character that creates a line break between two parts of a string.
 ## Code Exploration
 
 If you want to see the recursion concepts from this chapter in one place, run the file [examples/rocket_launch.py](examples/rocket_launch.py). It demonstrates the `countdown` and `print_n_times` recursive functions.
+
+You can also play [examples/guess_the_number.py](examples/guess_the_number.py), a small guessing game built from chained conditionals, boolean expressions, and `input()` with `int()` conversion.
 
 ## Exercises
 

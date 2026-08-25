@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Function definitions, parameters, `for` loops (Chapter 4).
 
-**Solution awareness:** `examples/shapes_kit.py` and `examples/snail.py` are complete worked turtle programs (square/polygon/arc/circle generalizations and one composed shape). They contain no exercise solutions. Do not paste them into the learner's scaffold files; use them as reference for API style, and guide learners to write their own versions.
+**Solution awareness:** `examples/shapes_kit.py` and `examples/snail.py` are complete worked turtle programs (square/polygon/arc/circle generalizations and one composed shape). They contain no exercise solutions. Do not paste them into the learner's scaffold files; use them as reference for API style, and guide learners to write their own versions. Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -33,6 +33,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + Python scripts** (turtle requires a graphical environment).
 
 - Scripts: `examples/shapes_kit.py`, `examples/snail.py`
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them. These scaffolds are visual turtle programs with no doctests, so judge by what the window draws and whether the code uses the chapter's constructs.
 - Turtle windows should be closed after running (click to close or use `exitonclick()`).
 - On headless machines, turtle may not work — note this limitation.
 
@@ -67,7 +68,7 @@ Run `examples/shapes_kit.py` with the learner. Ask them to predict what happens 
 File: `exercises/ex01_rectangle.py`. Guide the learner to draw the rectangle with `forward`/`left(90)` pairs. Ask what happens when the width equals the height (it becomes a square — connect to the chapter's `square` function).
 
 ### Exercise 2: Rhombus
-File: `exercises/ex02_rhombus.py`. Coach the key geometry: the angle the turtle turns between sides is `180 - angle`, not the interior angle itself. All four sides are equal.
+File: `exercises/ex02_rhombus.py`. Coach the learner to discover which angle the turtle turns between sides (it is the exterior angle, not the interior angle itself). All four sides are equal.
 
 ### Exercise 3: Parallelogram
 File: `exercises/ex03_parallelogram.py`. Guide the learner to write the general case first, then refactor `rectangle` and `rhombus` as special cases of `parallelogram` — this is the chapter's refactoring idea in action.
@@ -96,3 +97,137 @@ Guide the learner to combine `polygon`, `arc`, and `circle` to draw an interesti
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (conditionals, lists, classes), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. The Chapter 5 scaffolds are visual turtle programs with no doctests, so verify learner work by what the window draws and by whether it uses the chapter's constructs (forward/left/right, the given parameters, loops where natural). Keep in sync with the scaffolds.
+
+### Exercise 1: Rectangle (`exercises/ex01_rectangle.py`)
+
+```python
+def rectangle(width: int, height: int) -> None:
+    """Draw a rectangle with the given side lengths.
+
+    width: length of the top and bottom sides
+    height: length of the left and right sides
+    """
+    forward(width)
+    left(90)
+    forward(height)
+    left(90)
+    forward(width)
+    left(90)
+    forward(height)
+    left(90)
+```
+
+The final `left(90)` restores the starting heading so another shape can be drawn after it; for a single rectangle it is optional.
+
+### Exercise 2: Rhombus (`exercises/ex02_rhombus.py`)
+
+```python
+def rhombus(side: int, angle: float) -> None:
+    """Draw a rhombus with the given side length and interior angle.
+
+    side: length of each of the four sides
+    angle: interior angle in degrees
+    """
+    forward(side)
+    left(180 - angle)
+    forward(side)
+    left(angle)
+    forward(side)
+    left(180 - angle)
+    forward(side)
+```
+
+The turtle turns the EXTERIOR angle, not the interior one: a rhombus's interior angles alternate `angle` and `180 - angle`, so the turns alternate in the same way. (Turning `180 - angle` after every side would not close into a rhombus — for the 60° example it traces a triangle, a useful check if the learner draws four equal turns.)
+
+### Exercise 3: Parallelogram (`exercises/ex03_parallelogram.py`)
+
+```python
+def parallelogram(width: int, height: int, angle: float) -> None:
+    """Draw a quadrilateral with parallel sides.
+
+    width: length of one pair of parallel sides
+    height: length of the other pair of parallel sides
+    angle: interior angle between the sides in degrees
+    """
+    forward(width)
+    left(180 - angle)
+    forward(height)
+    left(angle)
+    forward(width)
+    left(180 - angle)
+    forward(height)
+
+
+def rectangle(width: int, height: int) -> None:
+    """Draw a rectangle by calling parallelogram."""
+    parallelogram(width, height, 90)
+
+
+def rhombus(side: int, angle: float) -> None:
+    """Draw a rhombus by calling parallelogram."""
+    parallelogram(side, side, angle)
+```
+
+`rectangle` is a parallelogram with a 90° angle; `rhombus` is one with equal sides. The turns must alternate `180 - angle` and `angle` (see Exercise 2) or the path will not close.
+
+### Exercise 4: Pie chart (`exercises/ex04_pie_chart.py`)
+
+```python
+def triangle(radius: float, angle: float) -> None:
+    """Draw one triangular pie segment with the given radius and angle.
+
+    radius: distance from the center of the pie to its edge
+    angle: angle of the segment in degrees
+    """
+    forward(radius)
+    left(90)
+    arc(radius, angle)
+    left(90)
+    forward(radius)
+    left(180)
+
+
+def draw_pie(radius: float, n_segments: int = 6) -> None:
+    """Draw a pie chart made of triangular segments.
+
+    radius: distance from the center of the pie to its edge
+    n_segments: number of segments (the example has 6)
+    """
+    for i in range(n_segments):
+        triangle(radius, 360 / n_segments)
+```
+
+One segment: radius out to the edge, `left(90)` to face along the circle (so `arc` follows the pie's edge), the arc, `left(90)` to face back along the radius, radius in to the center, and `left(180)` so the next segment starts from the next radial direction. Variants that lift the pen are fine if the drawing is correct.
+
+### Exercise 5: Flower (`exercises/ex05_flower.py`)
+
+```python
+def petal(radius: float, angle: float) -> None:
+    """Draw one petal of a flower using two arcs.
+
+    radius: radius of the arcs that form the petal
+    angle: angle of each arc in degrees
+    """
+    for i in range(2):
+        arc(radius, angle)
+        left(180 - angle / 2)
+
+
+def flower(radius: float, angle: float, n_petals: int, turn: float = 60) -> None:
+    """Draw a flower made of petals.
+
+    radius: radius of the arcs that form each petal
+    angle: angle of each arc in degrees
+    n_petals: number of petals
+    turn: angle to turn between petals, in degrees
+    """
+    for i in range(n_petals):
+        petal(radius, angle)
+        left(turn)
+```
+
+A petal is two arcs; after each arc the turtle turns `180 - angle/2` to line up for the return arc (or the closing direction). Encouraging experimentation with `radius`, `angle`, `n_petals`, and `turn` is the point of the exercise — accept drawings that resemble the reference image.

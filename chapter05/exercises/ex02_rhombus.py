@@ -18,9 +18,9 @@ def rhombus(side: int, angle: float) -> None:
     pass
 
 
-if __name__ == '__main__':
-    turtle = Turtle()
-    turtle.speed(0)
+if __name__ == "__main__":
+    t = Turtle()
+    t.speed(0)
     rhombus(50, 60)
     # Keep the window open until clicked
-    turtle.screen.exitonclick()
+    t.screen.exitonclick()

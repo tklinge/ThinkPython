@@ -57,6 +57,6 @@ def word_score(word: str, available: str) -> int:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

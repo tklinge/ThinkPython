@@ -134,7 +134,7 @@ This program reads `words.txt` and prints each word, one per line:
 ...     print(word)
 ```
 
-When you run this in the REPL, it prints all 113,783 words. In practice you'd want to limit the output.
+When you run this in the REPL, it prints all 113,783 words. In practice you'd want to limit the output. (Run from the chapter08 folder so the bare filename `words.txt` resolves.)
 
 Now that we can read the word list, the next step is to count them.
 For that, we will need the ability to update variables.
@@ -480,11 +480,21 @@ A variable used to count something, usually initialized to zero and then increme
 **linear search:**
 A computational pattern that searches through a sequence of elements and stops when it finds what it is looking for.
 
-**pass:**
+**pass (test):**
 If a test runs and the result is as expected, the test passes.
 
-**fail:**
+**fail (test):**
 If a test runs and the result is not as expected, the test fails.
+
+## Code Exploration
+
+The `examples/` folder has three runnable programs built from this chapter's counting and searching ideas:
+
+- [examples/word_list_report.py](examples/word_list_report.py) extends the chapter's counting work to a full report on `words.txt` — counters, accumulators, running longest/shortest, and the `in` operator. Run it from the chapter08 folder.
+- [examples/letter_counter.py](examples/letter_counter.py) counts letter appearances in a word and finds the first occurrence with a linear search that returns a sentinel value.
+- [examples/collatz_counter.py](examples/collatz_counter.py) explores the Collatz sequence, counting steps with an accumulator and tracking the hardest number under a limit.
+
+The Collatz example (and the input-validation loops) use `while`, the loop Python provides for retrying until a condition is met; this edition doesn't cover it in a dedicated section, so ask your coding assistant to walk you through it. These are worked examples, not exercise solutions.
 
 ## Exercises
 

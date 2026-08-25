@@ -74,11 +74,9 @@ class PokerHand(Hand):
         # composes it (e.g., by testing each suit's cards).
         counter = self.get_rank_counts()
         aces = counter.get(1, 0) + counter.get(14, 0)
-        if aces:
-            if 1 not in counter:
-                counter[1] = aces
-            if 14 not in counter:
-                counter[14] = aces
+        counter[1] = aces
+        counter[14] = aces
+
         ranks = sorted(r for r in counter if counter[r] > 0)
         for i in range(len(ranks) - n + 1):
             if all(ranks[i + j] == ranks[i] + j for j in range(1, n)):

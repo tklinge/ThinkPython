@@ -549,11 +549,24 @@ As you work with bigger datasets it can become unwieldy to debug by printing and
 **filtering:**
  Looping through a sequence and selecting or omitting elements.
 
+**histogram:**
+ A dictionary that maps each key to a count of how often it occurs — the "collection of counters" this chapter builds.
+
 **call graph:**
  A diagram that shows every frame created during the execution of a program, with an arrow from each caller to each callee.
 
 **memo:**
  A computed value stored to avoid unnecessary future computation.
+
+## Code Exploration
+
+The `examples/` folder has three runnable programs built from this chapter's dictionary ideas:
+
+- [examples/word_frequency_report.py](examples/word_frequency_report.py) builds histograms of first letters and word lengths from `words.txt` and reports the most common. Run it from the chapter11 folder.
+- [examples/inverted_index.py](examples/inverted_index.py) maps each first letter to the list of words that start with it — the lists-as-values pattern.
+- [examples/fibonacci_memo.py](examples/fibonacci_memo.py) memoizes the [Chapter 7](../chapter07/reading-07-return-values.md) `fibonacci` function in a dictionary and compares call counts, a timing-free look at why the memo helps.
+
+These are worked examples, not exercise solutions.
 
 ## Exercises
 

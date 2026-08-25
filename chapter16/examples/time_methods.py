@@ -24,7 +24,7 @@ class Time:
     """
 
     def __init__(self, hour: int = 0, minute: int = 0, second: int = 0) -> None:
-        """Initialize a Time object and validate that fields are integers.
+        """Initialize a Time object and validate that hour and minute are integers.
 
         >>> t = Time(9, 40, 0)
         >>> t.hour, t.minute, t.second

@@ -1,10 +1,10 @@
 """
 Exercise: Write a Rectangle method called make_cross that:
 
-1. Uses make_lines to get a list of Line objects that represent the
+1. Uses make_lines to get a tuple of Line objects that represent the
    four sides of the rectangle.
 2. Computes the midpoints of the four lines.
-3. Makes and returns a list of two Line objects that represent lines
+3. Makes and returns a tuple of two Line objects that represent lines
    connecting opposite midpoints, forming a cross through the middle
    of the rectangle.
 """

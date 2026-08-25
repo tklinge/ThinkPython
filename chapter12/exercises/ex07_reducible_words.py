@@ -31,8 +31,8 @@ Suggestions (from the reading):
    "children" of the word.
 
 2. Recursively, a word is reducible if any of its children are
-   reducible. As a base case, you can consider the empty string
-   reducible.
+   reducible. As a base case, you can consider the empty string (and
+   one-letter words) reducible.
 
 3. The word list doesn't contain single letter words, so if you use
    words.txt you might have to add "I" and "a" to the set of valid
@@ -57,9 +57,9 @@ def get_children(word: str) -> list[str]:
 
 
 def is_reducible(word: str, word_set: set[str]) -> bool:
-    """Return True if word can be reduced to the empty string by
-    repeatedly removing one letter, where every intermediate result
-    is in word_set.
+    """Return True if word can be reduced to one letter or the empty
+    string by repeatedly removing one letter, where every intermediate
+    result is in word_set.
 
     >>> word_set = {'spite', 'spit', 'pit', 'it', 't', 'i', ''}
     >>> is_reducible('sprite', word_set)

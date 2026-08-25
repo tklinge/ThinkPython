@@ -64,7 +64,7 @@ graph LR
 
 This kind of figure is called a **state diagram** because it shows what state each of the variables is in (think of it as the variable's state of mind). We'll use state diagrams throughout the book to represent a model of how Python stores variables and their values.
 
-**Tip**: If you see "mermaid" code above instead of the visualized diagram, be sure you are viewing the chapter in "Open as Preview" mode instead of looking at the source directly.
+**Tip:** If you see "mermaid" code above instead of the visualized diagram, be sure you are viewing the chapter in "Open as Preview" mode instead of looking at the source directly.
 
 ## Variable names
 
@@ -350,7 +350,7 @@ When this expression is evaluated, it does not produce an error message, so ther
 
 **module:** A file that contains Python code, including function definitions and sometimes other statements.
 
-**dot operator:** The operator, `.`, used to access a function in another module by specifying the module name followed by a dot and the function name.
+**dot operator:** The operator, `.`, used to access a variable or function in another module by specifying the module name, a dot, and the name.
 
 **evaluate:** Perform the operations in an expression in order to compute a value.
 

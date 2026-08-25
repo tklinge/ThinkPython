@@ -1,6 +1,7 @@
 """
 Exercise: Write an appropriately general set of functions that can
-draw flowers, like the flower example in the reading.
+draw flowers, like the flower image in the Exercises section of the
+reading.
 
 Hint: Use arc to write a function called petal that draws one petal
 of a flower.
@@ -60,11 +61,11 @@ def flower(radius: float, angle: float, n_petals: int, turn: float = 60) -> None
     pass
 
 
-if __name__ == '__main__':
-    turtle = Turtle()
-    turtle.speed(0)
-    # Experiment with the values until your flower resembles the example
-    # in the reading.
+if __name__ == "__main__":
+    t = Turtle()
+    t.speed(0)
+    # Experiment with the values until your flower resembles the image
+    # in the reading's Exercises section.
     flower(40, 60, 6)
     # Keep the window open until clicked
-    turtle.screen.exitonclick()
+    t.screen.exitonclick()

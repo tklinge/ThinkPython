@@ -15,13 +15,13 @@ def print_ingredient(name: str, amount: float, factor: float) -> None:
     6.0 cups of flour
     """
     scaled = amount * factor
-    print(f"{scaled} cups of {name}")
+    print(str(scaled) + " cups of " + name)
 
 
 def print_recipe(servings: int) -> None:
     """Print the base recipe (which serves 2) scaled to servings."""
     factor = servings / BASE_SERVINGS
-    print(f"Recipe, scaled to {servings} servings")
+    print("Recipe, scaled to " + str(servings) + " servings")
     print("-" * 26)
     print_ingredient("flour", 2.0, factor)
     print_ingredient("sugar", 1.0, factor)

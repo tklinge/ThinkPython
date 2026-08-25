@@ -25,6 +25,6 @@ def is_power(a: int, b: int) -> bool:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

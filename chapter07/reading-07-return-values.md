@@ -680,6 +680,16 @@ A language, or subset of a language, is Turing complete if it can perform any co
 **input validation:**
 Checking the parameters of a function to make sure they have the correct types and values.
 
+## Code Exploration
+
+The `examples/` folder has three runnable programs built from this chapter's return-value ideas:
+
+- [examples/geometry_helpers.py](examples/geometry_helpers.py) builds pure functions with return values (`circle_area`, `distance`) and uses one function's return value as part of another expression.
+- [examples/recursive_math.py](examples/recursive_math.py) returns from recursive `factorial` and `fibonacci` functions, with a verbose `factorial` whose print scaffolding makes the flow of execution visible.
+- [examples/leap_year.py](examples/leap_year.py) writes boolean functions in the concise `return x % y == 0` form and asks you to enter a year to check.
+
+Run any of them from the VS Code terminal (for example `python3 examples/leap_year.py`) and ask your coding assistant to walk you through the flow before you run. They are worked examples, not exercise solutions.
+
 ## Exercises
 
 
@@ -704,9 +714,9 @@ The Ackermann function, $A(m, n)$, is defined:
 
 $$\begin{aligned}
 A(m, n) = \begin{cases}
-              n+1 & \mbox{if } m = 0 \\
-        A(m-1, 1) & \mbox{if } m > 0 \mbox{ and } n = 0 \\
-A(m-1, A(m, n-1)) & \mbox{if } m > 0 \mbox{ and } n > 0.
+              n+1 & \texttt{if } m = 0 \\
+        A(m-1, 1) & \texttt{if } m > 0 \texttt{ and } n = 0 \\
+A(m-1, A(m, n-1)) & \texttt{if } m > 0 \texttt{ and } n > 0.
 \end{cases}
 \end{aligned}$$
 

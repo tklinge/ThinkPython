@@ -906,7 +906,7 @@ A process used to find and run tests.
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in action, run the example programs in the [`examples/`](examples/) folder: [`word_extras.py`](examples/word_extras.py) applies sets, `Counter`, `defaultdict`, comprehensions, and `any`/`all` to the chapter's word list; [`invoice_builder.py`](examples/invoice_builder.py) builds `Product` and `Invoice` records with namedtuples and packed keyword arguments; [`poker_card_stats.py`](examples/poker_card_stats.py) analyzes seeded card deals with set and `Counter` statistics; and [`test_word_extras.py`](examples/test_word_extras.py) is a classic `unittest` suite for the `word_extras` module. The examples do not contain the exercise solutions — work through the exercises below on your own first.
+If you want to see all the concepts from this chapter in action, run the example programs in the [`examples/`](examples/) folder: [`word_extras.py`](examples/word_extras.py) applies sets, `Counter`, `defaultdict`, comprehensions, and `any`/`all` to the chapter's word list; [`invoice_builder.py`](examples/invoice_builder.py) builds `Product` and `Invoice` records with namedtuples and packed keyword arguments; [`poker_card_stats.py`](examples/poker_card_stats.py) analyzes seeded card deals with set and `Counter` statistics; and [`test_word_extras.py`](examples/test_word_extras.py) is a classic `unittest` suite for the `word_extras` module. The examples do not contain the exercise solutions — work through the exercises below on your own first. (Note: `word_extras.uses_none` is the `any()`-based version shown in the `any`/`all` section above — it is not the set-based answer to Exercise 1.)
 
 ## Exercises
 
@@ -921,7 +921,7 @@ Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Set-based `uses_none`
 
-One of the exercises in Chapter 8 asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
+One of the exercises in Chapter 9 asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
 
 ```python
 def uses_none(word: str, forbidden: str) -> bool:

@@ -7,11 +7,10 @@ All content is in markdown chapter folders — **no Jupyter notebooks**.
 
 Structure:
 - `chapterXX/reading-XX-topic.md` — Main chapter readings (canonical content)
-- `chapterXX/examples/` — 1–3 practical, production-style example programs (never exercise solutions)
+- `chapterXX/examples/` — 1–3 practical, production-style example programs (never exercise solutions; a chapter's `unittest` test suite may be an additional file)
 - `chapterXX/exercises/exNN_name.py` — Exercise scaffold files: doctests + `# YOUR CODE HERE` stubs; the learner's working files
-- `chapterXX/images/` — Chapter-specific diagrams and figures
 - `.github/instructions/chapterXX.instructions.md` — Per-chapter Copilot coaching flows
-- `chapterXX/*.txt`, `chapterXX/photos/` — Data files localized in each chapter directory
+- `chapterXX/*.txt`, `chapterXX/images/`, `chapterXX/photos/` — chapter-local data files and figures, present only where a chapter uses them (e.g. `chapter05/images/` figures, `chapter14/photos/` exercise data); bare filenames in code
 
 ## Repository Status
 

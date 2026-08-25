@@ -145,14 +145,7 @@ Python also provides useful numeric functions.
 42
 ```
 
-A function call requires parentheses:
-
-```text
->>> abs(42)
-42
-```
-
-If you omit required parentheses in a function call, Python raises a syntax error.
+A function call requires parentheses. If you omit required parentheses in a function call, Python raises a syntax error.
 
 A function name by itself is still a legal expression:
 
@@ -349,7 +342,7 @@ Suggested workflow:
 
 Starter prompt you can paste into chat:
 
-"Let's do the Chapter 2 end-of-chapter exercises. Please guide me one step at a time in the REPL, ask me prediction questions first, and use hints before full solutions."
+> **"Let's do the Chapter 2 end-of-chapter exercises. Please guide me one step at a time in the REPL, ask me prediction questions first, and use hints before full solutions."**
 
 ### Exercise 1: Syntax and error-reading warm-up
 
@@ -390,6 +383,8 @@ The full guided exercise flow is hosted in the chapter instructions so your agen
 ## Attribution
 
 Adapted from Chapter 1 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
+
+The worked example program `examples/chaos.py` is adapted from John Zelle's *Python Programming*, Third Edition (https://mcsp.wartburg.edu/zelle/python/ppics3/).
 
 Code license: [MIT License](https://mit-license.org/)
 

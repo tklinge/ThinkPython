@@ -65,16 +65,16 @@ if __name__ == '__main__':
     print('=== Packing and zip ===\n')
 
     print('--- Packed arguments ---')
-    print(f'total(*home_scores)  = {total(*home_scores)}')
-    print(f'average(*home_scores) = {average(*home_scores):.2f}')
+    print('total(*home_scores)  = ' + str(total(*home_scores)))
+    print('average(*home_scores) = ' + str(round(average(*home_scores), 2)))
 
     print('\n--- Zip pairing ---')
     for game, (home, away) in enumerate(paired_scores(home_scores, away_scores), 1):
-        print(f'  game {game}: home {home} - away {away}')
+        print('  game ' + str(game) + ': home ' + str(home) + ' - away ' + str(away))
 
-    print(f'\nHome wins: {wins(list(zip(home_scores, away_scores)))}')
+    print('\nHome wins: ' + str(wins(list(zip(home_scores, away_scores)))))
 
     print('\n--- Unpacking into a call ---')
     pair = (7, 3)
     quotient, remainder = divmod(*pair)
-    print(f'divmod(*{pair}) -> quotient={quotient}, remainder={remainder}')
+    print('divmod(*' + str(pair) + ') -> quotient=' + str(quotient) + ', remainder=' + str(remainder))

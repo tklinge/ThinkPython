@@ -3,7 +3,10 @@
 Chapter 8 worked example: `while` loops with a counter (accumulator),
 conditional updates of variables, and composing earlier-chapter
 skills — functions with return values (Chapters 4-7) and keyboard
-input.
+input. The Collatz sequence is unbounded, so `while` (the loop Python
+provides for retrying until a condition is met) is the natural tool
+here; this edition doesn't cover `while` in a dedicated section, so
+ask your coding assistant to walk you through it.
 """
 
 
@@ -59,14 +62,14 @@ def hardest_number(upper: int) -> int:
     return hardest
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     print('Collatz explorer')
     start = int(input('Enter a starting number: '))
     while start < 1:
         print('The starting number must be a positive integer.')
         start = int(input('Enter a starting number: '))
-    print(f'{start} takes {collatz_steps(start)} steps to reach 1:')
+    print(str(start) + ' takes ' + str(collatz_steps(start)) + ' steps to reach 1:')
     collatz_sequence(start)
     hardest = hardest_number(1000)
-    print(f'Below 1000, the hardest number is {hardest} '
-          f'with {collatz_steps(hardest)} steps.')
+    print('Below 1000, the hardest number is ' + str(hardest)
+          + ' with ' + str(collatz_steps(hardest)) + ' steps.')

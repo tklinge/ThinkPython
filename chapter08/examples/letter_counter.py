@@ -1,9 +1,13 @@
 """Letter search tools.
 
-Chapter 8 worked example: linear search over a string using an index
-variable and `len` in a `while` loop, combined with Chapter 7
-return-value design — functions that return counts and positions,
-including a sentinel value for "not found".
+Chapter 8 worked example: counters and linear search over a string with
+an index variable (the chapter's accumulator pattern), combined with
+Chapter 7 return-value design — functions that return counts and
+positions, including a sentinel value for "not found". The input
+validation below uses `while` loops to retry until the input is valid:
+`while` is the loop Python provides for retrying until a condition is
+met, and this edition doesn't cover it in a dedicated section, so ask
+your coding assistant to walk you through it.
 """
 
 
@@ -40,8 +44,8 @@ def find_letter(word: str, letter: str) -> int:
     -1
     """
     index = 0
-    while index < len(word):
-        if word[index] == letter:
+    for char in word:
+        if char == letter:
             return index
         index += 1
     return -1
@@ -51,12 +55,12 @@ def letter_report(word: str, letter: str) -> None:
     """Print a small report about letter's appearances in word."""
     total = count_letter(word, letter)
     first = find_letter(word, letter)
-    print(f"'{letter}' appears {total} time(s) in '{word}'.")
+    print("'" + letter + "' appears " + str(total) + " time(s) in '" + word + "'" + ".")
     if total > 0:
-        print(f'First appearance at index {first}.')
+        print('First appearance at index ' + str(first) + '.')
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     word = input('Enter a word: ')
     while word == '':
         word = input('The word cannot be empty. Enter a word: ')

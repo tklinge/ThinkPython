@@ -102,9 +102,13 @@ Guide the learner through reading and running the complete program in `chapter02
 Prompt sequence:
 1. Run once with `0.1415`, then with a different value in 0–1, and compare outputs.
 2. Ask what the learner thinks `def main():` and `main()` do.
-3. Ask for predictions, then tests, for out-of-range input and non-numeric input.
+3. Walk through the roles of `input(...)`, `float(...)`, `for _ in range(10):`, and `x = ...` one piece at a time.
+4. Ask for predictions, then tests, for out-of-range input.
+5. Ask for predictions, then tests, for non-numeric input.
+6. Have the learner modify one part (for example, change `range(10)` to `range(20)`) and describe what changed.
 
 Interaction requirements:
+- Ask one sub-prompt at a time; do not bundle all six in one turn.
 - Treat this as a preview exercise, not mastery of functions/loops.
 - Prioritize prediction → run → observe → explain.
 

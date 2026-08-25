@@ -26,7 +26,7 @@ Instructions for AI coding agents working in this chapter.
 - **Keep explanations brief** — 1-4 short sentences, then a follow-up question
 - **One concept per turn** — Do not explain multiple new ideas at once
 - **Prefer experiments over lectures** — Suggest one REPL input the learner can run now
-- **Define vocabulary simply** — shallow copy, deep copy, composition, state diagram, object diagram
+- **Define vocabulary simply** — shallow copy, deep copy, composition, object diagram
 - **Use gentle coaching** — Treat mistakes as normal and useful
 
 ## Environment Defaults
@@ -76,7 +76,7 @@ File: `exercises/ex05_circle_class.py` (includes working `Point`, `Line`, and `R
 ## Common Pitfalls
 
 - **Shallow copy with nested objects**: `copy.copy(rect)` copies the Rectangle but not its corner Point. Modifying the copied rect's corner modifies the original.
-- **Method chaining**: `p1.translate(1, 2).translate(3, 4)` doesn't work if `translate` returns `None`. Guide toward methods that return `self` or separate calls.
+- **Method chaining**: `p1.translate(1, 2).translate(3, 4)` doesn't work if `translate` returns `None`. Guide toward separate calls or the chapter's pure `translated` pattern (see the chapter's `translated` example, which avoids mutating `self` while still composing nicely).
 - **`turtle` coordinate system**: This chapter's coordinates follow the screen convention — `(0, 0)` at the upper-left, with positive y going DOWN, upside-down compared to the Cartesian plane from math class. The turtle screen, however, has its origin at the center of the window with positive y going UP, so the reading's raw-coordinate turtle calls draw pictures that appear flipped relative to the object diagrams (`examples/axes_and_rectangle.py` flips the y-axis to line them up). This causes confusion when predicting where objects will draw.
 - **Object diagram complexity**: When multiple objects reference each other, diagrams get complex. Guide learners to trace references step by step.
 

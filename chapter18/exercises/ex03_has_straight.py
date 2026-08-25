@@ -87,7 +87,7 @@ class PokerHand(Hand):
         counter[1] = aces
         counter[14] = aces
 
-        # Check for n consecutive ranks
+        # YOUR CODE HERE — check for n consecutive ranks
         return False
 
 

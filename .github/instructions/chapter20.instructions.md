@@ -11,7 +11,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Learning Outcomes.** By the end of this chapter, the learner will be able to:
 - **Reflect** on their learning journey from first program to working Python knowledge
-- **Identify** debugging strategies they use most often (the five R's, testing, incremental development)
+- **Identify** debugging strategies they use most often (the three R's from Chapter 13 — reading, running, ruminating — plus testing and incremental development)
 - **Evaluate** next-step learning paths (data science, algorithms, OOP, other languages)
 - **Articulate** when and how to use AI coding tools effectively
 - **Locate** Python community resources (user groups, conferences, documentation)

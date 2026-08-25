@@ -90,7 +90,7 @@ File: `exercises/ex02_triangle.py`. Guide the learner to write a pyramid functio
 File: `exercises/ex03_rectangle.py`. Guide the learner to draw a rectangle from repeated characters using nested string multiplication.
 
 ### Exercise 4: `bottle_verse`
-File: `exercises/ex04_bottle_verse.py`. Guide the learner through the 99 Bottles verse. Discuss edge cases for n=1 and n=0.
+File: `exercises/ex04_bottle_verse.py`. Guide the learner through the 99 Bottles verse. Discuss the edge case for n=1.
 
 ### Exercise 5: Explore `//` and `%`
 Prediction → experiment → observation flow in the REPL.

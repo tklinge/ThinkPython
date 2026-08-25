@@ -261,6 +261,22 @@ If the element you ask for is not in the list, that's a `ValueError`.
 ValueError: list.remove(x): x not in list
 ```
 
+Two more methods look for elements in a list.
+`index` returns the position of the first occurrence of an element:
+
+```text
+>>> t = ['red', 'green', 'blue']
+>>> t.index('green')
+1
+```
+
+And `count` returns how many times an element appears:
+
+```text
+>>> t.count('green')
+1
+```
+
 ## Lists and strings
 
 A string is a sequence of characters and a list is a sequence of values,
@@ -482,7 +498,7 @@ If the function modifies the object, those changes persist after the function is
 
 ## Making a word list
 
-In the previous chapter, we read the file `words.txt` and searched for words with certain properties, like using the letter `e`.
+In [Chapter 8](../chapter08/reading-08-iteration-and-search.md), we read the file `words.txt` and searched for words with certain properties, like using the letter `e`.
 But we read the entire file many times, which is not efficient.
 It is better to read the file once and put the words in a list.
 The following loop shows how.
@@ -597,6 +613,16 @@ If there is more than one variable that refers to an object, the object is alias
 **attribute:**
  One of the named values associated with an object.
 
+## Code Exploration
+
+The `examples/` folder has three runnable programs built from this chapter's list ideas:
+
+- [examples/word_filter.py](examples/word_filter.py) builds the chapter's word list from `words.txt`, filters it by length and letter, and reports a sample. Run it from the chapter10 folder.
+- [examples/shopping_list.py](examples/shopping_list.py) is a small interactive manager that adds, removes, and finds items, using `append`, `remove`, `pop`, `index`, and `count` on the list passed in as an argument.
+- [examples/list_chunks.py](examples/list_chunks.py) splits a list into chunks with slices and demonstrates the difference between copying (`b = a[:]`) and aliasing (`b = a`).
+
+These are worked examples, not exercise solutions.
+
 ## Exercises
 
 ### Exercise 1: Ask a Virtual Assistant (accuracy reminder)
@@ -614,15 +640,7 @@ If the lists of sorted letters are the same, the words are anagrams.
 Open [`exercises/ex02_anagrams.py`](exercises/ex02_anagrams.py) and complete the function.
 
 You can use `doctest` to test your function.
-
-```python
-from doctest import run_docstring_examples
-
-def run_doctests(func: object) -> None:
-    run_docstring_examples(func, globals(), name=func.__name__)
-
-run_doctests(is_anagram)
-```
+Open the file and run it — the doctests in the scaffold check your function, and the file's own runner prints the results.
 
 Using your function and the word list, find all the anagrams of `takes`.
 

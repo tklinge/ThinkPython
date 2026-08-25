@@ -420,7 +420,7 @@ If you use `choice` with a dictionary, you get a `KeyError`.
 KeyError
 ```
 
-(The index in the error message varies from run to run — Python randomizes string hashing — but the important part is that a `KeyError` is raised at all.)
+(The integer index in the error message varies from run to run because it is chosen at random, and it isn't a key of the dictionary — but the important part is that a `KeyError` is raised at all.)
 
 To choose a random key, you have to put the keys in a list and then call `choice`.
 
@@ -810,7 +810,7 @@ A sequence with some unspecified number of elements.
 
 ## Code Exploration
 
-If you want to see the chapter's concepts as runnable programs, try the three programs in the [`examples/`](examples/) folder: [`top_words_report.py`](examples/top_words_report.py) (the word-frequency counter, `subtract` to remove a stopword set, and top-N ranking with `second_element` as a sort key), [`vocabulary_stats.py`](examples/vocabulary_stats.py) (the vocabulary as a set, a word-length histogram, and a seeded weighted `random.choices` sample), and [`markov_pipeline.py`](examples/markov_pipeline.py) (building the `successor_map` and generating random text from it). These are worked examples, not exercise solutions — work through the exercises below in their scaffold files.
+If you want to see the chapter's concepts as runnable programs, try the three programs in the [`examples/`](examples/) folder: [`top_words_report.py`](examples/top_words_report.py) (the word-frequency counter, `subtract` to remove a stopword list, and top-N ranking with `second_element` as a sort key), [`vocabulary_stats.py`](examples/vocabulary_stats.py) (the distinct vocabulary words, a word-length histogram, and a seeded weighted `random.choices` sample), and [`markov_pipeline.py`](examples/markov_pipeline.py) (building the `successor_map` and generating random text from it). All three read `dr_jekyll.txt` — generate it first from the reading's opening section before running them. These are worked examples, not exercise solutions — work through the exercises below in their scaffold files.
 
 ## Exercises
 

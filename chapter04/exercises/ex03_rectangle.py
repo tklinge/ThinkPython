@@ -23,6 +23,6 @@ def rectangle(symbol: str, width: int, height: int) -> None:
 # Note: doctest compares printed output exactly. If it reports a failure
 # but your output looks correct, check for extra or missing spaces/lines.
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

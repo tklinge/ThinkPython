@@ -55,15 +55,15 @@ if __name__ == '__main__':
     if len(words) == 0:
         print('No words found in words.txt — run this from the chapter11 folder.')
     else:
-        print(f'Word list: {len(words)} words')
+        print('Word list: ' + str(len(words)) + ' words')
         index = build_index(words)
-        print(f'Index has {len(index)} letters')
+        print('Index has ' + str(len(index)) + ' letters')
         s_words = words_starting_with(index, 's')
-        print(f'Words starting with "s": {len(s_words)} '
-              f'(first: "{s_words[0]}", last: "{s_words[-1]}")')
+        print('Words starting with "s": ' + str(len(s_words)) + ' '
+              '(first: "' + s_words[0] + '", last: "' + s_words[-1] + '")')
         missing = words_starting_with(index, '1')
-        print(f'Lookup for "1" (a key the index never has): {missing}')
+        print('Lookup for "1" (a key the index never has): ' + str(missing))
         rare = letters_with_rare_words(index, 10000)
         print('Letters with fewer than 10,000 words:')
         for letter in rare:
-            print(f'  "{letter}": {len(index[letter])} words')
+            print('  "' + letter + '": ' + str(len(index[letter])) + ' words')

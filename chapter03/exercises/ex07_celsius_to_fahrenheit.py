@@ -27,6 +27,6 @@ def celsius_to_fahrenheit(celsius: float) -> float:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

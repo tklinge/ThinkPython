@@ -58,10 +58,27 @@ def summary(values: list[float]) -> tuple[float, float, float]:
     return low, high, mean(*values)
 
 
+def two_decimals(value: float) -> str:
+    """Return value as a string with exactly two decimal places.
+
+    Reproduces `:.2f`-style formatting using round and str.
+
+    >>> two_decimals(78.0)
+    '78.00'
+    >>> two_decimals(168.8333)
+    '168.83'
+    """
+    text = str(round(value, 2))
+    if '.' not in text:
+        return text + '.00'
+    whole, fraction = text.split('.')
+    return whole + '.' + (fraction + '00')[:2]
+
+
 def print_summary(label: str, values: list[float]) -> None:
     """Print one summary line for a list, unpacking the tuple result."""
     low, high, average = summary(values)
-    print(f'{label}: min={low}  max={high}  mean={average:.2f}')
+    print(label + ': min=' + str(low) + '  max=' + str(high) + '  mean=' + two_decimals(average))
 
 
 if __name__ == '__main__':
@@ -74,5 +91,5 @@ if __name__ == '__main__':
         print_summary(label, values)
 
     print('\n--- Trimmed means (drop one low and one high) ---')
-    print(f'Trimmed mean of test scores: {trimmed_mean(*test_scores):.2f}')
-    print(f'Trimmed mean of heights:     {trimmed_mean(*heights):.2f}')
+    print('Trimmed mean of test scores: ' + two_decimals(trimmed_mean(*test_scores)))
+    print('Trimmed mean of heights:     ' + two_decimals(trimmed_mean(*heights)))

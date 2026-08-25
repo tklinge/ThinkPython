@@ -41,7 +41,8 @@ def letter_counts(words: list[str]) -> dict[str, int]:
 def second_element(t: tuple) -> int:
     """Return the second element of a tuple (a count).
 
-    Used as a sort key for `(count, letter)` tuples.
+    Used as a sort key for the `(letter, count)` items returned by
+    `dict.items()`.
 
     >>> second_element(('a', 3))
     3
@@ -80,9 +81,9 @@ def invert_dict(d: dict) -> dict:
 
 def print_top(counter: dict[str, int], n: int = 10) -> None:
     """Print the `n` most frequent letters as (count, letter) tuples."""
-    print(f'Top {n} letters in the word list:')
+    print('Top ' + str(n) + ' letters in the word list:')
     for count, letter in rank_letters(counter)[:n]:
-        print(f'  {letter}: {count}')
+        print('  ' + letter + ': ' + str(count))
 
 
 if __name__ == '__main__':
@@ -90,19 +91,19 @@ if __name__ == '__main__':
     if len(words) == 0:
         print('No words found in words.txt — run this from the chapter12 folder.')
     else:
-        print(f'Word list: {len(words)} words\n')
+        print('Word list: ' + str(len(words)) + ' words\n')
         counter = letter_counts(words)
         print_top(counter, 10)
 
         print('\n--- Least common letter ---')
         least = min(counter.items(), key=second_element)
-        print(f'  {least[0]}: {least[1]} occurrences')
+        print('  ' + least[0] + ': ' + str(least[1]) + ' occurrences')
 
         print('\n--- Counts of the letters, inverted ---')
         inverted = invert_dict(counter)
         for count in sorted(inverted):
-            print(f'  {count}: {inverted[count]}')
+            print('  ' + str(count) + ': ' + str(inverted[count]))
 
         print('\n--- Occurrences per letter ---')
-        print(f'  range: {min(counter.values())} to {max(counter.values())}; '
-              f'total: {sum(counter.values())}')
+        print('  range: ' + str(min(counter.values())) + ' to ' + str(max(counter.values())) + '; '
+              'total: ' + str(sum(counter.values())))

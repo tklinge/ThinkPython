@@ -13,7 +13,7 @@ Instructions for AI coding agents working in this chapter.
 - **Create** lists with square brackets, including nested lists and empty lists
 - **Access** and **modify** list elements by index
 - **Differentiate** between mutable (lists) and immutable (strings) sequences
-- **Apply** list methods: `append()`, `extend()`, `pop()`, `remove()`, `sort()`
+- **Apply** list methods: `append()`, `extend()`, `pop()`, `remove()`, `index()`, `count()`
 - **Explain** the difference between equivalent (`==`) and identical (`is`) lists
 - **Use** slicing and the `in` operator for membership tests on lists
 - **Convert** between strings and lists with `list()`, `split()`, `join()`

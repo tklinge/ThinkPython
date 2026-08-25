@@ -42,7 +42,7 @@ def is_same_point(x1: float, y1: float, x2: float, y2: float) -> bool:
 if __name__ == "__main__":
     print("Geometry helpers")
     radius = math.sqrt(42 / math.pi)
-    print(f"radius = {radius}")
-    print(f"circle_area({radius}) = {circle_area(radius)}")
-    print(f"distance(1, 2, 4, 6) = {distance(1, 2, 4, 6)}")
-    print(f"is_same_point(1.0, 2.0, 1, 2) = {is_same_point(1.0, 2.0, 1, 2)}")
+    print("radius = " + str(radius))
+    print("circle_area(" + str(radius) + ") = " + str(circle_area(radius)))
+    print("distance(1, 2, 4, 6) = " + str(distance(1, 2, 4, 6)))
+    print("is_same_point(1.0, 2.0, 1, 2) = " + str(is_same_point(1.0, 2.0, 1, 2)))

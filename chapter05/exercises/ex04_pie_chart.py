@@ -1,6 +1,7 @@
 """
 Exercise: Write an appropriately general set of functions that can
-draw pie chart shapes, like the pie chart example in the reading.
+draw pie chart shapes, like the pie chart image in the Exercises
+section of the reading.
 
 Hint: Write a function called triangle that draws one triangular
 segment, and then a function called draw_pie that uses triangle.
@@ -58,9 +59,9 @@ def draw_pie(radius: float, n_segments: int = 6) -> None:
     pass
 
 
-if __name__ == '__main__':
-    turtle = Turtle()
-    turtle.speed(0)
+if __name__ == "__main__":
+    t = Turtle()
+    t.speed(0)
     draw_pie(50)
     # Keep the window open until clicked
-    turtle.screen.exitonclick()
+    t.screen.exitonclick()

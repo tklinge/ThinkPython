@@ -20,7 +20,7 @@ able to:
 
 **Prerequisites:** Functions, parameters, `for` loops, type annotations (Chapters 2–4).
 
-**Solution awareness:** The worked programs in `examples/` (`rocket_launch.py`, `fractal_tree.py`, `guess_the_number.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions.
+**Solution awareness:** The worked programs in `examples/` (`rocket_launch.py`, `fractal_tree.py`, `guess_the_number.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions. Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -35,6 +35,7 @@ able to:
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Examples: `examples/rocket_launch.py` (recursion), `examples/fractal_tree.py` (recursive turtle drawing; requires a graphical environment), `examples/guess_the_number.py` (conditionals + `input()`).
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them. The scaffold doctests (Exercise 2) are the executable spec; the turtle/visual exercises (Exercise 5) are judged by what the window draws.
 - Do not rely on notebook-only magics.
 
 ## Teaching Persona
@@ -107,3 +108,87 @@ File: `exercises/ex06_sierpinski.py` (paste target for the VA-generated program)
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (lists, dictionaries, file I/O), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. The scaffold doctests are the executable spec where they exist. Keep in sync with the scaffolds.
+
+### Exercise 1: Modulus operator (`exercises/ex01_modulus_time.py`)
+
+No doctest (the output depends on when the program runs — judge by reasoning about the values). Reference body for `main`:
+
+```python
+def main() -> None:
+    """Compute and print the number of days since January 1, 1970 and
+    the current time of day in hours, minutes, and seconds.
+
+    The output depends on when you run it, so this file has no doctest.
+    """
+    now = int(time())
+    seconds_per_day = 24 * 60 * 60
+    seconds_per_hour = 60 * 60
+    seconds_per_minute = 60
+
+    days = now // seconds_per_day
+    seconds_today = now % seconds_per_day
+    hours = seconds_today // seconds_per_hour
+    minutes = (seconds_today % seconds_per_hour) // seconds_per_minute
+    seconds = seconds_today % seconds_per_minute
+
+    print("Days since January 1, 1970:", days)
+    print("Time of day:", hours, "hours,", minutes, "minutes,", seconds, "seconds")
+```
+
+Any decomposition that correctly pairs `//` and `%` at the day/hour/minute/second levels is correct — accept equivalent orderings.
+
+### Exercise 2: Triangle test (`exercises/ex02_is_triangle.py`)
+
+```python
+def is_triangle(a: int, b: int, c: int) -> None:
+    """Print "Yes" if sticks with the given lengths can form a triangle,
+    otherwise print "No".
+
+    >>> is_triangle(4, 5, 6)
+    Yes
+    >>> is_triangle(1, 2, 3)
+    Yes
+    >>> is_triangle(6, 2, 3)
+    No
+    >>> is_triangle(1, 1, 12)
+    No
+    """
+    if a > b + c:
+        print("No")
+    elif b > a + c:
+        print("No")
+    elif c > a + b:
+        print("No")
+    else:
+        print("Yes")
+```
+
+The chained conditional matches the exercise hint. A single boolean condition (`if a > b + c or b > a + c or c > a + b`) is equally correct. The doctests are the spec — verify learner code against them (note the degenerate case: `is_triangle(1, 2, 3)` prints `Yes`).
+
+### Exercise 5: Koch curve (`exercises/ex05_koch.py`)
+
+No doctest — the turtle window is the check (a Koch snowflake outline; the base-case lines stay straight). Reference body for `koch`:
+
+```python
+def koch(x: float) -> None:
+    """Draw a Koch curve with the given length x."""
+    if x < 5:
+        forward(x)
+    else:
+        quarter = x / 3
+        koch(quarter)
+        left(60)
+        koch(quarter)
+        right(120)
+        koch(quarter)
+        left(60)
+        koch(quarter)
+```
+
+The four segments turn left 60°, right 120°, left 60° between them. Common bugs: forgetting the base case (infinite recursion) or using the wrong turn angles.
+
+(Exercises 3 and 4 have no exercise files — the answers are in the reading. Exercise 6 is a paste target for the learner's VA-generated program; there is no single canonical solution, so coach the learner on understanding and debugging the generated code.)

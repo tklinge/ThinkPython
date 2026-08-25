@@ -19,7 +19,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Functions, conditionals, recursion, boolean expressions (Chapters 4–6).
 
-**Solution awareness:** The worked programs in `examples/` (`geometry_helpers.py`, `recursive_math.py`, `leap_year.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions.
+**Solution awareness:** The worked programs in `examples/` (`geometry_helpers.py`, `recursive_math.py`, `leap_year.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions. Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -34,6 +34,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Examples: `examples/geometry_helpers.py` (pure functions with return values), `examples/recursive_math.py` (recursion with return values, `isinstance` input validation), `examples/leap_year.py` (boolean functions, conditionals + `input()`).
+- Check learner work against the `## Reference Solutions` section of this file — never show or paste them. The scaffold doctests are the executable spec.
 - Do not rely on notebook-only magics.
 
 ## Teaching Persona
@@ -89,3 +90,108 @@ File: `exercises/ex05_gcd.py`. Point the learner at the reading's observation: $
 ## Out-of-Scope Handling
 
 If the learner asks about topics beyond this chapter (strings, lists, file I/O), briefly answer if helpful, then reconnect to current chapter goals.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. The scaffold doctests are the executable spec — a correct solution must pass them. Keep in sync with the scaffolds.
+
+### Exercise 1: Hypotenuse (`exercises/ex01_hypotenuse.py`)
+
+```python
+def hypot(a: float, b: float) -> float:
+    """Return the length of the hypotenuse of a right triangle with legs a and b.
+
+    >>> hypot(3.0, 4.0)
+    5.0
+    >>> hypot(5.0, 12.0)
+    13.0
+    """
+    return math.sqrt(a * a + b * b)
+```
+
+Using `math.hypot(a, b)` would pass the doctests but defeats the exercise — incremental development with `math.sqrt` is the point.
+
+### Exercise 2: Is between (`exercises/ex02_is_between.py`)
+
+```python
+def is_between(x: float, y: float, z: float) -> bool:
+    """Return True if y is strictly between x and z (in either order).
+
+    >>> is_between(1, 2, 3)
+    True
+    >>> is_between(3, 2, 1)
+    True
+    >>> is_between(1, 3, 2)
+    False
+    >>> is_between(2, 3, 1)
+    False
+    """
+    return x < y < z or z < y < x
+```
+
+Strict betweenness: equal values return `False`.
+
+### Exercise 3: Ackermann function (`exercises/ex03_ackermann.py`)
+
+```python
+def ackermann(m: int, n: int) -> int:
+    """Return the value of the Ackermann function A(m, n).
+
+    >>> ackermann(3, 2)
+    29
+    >>> ackermann(3, 3)
+    61
+    >>> ackermann(3, 4)
+    125
+    """
+    if m == 0:
+        return n + 1
+    elif n == 0:
+        return ackermann(m - 1, 1)
+    else:
+        return ackermann(m - 1, ackermann(m, n - 1))
+```
+
+The three branches are the three cases of the definition in the reading, in order. `ackermann(5, 5)` exceeds the recursion limit — that is expected.
+
+### Exercise 4: Is power (`exercises/ex04_is_power.py`)
+
+```python
+def is_power(a: int, b: int) -> bool:
+    """Return True if a is a power of b.
+
+    >>> is_power(65536, 2)
+    True
+    >>> is_power(27, 3)
+    True
+    >>> is_power(24, 2)
+    False
+    >>> is_power(1, 17)
+    True
+    """
+    if a == 1:
+        return True
+    elif a % b != 0:
+        return False
+    else:
+        return is_power(a // b, b)
+```
+
+`a == 1` is the base case the exercise points at; without it, values like 1 (and other edge inputs) loop forever or come out wrong.
+
+### Exercise 5: Greatest common divisor (`exercises/ex05_gcd.py`)
+
+```python
+def gcd(a: int, b: int) -> int:
+    """Return the greatest common divisor of a and b.
+
+    >>> gcd(12, 8)
+    4
+    >>> gcd(13, 17)
+    1
+    """
+    if b == 0:
+        return a
+    else:
+        return gcd(b, a % b)
+```

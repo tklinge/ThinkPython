@@ -22,6 +22,6 @@ def is_between(x: float, y: float, z: float) -> bool:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

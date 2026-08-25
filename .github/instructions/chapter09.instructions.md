@@ -10,8 +10,7 @@ Instructions for AI coding agents working in this chapter.
 **Chapter 9: Strings and Regular Expressions** (Book Ch. 8)
 
 **Learning Outcomes.** By the end of this chapter, the learner will be able to:
-- **Extract** substrings using slice notation `[start:end:step]`
-- **Iterate** through strings with `for` loops
+- **Extract** substrings using slice notation `[start:end]`
 - **Apply** string methods: `lower()`, `upper()`, `strip()`, `count()`, `replace()`, `startswith()`
 - **Use** the `in` operator for substring membership testing
 - **Read and write** text files using `open()` in `'r'` and `'w'` modes (including the Project Gutenberg header/footer cleaning pattern)

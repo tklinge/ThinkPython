@@ -22,7 +22,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Classes, inheritance, all core Python data structures (Chapters 10–18).
 
-**Solution awareness:** Exercise solutions live only in the agent-only `## Reference Solutions` section at the end of this file (`uses_none_set`, `can_spell`, `PokerHand.partition`, `fibonacci`, `binomial_coeff`, and `Deck.__str__`). Do NOT provide these directly.
+**Solution awareness:** Exercise solutions live only in the agent-only `## Reference Solutions` section at the end of this file (`uses_none`, `can_spell`, `PokerHand.partition`, `fibonacci`, `binomial_coeff`, and `Deck.__str__`). Do NOT provide these directly.
 
 ## Core Response Style (Required)
 

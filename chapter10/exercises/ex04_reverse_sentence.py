@@ -15,7 +15,7 @@ the first word and convert the other words to lowercase.
 
 
 def reverse_sentence(input_string: str) -> str:
-    '''Reverse the words in a string and capitalize the first.
+    """Reverse the words in a string and capitalize the first.
 
     >>> reverse_sentence('Reverse this sentence')
     'Sentence this reverse'
@@ -28,7 +28,7 @@ def reverse_sentence(input_string: str) -> str:
 
     >>> reverse_sentence('One for all and all for one')
     'One for all and all for one'
-    '''
+    """
     # YOUR CODE HERE
     pass
 

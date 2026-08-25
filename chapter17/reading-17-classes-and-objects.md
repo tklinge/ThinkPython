@@ -1,6 +1,6 @@
 # Chapter 17: Classes and Objects
 
-At this point we have defined classes and created objects that represent the time of day and the day of the year.
+At this point we have defined classes and created objects that represent the time of day (the `Time` class in [Chapter 16](../chapter16/reading-16-classes-and-methods.md)) and dates (the `Date` class in the [Chapter 15](../chapter15/reading-15-classes-and-functions.md) exercises).
 And we've defined methods that create, modify, and perform computations with these objects.
 
 In this chapter we'll continue our tour of object-oriented programming (OOP) by defining classes that represent geometric objects, including points, lines, rectangles, and circles.
@@ -557,9 +557,9 @@ Open [`exercises/ex03_rectangle_midpoint.py`](exercises/ex03_rectangle_midpoint.
 
 Write a `Rectangle` method called `make_cross` that:
 
-1. Uses `make_lines` to get a list of `Line` objects that represent the four sides of the rectangle.
+1. Uses `make_lines` to get a tuple of `Line` objects that represent the four sides of the rectangle.
 2. Computes the midpoints of the four lines.
-3. Makes and returns a list of two `Line` objects that represent lines connecting opposite midpoints, forming a cross through the middle of the rectangle.
+3. Makes and returns a tuple of two `Line` objects that represent lines connecting opposite midpoints, forming a cross through the middle of the rectangle.
 
 Open [`exercises/ex04_rectangle_make_cross.py`](exercises/ex04_rectangle_make_cross.py) and complete the method. The file includes a working `Line.midpoint` (from Exercise 2), and its doctests check that the result is two `Line` objects.
 

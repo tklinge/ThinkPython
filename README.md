@@ -60,9 +60,9 @@ Each chapter has tailored Copilot instructions (in `.github/instructions/`) that
 
 ## Chapter Guide
 
-Each chapter has a reading file (`reading-NN-topic.md`) and, in most cases, example programs in an `examples/` folder. Work through them in order.
+Each chapter has a reading file (`reading-XX-topic.md`) and, in most cases, example programs in an `examples/` folder. Work through them in order.
 
-| # | Book | Topic | Reading | Examples / Scripts | Exercises | Difficulty |
+| # | Book | Topic | Reading | Examples / Scripts | Exercise files | Difficulty |
 |---|------|-------|---------|----------------|------------|
 | [1](chapter01/reading-01-setup.md) | — | Setup | [reading-01-setup.md](chapter01/reading-01-setup.md) | [test_setup.py](chapter01/test_setup.py) | — | Foundational |
 | [2](chapter02/reading-02-programming-as-a-way-of-thinking.md) | 1 | Programming as a Way of Thinking | [reading-02-programming-as-a-way-of-thinking.md](chapter02/reading-02-programming-as-a-way-of-thinking.md) | [chaos.py](chapter02/examples/chaos.py) | — | Foundational |
@@ -97,15 +97,15 @@ Each chapter has a reading file (`reading-NN-topic.md`) and, in most cases, exam
 ```
 ThinkPython/
 ├── chapter01/ ... chapter20/     # Migrated chapter folders
-│   ├── reading-NN-topic.md       # Main chapter reading
+│   ├── reading-XX-topic.md       # Main chapter reading
 │   ├── examples/                 # Example programs (never exercise solutions)
 │   ├── exercises/                # Exercise scaffold files (exNN_name.py, doctests)
-│   ├── images/                   # Chapter-specific diagrams
+│   ├── images/ or photos/        # Chapter-specific figures / data dirs (only where used, e.g. ch05, ch14)
 │   └── *.txt                     # Data files (words.txt, etc., where needed)
 ├── .github/
 │   ├── copilot-instructions.md   # Global Copilot agent instructions
 │   └── instructions/
-│       └── chapterNN.instructions.md  # Per-chapter coaching flows
+│       └── chapterXX.instructions.md  # Per-chapter coaching flows
 ├── README.md                     # This file
 └── CHANGELOG.md                  # Adaptation history
 ```

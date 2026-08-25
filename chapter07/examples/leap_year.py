@@ -54,9 +54,9 @@ if __name__ == "__main__":
     year_text = input("Enter a year to check: ")
     year = int(year_text)
     if is_leap_year(year):
-        print(f"{year} is a leap year.")
+        print(str(year) + " is a leap year.")
     else:
-        print(f"{year} is not a leap year.")
+        print(str(year) + " is not a leap year.")
     print()
     print("Leap years from 1990 to 2025:")
     leap_years(1990, 2025)

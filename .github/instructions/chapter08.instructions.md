@@ -73,7 +73,7 @@ File: `exercises/ex04_spelling_bee.py` (two functions). Guide the learner to wri
 File: `exercises/ex05_composing_functions.py`. The reading shows `uses_none` written as `not uses_any(word, forbidden)`. The task: write `uses_all` that calls `uses_only` (a working `uses_only` is in the file). Nudge toward swapping the arguments: every letter of `required` appears in `word` is the same as `required` using only letters available in `word`.
 
 ### Exercise 6: uses_all from uses_only
-No exercise file — this is the fallback for Exercise 5. If the learner is stuck, guide them to ask their coding assistant how to reuse `uses_only` for `uses_all` (swap the arguments to see the connection), and check the answer with `run_doctests` in the ex05 file.
+No exercise file — this is the fallback for Exercise 5. If the learner is stuck, guide them to ask their coding assistant how to reuse `uses_only` for `uses_all` (swap the arguments to see the connection), and check the answer by running the doctests in the ex05 file (or `run_doctests` in the REPL).
 
 ### Exercise 7: uses_all from uses_any
 File: `exercises/ex07_uses_all_from_uses_any.py`. A working `uses_any` is in the file. The learner asks their coding assistant how to reuse `uses_any` for `uses_all` (check each required letter), then tests the result. Coach: a correct solution must return False if ANY required letter is missing — test with a word missing the last required letter.

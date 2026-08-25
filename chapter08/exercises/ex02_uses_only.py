@@ -20,6 +20,6 @@ def uses_only(word: str, available: str) -> bool:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

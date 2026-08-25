@@ -1,5 +1,7 @@
 # Chapter 1: Setup
 
+This chapter gets your machine, editor, and coding assistant ready. After it, you'll start writing your first Python in Chapter 2.
+
 ## Prerequisites
 
 Before you begin, you'll need:
@@ -76,11 +78,11 @@ If no window appears but the terminal check in Step 5 worked, you may be on a ma
 ## Step 7: Test Your Copilot Setup
 
 1. With the test script still open in VS Code: [chapter01/test_setup.py](test_setup.py)
-2. Open the Copilot Chat panel (press `Ctrl + Alt + I` or click the Chat icon in the Activity Bar).
+2. Open the Copilot Chat panel (press `Ctrl+I` — the older `Ctrl+Alt+I` still works in some builds — or click the Chat icon in the Activity Bar).
 3. Type a question like: "What does this file do?" and press Enter.
 4. If Copilot responds with an explanation of the script, your setup is working.
 
-If Copilot does not respond, check that you are signed in to your GitHub account in VS Code and that the Copilot extension is enabled. 
+If Copilot does not respond, check that you are signed in to your GitHub account in VS Code and that the Copilot extension is enabled.
 
 ## Additional Resources
 

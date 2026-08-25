@@ -1,12 +1,15 @@
 """
-Exercise: Write a program that computes how many coins to dispense
+Exercise: Write a function that computes how many coins to dispense
 in a vending machine.
 
-a. Ask the user for the change amount in cents.
-b. Compute how many quarters, dimes, nickels, and pennies are needed.
-c. Print the number of each coin type.
+a. Compute how many quarters, dimes, nickels, and pennies are needed
+   for a given amount in cents.
+b. Print the number of each coin type.
 
-Example:
+The doctests are the spec. If you want to run it interactively, add
+your own prompts that ask the user for the change amount in cents.
+
+Example (interactive version):
     Enter change (in cents): 67
     Here are 2 quarters.
     Here are 1 dimes.
@@ -31,6 +34,6 @@ def compute_change(cents: int) -> None:
 # Note: doctest compares printed output exactly. If it reports a failure
 # but your output looks correct, check for extra or missing spaces/lines.
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

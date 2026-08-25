@@ -18,9 +18,9 @@ def rectangle(width: int, height: int) -> None:
     pass
 
 
-if __name__ == '__main__':
-    turtle = Turtle()
-    turtle.speed(0)
+if __name__ == "__main__":
+    t = Turtle()
+    t.speed(0)
     rectangle(80, 40)
     # Keep the window open until clicked
-    turtle.screen.exitonclick()
+    t.screen.exitonclick()

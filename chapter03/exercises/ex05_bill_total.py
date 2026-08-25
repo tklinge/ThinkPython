@@ -25,6 +25,6 @@ def total_bill(subtotal: float, tax_rate: float, tip_rate: float) -> float:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

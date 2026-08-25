@@ -90,6 +90,8 @@ class Rectangle:
         return Point(x, y)
 
 
+# ---- Complete the Circle class below as part of the exercise ----
+
 class Circle:
     """Represents a circle by center Point and radius."""
 

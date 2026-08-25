@@ -20,6 +20,6 @@ def uses_all(word: str, required: str) -> bool:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

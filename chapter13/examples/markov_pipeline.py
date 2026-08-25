@@ -97,14 +97,11 @@ def generate_markov_text(successor_map: dict[str, list[str]], start_word: str, n
 
 
 if __name__ == '__main__':
-    try:
-        punctuation = build_punctuation_set('dr_jekyll.txt')
-        successor_map = build_successor_map('dr_jekyll.txt', punctuation)
-    except FileNotFoundError:
-        raise SystemExit('dr_jekyll.txt not found — run this from the chapter13 folder.')
+    punctuation = build_punctuation_set('dr_jekyll.txt')
+    successor_map = build_successor_map('dr_jekyll.txt', punctuation)
 
-    print(f'Successor map: {len(successor_map)} distinct words\n')
-    print(f"'going' can be followed by: {successor_map['going']}\n")
+    print('Successor map: ' + str(len(successor_map)) + ' distinct words\n')
+    print("'going' can be followed by: " + str(successor_map['going']) + '\n')
 
     random.seed(2)
     print('Generated text starting from "although":')

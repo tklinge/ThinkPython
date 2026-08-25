@@ -1,8 +1,8 @@
 """Finding patterns in text with the `re` module.
 
-Chapter 9 worked example: regular expressions with `re.search`,
-`re.match`, and `re.sub`, combined with Chapter 8 loops over the
-lines of a text and Chapter 7 return values.
+Chapter 9 worked example: regular expressions with `re.search` and
+`re.sub`, combined with Chapter 8 loops over the lines of a text and
+Chapter 7 return values.
 
 Uses a small built-in sample text, so it runs from any folder:
 
@@ -47,12 +47,12 @@ def count_matches(pattern: str, text: str) -> int:
 def count_lines_starting_with(pattern: str, text: str) -> int:
     """Return the number of lines that begin with pattern.
 
-    Uses `re.match`, which anchors the pattern at the start of the
-    line, so no `^` is needed.
+    Uses `re.search` with a `^` anchor, so only lines that begin
+    with pattern are counted.
     """
     count = 0
     for line in text.splitlines():
-        if re.match(pattern, line) is not None:
+        if re.search('^' + pattern, line) is not None:
             count += 1
     return count
 
@@ -70,7 +70,7 @@ def americanize(text: str) -> str:
 
 def mask_phone_numbers(text: str) -> str:
     """Return text with US-style (3-4 digit) phone numbers masked."""
-    return re.sub(r'\d\d\d-\d\d\d\d', 'XXX-XXXX-XXXX', text)
+    return re.sub(r'\d\d\d-\d\d\d\d', 'XXX-XXXX', text)
 
 
 if __name__ == '__main__':
@@ -78,14 +78,14 @@ if __name__ == '__main__':
     print(SAMPLE_TEXT)
 
     result = find_first('Dracula|Harker', SAMPLE_TEXT)
-    print(f'First line matching "Dracula|Harker":')
-    print(f'  match: {result.group()!r}, span: {result.span()}')
+    print('First line matching "Dracula|Harker":')
+    print('  match: ' + repr(result.group()) + ', span: ' + str(result.span()))
 
     phones = count_matches(r'\d\d\d-\d\d\d\d', SAMPLE_TEXT)
-    print(f'Lines with a phone number: {phones}')
+    print('Lines with a phone number: ' + str(phones))
 
     starts = count_lines_starting_with('The', SAMPLE_TEXT)
-    print(f'Lines starting with "The": {starts}')
+    print('Lines starting with "The": ' + str(starts))
 
     print('Masked phone numbers:')
     print(mask_phone_numbers(SAMPLE_TEXT))

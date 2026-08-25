@@ -425,7 +425,7 @@ The value `None` is not the same as the string `'None'`. It is a special value t
 <class 'NoneType'>
 ```
 
-The functions we have written so far are all void. We will start writing fruitful functions in a few chapters.
+In the previous chapter's exercises you already filled in a few functions with `return`; this section names the distinction, and from here on the exercises will mix both kinds — keep writing void functions, and start writing fruitful ones.
 
 ## The input function
 
@@ -578,6 +578,21 @@ You can run any of them from the VS Code terminal, for example `python3 examples
 
 ## Exercises
 
+Complete Chapter 4 exercises with a coding agent as your learning partner.
+
+If you prefer, you can first try each prompt on your own in the VS Code Python REPL, then use the agent to check your reasoning.
+
+Suggested workflow:
+
+1. Ask the agent to start "Chapter 4 exercise mode".
+2. Work one exercise at a time in the VS Code Python REPL.
+3. Ask for hints first, then request a full solution only if needed.
+4. For every error, explain what you observed before asking for the fix.
+
+Starter prompt you can paste into chat:
+
+> **"Let's do the Chapter 4 exercises."**
+
 ### Virtual assistant exercises
 
 These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about functions precisely.
@@ -646,7 +661,7 @@ e. Try running `//` and `%` on a variety of other numbers to see if it outputs w
 
 ### Exercise 6: Change dispensing program
 
-Open [`exercises/ex06_change_dispensing.py`](exercises/ex06_change_dispensing.py) and complete the program.
+Open [`exercises/ex06_change_dispensing.py`](exercises/ex06_change_dispensing.py) and complete the function (the doctests are the spec). If you want to run it interactively, add your own `input()` prompts that ask the user for the change amount in cents.
 
 ### Exercise 7: Integer and float precision
 
@@ -706,9 +721,11 @@ Hint: The `int(...)` function does something very similar to `round(...)`. Think
 
 ### Exercise 9: Elapsed time program
 
-Open [`exercises/ex09_elapsed_time.py`](exercises/ex09_elapsed_time.py) and complete the program.
+Open [`exercises/ex09_elapsed_time.py`](exercises/ex09_elapsed_time.py) and complete the function (the doctests are the spec). If you want to run it interactively, add your own `input()` prompts that ask the user for the start and end times, then print the result.
 
 Note: The seconds should be a value between 0 and 59! Therefore simply subtracting minutes and seconds will not work. The function returns the elapsed time as two values at once — a tuple — so write `return (minutes, seconds)`. You'll learn more about tuples in [Chapter 12](../chapter12/reading-12-tuples.md).
+
+The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 
 ## Attribution
 

@@ -24,7 +24,10 @@ def uses_only(word: str, available: str) -> bool:
     >>> uses_only('apple', 'apl')
     False
     """
-    return all(letter in available.lower() for letter in word.lower())
+    for letter in word.lower():
+        if letter not in available.lower():
+            return False
+    return True
 
 
 def uses_all(word: str, required: str) -> bool:
@@ -39,6 +42,6 @@ def uses_all(word: str, required: str) -> bool:
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import doctest
     doctest.testmod(verbose=True)

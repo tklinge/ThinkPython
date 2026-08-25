@@ -234,8 +234,8 @@ Now `start` and `end` contain the same data.
 
 ```text
 >>> print_time(start)
->>> print_time(end)
 09:20:00
+>>> print_time(end)
 09:20:00
 ```
 

@@ -268,7 +268,7 @@ An `__init__` method for the `Time` class might look like this:
 class Time:
     """Represents the time of day."""
 
-    def __init__(self, hour: int =0, minute: int =0, second: int =0) -> None:
+    def __init__(self, hour: int = 0, minute: int = 0, second: int = 0) -> None:
         self.hour = hour
         self.minute = minute
         self.second = second
@@ -412,7 +412,7 @@ For reference, here is the complete `Time` class with all the methods we have de
 class Time:
     """Represents the time of day."""
 
-    def __init__(self, hour: int =0, minute: int =0, second: int =0) -> None:
+    def __init__(self, hour: int = 0, minute: int = 0, second: int = 0) -> None:
         self.hour = hour
         self.minute = minute
         self.second = second
@@ -430,7 +430,7 @@ class Time:
         return seconds
 
     def add_time(self, hours: int, minutes: int, seconds: int) -> Time:
-        duration = make_time(hours, minutes, seconds)
+        duration = Time(hours, minutes, seconds)
         seconds = Time.time_to_int(self) + Time.time_to_int(duration)
         return Time.int_to_time(seconds)
 
@@ -456,7 +456,7 @@ class Time:
     def int_to_time(seconds: int) -> Time:
         minute, second = divmod(seconds, 60)
         hour, minute = divmod(minute, 60)
-        return make_time(hour, minute, second)
+        return Time(hour, minute, second)
 ```
 
 ## Glossary
@@ -516,11 +516,11 @@ Now let's practice rewriting those functions as methods.
 
 Hint: You might find it useful to write a method called `to_tuple` that returns a tuple that contains the attributes of a `Date` object in year-month-day order.
 
-Open [`exercises/ex01_date_class_with_methods.py`](exercises/ex01_date_class_with_methods.py) and complete the class (its docstring includes the test examples as doctests).
+Open [`exercises/ex01_date_class_with_methods.py`](exercises/ex01_date_class_with_methods.py) and complete the class (the file's docstring includes the test examples as doctests).
 
 ### Exercise 2: add_time as a method
 
-In the "Static methods" section of the reading, `add_time` was rewritten as a method and `__add__` made the `+` operator work on `Time` objects.
+In the "Static methods" and "Operator overloading" sections of the reading, `add_time` was rewritten as a method and `__add__` made the `+` operator work on `Time` objects.
 Now write them yourself from scratch.
 
 1. Write an `add_time` method that takes `hours`, `minutes`, and `seconds` as parameters and returns a new `Time` representing the sum of `self` and that duration.

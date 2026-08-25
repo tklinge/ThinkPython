@@ -21,11 +21,11 @@ def koch(x: float) -> None:
     pass
 
 
-if __name__ == '__main__':
-    turtle = Turtle()
-    turtle.speed(0)
+if __name__ == "__main__":
+    t = Turtle()
+    t.speed(0)
     for i in range(3):
         koch(120)
         right(120)
     # Keep the window open until clicked
-    turtle.screen.exitonclick()
+    t.screen.exitonclick()

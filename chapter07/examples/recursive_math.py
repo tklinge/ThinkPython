@@ -39,14 +39,14 @@ def factorial_verbose(n: int) -> int:
     2
     """
     space = " " * (2 * n)
-    print(f"{space}factorial {n}")
+    print(space + "factorial " + str(n))
     if n == 0:
-        print(f"{space}returning 1")
+        print(space + "returning 1")
         return 1
     else:
         recurse = factorial_verbose(n - 1)
         result = n * recurse
-        print(f"{space}returning {result}")
+        print(space + "returning " + str(result))
         return result
 
 
@@ -68,14 +68,14 @@ def fibonacci(n: int) -> int:
 
 if __name__ == "__main__":
     print("Recursive math")
-    print(f"factorial(0) = {factorial(0)}")
-    print(f"factorial(5) = {factorial(5)}")
-    print(f"factorial(-2) = {factorial(-2)}")
-    print(f"factorial(1.5) = {factorial(1.5)}")
+    print("factorial(0) = " + str(factorial(0)))
+    print("factorial(5) = " + str(factorial(5)))
+    print("factorial(-2) = " + str(factorial(-2)))
+    print("factorial(1.5) = " + str(factorial(1.5)))
     print()
     print("Fibonacci numbers:")
     for i in range(10):
-        print(f"  fibonacci({i}) = {fibonacci(i)}")
+        print("  fibonacci(" + str(i) + ") = " + str(fibonacci(i)))
     print()
     print("Verbose factorial(3):")
     factorial_verbose(3)

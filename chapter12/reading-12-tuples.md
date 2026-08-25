@@ -93,7 +93,7 @@ And the `*` operator duplicates a tuple a given number of times.
 ('s', 'p', 'a', 'm', 's', 'p', 'a', 'm')
 ```
 
-The `sorted` function works with tuples -- but the result is a list, not a tuple.
+The `sorted` function works with tuples — but the result is a list, not a tuple.
 
 ```text
 >>> sorted(t)
@@ -132,7 +132,7 @@ And tuples don't have any of the methods that modify lists, like `append` and `r
 AttributeError: 'tuple' object has no attribute 'remove'
 ```
 
-Recall that an "attribute" is a variable or method associated with an object -- this error message means that tuples don't have a method named `remove`.
+Recall that an "attribute" is a variable or method associated with an object — this error message means that tuples don't have a method named `remove`.
 
 Because tuples are immutable, they are hashable, which means they can be used as keys in a dictionary.
 For example, the following dictionary contains two tuples as keys that map to integers.
@@ -175,7 +175,7 @@ You can put a tuple of variables on the left side of an assignment, and a tuple 
 >>> a, b = 1, 2
 ```
 
-The values are assigned to the variables from left to right -- in this example, `a` gets the value `1` and `b` gets the value `2`.
+The values are assigned to the variables from left to right — in this example, `a` gets the value `1` and `b` gets the value `2`.
 We can display the results like this:
 
 ```text
@@ -183,7 +183,7 @@ We can display the results like this:
 (1, 2)
 ```
 
-More generally, if the left side of an assignment is a tuple, the right side can be any kind of sequence -- string, list or tuple.
+More generally, if the left side of an assignment is a tuple, the right side can be any kind of sequence — string, list or tuple.
 For example, to split an email address into a user name and a domain, you could write:
 
 ```text
@@ -191,14 +191,14 @@ For example, to split an email address into a user name and a domain, you could 
 >>> username, domain = email.split('@')
 ```
 
-The return value from `split` is a list with two elements -- the first element is assigned to `username`, the second to `domain`.
+The return value from `split` is a list with two elements — the first element is assigned to `username`, the second to `domain`.
 
 ```text
 >>> username, domain
 ('monty', 'python.org')
 ```
 
-The number of variables on the left and the number of values on the right have to be the same -- otherwise you get a `ValueError`.
+The number of variables on the left and the number of values on the right have to be the same — otherwise you get a `ValueError`.
 
 ```text
 >>> a, b = 1, 2, 3
@@ -299,7 +299,7 @@ We can assign the results to variables like this:
 
 Functions can take a variable number of arguments.
 A parameter name that begins with the `*` operator **packs** arguments into a tuple.
-For example, the following function takes any number of arguments and computes their arithmetic mean -- that is, their sum divided by the number of arguments.
+For example, the following function takes any number of arguments and computes their arithmetic mean — that is, their sum divided by the number of arguments.
 
 ```python
 def mean(*args: int) -> float:
@@ -315,7 +315,7 @@ We can call the function like this:
 ```
 
 If you have a sequence of values and you want to pass them to a function as multiple arguments, you can use the `*` operator to **unpack** the tuple.
-For example, `divmod` takes exactly two arguments -- if you pass a tuple as a parameter, you get an error.
+For example, `divmod` takes exactly two arguments — if you pass a tuple as a parameter, you get an error.
 
 ```text
 >>> t = (7, 3)
@@ -359,7 +359,7 @@ Here's an example that shows the effect.
 2.5
 ```
 
-This kind of "trimmed" mean is used in some sports with subjective judging -- like diving and gymnastics -- to reduce the effect of a judge whose score deviates from the others.
+This kind of "trimmed" mean is used in some sports with subjective judging — like diving and gymnastics — to reduce the effect of a judge whose score deviates from the others.
 
 ## Zip
 
@@ -468,7 +468,7 @@ If they are equal, it goes on to the next pair of elements, and so on, until it 
 True
 ```
 
-Subsequent elements are not considered -- even if they are really big.
+Subsequent elements are not considered — even if they are really big.
 
 ```text
 >>> (0, 1, 2000000) < (0, 3, 4)
@@ -558,7 +558,7 @@ To find the letter with the lowest count, we could use `min` the same way.
 Suppose you want to invert a dictionary so you can look up a value and get the corresponding key.
 For example, if you have a word counter that maps from each word to the number of times it appears, you could make a dictionary that maps from integers to the words that appear that number of times.
 
-But there's a problem -- the keys in a dictionary have to be unique, but the values don't.
+But there's a problem — the keys in a dictionary have to be unique, but the values don't.
 For example, in a word counter, there could be many words with the same count.
 
 So one way to invert a dictionary is to create a new dictionary where the values are lists of keys from the original.
@@ -629,6 +629,16 @@ A value, or function that computes a value, used to sort the elements of a colle
 
 **data structure:**
 A collection of values, organized to perform certain operations efficiently.
+
+## Code Exploration
+
+The `examples/` folder has three runnable programs built from this chapter's tuple ideas:
+
+- [examples/stats_summary.py](examples/stats_summary.py) returns and unpacks tuples of statistics — min, max, and mean — including a trimmed mean built from a variable-length argument tuple.
+- [examples/top_letter_report.py](examples/top_letter_report.py) builds a letter histogram from `words.txt`, then sorts `(count, letter)` key tuples and inverts the dictionary to group letters by count. Run it from the chapter12 folder.
+- [examples/packing_and_zip.py](examples/packing_and_zip.py) pairs two score lists with `zip`, unpacks a tuple into a call like `divmod(*pair)`, and uses `*args` in `total` and `average`.
+
+These are worked examples, not exercise solutions.
 
 ## Exercises
 
