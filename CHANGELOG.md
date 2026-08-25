@@ -28,6 +28,14 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-08-24 — Chapter 16: `is_after` section framed against the anti-spoiler policy
+
+The "Comparing Time objects" section displays the Chapter 15 Exercise 2
+solution (`is_after`) as book-inherited continuity; a sentence now tells
+learners who already solved the exercise to skip ahead and invites others
+to try the exercise before reading on, making the reference explicit
+instead of a silent spoiler.
+
 ### 2026-08-24 — Editorial pass across all 20 chapters + cross-cutting files (M7 t14–t20)
 
 Repo-wide editorial audit of all 20 chapters (quality, flow, pedagogy,
