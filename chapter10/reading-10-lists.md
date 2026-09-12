@@ -615,11 +615,11 @@ If there is more than one variable that refers to an object, the object is alias
 
 ## Code Exploration
 
-The `examples/` folder has three runnable programs built from this chapter's list ideas:
+The `examples/` folder holds three runnable "treasure hunt" programs built from this chapter's list ideas:
 
-- [examples/word_filter.py](examples/word_filter.py) builds the chapter's word list from `words.txt`, filters it by length and letter, and reports a sample. Run it from the chapter10 folder.
-- [examples/shopping_list.py](examples/shopping_list.py) is a small interactive manager that adds, removes, and finds items, using `append`, `remove`, `pop`, `index`, and `count` on the list passed in as an argument.
-- [examples/list_chunks.py](examples/list_chunks.py) splits a list into chunks with slices and demonstrates the difference between copying (`b = a[:]`) and aliasing (`b = a`).
+- [examples/word_vault.py](examples/word_vault.py) reads the chapter's `words.txt` (113,783 words) into a list once, then filters it by length and hunts the rare letters (`len`, `in`, and `append`-ing in a loop). Run it from the chapter10 folder.
+- [examples/backpack.py](examples/backpack.py) is an interactive "dungeon backpack": your loot is a list, and the `take`/`toss`/`grab`/`where`/`gems`/`have` commands show off `append`, `remove`, `pop`, `index`, `count`, and membership tests with `in`, all applied to the list passed in as a function argument.
+- [examples/map_sections.py](examples/map_sections.py) slices a long treasure map into sections and demonstrates the difference between a slice (a copy, `b = a[:]`) and an alias (the same object, `b = a`).
 
 These are worked examples, not exercise solutions.
 

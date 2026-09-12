@@ -363,18 +363,18 @@ Use Python as a calculator:
 3. If you run 10 km in 42:42, what is your average pace (minutes and seconds per mile)?
 4. What is your average speed in miles per hour?
 
-### Exercise 3: Explore a complete program (`chaos.py`)
+### Exercise 3: Explore a complete program (`mission_control.py`)
 
-In this exercise, you will run and explore a complete Python program in [chapter02/examples/chaos.py](examples/chaos.py).
+In this exercise, you will run and explore a complete Python program in [chapter02/examples/mission_control.py](examples/mission_control.py). It is a small "space launch" program built to preview each of the ingredients the chapter listed.
 
 Run it in VS Code and explore the following prompts:
 
-1. Run the program with `0.1415`, then run it again with a different value between 0 and 1. What changed?
-2. What do you think `def main():` does? What does `main()` at the bottom do?
-3. What role do these pieces play: `input(...)`, `float(...)`, `for _ in range(10):`, and `x = ...`? (The `_` is a conventional name for a loop variable you don't actually use inside the loop.)
-4. Predict what will happen if you enter a number outside 0 to 1. Then test.
-5. Predict what will happen if you enter something that is not a number. Then test.
-6. Modify one part of the program (for example, change `range(10)` to `range(20)`) and describe what changed.
+1. Run the program. Type a name for the pilot and a destination. What printed on the screen?
+2. What do you think `def countdown(...)` does? What does the line `countdown(3)` do?
+3. What role do these pieces play: `input(...)`, `fuel * cost_per_gallon`, `fuel >= 50`, `if enough_fuel:`, and `for count in range(...)`?
+4. Change `fuel` to a small number (for example `10`), run it again, and describe what changed.
+5. Change `countdown(3)` to `countdown(10)`, run it again, and describe what changed.
+6. Add one more `print(...)` line (or change the destination prompt) and describe what changed.
 
 You are not expected to fully understand every line yet. The goal is to practice reading, running, predicting, and discussing code.
 
@@ -384,7 +384,7 @@ The full guided exercise flow is hosted in the chapter instructions so your agen
 
 Adapted from Chapter 1 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 
-The worked example program `examples/chaos.py` is adapted from John Zelle's *Python Programming*, Third Edition (https://mcsp.wartburg.edu/zelle/python/ppics3/).
+The worked example program `examples/mission_control.py` was written for this edition.
 
 Code license: [MIT License](https://mit-license.org/)
 

@@ -28,6 +28,58 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-02-14 — Chapter 17: rethemed examples as an "arcade world"
+
+Rethemed the two `chapter17/examples/` programs around an engaging
+tiny-arcade-world narrative (same `Point`/`Line`/`Rectangle` classes and
+concepts — composition, equivalence vs. identity, shallow vs. deep copy,
+polymorphism — kept intact so the chapter's exercises still align):
+
+- `shape_library.py` -> `world_builder.py`: "build a tiny 2-D arcade world"
+  — spawn a position, a laser beam, and a power-up box; demo identity vs.
+  equality, the shallow-copy shared-Pit bug, a deep-copy "save game", and a
+  polymorphic `render_world`. All 23 doctests preserved.
+- `axes_and_rectangle.py` -> `arcade_screen.py`: the visual `turtle` version,
+  now framed as the arcade's coordinate grid + power-up box.
+
+Reading Code Exploration, the `chapter17.instructions.md` example notes,
+and the `README.md` chapter row updated to the new names.
+
+### 2026-02-14 — Chapter 10: rethemed examples as a "treasure hunt"
+
+Rethemed the three `chapter10/examples/` programs under a cohesive
+treasure-hunt / dungeon theme (same list concepts, more vivid framing):
+
+- `shopping_list.py` -> `backpack.py`: an interactive "dungeon backpack"
+  whose `take`/`toss`/`grab`/`where`/`gems`/`have` commands map to
+  `append`/`remove`/`pop`/`index`/`count`/`in`, applied to the list passed
+  in as a function argument.
+- `word_filter.py` -> `word_vault.py`: "crack open the Word Vault" — reads
+  `words.txt` (113,783 words) into a list once and hunts rare letters
+  (`len`, `in`, `append` in a loop). Doctests added to the pure helpers.
+- `list_chunks.py` -> `map_sections.py`: slice a long treasure map into
+  sections and contrast a slice (copy) with an alias (shared object).
+  Doctests added to `map_sections` / `section_count`.
+
+Reading Code Exploration bullets, the `chapter10.instructions.md` example
+list, and the `README.md` chapter row updated to the new names.
+
+### 2026-02-14 — Chapter 2: replaced `chaos.py` with `mission_control.py`
+
+Removed `chapter02/examples/chaos.py` (inherited from another textbook and
+built on constructs the chapter has not taught yet) and replaced it with
+`chapter02/examples/mission_control.py`, a very small "space launch" program
+written for this edition. It previews each of the chapter's listed
+ingredients once, in context: basic values (`int`/`float`), basic operations
+(arithmetic, comparison, `str()`), variables, conditionals, repetition (a
+`countdown` loop), functions, and inputs/outputs.
+
+- Reading: Exercise 3 ("Explore a complete program") rewritten for
+  `mission_control.py`; Attribution no longer credits the Zelle adaptation.
+- `.github/instructions/chapter02.instructions.md`: solution-awareness note
+  and the Exercise 3 coaching flow updated to the new program.
+- `README.md` chapter table row updated to the new example.
+
 ### 2026-08-24 — Chapter 16: `is_after` section framed against the anti-spoiler policy
 
 The "Comparing Time objects" section displays the Chapter 15 Exercise 2

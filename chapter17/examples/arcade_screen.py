@@ -1,13 +1,15 @@
-"""Draw the coordinate axes and a rectangle using turtle.
+"""Render the arcade's coordinate grid and a power-up box using turtle.
 
-Chapter 17 worked example: a visual `turtle` version of the reading's
-`Point`, `Line`, and `Rectangle` objects. One wrinkle: the reading's
-inline turtle calls use raw coordinates, while this file flips the
-y-axis when drawing (each Point's y is negated), so the pictures line
-up with the object diagrams' "y grows down" screen convention.
+Chapter 17 worked example: a visual `turtle` version of the `Point`,
+`Line`, and `Rectangle` objects from `world_builder.py`. Here the two
+axes are `Line` beams and the power-up box is a `Rectangle`. One wrinkle:
+the reading's inline turtle calls use raw coordinates, while this file
+flips the y-axis when drawing (each Point's y is negated), so the
+pictures line up with the object diagrams' "y grows down" screen
+convention.
 
-Run this file in VS Code to see the axes and a rectangle drawn on
-screen. Close the turtle window when done.
+Run this file in VS Code to see the grid and the box drawn on screen.
+Close the turtle window when done.
 """
 from turtle import Turtle, penup, setpos, pendown, goto
 
@@ -38,7 +40,7 @@ class Point:
 
 
 class Line:
-    """Represents a line segment between two Points."""
+    """Represents a line segment (a laser beam) between two Points."""
 
     def __init__(self, p1: Point, p2: Point) -> None:
         self.p1 = p1
@@ -57,7 +59,7 @@ class Line:
 
 
 class Rectangle:
-    """Represents a rectangle by width, height, and corner Point."""
+    """Represents a rectangle (a power-up box) by width, height, and corner."""
 
     def __init__(self, width: float, height: float, corner: Point) -> None:
         self.width = width
@@ -81,7 +83,7 @@ class Rectangle:
 
 
 def main() -> None:
-    """Draw the x-axis, the y-axis, and a rectangle."""
+    """Draw the x-axis, the y-axis, and a power-up box."""
     # Create the geometric objects
     start = Point(0, 0)
     end1 = start.translated(300, 0)

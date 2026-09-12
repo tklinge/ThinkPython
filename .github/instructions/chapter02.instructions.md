@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** None. Assumes VS Code is set up (Chapter 1).
 
-**Solution awareness:** `chapter02/examples/chaos.py` is the chapter's worked example program in the `examples/` folder — it contains NO exercise solutions. This chapter's exercises are REPL-based and exploratory; coach them with hints, never paste.
+**Solution awareness:** `chapter02/examples/mission_control.py` is the chapter's worked example program in the `examples/` folder — it contains NO exercise solutions. This chapter's exercises are REPL-based and exploratory; coach them with hints, never paste.
 
 ## Core Response Style (Required)
 
@@ -95,17 +95,17 @@ Interaction requirements:
 - Ask learner to run and share output before any full solution is shown.
 - Give feedback on approach first; show model solution only if needed.
 
-#### Exercise 3: Explore `chaos.py`
+#### Exercise 3: Explore `mission_control.py`
 
-Guide the learner through reading and running the complete program in `chapter02/examples/chaos.py`.
+Guide the learner through reading and running the complete program in `chapter02/examples/mission_control.py`. It is a small "space launch" preview that touches every ingredient the chapter lists (values, operations, variables, conditionals, repetition, functions, I/O).
 
 Prompt sequence:
-1. Run once with `0.1415`, then with a different value in 0–1, and compare outputs.
-2. Ask what the learner thinks `def main():` and `main()` do.
-3. Walk through the roles of `input(...)`, `float(...)`, `for _ in range(10):`, and `x = ...` one piece at a time.
-4. Ask for predictions, then tests, for out-of-range input.
-5. Ask for predictions, then tests, for non-numeric input.
-6. Have the learner modify one part (for example, change `range(10)` to `range(20)`) and describe what changed.
+1. Run it once; have the learner type a pilot name and destination, and report what printed.
+2. Ask what the learner thinks `def countdown(...)` and the call `countdown(3)` do.
+3. Walk through the roles of `input(...)`, `fuel * cost_per_gallon`, `fuel >= 50`, `if enough_fuel:`, and `for count in range(...)` one piece at a time.
+4. Have the learner change `fuel` to a small number (e.g. `10`), rerun, and describe what changed (conditional preview).
+5. Have the learner change `countdown(3)` to `countdown(10)`, rerun, and describe what changed (repetition preview).
+6. Have the learner add one more `print(...)` line and describe what changed.
 
 Interaction requirements:
 - Ask one sub-prompt at a time; do not bundle all six in one turn.

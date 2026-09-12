@@ -518,9 +518,9 @@ The ability of a method or operator to work with multiple types of objects.
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in one place, run `python3 examples/shape_library.py` from the chapter folder. It demonstrates the `Point`, `Line`, and `Rectangle` classes, shallow vs. deep copy, equivalence vs. identity, and polymorphism. (The exercise solutions below are **not** in the examples — work through the exercises first, then compare your methods against the ones in `examples/shape_library.py` where the reading covers the same ground.)
+If you want to see all the concepts from this chapter in one place, run `python3 examples/world_builder.py` from the chapter folder. It builds a tiny arcade world and demonstrates the `Point`, `Line`, and `Rectangle` classes, shallow vs. deep copy, equivalence vs. identity, and polymorphism. (The exercise solutions below are **not** in the examples — work through the exercises first, then compare your methods against the ones in `examples/world_builder.py` where the reading covers the same ground.)
 
-If you'd like to see the shapes on screen, run `examples/axes_and_rectangle.py` in the same folder — a visual `turtle` version of the reading's axes and rectangle. One wrinkle: the reading's inline turtle calls use raw coordinates for simplicity, while `axes_and_rectangle.py` flips the y-axis to match the "y grows down" screen convention, so its pictures line up with the object diagrams.
+If you'd like to see the world on screen, run `examples/arcade_screen.py` in the same folder — a visual `turtle` version of the reading's axes and rectangle. One wrinkle: the reading's inline turtle calls use raw coordinates for simplicity, while `arcade_screen.py` flips the y-axis to match the "y grows down" screen convention, so its pictures line up with the object diagrams.
 
 ## Exercises
 

@@ -36,7 +36,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
-- The chapter's worked examples are in `examples/` (`word_filter.py`, `shopping_list.py`, `list_chunks.py`) — they contain no exercise solutions.
+- The chapter's worked examples are in `examples/` (`backpack.py`, `word_vault.py`, `map_sections.py`) — they contain no exercise solutions.
 - The word list is at `words.txt` (113,783 words, in this chapter directory).
 
 ## Teaching Persona

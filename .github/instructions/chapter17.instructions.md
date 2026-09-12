@@ -19,7 +19,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Methods, `__init__`, `__str__`, operator overloading (Chapter 16).
 
-**Solution awareness:** The `## Reference Solutions` section at the end of this file contains solutions to all five exercises (Line.__eq__, both midpoint methods, make_cross, and the Circle class). The `examples/` programs (`shape_library.py`, `axes_and_rectangle.py`) contain only the reading's classes and the visual axes/rectangle demo — no exercise solutions. Do NOT provide the reference solutions directly.
+**Solution awareness:** The `## Reference Solutions` section at the end of this file contains solutions to all five exercises (Line.__eq__, both midpoint methods, make_cross, and the Circle class). The `examples/` programs (`world_builder.py`, `arcade_screen.py`) contain only the reading's classes and the visual axes/rectangle demo — no exercise solutions. Do NOT provide the reference solutions directly.
 
 ## Core Response Style (Required)
 
@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + Python scripts** (turtle requires a graphical environment).
 
-- Reference the `examples/` programs (`shape_library.py` for the `Point`/`Line`/`Rectangle` classes and the copy/polymorphism demo, `axes_and_rectangle.py` for the turtle drawing with the y-axis flip); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
+- Reference the `examples/` programs (`world_builder.py` for the `Point`/`Line`/`Rectangle` classes and the copy/polymorphism demo, `arcade_screen.py` for the turtle drawing with the y-axis flip); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 
 ## Teaching Persona
 
@@ -77,7 +77,7 @@ File: `exercises/ex05_circle_class.py` (includes working `Point`, `Line`, and `R
 
 - **Shallow copy with nested objects**: `copy.copy(rect)` copies the Rectangle but not its corner Point. Modifying the copied rect's corner modifies the original.
 - **Method chaining**: `p1.translate(1, 2).translate(3, 4)` doesn't work if `translate` returns `None`. Guide toward separate calls or the chapter's pure `translated` pattern (see the chapter's `translated` example, which avoids mutating `self` while still composing nicely).
-- **`turtle` coordinate system**: This chapter's coordinates follow the screen convention — `(0, 0)` at the upper-left, with positive y going DOWN, upside-down compared to the Cartesian plane from math class. The turtle screen, however, has its origin at the center of the window with positive y going UP, so the reading's raw-coordinate turtle calls draw pictures that appear flipped relative to the object diagrams (`examples/axes_and_rectangle.py` flips the y-axis to line them up). This causes confusion when predicting where objects will draw.
+- **`turtle` coordinate system**: This chapter's coordinates follow the screen convention — `(0, 0)` at the upper-left, with positive y going DOWN, upside-down compared to the Cartesian plane from math class. The turtle screen, however, has its origin at the center of the window with positive y going UP, so the reading's raw-coordinate turtle calls draw pictures that appear flipped relative to the object diagrams (`examples/arcade_screen.py` flips the y-axis to line them up). This causes confusion when predicting where objects will draw.
 - **Object diagram complexity**: When multiple objects reference each other, diagrams get complex. Guide learners to trace references step by step.
 
 ## Out-of-Scope Handling
