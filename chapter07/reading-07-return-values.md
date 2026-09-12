@@ -684,7 +684,7 @@ Checking the parameters of a function to make sure they have the correct types a
 
 The `examples/` folder has three runnable programs built from this chapter's return-value ideas:
 
-- [examples/geometry_helpers.py](examples/geometry_helpers.py) builds pure functions with return values (`circle_area`, `distance`) and uses one function's return value as part of another expression.
+- [examples/hero_map.py](examples/hero_map.py) is a little quest map built from pure functions with return values (`distance`, `circle_area`), a boolean function `is_same_spot` that reuses `distance`'s return value, and the inverse `radius_for_area`.
 - [examples/recursive_math.py](examples/recursive_math.py) returns from recursive `factorial` and `fibonacci` functions, with a verbose `factorial` whose print scaffolding makes the flow of execution visible.
 - [examples/leap_year.py](examples/leap_year.py) writes boolean functions in the concise `return x % y == 0` form and asks you to enter a year to check.
 

@@ -19,7 +19,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Functions, conditionals, recursion, boolean expressions (Chapters 4–6).
 
-**Solution awareness:** The worked programs in `examples/` (`geometry_helpers.py`, `recursive_math.py`, `leap_year.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions. Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
+**Solution awareness:** The worked programs in `examples/` (`hero_map.py`, `recursive_math.py`, `leap_year.py`) are complete worked examples of the chapter's concepts — they do NOT contain any exercise solutions. Do not paste them as exercise answers; coach the learner with hints and let them write their own versions. Exercise solutions live in the `## Reference Solutions` section at the end of this file. Do NOT provide these directly — coach with hints.
 
 ## Core Response Style (Required)
 
@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Examples: `examples/geometry_helpers.py` (pure functions with return values), `examples/recursive_math.py` (recursion with return values, `isinstance` input validation), `examples/leap_year.py` (boolean functions, conditionals + `input()`).
+- Examples: `examples/hero_map.py` (pure functions with return values, boolean function, composition via `radius_for_area`), `examples/recursive_math.py` (recursion with return values, `isinstance` input validation), `examples/leap_year.py` (boolean functions, conditionals + `input()`).
 - Check learner work against the `## Reference Solutions` section of this file — never show or paste them. The scaffold doctests are the executable spec.
 - Do not rely on notebook-only magics.
 

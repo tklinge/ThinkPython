@@ -28,6 +28,41 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-09-12 — Chapter 8: examples reframed as a detective's case
+
+The three `chapter08/examples/` programs keep their names, code, and
+doctests; module docstrings and the `main()` framing were sharpened
+around one cohesive mystery theme: `word_list_report.py` is now "a
+census of the case file" (counter, running max/min, `in` operator),
+`letter_counter.py` is the "clue-letter hunt" (counter + linear search
+with the `-1` sentinel), and `collatz_counter.py` leans into the real
+unsolved-problem angle (``while`` + accumulator + hardest-number scan).
+Reading `## Code Exploration` bullets updated to match.
+
+### 2026-09-12 — Chapter 7: `geometry_helpers.py` rethemed as `hero_map.py`
+
+`chapter07/examples/geometry_helpers.py` -> `hero_map.py`: the same
+pure functions with return values from the reading's
+incremental-development walk, now as a quest map — `distance` (the
+Pythagorean theorem), a boolean `is_same_spot` that *reuses*
+`distance`'s return value (composition), `circle_area`, and its inverse
+`radius_for_area`. Doctests added to all four functions. `leap_year.py`
+and `recursive_math.py` are unchanged (canonical boolean-function and
+recursion-with-returns examples). Reading `## Code Exploration` bullet,
+`.github/instructions/chapter07.instructions.md`, and the README
+chapter-guide row updated to the new name.
+
+### 2026-09-12 — Chapter 6: example docstrings sharpened (code frozen)
+
+`chapter06/examples/` code is intentionally frozen: `rocket_launch.py`
+mirrors the reading's `countdown`/`print_n_times` recursion,
+`guess_the_number.py` uses a fixed `TARGET` (the `random` module is
+first taught in Chapter 13), and `fractal_tree.py`'s `draw` function
+must stay identical to Exercise 4's inline code. Module docstrings for
+all three were rewritten to frame the "oh, that's cool" moments
+(base case / recursive case, out-guessing the computer, the
+fractal's one tiny rule).
+
 ### 2026-09-12 — Chapter 5: `shapes_kit.py` final drawing rethemed as a space scene
 
 The generalization chain in `chapter05/examples/shapes_kit.py`

@@ -1,8 +1,13 @@
-"""Report on the words.txt crossword word list.
+"""Evidence locker: a census of the 113,783-word list.
 
-Chapter 8 worked example: reading a file in a `for` loop, counters and
-accumulators (updating variables in a loop), tracking a running
-maximum/minimum with conditionals, and the `in` operator.
+Chapter 8 worked example. You've been handed the case file ``words.txt``
+and asked for a full census. The file shows the chapter's iteration
+ideas at work:
+
+- ``count_words`` — a plain *counter* over a ``for`` loop.
+- ``longest_word`` / ``shortest_word`` — tracking a *running* maximum
+  and minimum, updated by a conditional on each pass.
+- ``count_with_e`` — the ``in`` operator to test membership.
 
 Run from the chapter08 folder so the bare filename resolves:
 

@@ -488,11 +488,11 @@ If a test runs and the result is not as expected, the test fails.
 
 ## Code Exploration
 
-The `examples/` folder has three runnable programs built from this chapter's counting and searching ideas:
+The `examples/` folder has three runnable programs built from this chapter's counting and searching ideas, framed as a detective's case:
 
-- [examples/word_list_report.py](examples/word_list_report.py) extends the chapter's counting work to a full report on `words.txt` — counters, accumulators, running longest/shortest, and the `in` operator. Run it from the chapter08 folder.
-- [examples/letter_counter.py](examples/letter_counter.py) counts letter appearances in a word and finds the first occurrence with a linear search that returns a sentinel value.
-- [examples/collatz_counter.py](examples/collatz_counter.py) explores the Collatz sequence, counting steps with an accumulator and tracking the hardest number under a limit.
+- [examples/word_list_report.py](examples/word_list_report.py) is a full census of the case file `words.txt` — a plain counter, running longest/shortest tracking, and the `in` operator. Run it from the chapter08 folder.
+- [examples/letter_counter.py](examples/letter_counter.py) is the clue-letter hunt: count a letter's appearances with a counter, then find its first occurrence with a linear search that returns the sentinel value `-1` when the clue is absent.
+- [examples/collatz_counter.py](examples/collatz_counter.py) explores the Collatz sequence — a real unsolved mathematical mystery — counting steps with an accumulator and tracking the hardest number under a limit.
 
 The Collatz example (and the input-validation loops) use `while`, the loop Python provides for retrying until a condition is met; this edition doesn't cover it in a dedicated section, so ask your coding assistant to walk you through it. These are worked examples, not exercise solutions.
 

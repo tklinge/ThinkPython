@@ -1,8 +1,11 @@
 """Count down to launch, using recursion.
 
-Chapter 6 worked example: recursive functions with a base case and a
-recursive case. Each call does a little work, then calls itself with a
-simpler argument until the base case is reached.
+Chapter 6 worked example. This is the chapter's first idea — a function
+calling itself — as a runnable program. Each call does a little work
+(print one number) and then calls itself with a simpler argument
+(``n - 1``) until the base case (``n <= 0``) fires the countdown to
+Blastoff!. The same base-case / recursive-case pattern drives
+``print_n_times``.
 
 Run this file in VS Code to see the output.
 """

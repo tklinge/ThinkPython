@@ -1,11 +1,14 @@
-"""Collatz sequence explorer.
+"""Collatz sequence explorer: a famous unsolved mystery.
 
-Chapter 8 worked example: `while` loops with a counter (accumulator),
-conditional updates of variables, and composing earlier-chapter
-skills — functions with return values (Chapters 4-7) and keyboard
-input. The Collatz sequence is unbounded, so `while` (the loop Python
-provides for retrying until a condition is met) is the natural tool
-here; this edition doesn't cover `while` in a dedicated section, so
+Chapter 8 worked example. The Collatz conjecture is a real open problem
+in mathematics: start with any positive number, halve it if it's even or
+map it to ``3 * n + 1`` if it's odd — it always (apparently!) reaches 1,
+but no one has proved it. That "always, but unproven" nature is exactly
+what a *while* loop is for: keep iterating until a condition is met.
+
+The file shows ``while`` with a counter (accumulator), conditional
+updates, and a ``for`` loop that tracks the "hardest" number under a
+limit. This edition doesn't cover ``while`` in a dedicated section, so
 ask your coding assistant to walk you through it.
 """
 

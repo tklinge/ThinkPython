@@ -1,8 +1,13 @@
 """Draw a recursive fractal tree with the turtle module.
 
-Chapter 6 worked example: a recursive drawing function. Each branch
-calls itself twice with a shorter length, until the branches are small
-enough to stop — the base case.
+Chapter 6 worked example — the "oh, that's cool" payoff of recursion.
+One tiny rule (go forward, branch left and right with shorter copies of
+yourself) repeated by the function calling itself produces a whole
+tree. It stops when a branch gets short enough — the base case.
+
+This file is also the reference for Exercise 4, so its ``draw`` function
+is intentionally kept simple; try tweaking ``angle`` and ``factor`` and
+see what happens.
 
 Run this file in VS Code to see the turtle draw the tree.
 Close the turtle window when done.

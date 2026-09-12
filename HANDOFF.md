@@ -142,9 +142,9 @@ content chapters still to retheme, with their **current** example files:
 | chapter03 | Variables and Statements | ~~`unit_conversion_desk.py`~~ → `pizza_party_planner.py` (batch 1) |
 | chapter04 | Functions | ~~`countdown_timer.py`, `greeting_card.py`, `recipe_scaler.py`~~ → `showtime_countdown.py`, `tour_poster.py`, `merch_stand.py` (batch 1) |
 | chapter05 | Functions and Interfaces | `shapes_kit.py` (space-scene finale), `snail.py` (batch 1) (turtle) |
-| chapter06 | Conditionals and Recursion | `fractal_tree.py`, `guess_the_number.py`, `rocket_launch.py` |
-| chapter07 | Return Values | `geometry_helpers.py`, `leap_year.py`, `recursive_math.py` |
-| chapter08 | Iteration and Search | `collatz_counter.py`, `letter_counter.py`, `word_list_report.py` |
+| chapter06 | Conditionals and Recursion | `rocket_launch.py`, `fractal_tree.py` (locked to Exercise 4), `guess_the_number.py` (fixed TARGET — `random` is ch13+) (batch 2: docstrings only) |
+| chapter07 | Return Values | ~~`geometry_helpers.py`~~ → `hero_map.py`; `leap_year.py`, `recursive_math.py` kept (batch 2) |
+| chapter08 | Iteration and Search | `letter_counter.py`, `word_list_report.py`, `collatz_counter.py` (batch 2: mystery reframe, code frozen) |
 | chapter09 | Strings and Regular Expressions | `dracula_report.py`, `regex_report.py` |
 | chapter11 | Dictionaries | `fibonacci_memo.py`, `inverted_index.py`, `word_frequency_report.py` |
 | chapter12 | Tuples | `packing_and_zip.py`, `stats_summary.py`, `top_letter_report.py` |

@@ -1,9 +1,13 @@
 """A number-guessing game with a fixed number of tries.
 
-Chapter 6 worked example: chained conditionals, boolean expressions,
-keyboard input with int() conversion, and a top-level for loop. The
-program gives "too low" / "too high" feedback after each of six tries,
-then reports whether the player won.
+Chapter 6 worked example. Can you out-guess the computer? The secret
+number is fixed at ``TARGET`` (this chapter hasn't met the ``random``
+module yet — see Chapter 13), so the game is learnable: study the
+"too low" / "too high" feedback and narrow it down.
+
+The program is built from this chapter's conditionals: a chained
+conditional for the feedback, a boolean ``won`` flag that gates the
+loop, and ``input()`` with ``int()`` conversion.
 
 Run this file in VS Code and play along in the terminal.
 """

@@ -1,13 +1,19 @@
-"""Letter search tools.
+"""Letter search tools: the detective's clue letter.
 
-Chapter 8 worked example: counters and linear search over a string with
-an index variable (the chapter's accumulator pattern), combined with
-Chapter 7 return-value design — functions that return counts and
-positions, including a sentinel value for "not found". The input
-validation below uses `while` loops to retry until the input is valid:
-`while` is the loop Python provides for retrying until a condition is
-met, and this edition doesn't cover it in a dedicated section, so ask
-your coding assistant to walk you through it.
+Chapter 8 worked example. You're working a case, and one letter is the
+clue. This file shows the chapter's two core search patterns on a
+single word:
+
+- ``count_letter`` — a *counter*: walk every character with a ``for``
+  loop and tally a match (the accumulator pattern).
+- ``find_letter`` — *linear search*: walk with an index and return the
+  position of the first hit, or the sentinel ``-1`` when the clue is
+  nowhere to be found.
+
+The input validation below uses ``while`` loops to retry until the
+input is valid: ``while`` is the loop Python provides for retrying
+until a condition is met, and this edition doesn't cover it in a
+dedicated section, so ask your coding assistant to walk you through it.
 """
 
 
@@ -61,10 +67,11 @@ def letter_report(word: str, letter: str) -> None:
 
 
 if __name__ == "__main__":
-    word = input('Enter a word: ')
+    print("Clue letter hunt")
+    word = input('Enter the word to search: ')
     while word == '':
         word = input('The word cannot be empty. Enter a word: ')
-    letter = input('Enter a letter to count: ')
+    letter = input('Enter the clue letter: ')
     while len(letter) != 1:
         letter = input('Enter a single letter: ')
     letter_report(word, letter)
