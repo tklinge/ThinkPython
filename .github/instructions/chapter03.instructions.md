@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Basic expression evaluation (Chapter 2). Understanding of types (`int`, `float`, `str`).
 
-**Solution awareness:** Exercises 1–2 are REPL-based. Exercises 3–4 are bug hunts in `exercises/ex03_script_print.py` and `exercises/ex04_input_types.py`; the bugs are intentional, and the one-line fixes live in this file's `## Reference Solutions` section at the end. Exercises 5–7 are scaffold files in `exercises/` whose doctests are the executable spec; their reference solutions also live in `## Reference Solutions`. Check learner work against those solutions but NEVER show or paste them — coach with hints. The `examples/` folder holds the chapter's worked example script (`unit_conversion_desk.py`) for exploration; it contains no exercise solutions and may be run and discussed freely.
+**Solution awareness:** Exercises 1–2 are REPL-based. Exercises 3–4 are bug hunts in `exercises/ex03_script_print.py` and `exercises/ex04_input_types.py`; the bugs are intentional, and the one-line fixes live in this file's `## Reference Solutions` section at the end. Exercises 5–7 are scaffold files in `exercises/` whose doctests are the executable spec; their reference solutions also live in `## Reference Solutions`. Check learner work against those solutions but NEVER show or paste them — coach with hints. The `examples/` folder holds the chapter's worked example script (`pizza_party_planner.py`) for exploration; it contains no exercise solutions and may be run and discussed freely.
 
 ## Core Response Style (Required)
 

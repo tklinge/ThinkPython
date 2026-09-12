@@ -347,7 +347,7 @@ from turtle import forward, left, right, penup, pendown, Turtle
 
 The `examples/` folder has two complete turtle programs built from this chapter's generalization and composition ideas:
 
-- [examples/shapes_kit.py](examples/shapes_kit.py) walks the same generalization chain as the reading — `square` → `polyline` → `polygon` → `arc` → `circle` — and then composes them into one drawing.
+- [examples/shapes_kit.py](examples/shapes_kit.py) walks the same generalization chain as the reading — `square` → `polyline` → `polygon` → `arc` → `circle` — and then composes the toolkit into a tiny space scene: a star, a planet with its moon, a satellite, and a comet, each part placed with `hop` (penup/pendown).
 - [examples/snail.py](examples/snail.py) composes the chapter's functions into a single snail-like shape, with no lifting of the pen.
 
 Run them from the VS Code terminal (turtle needs a graphical environment) and ask your coding assistant to walk you through them, predicting what each generalization changes before you run. They are worked examples, not exercise solutions.

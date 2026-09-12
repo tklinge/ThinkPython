@@ -139,9 +139,9 @@ content chapters still to retheme, with their **current** example files:
 
 | Chapter | Topic | Current example files |
 |---|---|---|
-| chapter03 | Variables and Statements | `unit_conversion_desk.py` |
-| chapter04 | Functions | `countdown_timer.py`, `greeting_card.py`, `recipe_scaler.py` |
-| chapter05 | Functions and Interfaces | `shapes_kit.py`, `snail.py` (turtle) |
+| chapter03 | Variables and Statements | ~~`unit_conversion_desk.py`~~ → `pizza_party_planner.py` (batch 1) |
+| chapter04 | Functions | ~~`countdown_timer.py`, `greeting_card.py`, `recipe_scaler.py`~~ → `showtime_countdown.py`, `tour_poster.py`, `merch_stand.py` (batch 1) |
+| chapter05 | Functions and Interfaces | `shapes_kit.py` (space-scene finale), `snail.py` (batch 1) (turtle) |
 | chapter06 | Conditionals and Recursion | `fractal_tree.py`, `guess_the_number.py`, `rocket_launch.py` |
 | chapter07 | Return Values | `geometry_helpers.py`, `leap_year.py`, `recursive_math.py` |
 | chapter08 | Iteration and Search | `collatz_counter.py`, `letter_counter.py`, `word_list_report.py` |
@@ -161,9 +161,11 @@ batch E = ch18–19. Adjust as you see fit.
 
 ### Chapter-specific cautions
 
-- **chapter05** `shapes_kit.py` / `snail.py` are **turtle** programs and their
-  output is captured as PNGs in `chapter05/images/` (e.g. `flower.png`,
-  `pie-chart.png`) that the reading references. If you retheme these, either keep
+- **chapter05** `shapes_kit.py` / `snail.py` are **turtle** programs. NOTE:
+  the PNGs in `chapter05/images/` (`flower.png`, `pie-chart.png`) are
+  **exercise** figures (Exercises 4 and 5 in the reading), not captured
+  outputs of the example programs — retheming the example drawings does
+  not affect them (verified 2026-09-12). If you retheme these, either keep
   the exact same turtle output (so the PNGs stay valid) or regenerate + re-link
   the images. **Be careful** — a retheme that changes the drawing breaks the
   figure references. Consider a lighter touch here (polish framing without

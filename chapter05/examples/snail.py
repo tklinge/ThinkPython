@@ -1,9 +1,15 @@
-"""Draw a snail-like shape by composing generalized turtle functions.
+"""Draw a snail by composing generalized turtle functions.
 
-This worked example from Chapter 5 (Functions and Interfaces) shows
-function composition in action: ``polygon``, ``arc``, and ``circle``
-(each itself built from ``polyline``) are combined into a single
-drawing, one after another, with no lifting of the pen.
+Chapter 5 worked example — the payoff of the toolkit. This file
+rebuilds the chapter's generalized functions (``polygon``, ``arc``,
+and ``circle``, each itself built on ``polyline``) and then composes
+them into a single living shape: a snail with a spiral body, an arc
+for the head, and a tiny circle eye — one continuous line, no lifting
+of the pen.
+
+Compare the two examples in this folder: ``shapes_kit.py`` composes
+its shapes with ``hop`` (pen up between parts), while this snail
+flows from one shape straight into the next.
 
 Run this file in VS Code to see the turtle draw the snail.
 Close the turtle window when done.

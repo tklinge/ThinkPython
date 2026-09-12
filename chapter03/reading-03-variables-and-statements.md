@@ -370,7 +370,7 @@ When this expression is evaluated, it does not produce an error message, so ther
 
 ## Code Exploration
 
-If you want to see this chapter's concepts as a runnable program, try [unit_conversion_desk.py](examples/unit_conversion_desk.py): it reads one value with `input()` and `float()`, evaluates three conversion expressions against named constants, and prints a report using string concatenation and multi-argument `print`. It's a worked example, not an exercise solution — work through the exercises below in their scaffold files.
+If you want to see this chapter's concepts as a runnable program, try [pizza_party_planner.py](examples/pizza_party_planner.py): it reads a party name and a headcount with `input()`, names every reusable number as a constant, evaluates shopping-list expressions (including a round-up trick with `//`), and prints a report using string concatenation and multi-argument `print`. It's a worked example, not an exercise solution — work through the exercises below in their scaffold files.
 
 ## Exercises
 

@@ -36,15 +36,15 @@ After the pilot: report results to the user for go/no-go before scaling to remai
 
 ## Steps
 
-- [x] 1. Scope resolved: pilot chapter02, chapter10, chapter17 first.
-- [x] 2. Intervention resolved: retheme examples freely; keep chapter content ~same.
-- [x] 3. Narrative resolved: standalone themes per chapter.
-- [x] 4. Exercises resolved: smaller/self-contained; fix where appropriate.
-- [x] 5. Constraints resolved: folder structure fixed; renames OK with link updates.
-- [x] 6. Pilot chapter02: remove chaos.py; write a very simple example showcasing one of each ingredient; update reading + instructions; verify.
-- [x] 7. Pilot chapter10: retheme example(s) to showcase list concepts; update reading + instructions; verify.
-- [x] 8. Pilot chapter17: retheme example(s) to showcase class concepts; update reading + instructions; verify.
-- [x] 9. Final verification pass (links, compile, run, doctests) + CHANGELOG; report to user for go/no-go on scaling.
+- [x] 1–9. Pilot chapter02/10/17 — done and committed (9f2fe03).
+
+### Scaling (approved 2026-02-14): remaining 15 chapters, batches of 3, commit per batch
+
+- [ ] B1: ch03, ch04, ch05
+- [ ] B2: ch06, ch07, ch08
+- [ ] B3: ch09, ch11, ch12
+- [ ] B4: ch13, ch14, ch15
+- [ ] B5: ch16, ch18, ch19
 
 ## Files to modify (per pilot chapter)
 

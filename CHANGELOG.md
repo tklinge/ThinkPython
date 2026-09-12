@@ -28,6 +28,63 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-09-12 — Chapter 5: `shapes_kit.py` final drawing rethemed as a space scene
+
+The generalization chain in `chapter05/examples/shapes_kit.py`
+(`square` -> `polyline` -> `polygon` -> `arc` -> `circle`, plus `hop`)
+stays exactly as the reading develops it; only the composed drawing in
+`main()` changed: instead of an abstract row of square/heptagon/circle/
+arc, it now composes the toolkit into a tiny space scene — a 5-point
+star (a `polyline` with 144-degree turns), a planet with its moon
+(two `circle` calls), a satellite (`polygon`), and a comet (`circle` +
+`arc`), each part placed with `hop` (penup/pendown). Module docstring
+updated to frame the reuse payoff. `snail.py` keeps its drawing and
+gains a docstring that contrasts the two composition styles (`hop`
+between parts vs. one continuous line). The exercise figures
+(`images/pie-chart.png`, `images/flower.png`) are untouched; reading's
+`## Code Exploration` bullet for `shapes_kit.py` updated.
+
+### 2026-09-12 — Chapter 4: examples rethemed as a "band on tour"
+
+Re-themed the three `chapter04/examples/` programs under one cohesive
+theme — a rock band on tour (same concept coverage: function
+definitions, parameters, void functions, `for`/`range`, function
+composition, string repetition, `input()`/`int()`, arithmetic, named
+constants):
+
+- `examples/greeting_card.py` -> `examples/tour_poster.py`: a tiny
+  poster-printing *library* — `print_rule` (string repetition),
+  `print_centered` (`len` + floor-division padding, with a doctest),
+  and `print_poster` composing both; the show details come from
+  `input()`.
+- `examples/recipe_scaler.py` -> `examples/merch_stand.py`: reads the
+  expected crowd, then one small function plus three named per-100
+  constants print a supply order scaled to the crowd.
+- `examples/countdown_timer.py` -> `examples/showtime_countdown.py`:
+  the pre-show countdown as separate void functions that call each
+  other (countdown, lights out, band on stage).
+- Reading's `## Code Exploration` bullets and the README chapter-guide
+  row updated to the new names.
+
+### 2026-09-12 — Chapter 3: `unit_conversion_desk.py` rethemed as `pizza_party_planner.py`
+
+Re-themed the chapter's single worked example around a relatable "plan a
+pizza party from a headcount" theme (same concept coverage as the old
+"unit conversion desk", no constructs beyond Chapter 3 — still a flat
+script: named upper-snake_case constants, `input()` with a string and an
+`int()` conversion, arithmetic with `*` and a round-up `//` idiom, string
+concatenation, and multi-argument `print`):
+
+- `examples/unit_conversion_desk.py` -> `examples/pizza_party_planner.py`:
+  reads a party name and a guest count, names every reusable number as a
+  constant, evaluates the shopping-list expressions (the remainder-still-
+  gets-a-pizza round-up trick is commented), and prints a formatted
+  shopping-list report.
+- Reading's `## Code Exploration` bullet reworded to describe the new
+  program; `.github/instructions/chapter03.instructions.md` solution-
+  awareness line and the README chapter-guide row now point at
+  `pizza_party_planner.py`.
+
 ### 2026-02-14 — Chapter 17: rethemed examples as an "arcade world"
 
 Rethemed the two `chapter17/examples/` programs around an engaging
