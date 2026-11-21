@@ -50,11 +50,13 @@ if __name__ == '__main__':
     shallow = copy(original)
     print(f'\nshallow is original: {shallow is original}')
     shallow.readings.append(23.0)
-    print(f'shallow.readings.append(23.0) -> original: {original.readings}  (shared list!)')
+    print(f'shallow.readings.append(23.0) -> original: {original.readings}'
+          '  (shared list!)')
 
     # Deep copy: nested objects are duplicated
     original.readings = [21.5, 22.0]
     deep = deepcopy(original)
     deep.readings.append(23.0)
-    print(f'\ndeep.readings.append(23.0)   -> original: {original.readings}  (unchanged)')
+    print(f'\ndeep.readings.append(23.0)   -> original: {original.readings}'
+          '  (unchanged)')
     print(f'deep:                         -> {deep.readings}')

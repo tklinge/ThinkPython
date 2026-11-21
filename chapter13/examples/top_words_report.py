@@ -153,7 +153,8 @@ if __name__ == '__main__':
     print('Vocabulary size: ' + str(len(word_counter)) + ' words\n')
 
     content = subtract(word_counter, index_stopwords(STOPWORDS))
-    print('After removing ' + str(len(STOPWORDS)) + ' stopwords: ' + str(len(content)) + ' words\n')
+    print('After removing ' + str(len(STOPWORDS)) + ' stopwords: '
+          + str(len(content)) + ' words\n')
 
     print('Most common content words:')
     for word, count in top_words(content, 15):

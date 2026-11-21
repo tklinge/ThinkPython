@@ -77,4 +77,5 @@ if __name__ == '__main__':
     print('\n--- Unpacking into a call ---')
     pair = (7, 3)
     quotient, remainder = divmod(*pair)
-    print('divmod(*' + str(pair) + ') -> quotient=' + str(quotient) + ', remainder=' + str(remainder))
+    print('divmod(*' + str(pair) + ') -> quotient=' + str(quotient)
+          + ', remainder=' + str(remainder))

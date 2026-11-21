@@ -53,7 +53,10 @@ def polygon(n: int, length: float) -> None:
 
 
 def arc(radius: float, angle: float) -> None:
-    """Draw an arc of a circle with the given radius and angle in degrees (360 for a full circle)."""
+    """Draw an arc of a circle with the given radius and angle.
+
+    The angle is in degrees; 360 draws a full circle.
+    """
     arc_length = 2 * math.pi * radius * angle / 360
     n = 30
     length = arc_length / n

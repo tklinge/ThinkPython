@@ -60,5 +60,6 @@ if __name__ == '__main__':
     slow_calls = 0
     fibonacci_slow(n)
     print('fibonacci_slow(' + str(n) + ') made ' + str(slow_calls) + ' calls')
-    print('fibonacci_memo(' + str(n) + ') makes at most ' + str(2 * n) + ' new entries, '
+    print('fibonacci_memo(' + str(n) + ') makes at most ' + str(2 * n)
+          + ' new entries, '
           'so roughly that many calls')

@@ -92,7 +92,8 @@ def add_bigram(bigram: list[str], successor_map: dict[str, list[str]]) -> None:
         successor_map[first].append(second)
 
 
-def process_word(word: str, window: list[str], successor_map: dict[str, list[str]]) -> None:
+def process_word(word: str, window: list[str],
+                 successor_map: dict[str, list[str]]) -> None:
     """Add a word to the 2-word window; when the window is full, add
     the pair to `successor_map` and drop the oldest word."""
     window.append(word)
@@ -114,7 +115,8 @@ def build_successor_map(filename: str, punctuation: str) -> dict[str, list[str]]
     return successor_map
 
 
-def generate_markov_text(successor_map: dict[str, list[str]], start_word: str, num_words: int = 10) -> str:
+def generate_markov_text(successor_map: dict[str, list[str]], start_word: str,
+                         num_words: int = 10) -> str:
     """Walk the successor map from `start_word`, choosing each
     successor at random, and return `num_words` new words as a string.
 

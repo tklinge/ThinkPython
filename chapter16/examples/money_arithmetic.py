@@ -55,7 +55,8 @@ class Money:
         """
         assert self.is_valid(), 'self is not a valid Money'
         assert other.is_valid(), 'other is not a valid Money'
-        total_cents = (self.dollars * 100 + self.cents) + (other.dollars * 100 + other.cents)
+        total_cents = ((self.dollars * 100 + self.cents)
+                       + (other.dollars * 100 + other.cents))
         return Money.from_cents(total_cents)
 
     def is_valid(self) -> bool:

@@ -28,6 +28,24 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-11-21 — Long lines, and the verification checklist made honest
+
+- **15 lines over 88 characters wrapped** across the examples in ch05, ch10,
+  ch11, ch12, ch13, ch14, ch15, ch16 and ch17 — all of them `print` calls, two
+  long signatures, one assignment and one docstring; none of them behavior. Every affected example
+  was re-run and every doctest re-checked afterwards.
+  One line stays long on purpose: `chapter14/exercises/ex01_replace_all.py:29`
+  sits *inside* a doctest, and scaffold doctests are the spec the reference
+  solutions are kept in sync with, so they stay byte-stable.
+- **`AGENTS.md` verification checklist**: added the correct `unittest`
+  invocation (`cd chapter19/examples && python3 -m unittest test_word_extras`,
+  18 tests). The previous habit of running it from `chapter19/` discovers
+  **zero** tests and exits 0 — a pass that tests nothing. Also wrote down the
+  scaffold/reference verification method the repo had been asserting but not
+  describing, including the trap that a method body from
+  `### Exercise 1: Line.__eq__` must be bound onto `Line`, not onto the
+  `Point` that also defines an `__eq__`.
+
 ### 2026-11-21 — README front door, and a `LICENSE.md`
 
 - **`LICENSE.md` added.** The README said "MIT License (per-file)" but no

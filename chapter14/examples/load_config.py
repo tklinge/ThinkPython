@@ -61,6 +61,7 @@ if __name__ == '__main__':
     try:
         config = load_config(CONFIG_FILENAME)
     except FileNotFoundError:
-        print(f'Error: {CONFIG_FILENAME!r} not found. Run this from the chapter14 folder.')
+        print(f'Error: {CONFIG_FILENAME!r} not found. '
+              'Run this from the chapter14 folder.')
     else:
         report(config)

@@ -233,7 +233,8 @@ def main() -> None:
     box_d = deepcopy(box_c)
     box_c.translate(50, 30)
     box_d.grow(100, 60)
-    print(f'box_c.corner is box_d.corner: {box_c.corner is box_d.corner}  (independent)')
+    print(f'box_c.corner is box_d.corner: {box_c.corner is box_d.corner}'
+          '  (independent)')
     print(f'box_c after translate: {box_c}')
     print(f'box_d after grow: {box_d}  (box_c untouched)')
 

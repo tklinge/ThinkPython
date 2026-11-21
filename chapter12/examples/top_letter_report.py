@@ -105,5 +105,6 @@ if __name__ == '__main__':
             print('  ' + str(count) + ': ' + str(inverted[count]))
 
         print('\n--- Occurrences per letter ---')
-        print('  range: ' + str(min(counter.values())) + ' to ' + str(max(counter.values())) + '; '
-              'total: ' + str(sum(counter.values())))
+        print('  range: ' + str(min(counter.values())) + ' to '
+              + str(max(counter.values()))
+              + '; total: ' + str(sum(counter.values())))

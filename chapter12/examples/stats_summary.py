@@ -78,7 +78,8 @@ def two_decimals(value: float) -> str:
 def print_summary(label: str, values: list[float]) -> None:
     """Print one summary line for a list, unpacking the tuple result."""
     low, high, average = summary(values)
-    print(label + ': min=' + str(low) + '  max=' + str(high) + '  mean=' + two_decimals(average))
+    print(label + ': min=' + str(low) + '  max=' + str(high)
+          + '  mean=' + two_decimals(average))
 
 
 if __name__ == '__main__':

@@ -16,7 +16,11 @@ Run:
 
     python3 examples/backpack.py
 
-Type ``done`` to finish and see your loot summary.
+Type ``done`` to finish and see your loot summary. (``Ctrl-D`` also stops the
+prompt, but it does so by ending the input stream, which Python reports as an
+``EOFError`` — ``done`` is the tidy exit. Catching that neatly takes
+``try``/``except``, which this book doesn't teach; the Chapter 14 example
+``load_config.py`` is the first place you'll see it used.)
 """
 
 
@@ -92,7 +96,8 @@ def main() -> None:
         elif command == 'gems':
             item = input('Loot: ').strip()
             if item != '':
-                print('You have ' + str(backpack.count(item)) + ' copy(ies) of "' + item + '".')
+                print('You have ' + str(backpack.count(item))
+                      + ' copy(ies) of "' + item + '".')
             else:
                 print('No item entered.')
         elif command == 'have':

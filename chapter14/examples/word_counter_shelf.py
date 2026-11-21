@@ -68,6 +68,7 @@ if __name__ == '__main__':
         report(db)
         db.close()
     except FileNotFoundError:
-        print(f'Error: {WORDS_FILENAME!r} not found. Run this from the chapter14 folder.')
+        print(f'Error: {WORDS_FILENAME!r} not found. '
+              'Run this from the chapter14 folder.')
     else:
         print(f'(Counts were saved to {STORE_FILENAME!r}; delete it to reset.)')

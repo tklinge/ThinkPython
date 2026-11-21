@@ -33,3 +33,5 @@ Conventions for editing this repository. History of completed editing/review pas
 2. For scaffold doctests: verify achievability — a correct reference solution must pass them (run via a throwaway script in `/tmp`, never in the repo)
 3. Internal links resolve; `File:` refs in instructions point to existing scaffold files
 4. No references to `data/` (files are chapter-local) or to Jupyter artifacts (`*.ipynb`, `thinkpython/` package)
+5. `unittest` suites run **from the folder that holds them** — e.g. `cd chapter19/examples && python3 -m unittest test_word_extras` (18 tests). A bare `python3 -m unittest` from `chapter19/` discovers **0** tests and exits 0, which looks like a pass
+6. Scaffold doctests are verified against the chapter's `## Reference Solutions`, never against the stub: import the scaffold, exec the reference code into its namespace, then run the scaffold's doctests. Reference blocks come in three shapes — full `def`, a bare `return ...` body, and indented method bodies (dedent, then bind onto the class named in the heading, e.g. `### Exercise 1: Line.__eq__` binds to `Line`, not to `Point`)
