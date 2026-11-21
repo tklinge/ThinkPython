@@ -105,7 +105,7 @@ Explore Python's arbitrary-precision integers and float precision limits.
 Investigate banker's rounding and simple rounding strategies.
 
 ### Exercise 9: Elapsed time program
-File: `exercises/ex09_elapsed_time.py`. Convert times to seconds, compute differences, convert back.
+File: `exercises/ex09_elapsed_time.py`. Convert both times to seconds, subtract, then convert the difference back to minutes and seconds with `//` and `%`.
 
 ## Reference Solutions
 
@@ -211,18 +211,29 @@ singular has broken the spec.
 
 ```python
 def compute_elapsed(start_min: int, start_sec: int,
-                    end_min: int, end_sec: int) -> tuple[int, int]:
+                    end_min: int, end_sec: int) -> int:
     start_total = start_min * 60 + start_sec
     end_total = end_min * 60 + end_sec
-    difference = end_total - start_total
-    return (difference // 60, difference % 60)
+    return end_total - start_total
+
+
+def minutes_and_seconds(total_seconds: int) -> str:
+    minutes = total_seconds // 60
+    seconds = total_seconds % 60
+    return str(minutes) + " minutes and " + str(seconds) + " seconds"
 ```
 
 Convert both times to seconds, subtract, then convert back with `//` and `%`
-— the same take-and-keep pattern as Exercise 6. The return value is a tuple,
-which is Chapter 12 vocabulary; the doctest shows the shape
-(`(1, 15)`), so a learner can produce it here without the name for it. Point
-out that the seconds come out of `% 60`, which is what keeps them in 0–59.
+— the same take-and-keep pattern as Exercise 6, and the reason the exercise
+asks for seconds in between: subtracting minutes and seconds separately is
+what produces the "seconds must be 0–59" mess. The second function is where
+`//` and `%` reappear, so don't let a learner skip it as cosmetic.
+
+The wording stays plural ("1 minutes", "0 seconds") on purpose: choosing
+between "minute" and "minutes" needs `if`, which is Chapter 6. Same
+convention as "Here are 1 dimes." in Exercise 6 — if a learner "fixes" the
+grammar they have broken the spec, and that is a good moment to point out
+that the fix is two chapters away.
 
 ## Common Pitfalls
 

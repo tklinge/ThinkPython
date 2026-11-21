@@ -721,9 +721,9 @@ Hint: The `int(...)` function does something very similar to `round(...)`. Think
 
 ### Exercise 9: Elapsed time program
 
-Open [`exercises/ex09_elapsed_time.py`](exercises/ex09_elapsed_time.py) and complete the function (the doctests are the spec). If you want to run it interactively, add your own `input()` prompts that ask the user for the start and end times, then print the result.
+Open [`exercises/ex09_elapsed_time.py`](exercises/ex09_elapsed_time.py) and complete the two functions (the doctests are the spec). If you want to run it interactively, add your own `input()` prompts that ask the user for the start and end times, then print the result.
 
-Note: The seconds should be a value between 0 and 59! Therefore simply subtracting minutes and seconds will not work. The function returns the elapsed time as two values at once — a tuple — so write `return (minutes, seconds)`. You'll learn more about tuples in [Chapter 12](../chapter12/reading-12-tuples.md).
+Note: The seconds have to end up between 0 and 59! Therefore simply subtracting minutes and seconds will not work. Convert each time to seconds first, subtract, and only then convert the difference back — the same take-and-keep pattern as [Exercise 6](#exercise-6-change-dispensing-program), with `//` to take the minutes and `%` to keep what is left.
 
 The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 

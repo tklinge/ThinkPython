@@ -28,6 +28,35 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-11-21 — Chapter 4 Exercise 9 returns seconds, not a tuple
+
+`compute_elapsed` used to return `tuple[int, int]` — eight chapters before
+tuples are taught. Checked against the upstream 3rd-edition notebooks (unpacked
+from this fork's own history, `3bd5072:chap03.ipynb`): Downey's book Ch. 3 has
+four exercises (`print_right`, `triangle`, `rectangle`, `bottle_verse`) and
+**no elapsed-time exercise at all**, so the tuple was never an upstream
+constraint. And this repo already handles time arithmetic where Downey does —
+`chapter15/exercises/ex01_subtract_time.py` returns **the interval in seconds**.
+
+The exercise's actual lesson is "seconds must land in 0–59, so convert to
+seconds, subtract, convert back with `//` and `%`". The pair was decoration on
+that lesson. Now:
+
+- `compute_elapsed(start_min, start_sec, end_min, end_sec) -> int` — the
+  convert-and-subtract half.
+- `minutes_and_seconds(total_seconds) -> str` — the convert-back half, so the
+  `//` / `%` step stays inside the **graded** spec instead of being optional
+  interactive code. Two graded functions instead of one; 6 doctests instead
+  of 2, all verified against the chapter's `## Reference Solutions`.
+- Wording stays plural ("1 minutes", "0 seconds") deliberately: picking
+  "minute" vs "minutes" needs `if`, which is Chapter 6 — the same convention
+  Exercise 6 already sets with "Here are 1 dimes."
+- Reading note for Exercise 9 rewritten (no more `return (minutes, seconds)`
+  instruction, no forward reference to Chapter 12; instead a link to Exercise
+  6's take-and-keep pattern), and the instructions file's flow line and
+  reference solution rewritten to match. **No `tuple` appears anywhere in
+  chapter 4 now** (`grep -rn tuple chapter04/` is empty).
+
 ### 2026-11-21 — Long lines, and the verification checklist made honest
 
 - **15 lines over 88 characters wrapped** across the examples in ch05, ch10,
