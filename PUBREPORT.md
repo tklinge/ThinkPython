@@ -1,7 +1,9 @@
 # PUBREPORT — publish-safety pass on this repository
 
-**Run:** 2026-11-21, ~2.5 h, single agent, working tree only. **Nothing was pushed.**
-Four commits on `main`: `8548535`, `b66cbe4`, `5cc84bc`, plus this report.
+**Run:** 2026-11-21, single agent, working tree only. **Nothing was pushed.**
+Six commits on `main`: `8548535` (examples runnable from a fresh clone), `b66cbe4` (ch04 reference
+solutions + `arcade_screen` doctests), `5cc84bc` (README front door + `LICENSE.md`), `3ead37f` and
+`acdffd2` (this report + one count made exact), `f45a0a4` (long lines + the verification checklist).
 
 ## 30-second summary
 
@@ -89,6 +91,16 @@ Every command below was run on `main` and, except where noted, again in a fresh
 - **"Try It in 5 Minutes"** (4 commands, each run first) and an honest **Status** line that
   names the nine chapters whose example retheme is still pending.
 
+### `f45a0a4` style — long lines and an honest checklist
+
+- 15 lines over 88 characters wrapped in the ch05/ch10–ch17 examples (prints, two signatures, one
+  assignment, one docstring), re-verified after. One line left long on purpose: a doctest in
+  `chapter14/exercises/ex01_replace_all.py`, because scaffold doctests stay byte-stable — that is what
+  the reference solutions are synced against.
+- `AGENTS.md`'s verification checklist now states the two things this pass had to rediscover: the
+  `unittest` command that actually collects tests (the old one silently collected **zero**), and the
+  scaffold-vs-reference method, including the class-rebinding trap.
+
 ## Decisions (with reasoning)
 
 1. **Regenerate rather than commit.** Making the four data-hungry examples clean the book
@@ -101,18 +113,17 @@ Every command below was run on `main` and, except where noted, again in a fresh
 3. **ch04's reference solutions use `if`.** Unavoidable for `bottle_verse`; the alternative
    (bool arithmetic like `"s" * (n != 1)`) is worse than the boundary break. Handled by
    naming the boundary explicitly and sequencing the coaching, not by hiding it.
-4. **Left the tuple in ch04 Exercise 9's doctest** (`compute_elapsed` returns `(1, 15)`),
-   eight chapters before tuples are taught. It's inherited from the upstream exercise, the
-   doctest shows the shape, and changing a learner-visible spec is not mine to make. Flagged
-   below.
+4. **Left the tuple in ch04 Exercise 9's doctest** (`compute_elapsed` returns `(1, 15)`), eight
+   chapters before tuples are taught. The reading previews it deliberately ("The function returns the
+   elapsed time as two values at once — a tuple — so write `return (minutes, seconds)`. You'll learn
+   more about tuples in Chapter 12"), so it is a documented reach-ahead rather than an oversight.
+   I now think the preview is unnecessary — see `## Elaborating: the chapter-4 tuple`.
 5. **Did not run the 9 remaining example-retheme batches.** This pass was scoped to
    "is it safe to publish"; re-theming 9 chapters is cosmetic, touches ~25 files and every
    cross-reference, and would have made the publishable diff much harder to review. It is
    listed under `## Not done`.
 6. **Left ch03's root-relative `File:` refs alone** (the other 19 chapters are
    chapter-relative): both resolve, and normalizing 5 lines vs 75 is a wash either way.
-7. **Kept the 3 pre-existing >88-char print lines** in ch13 examples — no line-length
-   convention is documented in this repo, and reflowing them adds diff noise for no gain.
 
 ## Needs Titus
 
@@ -138,18 +149,78 @@ Every command below was run on `main` and, except where noted, again in a fresh
    rather a reviewer not wait ~1 s for cleaning, un-ignore `pg345_cleaned.txt`,
    `pg1184_cleaned.txt`, `dr_jekyll.txt` (~3.6 MB, same license as their sources) and I'll
    drop the `clean_file` calls instead.
-4. **`ch04/exercises/ex09_elapsed_time.py` returns a tuple** — eight chapters before tuples.
-   Keep (upstream fidelity) or change the spec to return a string. I kept it and left the
-   `## Reference Solutions` note; your call whether to change the learner-visible spec.
-5. **Cosmetic code nits left alone:** 3 print lines over 88 characters in `chapter13/examples/`,
-   and ch19's unittest suite is only collected when run from `chapter19/examples/` (the repo's
-   own checklist command collects 0 tests). `AGENTS.md` is untouched; say the word if you want
-   the checklist corrected.
-6. **Interactive examples raise `EOFError` on Ctrl-D** (`backpack.py`, `guess_the_number.py`,
-   `merch_stand.py`, `leap_year.py`, `collatz_counter.py`). Graceful exit needs `try`/`except`,
-   which this book never teaches, so I left the traceback. Also `backpack.py` accepts `take`
-   then a second `Loot:` prompt but not `take lantern` — `command.split()` would fix it if you
-   want the friendlier REPL.
+4. **`ch04/exercises/ex09_elapsed_time.py` returns a tuple** — eight chapters before tuples are
+   taught. Elaboration and four options with costs: `## Elaborating: the chapter-4 tuple`. My
+   recommendation is **B** (return total seconds); it is a learner-visible spec change, so I have not
+   made it.
+5. ~~Cosmetic nits~~ **done in `f45a0a4`**: 15 lines over 88 characters wrapped across the
+   ch05/ch10–ch17 examples (verified after), and `AGENTS.md`'s verification checklist now records the
+   correct `unittest` invocation — running it from `chapter19/` discovers **zero** tests and exits 0,
+   which is a false green. One line stays long on purpose (`chapter14/exercises/ex01_replace_all.py:29`,
+   inside a doctest: scaffold doctests stay byte-stable because the reference solutions sync to them).
+6. **Interactive examples still print an `EOFError` traceback on Ctrl-D** (`backpack.py`,
+   `guess_the_number.py`, `merch_stand.py`, `leap_year.py`, `collatz_counter.py`), and the same for
+   typing letters where a number is wanted. **I did not add `try`/`except`, deliberately:** the first
+   place this book uses `try`/`except` is the chapter-14 examples (`load_config.py`,
+   `find_duplicates.py`, `word_counter_shelf.py`), and every crashing example sits in ch03–ch10, so a
+   graceful handler there would break the concept-boundary rule the repo is built on. `backpack.py`
+   now explains this in its docstring instead. If you want the tidy version anyway, the honest fix is
+   a short "handling input errors" aside in the reading first — say the word and I'll draft it.
+   Related observation: **no reading ever teaches `try`/`except`, yet 7 examples from ch14 onward use
+   it** (`chapter16`, `chapter19` too). Worth a two-paragraph aside in the ch14 reading.
+7. **`backpack.py` commands are two-step** (`take`, then a `Loot:` prompt); `take lantern` reports
+   "Unknown command". `command.split()` would accept both, and `split` is chapter-9 vocabulary so it
+   stays in bounds for a chapter-10 example. Not done — it changes the interaction the ch10 reading
+   describes ("the `take`/`toss`/`grab`/`where`/`gems`/`have` commands"), so it's your call.
+## Elaborating: the chapter-4 tuple
+
+*Prompted by "we should consider updating — elaborate" (2026-11-21).*
+
+`chapter04/exercises/ex09_elapsed_time.py` (repo ch04 = book Ch. 3, Functions) asks the learner to
+write:
+
+```python
+def compute_elapsed(start_min: int, start_sec: int,
+                    end_min: int, end_sec: int) -> tuple[int, int]:
+    ...
+    return (difference // 60, difference % 60)
+```
+
+Repo chapter 12 is where tuples are taught — eight chapters later. The reading does signpost it
+("so write `return (minutes, seconds)` … You'll learn more about tuples in Chapter 12"), so nothing is
+accidental. Three things I checked that bear on whether to keep it:
+
+1. **It is not upstream fidelity.** I unpacked the upstream 3e notebooks from this fork's own git
+   history (`3bd5072:chap03.ipynb`, book Ch. 3). Downey's Ch. 3 exercises are exactly four:
+   `print_right`, `triangle`, `rectangle`, `bottle_verse`. There is **no** elapsed-time exercise, and no
+   change-dispensing one either — those are additions this adaptation made. So "we must match Downey"
+   is not a reason to keep the tuple.
+2. **Downey handles this problem later, and so do you.** His time arithmetic lives in the classes
+   chapters (`book.tex` lines 13053/13723, `is_after`/`add_time` on `Time` objects). This repo mirrors
+   that: `chapter15/exercises/ex01_subtract_time.py` returns **the interval in seconds** — a plain
+   `int`, same convert-subtract-convert idea, no new type — and `ex02_is_after.py` returns a bool.
+   Both verified passing this session. So the concept already has a properly-placed home.
+3. **The tuple buys the exercise nothing.** Its stated lesson, in the reading's own words, is "the
+   seconds should be a value between 0 and 59! Therefore simply subtracting minutes and seconds will
+   not work" — i.e. `//` and `%` with a remainder. Returning a pair is decoration on that lesson, and
+   the type appears twice before the learner has a name for it: in the `-> tuple[int, int]` annotation
+   and in the doctest's expected `(1, 15)`.
+
+**Options.**
+
+| | Change | In bounds? | Cost | What you lose |
+|---|---|---|---|---|
+| **A** | Leave as is | deliberate reach-ahead | 0 | — (the preview is honest, just early) |
+| **B** *(recommended)* | `-> int`, return total seconds; do the `// 60` / `% 60` in the interactive part | yes | ~20 min: scaffold docstring + doctests + signature, ch04 `## Reference Solutions`, one sentence in the reading's Exercise 9 note, CHANGELOG, re-run the harness | the "two values at once" teaser |
+| **C** | Return a formatted string (`"1 minute and 15 seconds"`) | **no, quietly** | ~20 min | singular/plural reintroduces the `if` problem from Exercise 4 ("1 minutes and 0 seconds"), so it looks in-bounds and isn't |
+| **D** | Move the exercise to ch12 (Tuples) and return a pair to unpack | yes, and it is the *right* place | ~1 h: renumber exercises in the ch04 reading + instructions + README table, add a new ch12 scaffold + reference | ch04 loses one of its few fruitful-function exercises |
+
+**My recommendation: B.** The lesson is `//` and `%`; an `int` keeps it, keeps the exercise fruitful,
+avoids a `tuple[int, int]` in week two, and matches the shape you already chose for ch15. If you'd
+rather keep the two-value return, **A** is defensible precisely because the reading flags it — and then
+ch12 deserves a "remember Exercise 9 in Chapter 4? now unpack that properly" callback, which is the
+free win the current version is missing. **C** is the trap option; **D** is the right long-term move if
+you ever re-cut the exercise lists.
 
 ## Not done / next
 
