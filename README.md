@@ -5,8 +5,8 @@
 - **Adapter:** [Titus Klinge](https://titusklinge.com)
 - **Original author:** [Allen B. Downey](https://allendowney.com)
 - **Upstream source:** [AllenDowney/ThinkPython](https://github.com/AllenDowney/ThinkPython)
-- **Text license:** [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-- **Code license:** [MIT License](https://mit-license.org/) (per-file)
+- **Text license:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) — see [LICENSE.md](LICENSE.md)
+- **Code license:** [MIT](https://opensource.org/license/mit) — see [LICENSE.md](LICENSE.md)
 
 ---
 
@@ -23,6 +23,57 @@ This course is designed for **self-directed learning with GitHub Copilot** (or a
 No Jupyter notebooks required. No build step. Just read, code, and practice.
 
 > **Tip:** Code exercises live in `exercises/` folders as scaffold files you can run to check your work — most include doctests, a few are visual turtle programs or runnable scripts. Each chapter's `examples/` folder has practical mini-programs built only from that chapter's concepts — run them to see the pieces fit together. They never contain exercise solutions; ask your AI assistant for hints, not answers.
+
+---
+
+## Try It in 5 Minutes
+
+```bash
+# 1. Clone and open the repository in VS Code
+git clone https://github.com/tklinge/ThinkPython.git && code ThinkPython
+```
+
+```bash
+# 2. From the chapter folder, run a worked example (Chapter 4: Functions)
+cd ThinkPython/chapter04 && python3 examples/tour_poster.py
+```
+
+```bash
+# 3. Run that chapter's worked-example doctests — you should see "Test passed."
+python3 -m doctest examples/merch_stand.py -v | tail -3
+```
+
+```bash
+# 4. Now run an exercise scaffold. Its doctests are the spec for code you
+#    haven't written yet, so they fail — that red is the thing to fix.
+python3 -m doctest exercises/ex01_print_right.py | head -5
+```
+
+5. Open `chapter04/exercises/ex01_print_right.py` in the editor, and in Copilot Chat (with the `#file` reference attached) ask: *"Give me a hint for exercise 1, not the solution."* The chapter's coaching instructions tell the assistant to make you predict, run, and explain before it gives anything away.
+
+---
+
+## Design Note: Why the Tutor Won't Give You the Answer
+
+The interesting part of this repository is not the markdown — it is the arrangement that keeps an AI assistant from doing the exercise for you:
+
+- **Reference solutions are agent-only.** Each chapter's `.github/instructions/chapterXX.instructions.md` carries a `## Reference Solutions` section. The coach checks your work against it and never shows or pastes it.
+- **Doctests are the executable spec.** The verdict on your code comes from `doctest`, not from a model's opinion. Scaffold doctests are written so that a correct solution passes them.
+- **Coaching flows are Socratic and per-exercise.** Each instructions file maps exercises 1:1 to the reading's numbered exercises, with `File:` refs, and escalates to hints only when you ask.
+- **Concept boundaries.** Chapter N's examples use only constructs taught through chapter N — no f-strings before chapter 14, no `dict` before chapter 11 — so the assistant cannot solve your exercise in vocabulary you have not met yet.
+- **Examples never contain exercise solutions.** They are worked programs in the chapter's own vocabulary, safe to open.
+
+These are **prompt-level guardrails, not enforced sandboxing**: they shape what a well-behaved assistant does, and a determined learner can still ask for the answer. The scaffolds make the honest path the easy one.
+
+---
+
+## Status
+
+All 20 chapters are migrated to markdown and have been through an editorial pass: readings, example programs, exercise scaffolds, coaching instructions, and licensing. Readings follow the upstream content and numbering (repo chapter N = book chapter N−1).
+
+Everything in the repository runs. Of the 47 example programs, **44 pass their doctests** (run with `python3 -m doctest` from the chapter folder); the other 3 are `turtle` drawing programs with no pure functions to test — they import cleanly and need a display to draw. On the learner side, **65 of the 80 exercise scaffolds verify against their reference solutions** with zero failures; the remaining 15 are turtle, REPL, and print-style exercises whose scaffolds deliberately carry no doctests. `CHANGELOG.md` records the history; [LICENSE.md](LICENSE.md) records what is covered by which license.
+
+One pass is still in progress: the example programs in **chapters 09, 11–16, and 18–19** are complete, runnable, and built to each chapter's concepts, but still in their original framing — the remaining chapters have been re-themed as small missions (`mission_control.py` in ch02, the treasure hunt in ch10, the arcade world in ch17) and the rest are being brought up to that style one batch at a time.
 
 ---
 
@@ -107,6 +158,7 @@ ThinkPython/
 │   └── instructions/
 │       └── chapterXX.instructions.md  # Per-chapter coaching flows
 ├── README.md                     # This file
+├── LICENSE.md                    # CC BY-NC-SA 4.0 (text) + MIT (code)
 └── CHANGELOG.md                  # Adaptation history
 ```
 

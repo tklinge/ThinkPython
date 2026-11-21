@@ -28,6 +28,30 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-11-21 — README front door, and a `LICENSE.md`
+
+- **`LICENSE.md` added.** The README said "MIT License (per-file)" but no
+  per-file headers existed and the repo had no license file at all, so the
+  claim was unenforceable. Now: MIT for the code and coaching files added by
+  this adaptation, CC BY-NC-SA 4.0 for the adapted prose, plus a plain
+  statement of what the chapter `*.txt` files are (Project Gutenberg copies,
+  upstream's `words.txt`, the book's figures). The README's license lines
+  point here.
+- **Design note high on the README** ("Why the Tutor Won't Give You the
+  Answer"): agent-only `## Reference Solutions`, doctests as the executable
+  spec, per-exercise Socratic flows, concept boundaries, examples that never
+  contain solutions — and the caveat in the same breath: these are
+  prompt-level guardrails, not enforced sandboxing.
+- **"Try It in 5 Minutes"**: four commands, each run from a clean clone
+  before being written down. Step 4 deliberately shows a *failing* scaffold
+  doctest, because that red is the learner's spec.
+- **Status line**: what is finished, which nine chapters still have examples
+  in their original framing (ch09, ch11–16, ch18–19), and the verified counts
+  (44/47 example files pass doctests; 3 are turtle drawing programs).
+- **Attribution audit**: all 20 chapter readings carry `## Attribution`, and
+  each book-derived one cites the correct offset chapter (repo N = book N−1),
+  the CC BY-NC-SA link, and the code-license line. No changes needed.
+
 ### 2026-11-21 — Chapter 4 gains reference solutions; `arcade_screen.py` gains doctests
 
 - **`chapter04` had no `## Reference Solutions` section** — the only chapter
