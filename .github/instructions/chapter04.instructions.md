@@ -20,7 +20,7 @@ Instructions for AI coding agents working in this chapter.
 
 **Prerequisites:** Variables, assignment, `print()`, `input()`, type conversion (Chapters 2–3).
 
-**Solution awareness:** The programs in `examples/` are worked examples of the chapter's concepts only — they contain NO exercise solutions. The exercise solutions live only in the learner's scaffold doctests — coach with hints, never paste solutions.
+**Solution awareness:** The programs in `examples/` are worked examples of the chapter's concepts only — they contain NO exercise solutions. The reference solutions for Exercises 1–4, 6, and 9 live in this file's `## Reference Solutions` section at the end; the scaffold doctests are the executable spec. Check learner work against those solutions but NEVER show or paste them — coach with hints. Exercises 5, 7, and 8 are REPL explorations with no scaffold file. The `examples/` folder holds the chapter's worked programs for exploration; they may be run and discussed freely.
 
 ## Core Response Style (Required)
 
@@ -106,6 +106,123 @@ Investigate banker's rounding and simple rounding strategies.
 
 ### Exercise 9: Elapsed time program
 File: `exercises/ex09_elapsed_time.py`. Convert times to seconds, compute differences, convert back.
+
+## Reference Solutions
+
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. The scaffold doctests are the executable spec — a correct solution must pass them. Keep in sync with the scaffolds.
+
+### Exercise 1: `print_right` (`exercises/ex01_print_right.py`)
+
+```python
+def print_right(text: str) -> None:
+    print(" " * (40 - len(text)) + text)
+```
+
+One expression, no loop: the padding is a string of spaces `40 - len(text)`
+long. Check the doctest with care — doctest compares the printed line
+character for character, so a trailing space or an extra blank line fails.
+
+### Exercise 2: `triangle` (`exercises/ex02_triangle.py`)
+
+```python
+def triangle(symbol: str, height: int) -> None:
+    for row in range(1, height + 1):
+        spaces = " " * (height - row + 1)
+        body = symbol * (2 * row - 1)
+        print(spaces + body)
+```
+
+Row `row` holds `2 * row - 1` symbols (1, 3, 5, ...), so `height - row + 1`
+leading spaces keeps the pyramid centered with a one-space margin. The
+doctest records the exact leading spaces, so a learner who writes
+`height - row` gets a leaning pyramid and a failing doctest — a good
+excuse to read the expected output carefully.
+
+### Exercise 3: `rectangle` (`exercises/ex03_rectangle.py`)
+
+```python
+def rectangle(symbol: str, width: int, height: int) -> None:
+    row = symbol * width
+    for _ in range(height):
+        print(row)
+```
+
+Build the row once, then print it `height` times. The bare `_` is the
+conventional name for a loop variable the body never reads; a learner may
+legibly write `for i in range(height)` instead.
+
+### Exercise 4: `bottle_verse` (`exercises/ex04_bottle_verse.py`)
+
+```python
+def bottle_verse(n: int) -> None:
+    if n == 1:
+        bottles = "1 bottle"
+        remaining = "No more bottles"
+    else:
+        bottles = str(n) + " bottles"
+        remaining = str(n - 1) + " bottles"
+
+    print(bottles + " of beer on the wall")
+    print(bottles + " of beer")
+    print("Take one down, pass it around")
+    print(remaining + " of beer on the wall")
+```
+
+Two strings carry the whole choice: how many bottles on the wall, and what is
+left after one goes down. Note the second line uses the same `bottles` as the
+first — "1 bottle of beer" is singular too.
+
+**This one reaches ahead.** Handling `n == 1` needs `if`, which is Chapter 6
+vocabulary. With Chapter 4 tools alone the best a learner can do is the
+always-plural version (`str(n) + " bottles of beer on the wall"` and
+`str(n - 1) + " bottles..."`), which passes the `n = 3` doctest and fails the
+`n = 1` one — `1 bottle` and `No more bottles` are unreachable without a
+choice. So coach in this order: (1) write the plural case now and get the
+`n = 3` doctest green, (2) read the `n = 1` failure as the preview of what
+Chapter 6 buys you, (3) come back after Chapter 6 for the second doctest.
+Do not hand over the `if` before they have seen the failure. Decomposing the
+verse into `first_line(n)` / `middle_lines(n)` / `last_line(n)` helpers is the
+Chapter 4 skill this exercise is really practicing, and it is worth praising
+even in the plural-only version.
+
+### Exercise 6: Change dispensing (`exercises/ex06_change_dispensing.py`)
+
+```python
+def compute_change(cents: int) -> None:
+    quarters = cents // 25
+    remainder = cents % 25
+    dimes = remainder // 10
+    remainder = remainder % 10
+    nickels = remainder // 5
+    pennies = remainder % 5
+
+    print("Here are " + str(quarters) + " quarters.")
+    print("Here are " + str(dimes) + " dimes.")
+    print("Here are " + str(nickels) + " nickels.")
+    print("Here are " + str(pennies) + " pennies.")
+```
+
+The pattern is `//` to take the coins and `%` to keep what is left, reusing
+`remainder` each time. The wording is fixed by the doctest — "Here are 1
+dimes." is grammatically wrong on purpose, so a learner who "fixes" the
+singular has broken the spec.
+
+### Exercise 9: Elapsed time (`exercises/ex09_elapsed_time.py`)
+
+```python
+def compute_elapsed(start_min: int, start_sec: int,
+                    end_min: int, end_sec: int) -> tuple[int, int]:
+    start_total = start_min * 60 + start_sec
+    end_total = end_min * 60 + end_sec
+    difference = end_total - start_total
+    return (difference // 60, difference % 60)
+```
+
+Convert both times to seconds, subtract, then convert back with `//` and `%`
+— the same take-and-keep pattern as Exercise 6. The return value is a tuple,
+which is Chapter 12 vocabulary; the doctest shows the shape
+(`(1, 15)`), so a learner can produce it here without the name for it. Point
+out that the seconds come out of `% 60`, which is what keeps them in 0–59.
 
 ## Common Pitfalls
 

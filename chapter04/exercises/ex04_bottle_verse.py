@@ -5,6 +5,10 @@ starts with the given number of bottles.
 
 Hint: Consider starting with a function that can print the first,
 second, or last line of the verse, then use it to write bottle_verse.
+
+Note: the first doctest (3 bottles) is reachable with this chapter's
+tools. The second one needs `if`, which is Chapter 6 — get the first
+doctest green now, and come back for the second one after you've read it.
 """
 
 

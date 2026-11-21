@@ -28,6 +28,33 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-11-21 — Chapter 4 gains reference solutions; `arcade_screen.py` gains doctests
+
+- **`chapter04` had no `## Reference Solutions` section** — the only chapter
+  with doctest scaffolds whose coach had no solution awareness, so the
+  chapter's Socratic flow could only vibe-check a learner's `bottle_verse`.
+  Added all six (Exercises 1–4, 6, 9), written to the scaffold doctests as
+  the spec and **verified against them** (65 of the repo's 80 scaffold
+  exercises now verify against their reference solutions with zero failures;
+  the remaining 15 are turtle/REPL/print-style exercises whose scaffolds have
+  no doctests, plus 2 prose-only references and 1 paste-target meta-exercise). The `## Solution awareness` line now points
+  at the section instead of saying solutions live "only in the learner's
+  scaffold doctests".
+- **Exercise 4's `n = 1` doctest needs a conditional, which is Chapter 6.**
+  With Chapter 4 tools alone the plural-only version passes the `n = 3`
+  example and fails the `n = 1` one (verified) — `1 bottle` and `No more
+  bottles` are unreachable without `if`. Recorded honestly in the
+  agent-only file (coach: get `n = 3` green now, revisit after Chapter 6)
+  and in one line of the scaffold's docstring, so a learner staring at a
+  red doctest knows why.
+- **`chapter17/examples/arcade_screen.py`** was the repo's only example with
+  no method docstrings and no doctests, while its sibling `world_builder.py`
+  is the gold standard. Added docstrings plus doctests for the pure surface
+  (`Point.__eq__`, `translate`, `translated`, `Rectangle.make_points`,
+  `make_lines`) — 21 passing tests, verified with `python3 -m doctest -v`
+  from the chapter folder. Drawing methods keep their y-flip comment; no
+  drawing code changed.
+
 ### 2026-11-21 — Verification sweep: every example now runs from a fresh clone
 
 Ran the full check set on a clean clone: `py_compile` (128 files), doctests
