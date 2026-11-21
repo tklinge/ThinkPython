@@ -113,11 +113,9 @@ Every command below was run on `main` and, except where noted, again in a fresh
 3. **ch04's reference solutions use `if`.** Unavoidable for `bottle_verse`; the alternative
    (bool arithmetic like `"s" * (n != 1)`) is worse than the boundary break. Handled by
    naming the boundary explicitly and sequencing the coaching, not by hiding it.
-4. **Left the tuple in ch04 Exercise 9's doctest** (`compute_elapsed` returns `(1, 15)`), eight
-   chapters before tuples are taught. The reading previews it deliberately ("The function returns the
-   elapsed time as two values at once — a tuple — so write `return (minutes, seconds)`. You'll learn
-   more about tuples in Chapter 12"), so it is a documented reach-ahead rather than an oversight.
-   I now think the preview is unnecessary — see `## Elaborating: the chapter-4 tuple`.
+4. **~~Left the tuple in ch04 Exercise 9's doctest~~ RESOLVED — option B, commit `f34def5`**
+   (`compute_elapsed -> int` plus `minutes_and_seconds -> str`). See
+   `## Elaborating: the chapter-4 tuple` for the reasoning and the options that were on the table.
 5. **Did not run the 9 remaining example-retheme batches.** This pass was scoped to
    "is it safe to publish"; re-theming 9 chapters is cosmetic, touches ~25 files and every
    cross-reference, and would have made the publishable diff much harder to review. It is
@@ -149,10 +147,8 @@ Every command below was run on `main` and, except where noted, again in a fresh
    rather a reviewer not wait ~1 s for cleaning, un-ignore `pg345_cleaned.txt`,
    `pg1184_cleaned.txt`, `dr_jekyll.txt` (~3.6 MB, same license as their sources) and I'll
    drop the `clean_file` calls instead.
-4. **`ch04/exercises/ex09_elapsed_time.py` returns a tuple** — eight chapters before tuples are
-   taught. Elaboration and four options with costs: `## Elaborating: the chapter-4 tuple`. My
-   recommendation is **B** (return total seconds); it is a learner-visible spec change, so I have not
-   made it.
+4. **`ch04/exercises/ex09_elapsed_time.py` returns a tuple** — **done, option B** (see the
+   `## Elaborating` section; committed alongside this report's update). Nothing else outstanding here.
 5. ~~Cosmetic nits~~ **done in `f45a0a4`**: 15 lines over 88 characters wrapped across the
    ch05/ch10–ch17 examples (verified after), and `AGENTS.md`'s verification checklist now records the
    correct `unittest` invocation — running it from `chapter19/` discovers **zero** tests and exits 0,
@@ -174,7 +170,9 @@ Every command below was run on `main` and, except where noted, again in a fresh
    describes ("the `take`/`toss`/`grab`/`where`/`gems`/`have` commands"), so it's your call.
 ## Elaborating: the chapter-4 tuple
 
-*Prompted by "we should consider updating — elaborate" (2026-11-21).*
+*Prompted by "we should consider updating — elaborate" (2026-11-21). **Decision: B, implemented.**
+Outcome and the new spec are in the CHANGELOG entry "Chapter 4 Exercise 9 returns seconds, not a
+tuple"; the analysis below is kept because it is what the decision rested on.*
 
 `chapter04/exercises/ex09_elapsed_time.py` (repo ch04 = book Ch. 3, Functions) asks the learner to
 write:
