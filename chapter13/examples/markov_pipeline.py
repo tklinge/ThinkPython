@@ -15,10 +15,43 @@ belongs in the exercise scaffolds, not here.
 Run from the chapter13 folder so the bare filename resolves:
 
     python3 examples/markov_pipeline.py
+
+`dr_jekyll.txt` is generated from `pg43.txt` by the `clean_file` below
+(the reading's cleaning step) and is not committed, so the program works
+from a fresh copy of the repository.
 """
 
 import random
 import unicodedata
+
+
+def is_special_line(line: str) -> bool:
+    """Return True for the Project Gutenberg marker lines that bracket the book."""
+    return line.strip().startswith('*** ')
+
+
+def clean_file(input_file: str, output_file: str) -> None:
+    """Write output_file containing only the book text of input_file.
+
+    This is the reading's cleaning step as a function: read until the
+    first `*** ` marker, copy the lines after it, and stop at the next
+    marker. The `encoding` argument tells Python the file is UTF-8 text,
+    so the book's accented characters read the same way on every computer.
+    """
+    reader = open(input_file, encoding='utf-8')
+    writer = open(output_file, 'w', encoding='utf-8')
+
+    for line in reader:
+        if is_special_line(line):
+            break
+
+    for line in reader:
+        if is_special_line(line):
+            break
+        writer.write(line)
+
+    reader.close()
+    writer.close()
 
 
 def build_punctuation_set(filename: str) -> str:
@@ -97,6 +130,9 @@ def generate_markov_text(successor_map: dict[str, list[str]], start_word: str, n
 
 
 if __name__ == '__main__':
+    print('Preparing dr_jekyll.txt from pg43.txt ...')
+    clean_file('pg43.txt', 'dr_jekyll.txt')
+
     punctuation = build_punctuation_set('dr_jekyll.txt')
     successor_map = build_successor_map('dr_jekyll.txt', punctuation)
 

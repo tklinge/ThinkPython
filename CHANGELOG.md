@@ -28,6 +28,32 @@ AI-assisted, instructor-free learning. Key differences from the upstream
 
 ## Release History
 
+### 2026-11-21 — Verification sweep: every example now runs from a fresh clone
+
+Ran the full check set on a clean clone: `py_compile` (128 files), doctests
+(47 example files), end-to-end runs, relative links, `File:` refs, and the
+concept-boundary greps. Two defects found, both fixed:
+
+- **`chapter03/examples/pizza_party_planner.py`** was the only example that
+  called `input()` at module level, with no `if __name__ == "__main__":` guard.
+  Importing it (or running `python3 -m doctest` on it) stopped the program
+  mid-import. The headcount work now lives in `main()` behind the guard, the
+  same shape as `chapter02/examples/mission_control.py`. Output is unchanged.
+- **Four examples read generated data files that are not committed** —
+  `chapter09/examples/dracula_report.py` (`pg345_cleaned.txt`) and
+  `chapter13/examples/{top_words_report,vocabulary_stats,markov_pipeline}.py`
+  (`dr_jekyll.txt`) — so they raised `FileNotFoundError` on a fresh clone
+  while the committed `pg345.txt` / `pg43.txt` sources sat beside them. Each
+  example now performs the reading's own cleaning step (`is_special_line` +
+  `clean_file`) before the report and prints one line saying so. Verified:
+  the regenerated files are **byte-identical** to the ones the reading's REPL
+  steps produce. Generated files stay out of git (`.gitignore` unchanged).
+
+Verified clean, no changes needed: concept boundaries (no f-strings before
+ch14, no `dict` before ch11, no `set` before ch19, no `turtle` before ch05),
+relative links, and `File:` refs in the instructions files. See
+`PUBREPORT.md` for the full command-by-command ledger.
+
 ### 2026-09-12 — Chapter 8: examples reframed as a detective's case
 
 The three `chapter08/examples/` programs keep their names, code, and

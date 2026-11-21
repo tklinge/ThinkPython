@@ -5,12 +5,43 @@ with Chapter 8 loops, counters, and search patterns. Uses Chapter 9
 string methods (`strip`, `count`, `lower`), string comparison and
 `len`, and slicing for display.
 
-Uses the chapter-local pg345_cleaned.txt (created in the reading's
-Writing files section). Run from the chapter09 folder so the bare
-filename resolves:
+Uses the chapter-local pg345_cleaned.txt — the file you built by hand in
+the reading's Writing files section. It is generated from pg345.txt
+rather than committed, so this program rebuilds it first (same cleaning
+step as the reading) and runs from a fresh copy of the repository.
+Run it from the chapter09 folder so the bare filenames resolve:
 
     python3 examples/dracula_report.py
 """
+
+
+def is_special_line(line: str) -> bool:
+    """Return True for the Project Gutenberg marker lines that bracket the book."""
+    return line.strip().startswith('*** ')
+
+
+def clean_file(input_file: str, output_file: str) -> None:
+    """Write output_file containing only the book text of input_file.
+
+    This is the reading's cleaning step as a function: read until the
+    first `*** ` marker, copy the lines after it, and stop at the next
+    marker. The `encoding` argument tells Python the file is UTF-8 text,
+    so the book's accented characters read the same way on every computer.
+    """
+    reader = open(input_file, encoding='utf-8')
+    writer = open(output_file, 'w', encoding='utf-8')
+
+    for line in reader:
+        if is_special_line(line):
+            break
+
+    for line in reader:
+        if is_special_line(line):
+            break
+        writer.write(line)
+
+    reader.close()
+    writer.close()
 
 
 def count_lines(filename: str) -> int:
@@ -73,6 +104,9 @@ def longest_line(filename: str) -> str:
 
 if __name__ == '__main__':
     filename = 'pg345_cleaned.txt'
+    print('Preparing ' + filename + ' from pg345.txt ...')
+    clean_file('pg345.txt', filename)
+
     lines = count_lines(filename)
     if lines == 0:
         print('No lines found in ' + filename + '!')
