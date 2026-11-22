@@ -71,7 +71,7 @@ These are **prompt-level guardrails, not enforced sandboxing**: they shape what 
 
 All 20 chapters are migrated to markdown and have been through an editorial pass: readings, example programs, exercise scaffolds, coaching instructions, and licensing. Readings follow the upstream content and numbering (repo chapter N = book chapter N−1).
 
-Everything in the repository runs. Of the 47 example programs, **44 pass their doctests** (run with `python3 -m doctest` from the chapter folder); the other 3 are `turtle` drawing programs with no pure functions to test — they import cleanly and need a display to draw. On the learner side, **65 of the 80 exercise scaffolds verify against their reference solutions** with zero failures. Of the other 15: 11 are turtle, REPL-only, or print-style exercises whose scaffolds deliberately carry no doctests; 2 are bug-hunt exercises whose reference is the one-line diagnosis; 1 is a project exercise whose reference is the pattern plus the expected count; and 1 is a paste-target meta-exercise where you supply the whole program. `CHANGELOG.md` records the history; [LICENSE.md](LICENSE.md) records what is covered by which license.
+Everything in the repository runs. Of the 47 example programs, **44 pass their doctests** (run with `python3 -m doctest` from the chapter folder); the other 3 are `turtle` drawing programs with no pure functions to test — they import cleanly and need a display to draw. On the learner side, **65 of the 80 exercise scaffolds verify against their reference solutions** with zero failures. Of the other 15: 11 are turtle, REPL-only, or print-style exercises whose scaffolds deliberately carry no doctests; 2 are bug-hunt exercises whose reference is the one-line diagnosis; 1 is a project exercise whose reference is the pattern plus the expected count; and 1 is a paste-target meta-exercise where you supply the whole program. `CHANGELOG.md` records what this edition changes in Downey's original; [LICENSE.md](LICENSE.md) records what is covered by which license.
 
 One pass is still in progress: the example programs in **chapters 09, 11–16, and 18–19** are complete, runnable, and built to each chapter's concepts, but still in their original framing — the remaining chapters have been re-themed as small missions (`mission_control.py` in ch02, the treasure hunt in ch10, the arcade world in ch17) and the rest are being brought up to that style one batch at a time.
 
@@ -159,7 +159,8 @@ ThinkPython/
 │       └── chapterXX.instructions.md  # Per-chapter coaching flows
 ├── README.md                     # This file
 ├── LICENSE.md                    # CC BY-NC-SA 4.0 (text) + MIT (code)
-└── CHANGELOG.md                  # Adaptation history
+├── CHANGELOG.md                  # What this edition changes in the original
+└── AGENTS.md                     # Editing conventions (for people and AI assistants)
 ```
 
 ---

@@ -36,6 +36,8 @@ pip-log.txt
 
 # Local editor settings
 .vscode/
+# ...except the extension recommendations, which every learner gets on first open
+!.vscode/extensions.json
 
 # Generated output files from demos
 dr_jekyll.txt
