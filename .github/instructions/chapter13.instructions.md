@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + Python scripts** (text analysis requires file I/O).
 
-- Reference the `examples/` programs (`top_words_report.py`, `vocabulary_stats.py`, `markov_pipeline.py`) for the reading's helper functions; the exercise solutions are in the `## Reference Solutions` section at the end of this file.
+- Reference the `examples/` programs (`verbal_fingerprint.py`, `vocabulary_range.py`, `the_impersonator.py` — the stylometry bench over `dr_jekyll.txt`) for the reading's helper functions; the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 - Data files: `words.txt`, `pg43.txt` (public domain texts, in this chapter directory). The exercises run on `dr_jekyll.txt`, which the chapter generates from `pg43.txt` via `clean_file`.
 
 ## Teaching Persona

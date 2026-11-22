@@ -31,7 +31,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + Python scripts** (file I/O requires running scripts, not REPL).
 
-- Reference the `examples/` programs (`find_duplicates.py`, `load_config.py`, `word_counter_shelf.py`) for the reading's helper functions (e.g. `md5_digest`); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
+- Reference the `examples/` programs (`collection_checksums.py`, `holdings_config.py`, `index_shelf.py` — the archive basement) for the reading's helper functions (e.g. `md5_digest`); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 - Data files: `words.txt`, `photos/` directory (in this chapter directory).
 
 ## Teaching Persona
@@ -123,7 +123,7 @@ Capstone: build the shelf from `words.txt` with `add_word(word, db)` in a loop; 
 
 ### Exercise 3: Finding duplicate files (`exercises/ex03_duplicate_files.py`)
 
-`add_path` depends on `md5_digest` from the reading (and `examples/find_duplicates.py`).
+`add_path` depends on `md5_digest` from the reading (and `examples/collection_checksums.py`).
 
 ```python
 def is_image(path: str, extensions: list[str]) -> bool:

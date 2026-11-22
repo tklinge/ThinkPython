@@ -20,7 +20,7 @@ Type ``done`` to finish and see your loot summary. (``Ctrl-D`` also stops the
 prompt, but it does so by ending the input stream, which Python reports as an
 ``EOFError`` — ``done`` is the tidy exit. Catching that neatly takes
 ``try``/``except``, which this book doesn't teach; the Chapter 14 example
-``load_config.py`` is the first place you'll see it used.)
+``holdings_config.py`` is the first place you'll see it used.)
 """
 
 

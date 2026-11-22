@@ -1,22 +1,29 @@
-"""Markov analysis pipeline: build a successor map and generate text.
+"""The impersonator: a Markov model that knows only what follows what.
 
-Chapter 13 worked example, re-homed from the reading's "Markov
-analysis" and "Generating text" sections: build a `successor_map`
-that maps each word to the list of words that follow it (the bigram
-relationships over the chapter-local `dr_jekyll.txt`), then walk the
-map with `random.choice` to generate random text that keeps the
-original's word-adjacency relationships. Seeding `random` first makes
-the generated text reproducible.
+Chapter 13 worked example, bench 3 of 3. The first two benches measure a
+text's vocabulary. This one tries to **fake it**, using nothing but the
+adjacency of words: build a `successor_map` that maps each word to the
+list of words the book puts after it, then walk that map choosing a
+successor at random. The result reads like the book at the scale of a
+phrase and makes no sense at the scale of a sentence -- which is the
+lesson: fluent-looking is not the same as understood.
 
-Note: this is the reading's *unigram-keyed* Markov example. The
-chapter's exercises build the *bigram-keyed* version — that code
-belongs in the exercise scaffolds, not here.
+Note: this is the reading's *unigram-keyed* Markov example (one word of
+memory). The chapter's exercises build the *bigram-keyed* version -- that
+code belongs in the exercise scaffolds, not here.
+
+The chapter's tools, in the order they appear:
+
+- ``add_bigram`` / ``process_word`` -- maintaining a two-slot window and
+  the ``first -> [second, second, ...]`` map, with unpacking in the loop.
+- ``build_successor_map`` -- the whole book in one pass.
+- ``generate_markov_text`` -- ``random.choice`` over the successors.
 
 Run from the chapter13 folder so the bare filename resolves:
 
-    python3 examples/markov_pipeline.py
+    python3 examples/the_impersonator.py
 
-`dr_jekyll.txt` is generated from `pg43.txt` by the `clean_file` below
+``dr_jekyll.txt`` is generated from ``pg43.txt`` by the ``clean_file`` below
 (the reading's cleaning step) and is not committed, so the program works
 from a fresh copy of the repository.
 """
@@ -95,7 +102,22 @@ def add_bigram(bigram: list[str], successor_map: dict[str, list[str]]) -> None:
 def process_word(word: str, window: list[str],
                  successor_map: dict[str, list[str]]) -> None:
     """Add a word to the 2-word window; when the window is full, add
-    the pair to `successor_map` and drop the oldest word."""
+    the pair to `successor_map` and drop the oldest word.
+
+    The impure-ness is the point: `window` and `successor_map` are both
+    changed by the call.
+
+    >>> window: list[str] = []
+    >>> successor_map: dict[str, list[str]] = {}
+    >>> process_word('a', window, successor_map)
+    >>> window
+    ['a']
+    >>> process_word('man', window, successor_map)
+    >>> window
+    ['man']
+    >>> successor_map
+    {'a': ['man']}
+    """
     window.append(word)
 
     if len(window) == 2:
@@ -120,7 +142,16 @@ def generate_markov_text(successor_map: dict[str, list[str]], start_word: str,
     """Walk the successor map from `start_word`, choosing each
     successor at random, and return `num_words` new words as a string.
 
-    The caller seeds `random` first for reproducible output.
+    The result has `num_words` + 1 words in it: the start word plus the
+    `num_words` that were drawn after it.
+
+    The caller seeds `random` first for reproducible output -- and so
+    does this doctest, which is why it can predict the words.
+
+    >>> random.seed(7)
+    >>> generate_markov_text({'a': ['b'], 'b': ['c', 'a'], 'c': ['b']},
+    ...                      'a', 6)
+    'a b c b c b c'
     """
     word = start_word
     words = [word]
@@ -132,6 +163,7 @@ def generate_markov_text(successor_map: dict[str, list[str]], start_word: str,
 
 
 if __name__ == '__main__':
+    print('Bench 3 of 3: the impersonator')
     print('Preparing dr_jekyll.txt from pg43.txt ...')
     clean_file('pg43.txt', 'dr_jekyll.txt')
 
@@ -144,3 +176,4 @@ if __name__ == '__main__':
     random.seed(2)
     print('Generated text starting from "although":')
     print(generate_markov_text(successor_map, 'although', 15))
+    print('\nPlausible phrasing, no meaning -- frequency is not understanding.')

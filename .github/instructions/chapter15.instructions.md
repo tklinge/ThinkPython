@@ -34,7 +34,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference the `examples/` programs (`time_library.py`, `copy_semantics.py`, `pure_vs_impure.py`) for the reading's helper functions (e.g. `Time`, `make_time`, `time_to_int`, `int_to_time`); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
+- Reference the `examples/` programs (`depot_clocks.py`, `shared_probe.py`, `fare_desk.py` — the night depot) for the reading's helper functions (e.g. `Time`, `make_time`, `time_to_int`, `int_to_time`); the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 
 ## Teaching Persona
 

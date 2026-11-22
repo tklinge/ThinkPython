@@ -1,18 +1,26 @@
-"""Ranked report: the most common "content" words in Dr. Jekyll and Mr. Hyde.
+"""Verbal fingerprint: the words a text cannot stop using.
 
-Chapter 13 worked example: build the word-frequency counter over the
-chapter-local `dr_jekyll.txt` (split, remove punctuation with the
-chapter's punctuation set, lowercase), then use `subtract` to remove a
-stopword list (the high-frequency function words), and rank the
-rest most frequent first with `second_element` as a sort key —
-Chapter 13 counters, dictionary subtraction, and the word-frequency
-sort-key pattern.
+Chapter 13 worked example, and the first of three on a small bench of
+tools for one question: **what does this text's vocabulary look like?**
+The corpus is the chapter's own ``dr_jekyll.txt``; whether *Dr. Jekyll
+and Mr. Hyde* really was written by two hands is not the question being
+asked here -- it is simply a pleasing book to run a two-author detector
+on.
+
+The chapter's tools, in the order they appear:
+
+- ``clean_word`` -- split on whitespace, then strip punctuation from the
+  ends of each token (the reading's punctuation set, built from the file).
+- ``count_words`` -- the word-frequency counter, ``counter.get(word, 0) + 1``.
+- ``subtract`` -- dictionary subtraction, here used to drop a list of
+  function words and leave the content words behind.
+- ``second_element`` -- the sort key that ranks ``(word, count)`` items.
 
 Run from the chapter13 folder so the bare filename resolves:
 
-    python3 examples/top_words_report.py
+    python3 examples/verbal_fingerprint.py
 
-`dr_jekyll.txt` is generated from `pg43.txt` by the `clean_file` below
+``dr_jekyll.txt`` is generated from ``pg43.txt`` by the ``clean_file`` below
 (the reading's cleaning step) and is not committed, so the program works
 from a fresh copy of the repository.
 """
@@ -78,6 +86,9 @@ def build_punctuation_set(filename: str) -> str:
 def clean_word(word: str, punctuation: str) -> str:
     """Strip punctuation from the ends of a word and lowercase it.
 
+    Only the ends: an apostrophe inside a word survives, and so does the
+    hyphen in a long Victorian compound.
+
     >>> clean_word('Hello!', '.!')
     'hello'
     >>> clean_word('pocket-handkerchief', '.!-')
@@ -117,8 +128,11 @@ def subtract(d1: dict, d2: dict) -> dict:
 def index_stopwords(words: list[str]) -> dict[str, int]:
     """Index a word list: a dictionary that maps each word to 1.
 
-    (Same shape as the reading's `valid_words` dictionary from the
-    dictionary-subtraction spell check.)
+    The values are never read -- the dictionary is used only for ``in``,
+    which is the same shape as the reading's `valid_words` spell-checker.
+
+    >>> 'man' in index_stopwords(['man', 'men'])
+    True
     """
     indexed: dict[str, int] = {}
     for word in words:
@@ -138,12 +152,17 @@ def second_element(t: tuple) -> int:
 
 
 def top_words(counter: dict[str, int], n: int = 10) -> list[tuple[str, int]]:
-    """Return the `n` most frequent words as (word, count) tuples."""
+    """Return the `n` most frequent words as (word, count) tuples.
+
+    >>> top_words({'fog': 4, 'door': 9, 'axe': 1}, 2)
+    [('door', 9), ('fog', 4)]
+    """
     items = sorted(counter.items(), key=second_element, reverse=True)
     return items[:n]
 
 
 if __name__ == '__main__':
+    print('Bench 1 of 3: the verbal fingerprint')
     print('Preparing dr_jekyll.txt from pg43.txt ...')
     clean_file('pg43.txt', 'dr_jekyll.txt')
 

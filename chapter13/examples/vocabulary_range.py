@@ -1,16 +1,25 @@
-"""Vocabulary statistics for Dr. Jekyll and Mr. Hyde.
+"""Vocabulary range: how wide a text's vocabulary is, and what it favors.
 
-Chapter 13 worked example: the distinct vocabulary words (a counter
-is a dictionary, and its keys are the words, each exactly once), a
-histogram of word lengths built as a counter, and a weighted random
-sample of words using `random.choices` with the frequencies as
-weights and a fixed seed, so the sample is reproducible.
+Chapter 13 worked example, bench 2 of 3. A fingerprint is not only *which*
+content words a text leans on but **how large its vocabulary is** and
+**how the words are distributed**. A counter is a dictionary, so the
+distinct words are simply its keys -- each one exactly once, however often
+it appeared. And a random draw that ignores those frequencies tells you
+nothing about the book; one weighted by them sounds like the book.
+
+The chapter's tools, in the order they appear:
+
+- ``count_words`` -- the counter whose keys are the distinct vocabulary.
+- ``length_histogram`` -- a counter keyed by word length (a dictionary with
+  integer keys, and a histogram in the Chapter 11 sense).
+- ``random_sample`` -- ``random.choices`` with the frequencies as weights,
+  seeded so the draw is reproducible.
 
 Run from the chapter13 folder so the bare filename resolves:
 
-    python3 examples/vocabulary_stats.py
+    python3 examples/vocabulary_range.py
 
-`dr_jekyll.txt` is generated from `pg43.txt` by the `clean_file` below
+``dr_jekyll.txt`` is generated from ``pg43.txt`` by the ``clean_file`` below
 (the reading's cleaning step) and is not committed, so the program works
 from a fresh copy of the repository.
 """
@@ -84,6 +93,9 @@ def length_histogram(counter: dict[str, int]) -> dict[int, int]:
 
     The dictionary's keys are the distinct words, so iterating the
     word counter visits each word exactly once.
+
+    >>> length_histogram({'fog': 3, 'axe': 1, 'hyde': 2})
+    {3: 2, 4: 1}
     """
     lengths: dict[int, int] = {}
     for word in counter:
@@ -96,7 +108,14 @@ def random_sample(counter: dict[str, int], k: int, seed: int) -> list[str]:
     """Choose `k` words at random, weighted by their frequencies.
 
     Common words are more likely to be chosen. Seeding `random`
-    first makes the sample reproducible.
+    first makes the sample reproducible -- which is what lets this
+    function carry a doctest at all.
+
+    >>> random_sample({'fog': 90, 'axe': 1}, 6, 1234)
+    ['fog', 'fog', 'fog', 'fog', 'fog', 'fog']
+
+    A weighted draw is still a draw: with these weights 'axe' can turn
+    up, it just usually does not.
     """
     random.seed(seed)
     words = list(counter)
@@ -105,6 +124,7 @@ def random_sample(counter: dict[str, int], k: int, seed: int) -> list[str]:
 
 
 if __name__ == '__main__':
+    print('Bench 2 of 3: how wide is the vocabulary?')
     print('Preparing dr_jekyll.txt from pg43.txt ...')
     clean_file('pg43.txt', 'dr_jekyll.txt')
 
