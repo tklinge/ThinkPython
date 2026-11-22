@@ -111,68 +111,33 @@ Each chapter has tailored Copilot instructions (in `.github/instructions/`) that
 
 ## Chapter Guide
 
-Each chapter has a reading file (`reading-XX-topic.md`) and, in most cases, example programs in an `examples/` folder. Work through them in order.
+Each chapter's folder holds its reading, an `examples/` folder of worked programs, and an
+`exercises/` folder of scaffolds. Work through them in order. The chapter number links to
+its reading and the exercise count to its `exercises/` folder; repo chapter N = book chapter
+N−1.
 
-| # | Book | Topic | Reading | Examples / Scripts | Exercise files | Difficulty |
-|---|------|-------|---------|----------------|------------|
-| [1](chapter01/reading-01-setup.md) | — | Setup | [reading-01-setup.md](chapter01/reading-01-setup.md) | [test_setup.py](chapter01/test_setup.py) | — | Foundational |
-| [2](chapter02/reading-02-programming-as-a-way-of-thinking.md) | 1 | Programming as a Way of Thinking | [reading-02-programming-as-a-way-of-thinking.md](chapter02/reading-02-programming-as-a-way-of-thinking.md) | [mission_control.py](chapter02/examples/mission_control.py) | — | Foundational |
-| [3](chapter03/reading-03-variables-and-statements.md) | 2 | Variables and Statements | [reading-03-variables-and-statements.md](chapter03/reading-03-variables-and-statements.md) | [pizza_party_planner.py](chapter03/examples/pizza_party_planner.py) | [exercises/](chapter03/exercises/) (5) | Foundational |
-| [4](chapter04/reading-04-functions.md) | 3 | Functions | [reading-04-functions.md](chapter04/reading-04-functions.md) | [tour_poster.py](chapter04/examples/tour_poster.py), [merch_stand.py](chapter04/examples/merch_stand.py), [showtime_countdown.py](chapter04/examples/showtime_countdown.py) | [exercises/](chapter04/exercises/) (6) | Foundational |
-| [5](chapter05/reading-05-functions-and-interfaces.md) | 4 | Functions and Interfaces | [reading-05-functions-and-interfaces.md](chapter05/reading-05-functions-and-interfaces.md) | [shapes_kit.py](chapter05/examples/shapes_kit.py), [snail.py](chapter05/examples/snail.py) | [exercises/](chapter05/exercises/) (5) | Foundational |
-| [6](chapter06/reading-06-conditionals-and-recursion.md) | 5 | Conditionals and Recursion | [reading-06-conditionals-and-recursion.md](chapter06/reading-06-conditionals-and-recursion.md) | [rocket_launch.py](chapter06/examples/rocket_launch.py), [fractal_tree.py](chapter06/examples/fractal_tree.py), [guess_the_number.py](chapter06/examples/guess_the_number.py) | [exercises/](chapter06/exercises/) (4) | Foundational |
-| [7](chapter07/reading-07-return-values.md) | 6 | Return Values | [reading-07-return-values.md](chapter07/reading-07-return-values.md) | [hero_map.py](chapter07/examples/hero_map.py), [recursive_math.py](chapter07/examples/recursive_math.py), [leap_year.py](chapter07/examples/leap_year.py) | [exercises/](chapter07/exercises/) (5) | Intermediate |
-| [8](chapter08/reading-08-iteration-and-search.md) | 7 | Iteration and Search | [reading-08-iteration-and-search.md](chapter08/reading-08-iteration-and-search.md) | [word_list_report.py](chapter08/examples/word_list_report.py), [collatz_counter.py](chapter08/examples/collatz_counter.py), [letter_counter.py](chapter08/examples/letter_counter.py) | [exercises/](chapter08/exercises/) (6) | Intermediate |
-| [9](chapter09/reading-09-strings-and-regular-expressions.md) | 8 | Strings and Regular Expressions | [reading-09-strings-and-regular-expressions.md](chapter09/reading-09-strings-and-regular-expressions.md) | [dracula_report.py](chapter09/examples/dracula_report.py), [regex_report.py](chapter09/examples/regex_report.py) | [exercises/](chapter09/exercises/) (4) | Intermediate |
-| [10](chapter10/reading-10-lists.md) | 9 | Lists | [reading-10-lists.md](chapter10/reading-10-lists.md) | [backpack.py](chapter10/examples/backpack.py), [word_vault.py](chapter10/examples/word_vault.py), [map_sections.py](chapter10/examples/map_sections.py) | [exercises/](chapter10/exercises/) (4) | Intermediate |
-| [11](chapter11/reading-11-dictionaries.md) | 10 | Dictionaries | [reading-11-dictionaries.md](chapter11/reading-11-dictionaries.md) | [word_frequency_report.py](chapter11/examples/word_frequency_report.py), [inverted_index.py](chapter11/examples/inverted_index.py), [fibonacci_memo.py](chapter11/examples/fibonacci_memo.py) | [exercises/](chapter11/exercises/) (5) | Intermediate |
-| [12](chapter12/reading-12-tuples.md) | 11 | Tuples | [reading-12-tuples.md](chapter12/reading-12-tuples.md) | [stats_summary.py](chapter12/examples/stats_summary.py), [top_letter_report.py](chapter12/examples/top_letter_report.py), [packing_and_zip.py](chapter12/examples/packing_and_zip.py) | [exercises/](chapter12/exercises/) (6) | Intermediate |
-| [13](chapter13/reading-13-text-analysis-and-generation.md) | 12 | Text Analysis and Generation | [reading-13-text-analysis-and-generation.md](chapter13/reading-13-text-analysis-and-generation.md) | [top_words_report.py](chapter13/examples/top_words_report.py), [vocabulary_stats.py](chapter13/examples/vocabulary_stats.py), [markov_pipeline.py](chapter13/examples/markov_pipeline.py) | [exercises/](chapter13/exercises/) (3) | Intermediate |
-| [14](chapter14/reading-14-files-and-databases.md) | 13 | Files and Databases | [reading-14-files-and-databases.md](chapter14/reading-14-files-and-databases.md) | [find_duplicates.py](chapter14/examples/find_duplicates.py), [load_config.py](chapter14/examples/load_config.py), [word_counter_shelf.py](chapter14/examples/word_counter_shelf.py) | [exercises/](chapter14/exercises/) (3) | Intermediate |
-| [15](chapter15/reading-15-classes-and-functions.md) | 14 | Classes and Functions | [reading-15-classes-and-functions.md](chapter15/reading-15-classes-and-functions.md) | [time_library.py](chapter15/examples/time_library.py), [copy_semantics.py](chapter15/examples/copy_semantics.py), [pure_vs_impure.py](chapter15/examples/pure_vs_impure.py) | [exercises/](chapter15/exercises/) (4) | Advanced |
-| [16](chapter16/reading-16-classes-and-methods.md) | 15 | Classes and Methods | [reading-16-classes-and-methods.md](chapter16/reading-16-classes-and-methods.md) | [time_methods.py](chapter16/examples/time_methods.py), [money_arithmetic.py](chapter16/examples/money_arithmetic.py) | [exercises/](chapter16/exercises/) (2) | Advanced |
-| [17](chapter17/reading-17-classes-and-objects.md) | 16 | Classes and Objects | [reading-17-classes-and-objects.md](chapter17/reading-17-classes-and-objects.md) | [world_builder.py](chapter17/examples/world_builder.py), [arcade_screen.py](chapter17/examples/arcade_screen.py) | [exercises/](chapter17/exercises/) (5) | Advanced |
-| [18](chapter18/reading-18-inheritance.md) | 17 | Inheritance | [reading-18-inheritance.md](chapter18/reading-18-inheritance.md) | [deck_report.py](chapter18/examples/deck_report.py), [bridge_hand_deal.py](chapter18/examples/bridge_hand_deal.py), [mro_report.py](chapter18/examples/mro_report.py) | [exercises/](chapter18/exercises/) (7) | Advanced |
-| [19](chapter19/reading-19-python-extras.md) | 18 | Python Extras | [reading-19-python-extras.md](chapter19/reading-19-python-extras.md) | [word_extras.py](chapter19/examples/word_extras.py), [invoice_builder.py](chapter19/examples/invoice_builder.py), [poker_card_stats.py](chapter19/examples/poker_card_stats.py), [test_word_extras.py](chapter19/examples/test_word_extras.py) (unittest suite) | [exercises/](chapter19/exercises/) (6) | Advanced |
-| [20](chapter20/reading-20-final-thoughts.md) | 19 | Final Thoughts | [reading-20-final-thoughts.md](chapter20/reading-20-final-thoughts.md) | — | — | Foundational |
+| Ch. | Book | Topic | Example programs | Exercises | Level |
+|:---:|:----:|-------|--------------------------|:---------:|------|
+| [1](chapter01/reading-01-setup.md) | — | Setup | [test_setup.py](chapter01/test_setup.py) | — | Foundational |
+| [2](chapter02/reading-02-programming-as-a-way-of-thinking.md) | 1 | Programming as a Way of Thinking | [mission_control.py](chapter02/examples/mission_control.py) | — | Foundational |
+| [3](chapter03/reading-03-variables-and-statements.md) | 2 | Variables and Statements | [pizza_party_planner.py](chapter03/examples/pizza_party_planner.py) | [5](chapter03/exercises/) | Foundational |
+| [4](chapter04/reading-04-functions.md) | 3 | Functions | [merch_stand.py](chapter04/examples/merch_stand.py), [showtime_countdown.py](chapter04/examples/showtime_countdown.py), [tour_poster.py](chapter04/examples/tour_poster.py) | [6](chapter04/exercises/) | Foundational |
+| [5](chapter05/reading-05-functions-and-interfaces.md) | 4 | Functions and Interfaces | [shapes_kit.py](chapter05/examples/shapes_kit.py), [snail.py](chapter05/examples/snail.py) | [5](chapter05/exercises/) | Foundational |
+| [6](chapter06/reading-06-conditionals-and-recursion.md) | 5 | Conditionals and Recursion | [fractal_tree.py](chapter06/examples/fractal_tree.py), [guess_the_number.py](chapter06/examples/guess_the_number.py), [rocket_launch.py](chapter06/examples/rocket_launch.py) | [4](chapter06/exercises/) | Foundational |
+| [7](chapter07/reading-07-return-values.md) | 6 | Return Values | [hero_map.py](chapter07/examples/hero_map.py), [leap_year.py](chapter07/examples/leap_year.py), [recursive_math.py](chapter07/examples/recursive_math.py) | [5](chapter07/exercises/) | Intermediate |
+| [8](chapter08/reading-08-iteration-and-search.md) | 7 | Iteration and Search | [collatz_counter.py](chapter08/examples/collatz_counter.py), [letter_counter.py](chapter08/examples/letter_counter.py), [word_list_report.py](chapter08/examples/word_list_report.py) | [6](chapter08/exercises/) | Intermediate |
+| [9](chapter09/reading-09-strings-and-regular-expressions.md) | 8 | Strings and Regular Expressions | [dracula_report.py](chapter09/examples/dracula_report.py), [regex_report.py](chapter09/examples/regex_report.py) | [4](chapter09/exercises/) | Intermediate |
+| [10](chapter10/reading-10-lists.md) | 9 | Lists | [backpack.py](chapter10/examples/backpack.py), [map_sections.py](chapter10/examples/map_sections.py), [word_vault.py](chapter10/examples/word_vault.py) | [4](chapter10/exercises/) | Intermediate |
+| [11](chapter11/reading-11-dictionaries.md) | 10 | Dictionaries | [fibonacci_memo.py](chapter11/examples/fibonacci_memo.py), [inverted_index.py](chapter11/examples/inverted_index.py), [word_frequency_report.py](chapter11/examples/word_frequency_report.py) | [5](chapter11/exercises/) | Intermediate |
+| [12](chapter12/reading-12-tuples.md) | 11 | Tuples | [packing_and_zip.py](chapter12/examples/packing_and_zip.py), [stats_summary.py](chapter12/examples/stats_summary.py), [top_letter_report.py](chapter12/examples/top_letter_report.py) | [6](chapter12/exercises/) | Intermediate |
+| [13](chapter13/reading-13-text-analysis-and-generation.md) | 12 | Text Analysis and Generation | [markov_pipeline.py](chapter13/examples/markov_pipeline.py), [top_words_report.py](chapter13/examples/top_words_report.py), [vocabulary_stats.py](chapter13/examples/vocabulary_stats.py) | [3](chapter13/exercises/) | Intermediate |
+| [14](chapter14/reading-14-files-and-databases.md) | 13 | Files and Databases | [find_duplicates.py](chapter14/examples/find_duplicates.py), [load_config.py](chapter14/examples/load_config.py), [word_counter_shelf.py](chapter14/examples/word_counter_shelf.py) | [3](chapter14/exercises/) | Intermediate |
+| [15](chapter15/reading-15-classes-and-functions.md) | 14 | Classes and Functions | [copy_semantics.py](chapter15/examples/copy_semantics.py), [pure_vs_impure.py](chapter15/examples/pure_vs_impure.py), [time_library.py](chapter15/examples/time_library.py) | [4](chapter15/exercises/) | Advanced |
+| [16](chapter16/reading-16-classes-and-methods.md) | 15 | Classes and Methods | [money_arithmetic.py](chapter16/examples/money_arithmetic.py), [time_methods.py](chapter16/examples/time_methods.py) | [2](chapter16/exercises/) | Advanced |
+| [17](chapter17/reading-17-classes-and-objects.md) | 16 | Classes and Objects | [arcade_screen.py](chapter17/examples/arcade_screen.py), [world_builder.py](chapter17/examples/world_builder.py) | [5](chapter17/exercises/) | Advanced |
+| [18](chapter18/reading-18-inheritance.md) | 17 | Inheritance | [bridge_hand_deal.py](chapter18/examples/bridge_hand_deal.py), [deck_report.py](chapter18/examples/deck_report.py), [mro_report.py](chapter18/examples/mro_report.py) | [7](chapter18/exercises/) | Advanced |
+| [19](chapter19/reading-19-python-extras.md) | 18 | Python Extras | [invoice_builder.py](chapter19/examples/invoice_builder.py), [poker_card_stats.py](chapter19/examples/poker_card_stats.py), [test_word_extras.py](chapter19/examples/test_word_extras.py) (unittest suite), [word_extras.py](chapter19/examples/word_extras.py) | [6](chapter19/exercises/) | Advanced |
+| [20](chapter20/reading-20-final-thoughts.md) | 19 | Final Thoughts | — | — | Foundational |
 
-**Difficulty levels:**
-- **Foundational** — core concepts, no prerequisites beyond the previous chapter
-- **Intermediate** — builds on earlier material; exercises require combining multiple concepts
-- **Advanced** — object-oriented design, class hierarchies, and more abstract thinking
-
----
-
-## Repository Structure
-
-```
-ThinkPython/
-├── chapter01/ ... chapter20/     # Migrated chapter folders
-│   ├── reading-XX-topic.md       # Main chapter reading
-│   ├── examples/                 # Example programs (never exercise solutions)
-│   ├── exercises/                # Exercise scaffold files (exNN_name.py, doctests)
-│   ├── images/ or photos/        # Chapter-specific figures / data dirs (only where used, e.g. ch05, ch14)
-│   └── *.txt                     # Data files (words.txt, etc., where needed)
-├── .github/
-│   ├── copilot-instructions.md   # Global Copilot agent instructions
-│   └── instructions/
-│       └── chapterXX.instructions.md  # Per-chapter coaching flows
-├── README.md                     # This file
-├── LICENSE.md                    # CC BY-NC-SA 4.0 (text) + MIT (code)
-├── CHANGELOG.md                  # What this edition changes in the original
-└── AGENTS.md                     # Editing conventions (for people and AI assistants)
-```
-
----
-
-## What Comes Next?
-
-After completing Chapter 20, you'll have a solid foundation in Python and experience with AI-assisted programming. Consider:
-
-- **Building projects** — apply what you've learned to your own ideas
-- **Reading more** — [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/), [Fluent Python](https://www.oreilly.com/library/view/fluent-python-2nd/9781492056290/)
-- **Exploring communities** — Python Discord, r/learnpython, local Python meetups
-
----
-
-This adaptation does not imply endorsement by the original author.
+Chapter 2's exercises are REPL drills inside the reading, and Chapter 20 has none, so neither
+has an `exercises/` folder.
