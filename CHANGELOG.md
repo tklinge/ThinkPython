@@ -114,12 +114,27 @@ current Python prints. The text changed where they disagreed:
 
 - **Ch. 3:** the claim that in a script "only the value of the last expression is displayed" was
   wrong in both modes — a REPL prints every bare expression, a script prints none. Replaced with
-  the true script-mode behavior, which is also the premise of Exercise 3.
+  the true script-mode behavior, which is also the premise of Exercise 3. And the illegal-name
+  transcripts now quote current messages (`invalid decimal literal` for `76trombones`), with a
+  note that the wording after `SyntaxError:` depends on your Python version.
 - **Ch. 4:** `math.sqrt(5)` printed the pre-3.11 17-digit repr (`2.2360679774997898`); current
   Python shows `2.23606797749979`.
 - **Ch. 6:** `math.log10(0)` now reports `ValueError: expected a positive input`; the
   `IndentationError` transcript no longer shows a `^` caret or an indented `File` line; and
   "almost 3000 frames" on the stack became the default limit of ~1000.
+- **Ch. 7:** the incremental-development transcripts for `distance` now show the `0.0` a REPL
+  displays for the placeholder return value; the original showed the `print` output only, so the
+  session a learner typed did not match the page.
+- **Ch. 9:** the find-and-replace transcript closes the writer before counting names in the new
+  file. Without `writer.close()` the buffer is not flushed and the count that follows is
+  unreachable — the page says 207, an unclosed file yields 160. Also `fruit[1.5]` now quotes the
+  Python 3.11+ message (`string indices must be integers, not 'float'`).
+- **Ch. 10:** `''.join(reversed('parrot'))` returns `'torrap'`, not the `'torrpa'` the original
+  prints.
+- **Ch. 13:** the `random.choice` transcript on a dictionary now shows a real
+  `KeyError: 3341` rather than a bare `KeyError`.
+- **Ch. 14:** the f-string transcript that interpolates a list and a dictionary now shows what
+  Python 3.12+ prints — a double-quoted repr, because the string contains single quotes.
 - **Ch. 9:** `check_word2` enforced the wrong constraint — it duplicated `check_word`'s "E not at
   index 2" instead of TOTEM's actual new rule ("E not at index 3"), so it wrongly accepted words
   like `BEGEM`.
@@ -146,7 +161,9 @@ current Python prints. The text changed where they disagreed:
 
 Verified rather than changed: 113,783 words in `words.txt`, the `pg345_cleaned.txt` regeneration
 and its 15,475 lines, the Jonathan 199/200 and Thomas 207 mention counts, the seeded deck
-shuffles, and the reducible-word and anagram capstones.
+shuffles, the seeded five-card bridge hand and its 5 high-card points, the *Count of Monte
+Cristo* pale/pallor tally (223 lines case-sensitive, 226 with `re.IGNORECASE`), and the
+reducible-word and anagram capstones.
 
 ## Chapter by chapter
 

@@ -189,7 +189,7 @@ In an f-string, an expression in curly braces is converted to a string, so you c
 >>> t = [1, 2, 3]
 >>> d = {'one': 1}
 >>> f'Here is a list {t} and a dictionary {d}'
-'Here is a list [1, 2, 3] and a dictionary {'one': 1}'
+"Here is a list [1, 2, 3] and a dictionary {'one': 1}"
 ```
 
 The expressions can be any valid Python expressions, and you can even add a format specification after a colon to control how a value is converted.

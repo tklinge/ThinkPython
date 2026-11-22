@@ -437,6 +437,8 @@ And here's what happens when we test it.
 
 ```text
 >>> run_doctests(uses_any_incorrect)
+**********************************************************************
+File "<stdin>", line 4, in uses_any_incorrect
 Failed example:
     uses_any_incorrect('banana', 'aeiou')
 Expected:
@@ -445,7 +447,7 @@ Got:
     False
 ```
 
-The output includes the example that failed, the value the function was expected to produce, and the value the function actually produced.
+The output starts with the file and line the docstring came from, then includes the example that failed, the value the function was expected to produce, and the value the function actually produced.
 
 Here's what happened: the incorrect function checks only the first letter ('b'), finds it's not in 'aeiou', and immediately returns `False`. But 'banana' does contain 'a', so the correct answer is `True`.
 

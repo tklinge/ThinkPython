@@ -53,11 +53,11 @@ Or an expression that contains variables and operators.
 'n'
 ```
 
-But the value of the index has to be an integer -- otherwise you get a `TypeError`.
+But the value of the index has to be an integer — otherwise you get a `TypeError`.
 
 ```text
 >>> fruit[1.5]
-TypeError: string indices must be integers
+TypeError: string indices must be integers, not 'float'
 ```
 
 As we saw in [Chapter 2](../chapter02/reading-02-programming-as-a-way-of-thinking.md), we can use the built-in function `len` to get the length of a string.
@@ -391,9 +391,11 @@ Now we can replace `'Jonathan'` with `'Thomas'` like this:
 >>> for line in open('pg345_cleaned.txt'):
 ...     line = line.replace('Jonathan', 'Thomas')
 ...     writer.write(line)
+>>> writer.close()
 ```
 
 The result is a new file called `pg345_replaced.txt` that contains a version of *Dracula* where Jonathan Harker is called Thomas.
+We close `writer` before reading the new file: Python holds written data in a buffer for a while, so a file you haven't closed yet might not be complete on disk.
 
 ```text
 >>> total = 0

@@ -243,10 +243,9 @@ If you know the element you want to remove (but not the index), you can use `rem
 ```text
 >>> t = ['a', 'b', 'c']
 >>> t.remove('b')
-None
 ```
 
-The return value from `remove` is `None`.
+The return value from `remove` is `None`, and the REPL displays nothing for a return value of `None`.
 But we can confirm that the list has been modified.
 
 ```text
@@ -664,7 +663,7 @@ Or if you want them in a string, you can use the `join` method.
 
 ```text
 >>> ''.join(reversed('parrot'))
-'torrpa'
+'torrap'
 ```
 
 So we can write a function that reverses a word like this.

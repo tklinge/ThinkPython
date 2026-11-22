@@ -72,7 +72,7 @@ Variable names can be as long as you like. They can contain both letters and num
 
 The only punctuation that can appear in a variable name is the underscore character, `_`. It is often used in names with multiple words, such as `your_name` or `airspeed_of_unladen_swallow`.
 
-If you give a variable an illegal name, you get a syntax error. The name `million!` is illegal because it contains punctuation:
+If you give a variable an illegal name, you get a syntax error. The wording after `SyntaxError:` depends on your version of Python — recent versions try to say what is wrong — so don't worry if your message doesn't match these word for word. The name `million!` is illegal because it contains punctuation:
 
 ```text
 >>> million! = 1000000
@@ -83,7 +83,7 @@ SyntaxError: invalid syntax
 
 ```text
 >>> 76trombones = 'big parade'
-SyntaxError: invalid syntax
+SyntaxError: invalid decimal literal
 ```
 
 `class` is also illegal, but it might not be obvious why:

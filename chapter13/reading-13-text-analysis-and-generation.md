@@ -417,10 +417,10 @@ If you use `choice` with a dictionary, you get a `KeyError`.
 
 ```text
 >>> random.choice(word_counter)
-KeyError
+KeyError: 3341
 ```
 
-(The integer index in the error message varies from run to run because it is chosen at random, and it isn't a key of the dictionary — but the important part is that a `KeyError` is raised at all.)
+(The integer in the error message varies from run to run because it is chosen at random, and it isn't a key of the dictionary — but the important part is that a `KeyError` is raised at all.)
 
 To choose a random key, you have to put the keys in a list and then call `choice`.
 

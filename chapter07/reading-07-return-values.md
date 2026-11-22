@@ -259,7 +259,8 @@ def distance(x1: float, y1: float, x2: float, y2: float) -> float:
 ```
 
 If the function is working, it should display `dx is 3` and `dy is 4`.
-If so, we know that the function is getting the right arguments and
+The `0.0` on the last line is the return value — this version returns a placeholder, because the real result isn't computed yet.
+If the prints are right, we know that the function is getting the right arguments and
 performing the first computation correctly. If not, there are only a few
 lines to check.
 
@@ -267,6 +268,7 @@ lines to check.
 >>> distance(1, 2, 4, 6)
 dx is 3
 dy is 4
+0.0
 ```
 
 Good so far. Next we compute the sum of squares of `dx` and `dy`:
@@ -280,11 +282,13 @@ def distance(x1: float, y1: float, x2: float, y2: float) -> float:
     return 0.0
 ```
 
-Again, we can run the function and check the output, which should be `25`.
+Again, we can run the function and check the output, which should be `25` —
+and `0.0` again, because the placeholder return value is still there.
 
 ```text
 >>> distance(1, 2, 4, 6)
 dsquared is:  25
+0.0
 ```
 
 Finally, we can use `math.sqrt` to compute the distance:
