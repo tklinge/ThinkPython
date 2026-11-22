@@ -20,7 +20,7 @@ Chapter numbers below are **repository** numbers, which run one ahead of the boo
 | Jupyter notebooks (`.ipynb`) + a `thinkpython` package | One markdown reading per chapter; no Jupyter, no build step, no install |
 | `jupyturtle` for graphics | Standard library `turtle` |
 | `thinkpython.diagram` dynamic diagrams, and state/stack/call graphs as SVG | Mermaid flowcharts, plus a few PNGs for figures Mermaid cannot represent |
-| Jupyter magics: `%%expect`, `%xmode`, `%%add_method_to` | Plain-text REPL transcripts in `text` fences (`>>>`), re-verified against Python 3.14 |
+| Jupyter magics: `%%expect`, `%xmode`, `%%add_method_to` | Plain-text REPL transcripts in `text` fences (`>>>`), re-verified against Python 3.14; `%%add_method_to` replaced by a class-header convention (see below) |
 | Jupyter shell commands (`!head`, `!tail`) | VS Code terminal examples |
 | `structshape` for inspecting data | Inline descriptions |
 | Shared `data/` folder at the repository root | Each chapter holds the data files it uses (`words.txt`, the Gutenberg texts, `photos/`), so a chapter's code runs from that chapter's folder with bare filenames |
@@ -28,6 +28,25 @@ Chapter numbers below are **repository** numbers, which run one ahead of the boo
 
 Added: **Chapter 1 (Setup)** — VS Code, Python, and assistant configuration. It has no
 counterpart in the book; every other reading maps to a book chapter.
+
+**Methods are shown in the class they belong to.** A notebook could add a method to an
+existing class with `%%add_method_to`; a markdown reading has no equivalent, and dropping the
+magic left Chapters 17-18 printing bare `def translate(self, ...)` blocks that a reader cannot
+attach to `Point` by typing them in, and Chapter 16 reprinting `class Time:` with one method in
+it — which, typed into a REPL, replaces the class and quietly loses `__str__`. Now every such
+listing in Chapters 16-19 shows the new method indented inside a `class X:` header whose first
+body line is a comment standing in for the code you already have:
+
+```python
+class Point:
+    # ... __init__ and __str__ from earlier in this chapter ...
+
+    def translate(self, dx: float, dy: float) -> None:
+        ...
+```
+
+Chapters 16, 17, and 18 say so out loud ("Following along"): add each method to your own copy of
+the class and run the file — that is how the transcripts in those chapters were produced.
 
 ## Exercises
 

@@ -36,6 +36,8 @@ class Time:
         print(s)
 ```
 
+**Following along.** The listings for the rest of this chapter show one method at a time inside `class Time:`, with a comment standing in for the methods you already have. Add each new method to your own copy of the class and run the file — that is how the transcripts in this chapter were produced. Two reasons to keep the class in a file rather than the REPL: typing a bare `def` into the REPL does not attach it to a class, and typing a partial `class Time:` into the REPL replaces the class you had, methods and all.
+
 We still need a way to create `Time` objects.
 Here's the `make_time` function from the previous chapter.
 
@@ -92,6 +94,8 @@ And here's a version rewritten as a method:
 class Time:
     """Represents the time of day."""
 
+    # ... the other Time methods from earlier in this chapter ...
+
     def time_to_int(self) -> int:
         minutes = self.hour * 60 + self.minute
         seconds = minutes * 60 + self.second
@@ -133,6 +137,8 @@ Here's how we rewrite this function as a static method.
 class Time:
     """Represents the time of day."""
 
+    # ... the other Time methods from earlier in this chapter ...
+
     @staticmethod
     def int_to_time(seconds: int) -> Time:
         minute, second = divmod(seconds, 60)
@@ -170,6 +176,8 @@ And here's a version rewritten as a method.
 class Time:
     """Represents the time of day."""
 
+    # ... the other Time methods from earlier in this chapter ...
+
     def add_time(self, hours: int, minutes: int, seconds: int) -> Time:
         duration = make_time(hours, minutes, seconds)
         seconds = Time.time_to_int(self) + Time.time_to_int(duration)
@@ -203,6 +211,8 @@ And here it is as a method.
 class Time:
     """Represents the time of day."""
 
+    # ... the other Time methods from earlier in this chapter ...
+
     def is_after(self, other: Time) -> bool:
         return self.time_to_int() > other.time_to_int()
 ```
@@ -227,6 +237,8 @@ For example, here is a `__str__` method for a time object.
 ```python
 class Time:
     """Represents the time of day."""
+
+    # ... the other Time methods from earlier in this chapter ...
 
     def __str__(self) -> str:
         s = f'{self.hour:02d}:{self.minute:02d}:{self.second:02d}'
@@ -268,6 +280,8 @@ An `__init__` method for the `Time` class might look like this:
 ```python
 class Time:
     """Represents the time of day."""
+
+    # ... the other Time methods from earlier in this chapter ...
 
     def __init__(self, hour: int = 0, minute: int = 0, second: int = 0) -> None:
         self.hour = hour
@@ -323,6 +337,8 @@ Here is an `__add__` method.
 class Time:
     """Represents the time of day."""
 
+    # ... the other Time methods from earlier in this chapter ...
+
     def __add__(self, other: Time) -> Time:
         seconds = self.time_to_int() + other.time_to_int()
         return Time.int_to_time(seconds)
@@ -362,6 +378,8 @@ For example, you might have a method like `is_valid` that takes a `Time` object 
 class Time:
     """Represents the time of day."""
 
+    # ... the other Time methods from earlier in this chapter ...
+
     def is_valid(self) -> bool:
         if self.hour < 0 or self.minute < 0 or self.second < 0:
             return False
@@ -379,6 +397,8 @@ Then, at the beginning of each method you can check the arguments to make sure t
 ```python
 class Time:
     """Represents the time of day."""
+
+    # ... the other Time methods from earlier in this chapter ...
 
     def is_after(self, other: Time) -> bool:
         assert self.is_valid(), 'self is not a valid Time'

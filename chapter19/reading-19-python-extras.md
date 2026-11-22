@@ -416,9 +416,10 @@ class Kangaroo:
 Here's a version that uses a conditional expression.
 
 ```python
-def __init__(self, name: str, contents: list | None = None) -> None:
-    self.name = name
-    self.contents = [] if contents is None else contents
+class Kangaroo:
+    def __init__(self, name: str, contents: list | None = None) -> None:
+        self.name = name
+        self.contents = [] if contents is None else contents
 ```
 
 In general, you can replace a conditional statement with a conditional expression if both branches contain a single expression and no statements.

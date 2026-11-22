@@ -58,12 +58,16 @@ As usual, a programmer-defined type is represented by a box with the name of the
 In general, programmer-defined types are mutable, so we can write a method like `translate` that takes two numbers, `dx` and `dy`, and adds them to the attributes `x` and `y`.
 
 ```python
-def translate(self, dx: float, dy: float) -> None:
-    self.x += dx
-    self.y += dy
+class Point:
+    # ... __init__ and __str__ from earlier in this chapter ...
+
+    def translate(self, dx: float, dy: float) -> None:
+        self.x += dx
+        self.y += dy
 ```
 
 This method translates the `Point` from one location in the plane to another.
+As in [Chapter 16](../chapter16/reading-16-classes-and-methods.md), the listing shows a method in the position it occupies inside the class: add it to your own `Point` class and run the file.
 If we don't want to modify an existing `Point`, we can use `copy` to copy the original object and then modify the copy.
 
 ```text
@@ -77,10 +81,13 @@ Point(300, 0)
 We can encapsulate those steps in another method called `translated`.
 
 ```python
-def translated(self, dx: float = 0, dy: float = 0) -> "Point":
-    point = copy(self)
-    point.translate(dx, dy)
-    return point
+class Point:
+    # ... __init__, __str__, and translate from earlier in this chapter ...
+
+    def translated(self, dx: float = 0, dy: float = 0) -> "Point":
+        point = copy(self)
+        point.translate(dx, dy)
+        return point
 ```
 
 In the same way that the `sort` method modifies a list and the `sorted` function creates a new list, now we have a `translate` method that modifies a `Point` and a `translated` method that creates a new one.
@@ -148,11 +155,14 @@ To draw lines, we'll use two new functions from the `turtle` module:
 Here's a method that draws a `Line`.
 
 ```python
-def draw(self) -> None:
-    penup()
-    setpos(self.p1.x, self.p1.y)
-    pendown()
-    goto(self.p2.x, self.p2.y)
+class Line:
+    # ... __init__ and __str__ from earlier in this chapter ...
+
+    def draw(self) -> None:
+        penup()
+        setpos(self.p1.x, self.p1.y)
+        pendown()
+        goto(self.p2.x, self.p2.y)
 ```
 
 To show how it's used, we'll create a second line that represents the `y` axis.
@@ -195,8 +205,11 @@ False
 If we want to change that behavior, we can provide a special method called `__eq__` that defines what it means for two `Point` objects to be equal.
 
 ```python
-def __eq__(self, other: object) -> bool:
-    return (self.x == other.x) and (self.y == other.y)
+class Point:
+    # ... __init__ and __str__ from earlier in this chapter ...
+
+    def __eq__(self, other: object) -> bool:
+        return (self.x == other.x) and (self.y == other.y)
 ```
 
 This definition considers two `Points` to be equal if their attributes are equal.
@@ -268,29 +281,38 @@ flowchart LR
 To draw a rectangle, we'll use the following method to make four `Point` objects to represent the corners.
 
 ```python
-def make_points(self) -> tuple[Point, Point, Point, Point]:
-    p1 = self.corner
-    p2 = p1.translated(self.width, 0)
-    p3 = p2.translated(0, self.height)
-    p4 = p3.translated(-self.width, 0)
-    return p1, p2, p3, p4
+class Rectangle:
+    # ... __init__ and __str__ from earlier in this chapter ...
+
+    def make_points(self) -> tuple[Point, Point, Point, Point]:
+        p1 = self.corner
+        p2 = p1.translated(self.width, 0)
+        p3 = p2.translated(0, self.height)
+        p4 = p3.translated(-self.width, 0)
+        return p1, p2, p3, p4
 ```
 
 Then we'll make four `Line` objects to represent the sides.
 
 ```python
-def make_lines(self) -> tuple[Line, Line, Line, Line]:
-    p1, p2, p3, p4 = self.make_points()
-    return Line(p1, p2), Line(p2, p3), Line(p3, p4), Line(p4, p1)
+class Rectangle:
+    # ... __init__, __str__, and make_points from earlier in this chapter ...
+
+    def make_lines(self) -> tuple[Line, Line, Line, Line]:
+        p1, p2, p3, p4 = self.make_points()
+        return Line(p1, p2), Line(p2, p3), Line(p3, p4), Line(p4, p1)
 ```
 
 Then we'll draw the sides.
 
 ```python
-def draw(self) -> None:
-    lines = self.make_lines()
-    for line in lines:
-        line.draw()
+class Rectangle:
+    # ... __init__, make_points, and make_lines from earlier in this chapter ...
+
+    def draw(self) -> None:
+        lines = self.make_lines()
+        for line in lines:
+            line.draw()
 ```
 
 Here's an example.
@@ -315,9 +337,12 @@ See if you can figure it out before I explain.
 `grow` takes two numbers, `dwidth` and `dheight`, and adds them to the `width` and `height` attributes of the rectangle.
 
 ```python
-def grow(self, dwidth: float, dheight: float) -> None:
-    self.width += dwidth
-    self.height += dheight
+class Rectangle:
+    # ... __init__ and the other methods from earlier in this chapter ...
+
+    def grow(self, dwidth: float, dheight: float) -> None:
+        self.width += dwidth
+        self.height += dheight
 ```
 
 Here's an example that demonstrates the effect by making a copy of `box1` and invoking `grow` on the copy.
@@ -345,8 +370,11 @@ Now let's see about `translate`.
 It takes two numbers, `dx` and `dy`, and moves the rectangle the given distances in the `x` and `y` directions.
 
 ```python
-def translate(self, dx: float, dy: float) -> None:
-    self.corner.translate(dx, dy)
+class Rectangle:
+    # ... __init__ and the other methods from earlier in this chapter ...
+
+    def translate(self, dx: float, dy: float) -> None:
+        self.corner.translate(dx, dy)
 ```
 
 To demonstrate the effect, we'll translate `box2` to the right and down.
@@ -493,10 +521,13 @@ To avoid modifying objects, consider replacing impure functions like `translate`
 For example, here's a version of `translated` that creates a new `Point` and never modifies its attributes.
 
 ```python
-def translated(self, dx: float = 0, dy: float = 0) -> "Point":
-    x = self.x + dx
-    y = self.y + dy
-    return Point(x, y)
+class Point:
+    # ... __init__, __str__, and translate from earlier in this chapter ...
+
+    def translated(self, dx: float = 0, dy: float = 0) -> "Point":
+        x = self.x + dx
+        y = self.y + dy
+        return Point(x, y)
 ```
 
 Python provides features that make it easier to avoid modifying objects.

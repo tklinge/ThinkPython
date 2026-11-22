@@ -70,10 +70,15 @@ And `rank_names` to look up a rank.
 Here's an `__init__` method for the `Card` class — it takes `suit` and `rank` as parameters and assigns them to attributes with the same names.
 
 ```python
-def __init__(self, suit: int, rank: int) -> None:
-    self.suit = suit
-    self.rank = rank
+class Card:
+    # ... the class docstring and class variables shown above ...
+
+    def __init__(self, suit: int, rank: int) -> None:
+        self.suit = suit
+        self.rank = rank
 ```
+
+As in [Chapter 16](../chapter16/reading-16-classes-and-methods.md), the comment stands for the code you already have: add the new method to your own copy of the class and run the file, rather than typing the shortened class into the REPL.
 
 Now we can create a `Card` object like this.
 
@@ -102,10 +107,13 @@ But if you use the class name, it is clearer that they are class variables, not 
 Here's a `__str__` method for `Card` objects.
 
 ```python
-def __str__(self) -> str:
-    rank_name = Card.rank_names[self.rank]
-    suit_name = Card.suit_names[self.suit]
-    return f'{rank_name} of {suit_name}'
+class Card:
+    # ... __init__ from earlier in this chapter ...
+
+    def __str__(self) -> str:
+        rank_name = Card.rank_names[self.rank]
+        suit_name = Card.suit_names[self.suit]
+        return f'{rank_name} of {suit_name}'
 ```
 
 When we print a `Card`, Python calls the `__str__` method to get a human-readable representation of the card.
@@ -137,8 +145,11 @@ False
 They don't, so it returns `False`. We can change this behavior by defining the special method `__eq__`.
 
 ```python
-def __eq__(self, other: object) -> bool:
-    return self.suit == other.suit and self.rank == other.rank
+class Card:
+    # ... __init__ and __str__ from earlier in this chapter ...
+
+    def __eq__(self, other: object) -> bool:
+        return self.suit == other.suit and self.rank == other.rank
 ```
 
 `__eq__` takes two `Card` objects as parameters and returns `True` if they have the same suit and rank, even if they are not the same object. In other words, it checks whether they are equivalent, even if they are not identical.
@@ -187,15 +198,21 @@ To change the behavior of the `<` operator, we can define a special method calle
 To implement this logic, we'll use the following method, which returns a tuple containing a card's suit and rank, in that order.
 
 ```python
-def to_tuple(self) -> tuple[int, int]:
-    return (self.suit, self.rank)
+class Card:
+    # ... __init__, __str__, and __eq__ from earlier in this chapter ...
+
+    def to_tuple(self) -> tuple[int, int]:
+        return (self.suit, self.rank)
 ```
 
 We can use this method to write `__lt__`.
 
 ```python
-def __lt__(self, other: object) -> bool:
-    return self.to_tuple() < other.to_tuple()
+class Card:
+    # ... __init__, __str__, __eq__, and to_tuple from earlier in this chapter ...
+
+    def __lt__(self, other: object) -> bool:
+        return self.to_tuple() < other.to_tuple()
 ```
 
 Tuple comparison compares the first elements from each tuple, which represent the suits. If they are the same, it compares the second elements, which represent the ranks.
@@ -220,8 +237,11 @@ False
 Finally, if we use the `<=` operator, it invokes a special method called `__le__`.
 
 ```python
-def __le__(self, other: object) -> bool:
-    return self.to_tuple() <= other.to_tuple()
+class Card:
+    # ... __lt__ and the other methods from earlier in this chapter ...
+
+    def __le__(self, other: object) -> bool:
+        return self.to_tuple() <= other.to_tuple()
 ```
 
 So we can check whether one card is less than or equal to another.
@@ -287,11 +307,14 @@ It contains 52 cards, as intended.
 Here is a `__str__` method for `Deck`.
 
 ```python
-def __str__(self) -> str:
-    res = []
-    for card in self.cards:
-        res.append(str(card))
-    return '\n'.join(res)
+class Deck:
+    # ... __init__ and make_cards from earlier in this chapter ...
+
+    def __str__(self) -> str:
+        res = []
+        for card in self.cards:
+            res.append(str(card))
+        return '\n'.join(res)
 ```
 
 This method demonstrates an efficient way to accumulate a large string — building a list of strings and then using the string method `join`.
@@ -324,8 +347,11 @@ So the cards appear on separate lines.
 To deal cards, we would like a method that removes a card from the deck and returns it. The list method `pop` provides a convenient way to do that.
 
 ```python
-def take_card(self) -> "Card":
-    return self.cards.pop()
+class Deck:
+    # ... __init__, make_cards, and __str__ from earlier in this chapter ...
+
+    def take_card(self) -> "Card":
+        return self.cards.pop()
 ```
 
 Here's how we use it.
@@ -346,8 +372,11 @@ We can confirm that there are 51 cards left in the deck.
 To add a card, we can use the list method `append`.
 
 ```python
-def put_card(self, card: "Card") -> None:
-    self.cards.append(card)
+class Deck:
+    # ... __init__, __str__, and take_card from earlier in this chapter ...
+
+    def put_card(self, card: "Card") -> None:
+        self.cards.append(card)
 ```
 
 As an example, we can put back the card we just popped.
@@ -363,8 +392,11 @@ To shuffle the deck, we can use the `shuffle` function from the `random` module.
 ```python
 import random
 
-def shuffle(self) -> None:
-    random.shuffle(self.cards)
+class Deck:
+    # ... __init__, __str__, take_card, and put_card from earlier in this chapter ...
+
+    def shuffle(self) -> None:
+        random.shuffle(self.cards)
 ```
 
 If we shuffle the deck and print the first few cards, we can see that they are in no apparent order.
@@ -385,8 +417,11 @@ Note that the seed makes the shuffle order repeatable, not universal — the exa
 To sort the cards, we can use the list method `sort`, which sorts the elements "in place" — that is, it modifies the list rather than creating a new list.
 
 ```python
-def sort(self) -> None:
-    self.cards.sort()
+class Deck:
+    # ... shuffle and the other methods from earlier in this chapter ...
+
+    def sort(self) -> None:
+        self.cards.sort()
 ```
 
 When we invoke `sort`, it uses the `__lt__` method to compare cards.
@@ -448,11 +483,14 @@ Ace of Spades
 Let's encapsulate this code in a `Deck` method called `move_cards`.
 
 ```python
-def move_cards(self, other: Deck, num: int) -> None:
-    """Move num cards from this deck to another deck or hand."""
-    for i in range(num):
-        card = self.take_card()
-        other.put_card(card)
+class Deck:
+    # ... the other methods from earlier in this chapter ...
+
+    def move_cards(self, other: Deck, num: int) -> None:
+        """Move num cards from this deck to another deck or hand."""
+        for i in range(num):
+            card = self.take_card()
+            other.put_card(card)
 ```
 
 This method is polymorphic — that is, it works with more than one type: `self` and `other` can be either a `Hand` or a `Deck`. So we can use this method to deal cards from a `Deck` to a `Hand`, from one `Hand` to another, or from a `Hand` back to a `Deck`.
