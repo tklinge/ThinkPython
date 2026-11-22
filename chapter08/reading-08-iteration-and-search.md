@@ -123,7 +123,7 @@ To remove the newline from the end of the word, we can use `strip`, which is a m
 'aah'
 ```
 
-`strip` removes whitespace characters -- including spaces, tabs, and newlines -- from the beginning and end of the string.
+`strip` removes whitespace characters — including spaces, tabs, and newlines — from the beginning and end of the string.
 
 You can also use a file object as part of a `for` loop.
 This program reads `words.txt` and prints each word, one per line:
@@ -301,7 +301,7 @@ Here's an example.
 'gadsby'
 ```
 
-`lower` makes a new string -- it does not modify the existing string -- so the value of `word` is unchanged.
+`lower` makes a new string — it does not modify the existing string — so the value of `word` is unchanged.
 
 ```text
 >>> word
@@ -367,7 +367,7 @@ In the exercises at the end of this chapter, you'll write more functions that us
 
 ## Doctest
 
-In [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md) we used a docstring to document a function -- that is, to explain what it does.
+In [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md) we used a docstring to document a function — that is, to explain what it does.
 It is also possible to use a docstring to *test* a function.
 Here's a version of `uses_any` with a docstring that includes tests.
 
@@ -404,16 +404,16 @@ def run_doctests(func: object) -> None:
     run_docstring_examples(func, globals(), name=func.__name__)
 ```
 
-We haven't learned about `globals` and `__name__` yet -- you can ignore them.
+We haven't learned about `globals` and `__name__` yet — you can ignore them.
 Now we can test `uses_any` like this.
 
 ```text
 >>> run_doctests(uses_any)
 ```
 
-When all tests pass, `run_doctests` produces no output -- in that case, no news is good news.
+When all tests pass, `run_doctests` produces no output — in that case, no news is good news.
 
-The exercise files in this book use an equivalent built-in runner, `doctest.testmod()`, which runs all the doctests in a module -- same idea, less setup.
+The exercise files in this book use an equivalent built-in runner, `doctest.testmod()`, which runs all the doctests in a module — same idea, less setup.
 
 To see what happens when a test fails, here's an incorrect version of `uses_any`.
 
@@ -503,19 +503,19 @@ The Collatz example (and the input-validation loops) use `while`, the loop Pytho
 
 Open [`exercises/ex01_uses_none.py`](exercises/ex01_uses_none.py) and complete the function.
 
-Note: the outline in the file includes two doctests -- add at least one more of your own.
+Note: the outline in the file includes two doctests — add at least one more of your own.
 
 ### Exercise 2: uses_only
 
 Open [`exercises/ex02_uses_only.py`](exercises/ex02_uses_only.py) and complete the function.
 
-Note: the outline in the file includes two doctests -- add at least one more of your own.
+Note: the outline in the file includes two doctests — add at least one more of your own.
 
 ### Exercise 3: uses_all
 
 Open [`exercises/ex03_uses_all.py`](exercises/ex03_uses_all.py) and complete the function.
 
-Note: the outline in the file includes two doctests -- add at least one more of your own.
+Note: the outline in the file includes two doctests — add at least one more of your own.
 
 ### Exercise 4: Spelling Bee
 
@@ -550,7 +550,7 @@ print("Total score", total)
 
 Visit the "Spelling Bee" page at <https://www.nytimes.com/puzzles/spelling-bee> and type in the available letters for the day. The letter in the middle is required.
 
-I found a set of letters that spells words with a total score of 5820. Can you beat that? Finding the best set of letters might be too hard -- you have to be a realist.
+I found a set of letters that spells words with a total score of 5820. Can you beat that? Finding the best set of letters might be too hard — you have to be a realist.
 
 ### Exercise 5: Composing functions
 
@@ -575,7 +575,7 @@ def uses_none(word: str, forbidden: str) -> bool:
 
 Open [`exercises/ex05_composing_functions.py`](exercises/ex05_composing_functions.py) and complete the function.
 
-Hint: There is a similarity between `uses_only` and `uses_all` you can take advantage of. The file includes a working `uses_only` to build on -- see if you can write a version of `uses_all` that calls it.
+Hint: There is a similarity between `uses_only` and `uses_all` you can take advantage of. The file includes a working `uses_only` to build on — see if you can write a version of `uses_all` that calls it.
 
 ### Exercise 6: uses_all from uses_only
 

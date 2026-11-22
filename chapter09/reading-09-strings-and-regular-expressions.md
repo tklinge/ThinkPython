@@ -36,7 +36,7 @@ An index is an offset from the beginning of the string, so the offset of the fir
 'b'
 ```
 
-You can think of `'b'` as the 0th letter of `'banana'` -- pronounced "zero-eth".
+You can think of `'b'` as the 0th letter of `'banana'` — pronounced "zero-eth".
 
 The index in brackets can be a variable.
 
@@ -223,7 +223,7 @@ Keep that in mind if you have to defend yourself against a man armed with a Pine
 ## String methods
 
 Strings provide methods that perform a variety of useful operations.
-A method is similar to a function -- it takes arguments and returns a value -- but the syntax is different.
+A method is similar to a function — it takes arguments and returns a value — but the syntax is different.
 For example, the method `upper` takes a string and returns a new string with all uppercase letters.
 
 Instead of the function syntax `upper(word)`, it uses the method syntax `word.upper()`.
@@ -281,7 +281,7 @@ And, to write a new file, we can open it for writing.
 >>> writer = open('pg345_cleaned.txt', 'w')
 ```
 
-`open` takes an optional parameter that specifies the "mode" -- in this example, `'w'` indicates that we're opening the file for writing.
+`open` takes an optional parameter that specifies the "mode" — in this example, `'w'` indicates that we're opening the file for writing.
 If the file doesn't exist, it will be created; if it already exists, the contents will be replaced.
 
 As a first step, we'll loop through the file until we find the first special line.
@@ -292,7 +292,7 @@ As a first step, we'll loop through the file until we find the first special lin
 ...         break
 ```
 
-The `break` statement "breaks" out of the loop -- that is, it causes the loop to end immediately, before we get to the end of the file.
+The `break` statement "breaks" out of the loop — that is, it causes the loop to end immediately, before we get to the end of the file.
 
 When the loop exits, `line` contains the special line that made the conditional true.
 
@@ -408,7 +408,7 @@ The count is a little higher than the 200 occurrences of `Jonathan` because "Tho
 ## Regular expressions
 
 If we know exactly what sequence of characters we're looking for, we can use the `in` operator to find it and the `replace` method to replace it.
-But there is another tool, called a **regular expression** that can also perform these operations -- and a lot more.
+But there is another tool, called a **regular expression** that can also perform these operations — and a lot more.
 
 To demonstrate, I'll start with a simple example and we'll work our way up.
 Suppose, again, that we want to find all lines that contain a particular word.
@@ -490,7 +490,7 @@ We can use it to find the first mention of a character.
 'CHAPTER I. Jonathan Harker’s Journal\n'
 ```
 
-For this example, we didn't have to use regular expressions -- we could have done the same thing more easily with the `in` operator.
+For this example, we didn't have to use regular expressions — we could have done the same thing more easily with the `in` operator.
 But regular expressions can do things the `in` operator cannot.
 
 For example, if the pattern includes the vertical bar character, `'|'`, it can match either the sequence on the left or the sequence on the right.
@@ -640,7 +640,7 @@ A string that contains no characters and has length `0`.
 If the elements of an object cannot be changed, the object is immutable.
 
 **invocation:**
- An expression -- or part of an expression -- that calls a method.
+ An expression — or part of an expression — that calls a method.
 
 **regular expression:**
 A sequence of characters that defines a search pattern.

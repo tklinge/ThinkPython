@@ -696,7 +696,7 @@ Hint: You can use the `capitalize` and `lower` methods to capitalize the first w
 
 Open [`exercises/ex05_total_length.py`](exercises/ex05_total_length.py) and complete the function.
 
-The total length of the words in `word_list` (built in the [Making a word list](#making-a-word-list) section) should be `902,728` -- build the list and check your function against that number.
+The total length of the words in `word_list` (built in the [Making a word list](#making-a-word-list) section) should be `902,728` — build the list and check your function against that number.
 
 ### Exercise 6: List methods exploration
 

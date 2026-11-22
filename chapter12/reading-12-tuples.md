@@ -457,7 +457,7 @@ The result is an **enumerate object** that loops through a sequence of pairs, wh
 2 c
 ```
 
-## Comparing and Sorting
+## Comparing and sorting
 
 The relational operators work with tuples and other sequences.
 For example, if you use the `<` operator with tuples, it starts by comparing the first element from each sequence.

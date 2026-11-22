@@ -73,13 +73,13 @@ Two rules shape them, and both are load-bearing:
   vocabulary you haven't met. Where the reading's own code needed those constructs, the example
   uses concatenation and `str()` instead, with output checked byte-for-byte against the original.
 - **Each chapter has a theme**, so the program is something you might want to run rather than a
-  demonstration of syntax -- and the theme is chosen so that the capability the chapter *adds* is
+  demonstration of syntax — and the theme is chosen so that the capability the chapter *adds* is
   what the program is doing, not a costume over generic code: a space launch (Ch. 2), a pizza party
   (Ch. 3), a band on tour (Ch. 4), a small space scene drawn from a generalization chain (Ch. 5), a
   launch countdown and a guessing game (Ch. 6), a quest map (Ch. 7), a detective's case file (Ch. 8),
   a night at the newspaper's copy desk (Ch. 9), a treasure hunt (Ch. 10), a lexicographer's desk and
   its drawers of slips (Ch. 11), puzzle night at the Anagram Club (Ch. 12), a stylometry bench that
-  measures -- and then impersonates -- a book's vocabulary (Ch. 13), the archive basement of a
+  measures — and then impersonates — a book's vocabulary (Ch. 13), the archive basement of a
   historical society (Ch. 14), the night shift at a bus depot (Ch. 15), a bakery's front of house
   (Ch. 16), an arcade world (Ch. 17), the weekly card table (Ch. 18), and the escape-room designer's
   workbench (Ch. 19).
