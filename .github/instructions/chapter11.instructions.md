@@ -35,7 +35,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
-- The chapter's worked examples are in `examples/` (`word_frequency_report.py`, `inverted_index.py`, `fibonacci_memo.py`) — they contain no exercise solutions.
+- The chapter's worked examples are in `examples/` (`headword_tally.py`, `letter_index.py`, `answer_box.py` — the lexicographer's desk) — they contain no exercise solutions.
 - The word list is at `words.txt` (113,783 words, in this chapter directory).
 
 ## Teaching Persona

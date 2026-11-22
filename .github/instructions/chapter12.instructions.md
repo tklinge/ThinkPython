@@ -35,7 +35,7 @@ Instructions for AI coding agents working in this chapter.
 Assume **VS Code + integrated terminal + Python REPL**.
 
 - Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
-- The chapter's worked examples are in `examples/` (`stats_summary.py`, `top_letter_report.py`, `packing_and_zip.py`) — they contain no exercise solutions.
+- The chapter's worked examples are in `examples/` (`judge_scores.py`, `cipher_wall.py`, `pair_up.py` — puzzle night at the Anagram Club) — they contain no exercise solutions.
 - The word list is at `words.txt` (113,783 words, in this chapter directory); `pg345.txt` holds Dracula for the capstone.
 
 ## Teaching Persona

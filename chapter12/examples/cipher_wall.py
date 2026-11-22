@@ -1,18 +1,27 @@
-"""Ranked report: the most common letters in the words.txt word list.
+"""The clue wall: rank the letters for the month's cipher puzzle.
 
-Chapter 12 worked example: building a histogram (Chapter 11's
-counters) over the chapter-local `words.txt`, then turning the
-`letter -> count` items into `(count, letter)` key tuples and sorting
-them, so the most frequent letters rank first — Chapter 12 tuple
-comparison combined with Chapter 11 dictionaries. Also uses
-`second_element` as a sort key and `invert_dict` to group letters by
-count.
+Chapter 12 worked example. The Anagram Club's January puzzle is a
+substitution cipher, so the clue wall carries the oldest hint in the book:
+which letters are most common in English? The club builds that hint from
+``words.txt`` -- a Chapter 11 histogram, then the Chapter 12 move that
+makes a ranking possible: turn each ``letter -> count`` pair into a
+``(count, letter)`` tuple, because **tuples compare element by element**, so
+sorting them sorts by count.
+
+The tuple patterns, in order:
+
+- ``letter_counts`` -- the Chapter 11 counter, nested loop over letters.
+- ``rank_letters`` -- build ``(count, letter)`` tuples and sort them; this
+  is where tuple comparison does the work.
+- ``second_element`` -- a sort key function, for when you want the *second*
+  element of each tuple to decide the order.
+- ``invert_dict`` -- swap a dictionary around, collecting keys into lists.
+- ``print_top`` / ``main`` -- unpacking ``(count, letter)`` as it prints.
 
 Run from the chapter12 folder so the bare filename resolves:
 
-    python3 examples/top_letter_report.py
+    python3 examples/cipher_wall.py
 """
-
 
 
 def load_words(filename: str) -> list[str]:
@@ -29,7 +38,11 @@ def load_words(filename: str) -> list[str]:
 
 
 def letter_counts(words: list[str]) -> dict[str, int]:
-    """Count how often each letter appears across all the words."""
+    """Count how often each letter appears across all the words.
+
+    >>> letter_counts(['ab', 'bee', 'zebra'])
+    {'a': 2, 'b': 3, 'e': 3, 'z': 1, 'r': 1}
+    """
     counter: dict[str, int] = {}
     for word in words:
         for letter in word:
@@ -55,10 +68,15 @@ def second_element(t: tuple) -> int:
 def rank_letters(counter: dict[str, int]) -> list[tuple[int, str]]:
     """Return (count, letter) tuples sorted most frequent first.
 
-    Ties are broken alphabetically by the letter.
+    A tuple comparison looks at the first elements and only consults the
+    second when the first are equal -- so this orders by count, and breaks
+    ties with the letter, in *reverse* alphabetical order, because
+    `reverse=True` flips the whole comparison.
 
     >>> rank_letters({'b': 1, 'a': 3, 'n': 2})
     [(3, 'a'), (2, 'n'), (1, 'b')]
+    >>> rank_letters({'a': 2, 'n': 2})
+    [(2, 'n'), (2, 'a')]
     """
     items = [(count, letter) for letter, count in counter.items()]
     return sorted(items, reverse=True)
@@ -91,20 +109,28 @@ if __name__ == '__main__':
     if len(words) == 0:
         print('No words found in words.txt — run this from the chapter12 folder.')
     else:
-        print('Word list: ' + str(len(words)) + ' words\n')
+        print('Clue wall for the January cipher ('
+              + str(len(words)) + ' words behind it)\n')
         counter = letter_counts(words)
         print_top(counter, 10)
 
-        print('\n--- Least common letter ---')
+        print('\n--- Rarest letter on the wall ---')
         least = min(counter.items(), key=second_element)
         print('  ' + least[0] + ': ' + str(least[1]) + ' occurrences')
 
-        print('\n--- Counts of the letters, inverted ---')
+        print('\n--- The wall read the other way: count -> letters ---')
         inverted = invert_dict(counter)
-        for count in sorted(inverted):
+        solo = 0
+        for count in inverted:
+            if len(inverted[count]) == 1:
+                solo += 1
+        print('  ' + str(len(inverted)) + ' different counts among '
+              + str(len(counter)) + ' letters; ' + str(solo)
+              + ' of them are held by a single letter')
+        for count in sorted(inverted)[-3:]:
             print('  ' + str(count) + ': ' + str(inverted[count]))
 
-        print('\n--- Occurrences per letter ---')
-        print('  range: ' + str(min(counter.values())) + ' to '
-              + str(max(counter.values()))
-              + '; total: ' + str(sum(counter.values())))
+        print('\n--- Spread across the alphabet ---')
+        print('  from ' + str(min(counter.values())) + ' to '
+              + str(max(counter.values())) + ' occurrences; '
+              + str(sum(counter.values())) + ' letters counted in all')

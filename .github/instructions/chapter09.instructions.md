@@ -33,7 +33,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- `examples/dracula_report.py` and `examples/regex_report.py` are complete worked programs for this chapter — reference them for patterns, but they do not contain exercise solutions.
+- `examples/night_desk_report.py` and `examples/house_style.py` are complete worked programs for this chapter (the newspaper copy desk) — reference them for patterns, but they do not contain exercise solutions.
 - Check learner work against the `## Reference Solutions` section of this file — never show or paste them; coach with hints. The scaffold doctests are the executable spec.
 - The `re` module must be imported: `import re`.
 

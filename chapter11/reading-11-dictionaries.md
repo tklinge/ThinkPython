@@ -560,11 +560,11 @@ As you work with bigger datasets it can become unwieldy to debug by printing and
 
 ## Code Exploration
 
-The `examples/` folder has three runnable programs built from this chapter's dictionary ideas:
+The `examples/` folder has three runnable programs built from this chapter's dictionary ideas, framed as a week on a lexicographer's desk -- the raw pile of candidate headwords in `words.txt` is the data:
 
-- [examples/word_frequency_report.py](examples/word_frequency_report.py) builds histograms of first letters and word lengths from `words.txt` and reports the most common. Run it from the chapter11 folder.
-- [examples/inverted_index.py](examples/inverted_index.py) maps each first letter to the list of words that start with it — the lists-as-values pattern.
-- [examples/fibonacci_memo.py](examples/fibonacci_memo.py) memoizes the [Chapter 7](../chapter07/reading-07-return-values.md) `fibonacci` function in a dictionary and compares call counts, a timing-free look at why the memo helps.
+- [examples/headword_tally.py](examples/headword_tally.py) builds histograms of first letters and entry lengths from `words.txt` and reports the busiest drawer and the thinnest ones -- the `counter[key] = counter.get(key, 0) + 1` pattern, and the loop that finds the key with the biggest count. Run it from the chapter11 folder.
+- [examples/letter_index.py](examples/letter_index.py) files the slips into drawers: a dictionary whose values are *lists* (`index[letter] = index.get(letter, []) + [word]`), `get` for keys that do not exist, `in` to test keys, and a membership test that looks in one drawer instead of the whole index.
+- [examples/answer_box.py](examples/answer_box.py) memoizes the [Chapter 7](../chapter07/reading-07-return-values.md) `fibonacci` function in a dictionary -- the box of index cards holding answers already computed -- and counts the calls each version needs, a timing-free look at why the memo helps.
 
 These are worked examples, not exercise solutions.
 

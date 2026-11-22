@@ -632,11 +632,11 @@ A collection of values, organized to perform certain operations efficiently.
 
 ## Code Exploration
 
-The `examples/` folder has three runnable programs built from this chapter's tuple ideas:
+The `examples/` folder has three runnable programs built from this chapter's tuple ideas, framed as puzzle night at a word-play club:
 
-- [examples/stats_summary.py](examples/stats_summary.py) returns and unpacks tuples of statistics — min, max, and mean — including a trimmed mean built from a variable-length argument tuple.
-- [examples/top_letter_report.py](examples/top_letter_report.py) builds a letter histogram from `words.txt`, then sorts `(count, letter)` key tuples and inverts the dictionary to group letters by count. Run it from the chapter12 folder.
-- [examples/packing_and_zip.py](examples/packing_and_zip.py) pairs two score lists with `zip`, unpacks a tuple into a call like `divmod(*pair)`, and uses `*args` in `total` and `average`.
+- [examples/judge_scores.py](examples/judge_scores.py) returns and unpacks tuples of judging scores — min and max from one return statement, a panel mean and a trimmed mean built from a variable-length argument tuple, and a caller that unpacks three values into three names.
+- [examples/cipher_wall.py](examples/cipher_wall.py) builds a letter histogram from `words.txt`, then turns the `letter -> count` items into `(count, letter)` key tuples and sorts them — so the club's clue wall ranks the letters that crack the month's cipher. It also uses `second_element` as a sort key and `invert_dict` to read the wall the other way. Run it from the chapter12 folder.
+- [examples/pair_up.py](examples/pair_up.py) pairs tonight's teams with their tables using `zip`, unpacks each `(home, away)` pair straight in the `for` statement, packs scores into `total` and `average` with `*values`, and unpacks a plan tuple into `divmod(*plan)`.
 
 These are worked examples, not exercise solutions.
 

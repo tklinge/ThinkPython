@@ -656,10 +656,10 @@ A statement in a shell language, which is a language used to interact with an op
 
 ## Code Exploration
 
-The `examples/` folder has two runnable programs built from this chapter's string ideas:
+The `examples/` folder has two runnable programs built from this chapter's string ideas, framed as a night's work on the copy desk of a newspaper:
 
-- [examples/dracula_report.py](examples/dracula_report.py) reads `pg345_cleaned.txt` line by line and reports the total number of lines, the longest line, and where `Jonathan` appears — file reading combined with Chapter 8 counters and the search pattern. Run it from the chapter09 folder.
-- [examples/regex_report.py](examples/regex_report.py) applies `re.search` and `re.sub` to a small built-in sample text, including the find-and-replace patterns from the Dracula walkthrough.
+- [examples/night_desk_report.py](examples/night_desk_report.py) is the desk triaging the manuscript that landed on it: it rebuilds `pg345_cleaned.txt` with the reading's own cleaning step, then reports the total number of lines, the longest line, and where `Jonathan` appears — file reading combined with Chapter 8 counters and the search pattern. Run it from the chapter09 folder.
+- [examples/house_style.py](examples/house_style.py) is the style desk working over a page of classified ads with `re.search` and `re.sub`: the `|` alternation, the `^` and `$` anchors, and the find-and-replace patterns from the Dracula walkthrough (`cent(er|re)` and `colou?r`).
 
 These are worked examples, not exercise solutions.
 
