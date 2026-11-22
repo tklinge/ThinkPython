@@ -69,11 +69,18 @@ These are **prompt-level guardrails, not enforced sandboxing**: they shape what 
 
 ## Status
 
-All 20 chapters are migrated to markdown and have been through an editorial pass: readings, example programs, exercise scaffolds, coaching instructions, and licensing. Readings follow the upstream content and numbering (repo chapter N = book chapter N−1).
+All 20 chapters are complete: readings, example programs, exercise scaffolds, coaching instructions, and licensing. The readings follow upstream's content and chapter numbering (repo chapter N = book chapter N−1).
 
-Everything in the repository runs. Of the 46 example programs, **37 carry doctests and all 37 pass** (310 doctests; run with `python3 -m doctest` from the chapter folder). The other 9 carry none by design: 3 are `turtle` drawing programs with no pure functions to test, and 6 are prompt-driven or report-only programs in the earlier chapters whose `main()` is a loop over `input()`. Every example compiles; the interactive ones are meant to be typed into, so they stop with `EOFError` if you close their stdin. On the learner side, **65 of the 80 exercise scaffolds verify against their reference solutions** with zero failures. Of the other 15: 11 are turtle, REPL-only, or print-style exercises whose scaffolds deliberately carry no doctests; 2 are bug-hunt exercises whose reference is the one-line diagnosis; 1 is a project exercise whose reference is the pattern plus the expected count; and 1 is a paste-target meta-exercise where you supply the whole program. `CHANGELOG.md` records what this edition changes in Downey's original; [LICENSE.md](LICENSE.md) records what is covered by which license.
+Everything runs from a fresh clone with no install step — `python3` and the files in this repository are the whole toolchain. Run example programs from their chapter folder (`cd chapter08 && python3 examples/letter_counter.py`); the `turtle` drawings need a graphical display, and the prompt-driven ones read from the terminal, so they stop with `EOFError` if you close their input. Doctests are how this book checks its own work and yours:
 
-Every example-bearing chapter is themed (the list is in [`CHANGELOG.md`](CHANGELOG.md)); each chapter's theme is chosen so the capability that chapter adds is what the program is doing -- regular expressions drive the newspaper copy desk in ch09, dictionaries fill the lexicographer's drawers in ch11, tuples get unpacked all over the puzzle night in ch12, `shelve` keeps the archive's index alive between runs in ch14, and mutation is the plot of the night depot in ch15.
+```bash
+cd chapter08 && python3 -m doctest examples/letter_counter.py -v   # passes: this code works
+cd chapter08 && python3 -m doctest exercises/ex01_uses_none.py     # fails: that code is yours to write
+```
+
+`CHANGELOG.md` records what this edition changes in Downey's original; [LICENSE.md](LICENSE.md) records what is covered by which license.
+
+Every example-bearing chapter is themed (the list is in [`CHANGELOG.md`](CHANGELOG.md)); each chapter's theme is chosen so the capability that chapter adds is what the program is doing — regular expressions drive the newspaper copy desk in ch09, dictionaries fill the lexicographer's drawers in ch11, tuples get unpacked all over the puzzle night in ch12, `shelve` keeps the archive's index alive between runs in ch14, and mutation is the plot of the night depot in ch15.
 
 ---
 
