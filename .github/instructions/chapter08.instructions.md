@@ -223,7 +223,9 @@ def word_score(word: str, available: str) -> int:
 
 Assumes `uses_only` (Exercise 2) and `uses_all` (Exercise 3) are in scope; both are case-sensitive here, which works because the available/required strings are uppercase in the puzzle context.
 
-### Exercise 5: uses_all from uses_only (`exercises/ex05_composing_functions.py`)
+### Exercise 5: Composing functions — `uses_all` from `uses_only` (`exercises/ex05_composing_functions.py`)
+
+This is also the answer to Exercise 6 ("uses_all from uses_only"), which has no scaffold of its own — it is the fallback route to the same function, checked with this file's doctests.
 
 ```python
 def uses_all(word: str, required: str) -> bool:

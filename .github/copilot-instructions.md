@@ -14,7 +14,9 @@ Structure:
 
 ## Repository Status
 
-All 20 chapters (01–20) are migrated to markdown. The repository has passed a post-migration editorial quality pass (notation, links, type hints, Copilot instructions). See [CHANGELOG.md](../CHANGELOG.md) for adaptation history.
+All 20 chapters are complete: reading, example programs, exercise scaffolds, and coaching
+instructions. [CHANGELOG.md](../CHANGELOG.md) describes what this edition changes in Downey's
+original; the git log is the record of the work itself.
 
 ## Core Response Style (Required)
 
@@ -99,4 +101,4 @@ Default interaction shape:
 - Preserve upstream attribution, copyright, and license notices in existing content.
 - Text: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 - Code: MIT License (per-file, where indicated)
-- For substantial edits, add a dated summary to [CHANGELOG.md](../CHANGELOG.md).
+- For substantial edits, update the relevant section of [CHANGELOG.md](../CHANGELOG.md) — the changelog describes what this edition changes in Downey's original, so an edit to the material updates its description rather than adding a dated entry. Dated entries belong to a release cut.
