@@ -34,7 +34,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference `chapter18/examples/` for the chapter's class definitions and helper functions: `deck_report.py` (Card/Deck with a seeded shuffle and a summary report), `bridge_hand_deal.py` (the full `Card` → `Deck` → `Hand` → `BridgeHand` hierarchy, `isinstance` checks, `move_cards`), and `mro_report.py` (MRO debugging with `find_defining_class`).
+- Reference `chapter18/examples/` for the chapter's class definitions and helper functions: `the_deck.py` (Card/Deck with a seeded shuffle and a summary report), `four_hands.py` (the full `Card` → `Deck` → `Hand` → `BridgeHand` hierarchy, `isinstance` checks, `move_cards`), and `who_says_so.py` (MRO debugging with `find_defining_class`).
 - The examples contain NO exercise solutions — `Trick`, `PokerHand`'s classification methods, and the fixed `Kangaroo` belong only in `## Reference Solutions`.
 
 ## Teaching Persona
@@ -102,7 +102,7 @@ If the learner asks about topics beyond this chapter (abstract base classes, mul
 
 Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-Base-class context: Exercises 1–6 build on the reading's `Card` and `Deck` classes (also in `examples/deck_report.py` and `examples/bridge_hand_deal.py`) plus the minimal `Hand` below, and exercises 2–6 add a `PokerHand(Hand)` with the two working helpers `get_suit_counts` and `get_rank_counts` (scaffolds ex02–ex06 include these):
+Base-class context: Exercises 1–6 build on the reading's `Card` and `Deck` classes (also in `examples/the_deck.py` and `examples/four_hands.py`) plus the minimal `Hand` below, and exercises 2–6 add a `PokerHand(Hand)` with the two working helpers `get_suit_counts` and `get_rank_counts` (scaffolds ex02–ex06 include these):
 
 ```python
 class Hand(Deck):

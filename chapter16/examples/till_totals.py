@@ -1,17 +1,27 @@
-"""Money class with operator overloading.
+"""Till totals: a `Money` type that knows how to add itself.
 
-Chapter 16 worked example: a `Money` class that applies the chapter's
-special-method pattern to a new domain (a first for the `+` operator
-in the reading's own examples). `__init__` stores whole dollars and
-cents, `__str__` formats like `$12.34`, `__add__` overloads `+` so two
-Money objects can be added directly, a static `from_cents` factory
-converts total cents (using `divmod` from Chapter 12), and `is_valid`
-documents the invariant that cents stay normalized below 100
-(Chapters 12 and 15 for `divmod` and classes).
+Chapter 16 worked example, and the chapter's idea applied to a new type
+rather than to the reading's own `Time`: **operator overloading**. `+` does
+not know what a `Money` is -- until the class tells it, by defining
+``__add__``. The bakery's till is the place to see that work, because the
+arithmetic there has an invariant nobody wants broken: cents are always
+0-99, and a till that prints `$1.150` has lied to a customer.
+
+The chapter's moves, applied to money:
+
+- ``__init__`` with defaults, normalizing on the way in (150 cents becomes
+  $2.50, so the invariant holds from birth).
+- ``__str__`` -- what ``print`` shows: ``$12.34``, two decimal places.
+- ``__add__`` -- so ``price + tax`` means something, and returns a *new*
+  Money rather than editing either of its operands.
+- ``from_cents`` -- a ``@staticmethod`` factory, with ``divmod`` from
+  Chapter 12 doing the split.
+- ``is_valid`` + ``assert`` -- the invariant, checked at the top of
+  ``__add__`` so a broken amount is caught where it is noticed.
 
 Run from anywhere:
 
-    python3 examples/money_arithmetic.py
+    python3 examples/till_totals.py
 """
 
 
@@ -50,6 +60,10 @@ class Money:
     def __add__(self, other: Money) -> Money:
         """Add two Money objects using the + operator.
 
+        Pure, like the Chapter 15 pure functions: the operands are
+        untouched and a third object comes back, which is why
+        ``cart + price + tax`` chains.
+
         >>> str(Money(9, 95) + Money(1, 5))
         '$11.00'
         """
@@ -81,6 +95,8 @@ class Money:
     def from_cents(total_cents: int) -> Money:
         """Create a Money object from a total number of cents.
 
+        Called on the class: ``Money.from_cents(1195)``.
+
         >>> str(Money.from_cents(1195))
         '$11.95'
         >>> str(Money.from_cents(50))
@@ -91,36 +107,38 @@ class Money:
 
 
 if __name__ == '__main__':
-    print('=== Money arithmetic demo ===\n')
+    print('=== The till ===\n')
 
-    price = Money(9, 99)
-    tax = Money.from_cents(84)
+    loaf = Money(4, 50)
+    butter = Money(3, 25)
+    tax = Money.from_cents(64)
 
     print('--- Construction (via __init__ and the from_cents factory) ---')
-    print(f'price = Money(9, 99)      => {price}')
-    print(f'tax   = Money.from_cents(84) => {tax}')
+    print(f'loaf   = Money(4, 50)        => {loaf}')
+    print(f'butter = Money(3, 25)        => {butter}')
+    print(f'tax    = Money.from_cents(64) => {tax}')
 
     print('\n--- Normalizing out of range ---')
-    unnormalized = Money(1, 150)
-    print(f'Money(1, 150) => {unnormalized}  (cents rolled into dollars)')
+    miskeyed = Money(1, 150)
+    print(f'Money(1, 150) => {miskeyed}  (cents rolled into dollars)')
 
-    print('\n--- Operator overloading: __add__ ---')
-    total = price + tax
-    print(f'price + tax = {total}   (99 + 84 cents carries into dollars)')
-    cart = Money(3, 50)
-    print(f'cart + price + tax = {cart + price + tax}')
+    print('\n--- Operator overloading: __add__ makes + mean something ---')
+    total = loaf + butter
+    print(f'loaf + butter = {total}')
+    print(f'loaf + butter + tax = {loaf + butter + tax}'
+          '   (139 cents carry into the dollars)')
 
-    print('\n--- __str__ (invoked by print and str) ---')
+    print('\n--- __str__ is what print asks for ---')
     print(f'print(total):    {total}')
     print(f"str(total):      {str(total)}")
 
     print('\n--- Invariants: is_valid and assert ---')
-    bad_money = Money.from_cents(150)
-    bad_money.cents = 150
-    print(f'bad_money.cents = 150 -> is_valid() = {bad_money.is_valid()}')
+    bad_amount = Money.from_cents(150)
+    bad_amount.cents = 150
+    print(f'amount with cents=150 -> is_valid() = {bad_amount.is_valid()}')
     try:
-        price + bad_money
+        loaf + bad_amount
     except AssertionError as err:
-        print(f'assert caught the invalid money: {err}')
-
-    print('\n=== Demo complete ===')
+        print(f'assert caught the invalid amount: {err}')
+    print('\nThe till refuses to add a number it cannot trust, and says which')
+    print('side was bad -- which is the whole argument for invariants.')

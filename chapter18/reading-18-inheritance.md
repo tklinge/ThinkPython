@@ -600,7 +600,7 @@ A way of using inheritance to create a new class that is a specialized version o
 
 ## Code Exploration
 
-If you want to see all the concepts from this chapter in action, run the example programs in the [`examples/`](examples/) folder: [`deck_report.py`](examples/deck_report.py) shows the `Card` and `Deck` classes with the comparison operators, a seeded shuffle, and a summary report; [`bridge_hand_deal.py`](examples/bridge_hand_deal.py) shows the class hierarchy `Deck` → `Hand` → `BridgeHand`, `isinstance` checks, and polymorphic card dealing; and [`mro_report.py`](examples/mro_report.py) shows MRO-based debugging with `find_defining_class`. The examples do not contain the exercise solutions — work through the exercises below on your own first.
+If you want to see all the concepts from this chapter in action, run the example programs in the [`examples/`](examples/) folder, framed as the weekly card table: [`the_deck.py`](examples/the_deck.py) shows the `Card` and `Deck` classes with the comparison operators, a seeded shuffle, and a summary report; [`four_hands.py`](examples/four_hands.py) shows the class hierarchy `Deck` → `Hand` → `BridgeHand`, `isinstance` checks, and polymorphic card dealing; and [`who_says_so.py`](examples/who_says_so.py) shows MRO-based debugging with `find_defining_class` — which class in the chain answers when the one in front of you has no rule for it. The examples do not contain the exercise solutions — work through the exercises below on your own first.
 
 ## Exercises
 

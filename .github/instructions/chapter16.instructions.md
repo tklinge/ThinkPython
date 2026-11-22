@@ -34,7 +34,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference the `examples/` programs (`time_methods.py`, `money_arithmetic.py`) for the reading's `Time` class with its methods and for the special-method pattern on a new class; the exercise solutions are in the `## Reference Solutions` section at the end of this file.
+- Reference the `examples/` programs (`bakery_clock.py`, `till_totals.py`) for the reading's `Time` class with its methods and for the special-method pattern on a new class; the exercise solutions are in the `## Reference Solutions` section at the end of this file.
 
 ## Teaching Persona
 

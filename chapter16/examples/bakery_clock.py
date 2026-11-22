@@ -1,16 +1,29 @@
-"""Time class library: the chapter's `Time` class with all of its methods.
+"""Bakery clock: the `Time` type, this time with its own methods.
 
-Chapter 16 worked example: the `Time` class from the reading, re-homed as
-a self-contained library. It shows method definitions with `self`, both
-calling syntaxes (`Time.print_time(start)` and `start.print_time()`),
-a static method (`int_to_time`) invoked on the class, `__init__` with
-field validation, `__str__`, the `is_after` comparison method, and
-invariant checking with `is_valid` plus `assert`-based debugging
-(Chapters 6 and 7 for conditionals and `isinstance`).
+Chapter 16 worked example. Chapter 15 passed the clock *in* to a
+function; this chapter's move is to attach the behaviour to the object, so
+the clock minds its own business: it converts itself to seconds, compares
+itself against another clock, prints itself, and refuses to be compared
+when it is in a state that makes no sense.
+
+The bakery's front of house runs on that clock -- first bake out at 05:40,
+second bake at 11:05, ovens down at 18:00 -- so every method below answers
+a question somebody actually asks at the counter.
+
+The chapter's moves, in the order they appear:
+
+- method definitions with ``self``, and **both calling syntaxes**:
+  ``Time.print_time(open_at)`` and ``open_at.print_time()``.
+- ``__init__`` -- construction with defaults, and an ``assert`` on the way in.
+- ``__str__`` -- the string ``print`` asks for.
+- ``is_after`` -- comparison as a method, not a helper function.
+- ``int_to_time`` as a ``@staticmethod`` -- a factory that needs no instance.
+- ``is_valid`` + ``assert`` -- the **invariant**: the promise the object keeps,
+  and the check that names the method that broke it.
 
 Run from anywhere:
 
-    python3 examples/time_methods.py
+    python3 examples/bakery_clock.py
 """
 
 
@@ -68,7 +81,7 @@ class Time:
     def is_after(self, other: Time) -> bool:
         """Return True if this time is after other.
 
-        The `assert` checks catch invalid state early — if one of the
+        The `assert` checks catch invalid state early -- if one of the
         operands violates the invariants, the method raises
         `AssertionError` instead of silently comparing bad data.
 
@@ -108,6 +121,10 @@ class Time:
     def int_to_time(seconds: int) -> Time:
         """Convert total seconds to a new Time object (a static method).
 
+        A static method is called on the class, not an instance: there is
+        no `self`, because it is a *factory* -- it has no object to work on
+        yet, and its job is to make one.
+
         >>> t = Time.int_to_time(3661)
         >>> str(t)
         '01:01:01'
@@ -120,31 +137,31 @@ class Time:
 
 
 if __name__ == '__main__':
-    print('=== Time methods demo ===\n')
+    print('=== The bakery clock ===\n')
 
-    start = Time(9, 40, 0)
+    open_at = Time(5, 40, 0)
 
     print('--- Both calling syntaxes for one method ---')
-    print('Function syntax: Time.print_time(start)')
-    Time.print_time(start)
-    print('Method syntax: start.print_time()')
-    start.print_time()
+    print('Function syntax: Time.print_time(open_at)')
+    Time.print_time(open_at)
+    print('Method syntax: open_at.print_time()')
+    open_at.print_time()
 
     print('\n--- Instance method: time_to_int ---')
-    print(f'start.time_to_int() = {start.time_to_int()}')
+    print(f'open_at.time_to_int() = {open_at.time_to_int()} seconds after midnight')
 
-    print('\n--- Static method: Time.int_to_time ---')
-    lunch = Time.int_to_time(36000)
-    print(f'Time.int_to_time(36000) = {lunch}')
+    print('\n--- Static method: Time.int_to_time (a factory, no instance) ---')
+    second_bake = Time.int_to_time(40000)
+    print(f'Time.int_to_time(40000) = {second_bake}')
 
-    print('\n--- Comparing Time objects: is_after ---')
-    print(f'lunch.is_after(start) = {lunch.is_after(start)}')
-    print(f'start.is_after(lunch) = {start.is_after(lunch)}')
+    print('\n--- Comparing clocks: is_after ---')
+    print(f'second_bake.is_after(open_at) = {second_bake.is_after(open_at)}')
+    print(f'open_at.is_after(second_bake) = {open_at.is_after(second_bake)}')
 
     print('\n--- __str__ (invoked by print and str) ---')
-    print(f'print(start):        {start}')
-    print(f"str(start):          {str(start)}")
-    print(f"start.__str__():     {start.__str__()}")
+    print(f'print(open_at):        {open_at}')
+    print(f"str(open_at):          {str(open_at)}")
+    print(f"open_at.__str__():     {open_at.__str__()}")
 
     print('\n--- __init__ with optional fields ---')
     for label, args in [('Time(9)', (9,)), ('Time(9, 45)', (9, 45)),
@@ -152,11 +169,12 @@ if __name__ == '__main__':
         print(f'{label} => {Time(*args)}')
 
     print('\n--- Invariants: is_valid and assert ---')
-    bad_time = Time(minute=132)
-    print(f'bad_time = Time(minute=132) -> is_valid() = {bad_time.is_valid()}')
+    ovens_down = Time(minute=132)
+    print(f'Time(minute=132) -> is_valid() = {ovens_down.is_valid()}')
     try:
-        lunch.is_after(bad_time)
+        second_bake.is_after(ovens_down)
     except AssertionError as err:
-        print(f'assert caught the invalid time: {err}')
+        print(f'assert caught the invalid clock: {err}')
 
-    print('\n=== Demo complete ===')
+    print('\nAn invariant is a promise; is_valid is how the object checks it,')
+    print('and assert is how you find out which method broke it.')

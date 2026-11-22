@@ -1,13 +1,20 @@
-"""Card deck report — a working example of Chapter 18's card classes.
+"""The deck on the Sunday table — Chapter 18's Card and Deck, in use.
 
-This program builds a standard 52-card deck, shuffles it with a seeded
-random number generator (so the output is deterministic every time),
-sorts it back into order, and prints a summary report: the cards by
-suit and the count of each rank.
+Every Sunday somebody deals, and the whole argument of this chapter fits
+on the table: a card is not a string, a deck is not a list you poke at
+directly, and "which of these two cards is higher" is a question the
+*objects* should answer for you. This file builds the deck, shuffles it
+with a seed (so the same "shuffle" happens every run, which is the only
+honest way to print a report a learner can compare against), sorts it
+back into order, and reports it.
 
 The `Card` and `Deck` classes come from the chapter's reading, including
-the comparison methods (`__eq__`, `__lt__`, `__le__`) that make `Deck.sort`
-possible.
+the comparison methods (`__eq__`, `__lt__`) that make `sort` work: `sort`
+asks pairs of cards `<`, and the class has an opinion.
+
+Run from anywhere:
+
+    python3 examples/the_deck.py
 """
 
 import random
@@ -21,18 +28,53 @@ class Card:
                   '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace']
 
     def __init__(self, suit: int, rank: int) -> None:
+        """Initialize a card by its suit and rank codes (0-3 and 2-14)."""
         self.suit = suit
         self.rank = rank
 
     def __str__(self) -> str:
+        """Return the card the way somebody at the table would name it.
+
+        >>> str(Card(3, 1))
+        'Ace of Spades'
+        >>> str(Card(1, 12))
+        'Queen of Diamonds'
+        """
         return f'{Card.rank_names[self.rank]} of {Card.suit_names[self.suit]}'
 
     def __eq__(self, other: object) -> bool:
+        """Return True if the two cards are the same card.
+
+        Returning `NotImplemented` (not `False`) for a non-Card is the
+        polite answer: it tells Python to let the other object try, and
+        the `==` still comes out False in the end.
+
+        >>> Card(0, 14) == Card(0, 14)
+        True
+        >>> Card(0, 14) == Card(0, 1)
+        False
+        >>> Card(0, 14) == 'Ace of Spades'
+        False
+
+        The middle line is the interesting one: rank codes 1 and 14 both
+        print as "Ace" (the reading's table lists Ace twice), but `__eq__`
+        compares the codes, so they are not the same object. Printing the
+        same and being equal are different questions.
+        """
         if not isinstance(other, Card):
             return NotImplemented
         return self.suit == other.suit and self.rank == other.rank
 
     def __lt__(self, other: object) -> bool:
+        """Return True if this card ranks below other (suit first, then rank).
+
+        Sorting a list of cards works because of this one method.
+
+        >>> Card(0, 5) < Card(1, 2)
+        True
+        >>> Card(1, 5) < Card(0, 14)
+        False
+        """
         return (self.suit, self.rank) < (other.suit, other.rank)
 
 
@@ -40,11 +82,16 @@ class Deck:
     """Represents a deck of playing cards."""
 
     def __init__(self, cards: list[Card]) -> None:
+        """Initialize a deck from a list of cards."""
         self.cards = cards
 
     @staticmethod
     def make_cards() -> list[Card]:
-        """Create a list of all 52 playing cards."""
+        """Create a list of all 52 playing cards.
+
+        >>> len(Deck.make_cards())
+        52
+        """
         cards: list[Card] = []
         for suit in range(4):
             for rank in range(2, 15):
@@ -57,7 +104,12 @@ class Deck:
         random.shuffle(self.cards)
 
     def cards_by_suit(self, suit: int) -> list[Card]:
-        """Return this deck's cards of one suit, in the deck's order."""
+        """Return this deck's cards of one suit, in the deck's order.
+
+        >>> deck = Deck([Card(0, 2), Card(1, 5), Card(0, 9)])
+        >>> [str(card) for card in deck.cards_by_suit(0)]
+        ['2 of Clubs', '9 of Clubs']
+        """
         return [card for card in self.cards if card.suit == suit]
 
     def rank_report(self) -> dict[int, int]:
@@ -82,7 +134,7 @@ def print_report(deck: Deck) -> None:
 if __name__ == '__main__':
     deck = Deck(Deck.make_cards())
     deck.shuffle(42)
-    print('First five cards after a seeded shuffle:')
+    print('The Sunday shuffle (seed 42), first five cards up:')
     for card in deck.cards[:5]:
         print(f'  {card}')
     deck.cards.sort()

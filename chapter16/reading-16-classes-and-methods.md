@@ -488,7 +488,7 @@ A condition that should always be true during the execution of a program.
 
 ## Code Exploration
 
-The worked examples in [examples/](examples/) combine this chapter's concepts with earlier material. [`time_methods.py`](examples/time_methods.py) is the reading's `Time` class re-homed as a self-contained library — method definitions with `self`, both calling syntaxes, the static `int_to_time` factory, `__init__`, `__str__`, the `is_after` comparison method, and invariant debugging with `is_valid` and `assert`. [`money_arithmetic.py`](examples/money_arithmetic.py) applies the same special-method pattern to a new `Money` class, including operator overloading with `__add__`. Run each with `python3 examples/<filename>`.
+The worked examples in [examples/](examples/) combine this chapter's concepts with earlier material, framed as a bakery's front of house. [`bakery_clock.py`](examples/bakery_clock.py) is the reading's `Time` class re-homed as a self-contained library — method definitions with `self`, both calling syntaxes, the static `int_to_time` factory, `__init__`, `__str__`, the `is_after` comparison method, and invariant debugging with `is_valid` and `assert`. [`till_totals.py`](examples/till_totals.py) applies the same special-method pattern to a new `Money` class, including operator overloading with `__add__` and the till's invariant (cents never reach 100). Run each with `python3 examples/<filename>`.
 
 ## Exercises
 

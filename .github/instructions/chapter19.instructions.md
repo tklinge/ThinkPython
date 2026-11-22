@@ -36,7 +36,7 @@ Instructions for AI coding agents working in this chapter.
 
 Assume **VS Code + integrated terminal + Python REPL**.
 
-- Reference the worked examples in `chapter19/examples/`: `word_extras.py` (sets, `Counter`, `defaultdict`, comprehensions, and `any`/`all` over the chapter-local `words.txt`), `invoice_builder.py` (namedtuples and `**kwargs` packing), `poker_card_stats.py` (set and `Counter` statistics over a seeded card deal), and `test_word_extras.py` — the chapter's classic `unittest` suite (the Debugging-section pattern), run from the chapter19 folder with `python3 -m unittest discover -s examples -v`.
+- Reference the worked examples in `chapter19/examples/`: `word_extras.py` (sets, `Counter`, `defaultdict`, comprehensions, and `any`/`all` over the chapter-local `words.txt`), `order_form.py` (namedtuples and `**kwargs` packing), `deck_fairness.py` (set and `Counter` statistics over a seeded card deal), and `test_word_extras.py` — the chapter's classic `unittest` suite (the Debugging-section pattern), run from the chapter19 folder with `python3 -m unittest discover -s examples -v`.
 - The examples contain NO exercise solutions — the six solutions belong only in `## Reference Solutions` at the end of this file.
 
 ## Teaching Persona
