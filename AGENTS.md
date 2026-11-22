@@ -27,11 +27,11 @@ sweeps, decisions — is the git log.
 - **Scaffold shape:** module docstring = exercise text; optional working helpers marked `# ---- Working helpers from the chapter's reading (not part of the exercise) ----`; doctests are the spec; `doctest.testmod(verbose=True)` runner (turtle/program exercises use a visual `__main__` block instead)
 - **Doctest state reset:** mutate shared state (`.clear()`), never rebind — doctests run in a copy of the module globals
 - **Attribution:** every chapter reading ends with a standard `## Attribution` section — preserve it. Book-derived chapters (ch02–20) carry the adaptation notice "Adapted from Chapter N−1 of *Think Python …*, 3rd edition, by Allen B. Downey (CC BY-NC-SA 4.0)" in that trailing Attribution section (the readings themselves open directly with content — do not add opening attribution lines); ch01 (written for this edition) carries only the adaptation copyright/license + code license
-- **Substantive edits to the material** (readings, examples, exercises, coaching files) get a
-  dated entry in `CHANGELOG.md`, written for someone reading the course: what changed in what a
-  learner sees. Not how it was found, verified, or renamed — review passes, verification tallies,
-  internal task IDs, and repo housekeeping belong in commit messages, and the file stays a
-  description of the edition rather than a build log
+- **`CHANGELOG.md` describes the edition, not the project.** It is the delta from Downey's
+  original, organized by topic. A substantive edit to the material (readings, examples,
+  exercises, coaching files) updates the relevant section of that description — it does not add a
+  dated entry. Dated entries appear only when a release is cut. Process records — review passes,
+  verification tallies, internal task IDs, repo housekeeping — belong in commit messages
 - **Commits:** imperative subject under ~72 characters, body explaining *why*, and a
   `Co-Authored-By:` trailer naming the assistant that did the work (no anonymous AI in the log)
 
