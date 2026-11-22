@@ -756,7 +756,7 @@ As an exercise, you'll have a chance to implement this analysis and see what the
 ## Debugging
 
 At this point we are writing more substantial programs, and you might find that you are spending more time debugging.
-If you are stuck on a difficult bug, here are a few things to try:
+If you are stuck on a difficult bug, here are the three R's of debugging — three things to try:
 
 * **Reading:** Examine your code, read it back to yourself, and check that it says what you meant to say.
 

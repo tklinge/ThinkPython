@@ -773,11 +773,11 @@ It includes a doctest that checks whether `2 + 2` is `4`.
 
 ```python
 def add(a: int, b: int) -> int:
-    '''Add two numbers.
+    """Add two numbers.
 
     >>> add(2, 2)
     4
-    '''
+    """
     return a + b
 ```
 
