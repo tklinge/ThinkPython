@@ -92,7 +92,7 @@ If the learner asks about topics beyond this chapter (strings in depth, lists, f
 
 > **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-Extracted from the chapter's former demo script. Note that `check_word` and `word_score` assume the learner's `uses_only` and `uses_all` from earlier exercises are in scope (standalone versions are included below for verification).
+`check_word` and `word_score` (Exercise 4) call the `uses_only` and `uses_all` the learner wrote in Exercises 2-3. Standalone copies of both appear with Exercise 4, so that block runs on its own.
 
 ### Exercise 1: uses_none (`exercises/ex01_uses_none.py`)
 
@@ -154,6 +154,22 @@ The loop is over the REQUIRED letters, not the word.
 ### Exercise 4: Spelling Bee (`exercises/ex04_spelling_bee.py`)
 
 ```python
+def uses_only(word: str, available: str) -> bool:
+    """Standalone copy of the Exercise 2 solution."""
+    for letter in word.lower():
+        if letter not in available.lower():
+            return False
+    return True
+
+
+def uses_all(word: str, required: str) -> bool:
+    """Standalone copy of the Exercise 3 solution."""
+    for letter in required.lower():
+        if letter not in word.lower():
+            return False
+    return True
+
+
 def check_word(word: str, available: str, required: str) -> bool:
     """Check whether a word is acceptable for Spelling Bee.
 

@@ -110,7 +110,7 @@ class Date:
 
 Capstone: `print(birthday1)` shows `1933-06-22`; `birthday2.is_after(birthday1)` is `True` (strictly after — equal dates give `False`).
 
-### Exercise 2: add_time as a method (`exercises/ex02_add_time_as_method.py`)
+### Exercise 2: `Time.add_time` and `Time.__add__` (`exercises/ex02_add_time_as_method.py`)
 
 Builds on the scaffold's working `Time` helpers from the reading (`__init__`, `__str__`, `time_to_int`, static `int_to_time`); design-first total-seconds round trip. These must be added as indented methods inside the scaffold's `Time` class:
 

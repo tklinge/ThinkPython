@@ -95,7 +95,7 @@ If the learner asks about topics beyond this chapter (tuples, classes, file I/O,
 
 > **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-Extracted from the chapter's former `demo_dictionaries.py` script. None of these solutions depends on the demo's helper functions (`reverse_word`, `value_counts`, `is_palindrome`, `fibonacci_memo`), so no helpers are included.
+None of these solutions depends on helper functions from the reading, so no helpers are included.
 
 ### Exercise 1: `value_counts_get` (`exercises/ex01_value_counts_get.py`)
 

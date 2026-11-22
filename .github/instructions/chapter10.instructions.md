@@ -99,7 +99,7 @@ If the learner asks about topics beyond this chapter (dictionaries, tuples, clas
 
 > **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-Extracted from the chapter's former `demo_lists.py` script. None of these solutions depends on the demo's helper functions (`pop_first`, `make_word_list`, `reverse_word`), so no helpers are included.
+None of these solutions depends on helper functions from the reading, so no helpers are included.
 
 ### Exercise 2: `is_anagram` (`exercises/ex02_anagrams.py`)
 

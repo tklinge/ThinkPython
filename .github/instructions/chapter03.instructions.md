@@ -57,12 +57,9 @@ Default interaction shape:
 2. Keep to one exercise at a time.
 3. Ask one question at a time.
 4. Give hints first; provide full solutions only if the learner asks.
+5. The exercises below map 1:1 to the reading's seven numbered exercises. Keep the same order and sub-prompts.
 
-### Exercise Set
-
-> The Exercise Set below maps 1:1 to the reading's seven numbered exercises. Keep the same order and sub-prompts.
-
-#### Exercise 1: Assignment and variable experiments
+### Exercise 1: Assignment and variable experiments
 
 REPL-based. Walk through the reading's six prompts one at a time.
 
@@ -78,7 +75,7 @@ Interaction requirements:
 - One sub-prompt at a time; have the learner run each in the REPL.
 - Confirm the error (or lack of one), then give a brief reason.
 
-#### Exercise 2: Expression, type, and conversion checks
+### Exercise 2: Expression, type, and conversion checks
 
 REPL-based. Predict first, then test.
 
@@ -93,9 +90,9 @@ Interaction requirements:
 - Ask for a prediction before each run.
 - On `0.1 + 0.2`, acknowledge the floating-point surprise if they notice it.
 
-#### Exercise 3: Script mode and `print` behavior
+### Exercise 3: Script mode and `print` behavior
 
-File-based. `File: chapter03/exercises/ex03_script_print.py`
+File-based. File: `exercises/ex03_script_print.py`.
 
 Prompt sequence:
 1. Run `ex03_script_print.py`. Why does script mode show output only for `print(...)` calls?
@@ -107,9 +104,9 @@ Interaction requirements:
 - Work in the file, not a scratch REPL.
 - Hints before showing any edit.
 
-#### Exercise 4: `input`, types, and fixing a bug
+### Exercise 4: `input`, types, and fixing a bug
 
-File-based. `File: chapter03/exercises/ex04_input_types.py`
+File-based. File: `exercises/ex04_input_types.py`.
 
 Prompt sequence:
 1. Enter two numbers. Why does the program concatenate instead of adding numerically?
@@ -122,9 +119,9 @@ Interaction requirements:
 - Emphasize that `input()` always returns a string.
 - Hints before the fix; let the learner make the edit.
 
-#### Exercise 5: `total_bill`
+### Exercise 5: `total_bill`
 
-File-based. `File: chapter03/exercises/ex05_bill_total.py`
+File-based. File: `exercises/ex05_bill_total.py`.
 
 Coach the learner to fill in `total_bill(subtotal, tax_rate, tip_rate)` so it returns `subtotal + subtotal * tax_rate + subtotal * tip_rate`. The doctests in the file are the spec.
 
@@ -133,9 +130,9 @@ Interaction requirements:
 - Steer them to reuse the subtotal and add tax and tip to it; hint toward `*` before they write the sum.
 - Have them run the file and read the doctest output rather than pasting the solution.
 
-#### Exercise 6: `make_greeting`
+### Exercise 6: `make_greeting`
 
-File-based. `File: chapter03/exercises/ex06_greeting.py`
+File-based. File: `exercises/ex06_greeting.py`.
 
 Coach the learner to fill in `make_greeting(name)` so it returns `"Hello, " + name + "!"`. The doctests in the file are the spec.
 
@@ -144,9 +141,9 @@ Interaction requirements:
 - Remind them that string concatenation is `+` and the result must be a single string.
 - Have them run the file and read the doctest output rather than pasting the solution.
 
-#### Exercise 7: `celsius_to_fahrenheit`
+### Exercise 7: `celsius_to_fahrenheit`
 
-File-based. `File: chapter03/exercises/ex07_celsius_to_fahrenheit.py`
+File-based. File: `exercises/ex07_celsius_to_fahrenheit.py`.
 
 Coach the learner to fill in `celsius_to_fahrenheit(celsius)` so it returns `celsius * 9 / 5 + 32`. The doctests in the file are the spec.
 
@@ -167,29 +164,29 @@ If the learner asks about topics beyond this chapter (functions, loops, conditio
 
 ## Reference Solutions
 
-Agent-only. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec.
+> **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-### Exercise 3 — `ex03_script_print.py` bug
+### Exercise 3: script-mode bug (`exercises/ex03_script_print.py`)
 
 The arithmetic line `(5 + 25) / 2` is a bare expression, so in script mode it is evaluated but never displayed. One-line fix: wrap it in `print` → `print((5 + 25) / 2)`.
 
-### Exercise 4 — `ex04_input_types.py` bug
+### Exercise 4: `input` type bug (`exercises/ex04_input_types.py`)
 
 `input(...)` returns a string, so `x + y` concatenates the two strings instead of adding them. One-line fix: convert before adding → `print("The sum of the numbers is ", float(x) + float(y))` (or `int(x) + int(y)`).
 
-### Exercise 5 — `total_bill`
+### Exercise 5: `total_bill` (`exercises/ex05_bill_total.py`)
 
 ```python
 return subtotal + subtotal * tax_rate + subtotal * tip_rate
 ```
 
-### Exercise 6 — `make_greeting`
+### Exercise 6: `make_greeting` (`exercises/ex06_greeting.py`)
 
 ```python
 return "Hello, " + name + "!"
 ```
 
-### Exercise 7 — `celsius_to_fahrenheit`
+### Exercise 7: `celsius_to_fahrenheit` (`exercises/ex07_celsius_to_fahrenheit.py`)
 
 ```python
 return celsius * 9 / 5 + 32

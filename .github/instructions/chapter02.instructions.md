@@ -66,9 +66,7 @@ Exercise handling rules:
 5. Ask for REPL runs only when they add clear learning value or resolve confusion.
 6. Give hints first; provide full solutions only if the learner asks.
 
-### Exercise Set
-
-#### Exercise 1: Syntax and error-reading warm-up
+### Exercise 1: Syntax and error-reading warm-up
 
 Prompt sequence:
 1. In `print('Hello, world!')`, what happens if one parenthesis is missing? What if both are missing?
@@ -82,7 +80,7 @@ Interaction requirements:
 - Have the learner run each in the REPL when useful.
 - Confirm whether it is an error (or not), then give a brief reason.
 
-#### Exercise 2: Calculator and unit conversion
+### Exercise 2: Calculator and unit conversion
 
 Prompt sequence:
 1. How many seconds are in 42 minutes 42 seconds?
@@ -95,7 +93,7 @@ Interaction requirements:
 - Ask learner to run and share output before any full solution is shown.
 - Give feedback on approach first; show model solution only if needed.
 
-#### Exercise 3: Explore `mission_control.py`
+### Exercise 3: Explore `mission_control.py`
 
 Guide the learner through reading and running the complete program in `chapter02/examples/mission_control.py`. It is a small "space launch" preview that touches every ingredient the chapter lists (values, operations, variables, conditionals, repetition, functions, I/O).
 
@@ -112,7 +110,7 @@ Interaction requirements:
 - Treat this as a preview exercise, not mastery of functions/loops.
 - Prioritize prediction → run → observe → explain.
 
-#### Optional Extension Drills
+### Optional Extension Drills
 
 1. Terminology warm-up with glossary terms (expression, operand, statement, function, argument, type, value, syntax error).
 2. Rounding rule at `.5` using `round(42.5)` and `round(43.5)`.

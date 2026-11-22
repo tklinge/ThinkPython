@@ -101,7 +101,7 @@ If the learner asks about topics beyond this chapter (classes, file I/O, sets, r
 
 > **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-Extracted from the chapter's former `demo_tuples.py` script, adapted to the scaffolds' signatures (notably `is_metathesis` is the two-word test rather than the demo's whole-list scanner, and `is_reducible` takes a required `word_set` with no file reading). All bodies below were verified against their scaffold doctests.
+Signatures match the scaffolds (notably `is_metathesis` is the two-word test, and `is_reducible` takes a required `word_set` with no file reading). All bodies below were verified against their scaffold doctests.
 
 ### Exercise 2: `shift_word` (`exercises/ex02_shift_word.py`)
 
@@ -192,7 +192,7 @@ def build_anagram_dict(word_list: list[str] | None = None) -> dict[str, list[str
     return anagram_dict
 ```
 
-The former demo's program part wrapped this as:
+A program that prints the groups in order of size wraps it like this:
 
 ```python
 def value_length(pair: tuple) -> int:
@@ -254,7 +254,7 @@ def is_metathesis(word1: str, word2: str) -> bool:
     return word_distance(word1, word2) == 2
 ```
 
-The former demo's whole-list program part, adapted to call `is_metathesis`:
+A version that scans the whole word list calls it like this:
 
 ```python
 def find_metathesis_pairs(word_list: list[str] | None = None) -> list[tuple[str, str]]:
