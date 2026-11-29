@@ -1,5 +1,10 @@
 # Chapter 20: Final Thoughts
 
+**In this chapter:** [Continuing Your Education](#continuing-your-education)
+· [Debugging Reminders](#debugging-reminders) · [AI Tools](#ai-tools)
+· [Development Environments and Community](#development-environments-and-community)
+· [Learning Another Language](#learning-another-language) · [Attribution](#attribution)
+
 Learning to program is not easy, but if you made it this far, you are off to a good start.
 Now I have some suggestions for ways you can keep learning and apply what you have learned.
 

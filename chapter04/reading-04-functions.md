@@ -1,5 +1,18 @@
 # Chapter 4: Functions
 
+**In this chapter:** [Defining new functions](#defining-new-functions)
+· [Parameters](#parameters) · [Calling functions](#calling-functions)
+· [Repetition](#repetition)
+· [Variables and parameters are local](#variables-and-parameters-are-local)
+· [Stack diagrams](#stack-diagrams) · [Tracebacks](#tracebacks)
+· [Why functions?](#why-functions) · [Debugging](#debugging)
+· [Type conversion functions](#type-conversion-functions)
+· [Fruitful and void functions](#fruitful-and-void-functions)
+· [The input function](#the-input-function)
+· [Floor division and modulus](#floor-division-and-modulus) · [Glossary](#glossary)
+· [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 In the previous chapter we used several functions provided by Python, like `int` and `float`, and a few provided by the `math` module, like `sqrt` and `pow`.
 In this chapter, you will learn how to create your own functions and run them.
 And we'll see how one function can call another.

@@ -1,5 +1,15 @@
 # Chapter 12: Tuples
 
+**In this chapter:** [Tuples are like lists](#tuples-are-like-lists)
+· [But tuples are immutable](#but-tuples-are-immutable)
+· [Tuple assignment](#tuple-assignment)
+· [Tuples as return values](#tuples-as-return-values)
+· [Argument packing](#argument-packing) · [Zip](#zip)
+· [Comparing and sorting](#comparing-and-sorting)
+· [Inverting a dictionary](#inverting-a-dictionary) · [Debugging](#debugging)
+· [Glossary](#glossary) · [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 This chapter introduces one more built-in type, the tuple, and then shows how lists, dictionaries, and tuples work together.
 It also presents tuple assignment and a useful feature for functions with variable-length argument lists: the packing and unpacking operators.
 

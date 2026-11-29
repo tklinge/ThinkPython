@@ -1,5 +1,13 @@
 # Chapter 9: Strings and Regular Expressions
 
+**In this chapter:** [A string is a sequence](#a-string-is-a-sequence)
+· [String slices](#string-slices) · [Strings are immutable](#strings-are-immutable)
+· [String comparison](#string-comparison) · [String methods](#string-methods)
+· [Writing files](#writing-files) · [Find and replace](#find-and-replace)
+· [Regular expressions](#regular-expressions) · [String substitution](#string-substitution)
+· [Debugging](#debugging) · [Glossary](#glossary) · [Code Exploration](#code-exploration)
+· [Exercises](#exercises) · [Attribution](#attribution)
+
 Strings are not like integers, floats, and booleans. A string is a **sequence**, which means it contains multiple values in a particular order.
 In this chapter we'll see how to access the values that make up a string, and we'll use functions that process strings.
 

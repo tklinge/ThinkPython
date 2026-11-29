@@ -1,5 +1,12 @@
 # Chapter 14: Files and Databases
 
+**In this chapter:** [Filenames and paths](#filenames-and-paths) · [f-strings](#f-strings)
+· [YAML](#yaml) · [Shelve](#shelve) · [Storing data structures](#storing-data-structures)
+· [Checking for equivalent files](#checking-for-equivalent-files)
+· [Walking directories](#walking-directories) · [Debugging](#debugging)
+· [Glossary](#glossary) · [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 Most of the programs we have seen so far are **ephemeral** in the sense that they run for a short time and produce output, but when they end, their data disappears.
 Each time you run an ephemeral program, it starts with a clean slate.
 

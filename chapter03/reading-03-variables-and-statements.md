@@ -1,5 +1,13 @@
 # Chapter 3: Variables and Statements
 
+**In this chapter:** [Variables](#variables) · [State diagrams](#state-diagrams)
+· [Variable names](#variable-names) · [The import statement](#the-import-statement)
+· [Expressions and statements](#expressions-and-statements)
+· [The print function](#the-print-function) · [Arguments](#arguments)
+· [Comments](#comments) · [Debugging](#debugging) · [Glossary](#glossary)
+· [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 In the previous chapter, we used operators to write expressions that perform arithmetic computations.
 
 In this chapter, you'll learn about variables and statements, the `import` statement, and the `print` function. You'll also encounter more vocabulary used to talk about programs, including "argument" and "module".

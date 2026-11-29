@@ -1,5 +1,14 @@
 # Chapter 17: Classes and Objects
 
+**In this chapter:** [Creating a Point](#creating-a-point)
+· [Creating a Line](#creating-a-line)
+· [Equivalence and identity](#equivalence-and-identity)
+· [Creating a Rectangle](#creating-a-rectangle)
+· [Changing rectangles](#changing-rectangles) · [Deep copy](#deep-copy)
+· [Polymorphism](#polymorphism) · [Debugging](#debugging) · [Glossary](#glossary)
+· [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 At this point we have defined classes and created objects that represent the time of day (the `Time` class in [Chapter 16](../chapter16/reading-16-classes-and-methods.md)) and dates (the `Date` class in the [Chapter 15](../chapter15/reading-15-classes-and-functions.md) exercises).
 And we've defined methods that create, modify, and perform computations with these objects.
 

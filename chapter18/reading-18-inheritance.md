@@ -1,5 +1,14 @@
 # Chapter 18: Inheritance
 
+**In this chapter:** [Representing cards](#representing-cards)
+· [Card attributes](#card-attributes) · [Printing cards](#printing-cards)
+· [Comparing cards](#comparing-cards) · [Decks](#decks)
+· [Printing the deck](#printing-the-deck)
+· [Add, remove, shuffle and sort](#add-remove-shuffle-and-sort)
+· [Parents and children](#parents-and-children) · [Specialization](#specialization)
+· [Debugging](#debugging) · [Glossary](#glossary) · [Code Exploration](#code-exploration)
+· [Exercises](#exercises) · [Attribution](#attribution)
+
 Building on the classes we defined in [Chapter 17](../chapter17/reading-17-classes-and-objects.md), let's look at the language feature most often associated with [object-oriented programming](../chapter15/reading-15-classes-and-functions.md): **inheritance**. Inheritance is the ability to define a new class that is a modified version of an existing class. In this chapter we demonstrate inheritance using classes that represent playing cards, decks of cards, and poker hands. If you don't play poker, don't worry — we'll tell you what you need to know.
 
 ## Representing cards

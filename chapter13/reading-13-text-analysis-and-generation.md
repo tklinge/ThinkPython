@@ -1,5 +1,13 @@
 # Chapter 13: Text Analysis and Generation
 
+**In this chapter:** [Unique words](#unique-words) · [Punctuation](#punctuation)
+· [Word frequencies](#word-frequencies) · [Optional parameters](#optional-parameters)
+· [Dictionary subtraction](#dictionary-subtraction) · [Random numbers](#random-numbers)
+· [Bigrams](#bigrams) · [Markov analysis](#markov-analysis)
+· [Generating text](#generating-text) · [Debugging](#debugging) · [Glossary](#glossary)
+· [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 At this point we have covered Python's core data structures — lists, dictionaries, and tuples — and some algorithms that use them.
 In this chapter, we'll use them to explore text analysis and Markov generation:
 

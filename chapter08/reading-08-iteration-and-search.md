@@ -1,5 +1,12 @@
 # Chapter 8: Iteration and Search
 
+**In this chapter:** [Loops and strings](#loops-and-strings)
+· [Reading the word list](#reading-the-word-list)
+· [Updating variables](#updating-variables) · [Looping and counting](#looping-and-counting)
+· [The in operator](#the-in-operator) · [Search](#search) · [Doctest](#doctest)
+· [Glossary](#glossary) · [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 In 1939 Ernest Vincent Wright published a 50,000 word novel called *Gadsby* that does not contain the letter "e". Since "e" is the most common letter in English, writing even a few words without using it is difficult.
 
 To get a sense of how difficult, in this chapter we'll compute the fraction of English words that have at least one "e".

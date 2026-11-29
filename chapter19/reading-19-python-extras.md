@@ -1,5 +1,12 @@
 # Chapter 19: Python Extras
 
+**In this chapter:** [Sets](#sets) · [Counters](#counters) · [defaultdict](#defaultdict)
+· [Conditional expressions](#conditional-expressions)
+· [List comprehensions](#list-comprehensions) · [`any` and `all`](#any-and-all)
+· [Named tuples](#named-tuples) · [Packing keyword arguments](#packing-keyword-arguments)
+· [Debugging](#debugging) · [Glossary](#glossary) · [Code Exploration](#code-exploration)
+· [Exercises](#exercises) · [Attribution](#attribution)
+
 One of my goals for this book has been to teach you as little Python as possible.
 When there were two ways to do something, I picked one and avoided mentioning the other.
 Or sometimes I put the second one into an exercise.

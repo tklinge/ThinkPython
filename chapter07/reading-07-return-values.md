@@ -1,5 +1,16 @@
 # Chapter 7: Return Values
 
+**In this chapter:** [Some functions have return values](#some-functions-have-return-values)
+· [And some have None](#and-some-have-none)
+· [Return values and conditionals](#return-values-and-conditionals)
+· [Incremental development](#incremental-development)
+· [Boolean functions](#boolean-functions)
+· [Recursion with return values](#recursion-with-return-values)
+· [Leap of faith](#leap-of-faith) · [Fibonacci](#fibonacci)
+· [Checking types](#checking-types) · [Debugging](#debugging) · [Glossary](#glossary)
+· [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 In previous chapters, we've used built-in functions — like `abs` and `round` — and functions in the math module — like `sqrt` and `pow`.
 When you call one of these functions, it returns a value you can assign to a variable or use as part of an expression.
 

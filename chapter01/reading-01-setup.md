@@ -1,5 +1,16 @@
 # Chapter 1: Setup
 
+**In this chapter:** [Prerequisites](#prerequisites)
+· [Step 1: Install Visual Studio Code](#step-1-install-visual-studio-code)
+· [Step 2: Install VS Code Extensions](#step-2-install-vs-code-extensions)
+· [Step 3: Set Up GitHub Copilot](#step-3-set-up-github-copilot)
+· [Step 4: Configuring Python in VS Code](#step-4-configuring-python-in-vs-code)
+· [Step 5: Check Python in the Terminal](#step-5-check-python-in-the-terminal)
+· [Step 6: Test Your Python Setup](#step-6-test-your-python-setup)
+· [Step 7: Test Your Copilot Setup](#step-7-test-your-copilot-setup)
+· [Additional Resources](#additional-resources) · [Summary Checklist](#summary-checklist)
+· [Attribution](#attribution)
+
 This chapter gets your machine, editor, and coding assistant ready. After it, you'll start writing your first Python in Chapter 2.
 
 ## Prerequisites

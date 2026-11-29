@@ -1,5 +1,13 @@
 # Chapter 15: Classes and Functions
 
+**In this chapter:** [Programmer-defined types](#programmer-defined-types)
+· [Attributes](#attributes) · [Objects as return values](#objects-as-return-values)
+· [Objects are mutable](#objects-are-mutable) · [Copying](#copying)
+· [Pure functions](#pure-functions) · [Prototype and patch](#prototype-and-patch)
+· [Design-first development](#design-first-development) · [Debugging](#debugging)
+· [Glossary](#glossary) · [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 At this point you know how to use functions to organize code and how to use built-in types to organize data.
 The next step is **object-oriented programming**, which uses programmer-defined types to organize both code and data.
 

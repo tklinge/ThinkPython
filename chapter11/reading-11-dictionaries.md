@@ -1,5 +1,14 @@
 # Chapter 11: Dictionaries
 
+**In this chapter:** [A dictionary is a mapping](#a-dictionary-is-a-mapping)
+· [Creating dictionaries](#creating-dictionaries) · [The in operator](#the-in-operator)
+· [A collection of counters](#a-collection-of-counters)
+· [Looping and dictionaries](#looping-and-dictionaries)
+· [Lists and dictionaries](#lists-and-dictionaries)
+· [Accumulating a list](#accumulating-a-list) · [Memos](#memos) · [Debugging](#debugging)
+· [Glossary](#glossary) · [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 This chapter presents a built-in type called a dictionary.
 It is one of Python's best features — and the building block of many efficient and elegant algorithms.
 

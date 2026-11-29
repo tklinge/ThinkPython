@@ -1,5 +1,15 @@
 # Chapter 6: Conditionals and Recursion
 
+**In this chapter:** [Integer division and modulus](#integer-division-and-modulus)
+· [Boolean expressions](#boolean-expressions) · [Logical operators](#logical-operators)
+· [if statements](#if-statements) · [The `else` clause](#the-else-clause)
+· [Chained conditionals](#chained-conditionals)
+· [Nested conditionals](#nested-conditionals) · [Recursion](#recursion)
+· [Stack diagrams for recursive functions](#stack-diagrams-for-recursive-functions)
+· [Infinite recursion](#infinite-recursion) · [Keyboard input](#keyboard-input)
+· [Debugging](#debugging) · [Glossary](#glossary) · [Code Exploration](#code-exploration)
+· [Exercises](#exercises) · [Attribution](#attribution)
+
 The main topic of this chapter is the `if` statement, which executes different code depending on the state of the program.
 And with the `if` statement we'll be able to explore one of the most powerful ideas in computing, **recursion** — by the end of the chapter you'll be drawing fractal trees and writing functions that call themselves.
 

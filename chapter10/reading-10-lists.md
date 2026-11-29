@@ -1,5 +1,15 @@
 # Chapter 10: Lists
 
+**In this chapter:** [A list is a sequence](#a-list-is-a-sequence)
+· [Lists are mutable](#lists-are-mutable) · [List slices](#list-slices)
+· [List operations](#list-operations) · [List methods](#list-methods)
+· [Lists and strings](#lists-and-strings)
+· [Looping through a list](#looping-through-a-list) · [Sorting lists](#sorting-lists)
+· [Objects and values](#objects-and-values) · [Aliasing](#aliasing)
+· [List arguments](#list-arguments) · [Making a word list](#making-a-word-list)
+· [Debugging](#debugging) · [Glossary](#glossary) · [Code Exploration](#code-exploration)
+· [Exercises](#exercises) · [Attribution](#attribution)
+
 This chapter presents one of Python's most useful built-in types, lists.
 You will also learn more about [objects](../chapter09/reading-09-strings-and-regular-expressions.md) and what can happen when multiple variables refer to the same object.
 

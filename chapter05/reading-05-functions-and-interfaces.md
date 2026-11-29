@@ -1,5 +1,15 @@
 # Chapter 5: Functions and Interfaces
 
+**In this chapter:** [The turtle module](#the-turtle-module)
+· [Drawing a square](#drawing-a-square)
+· [Encapsulation and generalization](#encapsulation-and-generalization)
+· [Approximating a circle](#approximating-a-circle) · [Refactoring](#refactoring)
+· [Stack diagram](#stack-diagram) · [A development plan](#a-development-plan)
+· [Docstrings](#docstrings) · [Debugging](#debugging) · [Glossary](#glossary)
+· [Turtle Helpers for Exercises](#turtle-helpers-for-exercises)
+· [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 This chapter introduces a module called `turtle`, which allows you to create simple drawings by giving instructions to an imaginary turtle.
 
 We will use this module to write functions that draw squares, polygons, and circles — and to demonstrate **interface design**, which is a way of designing functions that work together.

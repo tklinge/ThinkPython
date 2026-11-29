@@ -1,5 +1,14 @@
 # Chapter 2: Programming as a Way of Thinking
 
+**In this chapter:** [What is a program?](#what-is-a-program)
+· [Viewing this file in VS Code](#viewing-this-file-in-vs-code)
+· [REPL setup in VS Code](#repl-setup-in-vs-code) · [Hello, world!](#hello-world)
+· [Arithmetic operators](#arithmetic-operators) · [Expressions](#expressions)
+· [Arithmetic functions](#arithmetic-functions) · [Strings](#strings)
+· [Values and types](#values-and-types)
+· [Formal and natural languages](#formal-and-natural-languages) · [Debugging](#debugging)
+· [Glossary](#glossary) · [Exercises](#exercises) · [Attribution](#attribution)
+
 This chapter introduces the core building blocks of Python and the mindset of programming.
 
 Programming is not just about writing code. It is also a way of thinking that combines ideas from:

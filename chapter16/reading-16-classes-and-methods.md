@@ -1,5 +1,15 @@
 # Chapter 16: Classes and Methods
 
+**In this chapter:** [Defining methods](#defining-methods)
+· [Another method](#another-method) · [Static methods](#static-methods)
+· [Comparing Time objects](#comparing-time-objects)
+· [The `__str__` method](#the-__str__-method)
+· [The `__init__` method](#the-__init__-method)
+· [Operator overloading](#operator-overloading) · [Debugging](#debugging)
+· [Complete Time class](#complete-time-class) · [Glossary](#glossary)
+· [Code Exploration](#code-exploration) · [Exercises](#exercises)
+· [Attribution](#attribution)
+
 Python is an **object-oriented language** — that is, it provides features that support [object-oriented programming](../chapter15/reading-15-classes-and-functions.md), which has these defining characteristics:
 
 - Most of the computation is expressed in terms of operations on objects.
