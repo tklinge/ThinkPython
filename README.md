@@ -67,6 +67,54 @@ These are **prompt-level guardrails, not enforced sandboxing**: they shape what 
 
 ---
 
+## AI Attribution
+
+This adaptation was drafted with an AI coding assistant working under human
+direction, and the human is the author of record for the pedagogical decisions:
+what a chapter teaches, which exercise goes where, how much the coach is allowed
+to give away. The model's drafts were accepted, rewritten, or thrown away to
+match those decisions, not the other way round.
+
+The toolchain was [pi](https://pi.dev), a coding agent. The earliest passes ran
+it directly; later work — including the pass that added this paragraph — ran on
+the [PiDelegation](https://github.com/tklinge/PiDelegation) conductor/worker
+extension, where a conductor model plans a pass and dispatches bounded tasks to
+worker models that report back with evidence. PiDelegation began in August 2026,
+two months into this adaptation, and grew against this book's ongoing editorial
+work rather than a demo — which makes this repository its testbed in the plainest
+sense: not a project built to show the tool off, but the real work the tool had
+to supervise.
+
+The models are open-weight Qwen 3.8 checkpoints served locally on self-hosted
+hardware, with no cloud API in the loop. No single model wrote this: the log
+records the split. All 221 commits of this edition's own work carry a
+`Co-Authored-By:` trailer naming the model that did that commit's work — at the
+time of writing, 198 name `Qwen 3.8 27b` and 23 name `Qwen 3.8 Flash Next`, the
+model doing the current pass. The 149 commits inherited from upstream carry no
+such trailer, because they are Downey's. Recount them yourself:
+`git log --format=%b | grep Co-Authored-By | sort | uniq -c`.
+
+The division of labor: the assistant drafted most of the edition's own material —
+the added sections of the readings, the example programs, the exercise scaffolds
+and their doctests, the coaching-instruction files — ran things, and reported
+back; the human set the direction, reviewed every word and file that landed, and
+cut. The check on the code is that it was run: every transcript in a reading,
+every program in an `examples/` folder, and every doctest here has been executed
+before it was committed, and many of the commit bodies record the commands and
+the counts. You can re-run all of it from a fresh clone with no install step. That
+is an account of how the work was done, not a warranty — a defect that survived
+a run is still a defect, and the log is public so you can find where one came
+from.
+
+Naming these modifications is part of satisfying
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), which
+requires an adapter to "indicate if You modified the Licensed Material." The
+per-chapter `## Attribution` sections indicate what changed in Downey's text;
+this section indicates how the edition was made. Neither implies any endorsement
+by Allen B. Downey or Green Tea Press — see [LICENSE.md](LICENSE.md).
+
+---
+
 ## Status
 
 All 20 chapters are complete: readings, example programs, exercise scaffolds, coaching instructions, and licensing. The readings follow upstream's content and chapter numbering (repo chapter N = book chapter N−1).
