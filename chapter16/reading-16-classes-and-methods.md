@@ -550,6 +550,10 @@ Now write them yourself from scratch.
 
 Open [`exercises/ex02_add_time_as_method.py`](exercises/ex02_add_time_as_method.py) and complete the class (the file includes working `Time` helpers from the reading, and its docstring includes the test examples as doctests).
 
+---
+
+← [Chapter 15: Classes and Functions](../chapter15/reading-15-classes-and-functions.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 17: Classes and Objects →](../chapter17/reading-17-classes-and-objects.md)
+
 ## Attribution
 
 Adapted from Chapter 15 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

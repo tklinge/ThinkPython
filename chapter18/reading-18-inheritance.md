@@ -755,6 +755,10 @@ Roo's pouch contains the same contents as Kanga's, including a reference to `roo
 
 See if you can figure out what went wrong. Then ask your coding assistant, "What's wrong with the following program?" and paste in the definition of `Kangaroo`.
 
+---
+
+← [Chapter 17: Classes and Objects](../chapter17/reading-17-classes-and-objects.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 19: Python Extras →](../chapter19/reading-19-python-extras.md)
+
 ## Attribution
 
 Adapted from Chapter 17 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

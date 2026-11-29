@@ -601,6 +601,10 @@ Include special methods `__init__` and `__str__`, and a method called `draw` tha
 
 Open [`exercises/ex05_circle_class.py`](exercises/ex05_circle_class.py) and complete the class. Its docstring includes a `draw_circle` guide function (a version of the `circle` function we wrote in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md)), and its `main` block starts with a square `Rectangle` of width and height `100`, creates a `Circle` that fits inside it, and draws both — run it and check that the circle touches all four sides.
 
+---
+
+← [Chapter 16: Classes and Methods](../chapter16/reading-16-classes-and-methods.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 18: Inheritance →](../chapter18/reading-18-inheritance.md)
+
 ## Attribution
 
 Adapted from Chapter 16 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

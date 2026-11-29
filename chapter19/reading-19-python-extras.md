@@ -1034,6 +1034,10 @@ Write a more concise version of this method with a list comprehension or generat
 
 Open [`exercises/ex06_deck_str.py`](exercises/ex06_deck_str.py) and complete the `__str__` method (the file includes working `Card` and `Deck` helpers). Its doctests print a two-card deck; for a bigger test, create a full deck with `Deck.make_cards()` and print all 52 cards.
 
+---
+
+← [Chapter 18: Inheritance](../chapter18/reading-18-inheritance.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 20: Final Thoughts →](../chapter20/reading-20-final-thoughts.md)
+
 ## Attribution
 
 Adapted from Chapter 18 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

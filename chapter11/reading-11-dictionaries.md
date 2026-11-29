@@ -712,6 +712,10 @@ for word in word_list:
         print(word, first, second)
 ```
 
+---
+
+← [Chapter 10: Lists](../chapter10/reading-10-lists.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 12: Tuples →](../chapter12/reading-12-tuples.md)
+
 ## Attribution
 
 Adapted from Chapter 10 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

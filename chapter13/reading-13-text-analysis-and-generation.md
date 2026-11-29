@@ -896,6 +896,10 @@ If everything is working, you should find that the generated text is recognizabl
 
 As a bonus exercise, modify your solution to the last two exercises to use trigrams as keys in `successor_map`, and see what effect it has on the results.
 
+---
+
+← [Chapter 12: Tuples](../chapter12/reading-12-tuples.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 14: Files and Databases →](../chapter14/reading-14-files-and-databases.md)
+
 ## Attribution
 
 Adapted from Chapter 12 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

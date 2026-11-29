@@ -78,6 +78,10 @@ Functional programming requires a different kind of thinking, which changes the 
 
 Good luck!
 
+---
+
+← [Chapter 19: Python Extras](../chapter19/reading-19-python-extras.md) · [Chapter guide](../README.md#chapter-guide)
+
 ## Attribution
 
 Adapted from Chapter 19 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

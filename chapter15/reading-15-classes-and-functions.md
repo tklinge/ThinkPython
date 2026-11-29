@@ -614,6 +614,10 @@ Open [`exercises/ex04_make_copy_add_seconds.py`](exercises/ex04_make_copy_add_se
 
 Hint: `add_seconds` is a one-liner if you convert to seconds with `time_to_int`, add, and convert back with `int_to_time`.
 
+---
+
+← [Chapter 14: Files and Databases](../chapter14/reading-14-files-and-databases.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 16: Classes and Methods →](../chapter16/reading-16-classes-and-methods.md)
+
 ## Attribution
 
 Adapted from Chapter 14 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

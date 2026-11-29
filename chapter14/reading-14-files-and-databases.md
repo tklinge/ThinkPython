@@ -795,6 +795,10 @@ Take the `paths` list that the loop just printed and use `same_contents` to chec
 True
 ```
 
+---
+
+← [Chapter 13: Text Analysis and Generation](../chapter13/reading-13-text-analysis-and-generation.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 15: Classes and Functions →](../chapter15/reading-15-classes-and-functions.md)
+
 ## Attribution
 
 Adapted from Chapter 13 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

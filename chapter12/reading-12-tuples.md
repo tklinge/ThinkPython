@@ -846,6 +846,10 @@ This exercise is a little more challenging than most, so here are some suggestio
 
 4. To improve the performance of your program, you might want to memoize the words that are known to be reducible.
 
+---
+
+← [Chapter 11: Dictionaries](../chapter11/reading-11-dictionaries.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 13: Text Analysis and Generation →](../chapter13/reading-13-text-analysis-and-generation.md)
+
 ## Attribution
 
 Adapted from Chapter 11 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
