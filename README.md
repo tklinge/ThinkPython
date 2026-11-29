@@ -22,7 +22,7 @@ This course is designed for **self-directed learning with GitHub Copilot** (or a
 
 No Jupyter notebooks required. No build step. Just read, code, and practice.
 
-> **Tip:** Code exercises live in `exercises/` folders as scaffold files you can run to check your work — most include doctests, a few are visual turtle programs or runnable scripts. Each chapter's `examples/` folder has practical mini-programs built only from that chapter's concepts — run them to see the pieces fit together. They never contain exercise solutions; ask your AI assistant for hints, not answers.
+> **Tip:** Code exercises live in `exercises/` folders as scaffold files you can run to check your work — most include doctests, a few are visual turtle programs or runnable scripts. Each chapter's `examples/` folder has practical mini-programs built only from that chapter's concepts — run them to see the pieces fit together. They never contain exercise solutions; ask your AI assistant for hints, not answers. Each chapter's reading opens with a short table of contents and closes with links to its exercises, examples, and the next chapter.
 
 ---
 
