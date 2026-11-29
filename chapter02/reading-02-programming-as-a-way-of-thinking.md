@@ -380,6 +380,10 @@ You are not expected to fully understand every line yet. The goal is to practice
 
 The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 
+---
+
+← [Chapter 1: Setup](../chapter01/reading-01-setup.md) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 3: Variables and Statements →](../chapter03/reading-03-variables-and-statements.md)
+
 ## Attribution
 
 Adapted from Chapter 1 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

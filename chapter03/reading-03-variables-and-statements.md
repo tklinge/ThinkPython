@@ -455,6 +455,10 @@ Open [ex07_celsius_to_fahrenheit.py](exercises/ex07_celsius_to_fahrenheit.py). W
 
 The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 
+---
+
+← [Chapter 2: Programming as a Way of Thinking](../chapter02/reading-02-programming-as-a-way-of-thinking.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 4: Functions →](../chapter04/reading-04-functions.md)
+
 ## Attribution
 
 Adapted from Chapter 2 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

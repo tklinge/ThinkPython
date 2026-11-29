@@ -398,6 +398,10 @@ Hint: Use `arc` to write a function called `petal` that draws one flower petal.
 
 For practice with the turtle module, ask your coding assistant to write a spiral function using the same API you've been using. Full interactive prompts are in your Copilot instructions for this chapter.
 
+---
+
+← [Chapter 4: Functions](../chapter04/reading-04-functions.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 6: Conditionals and Recursion →](../chapter06/reading-06-conditionals-and-recursion.md)
+
 ## Attribution
 
 Adapted from Chapter 4 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

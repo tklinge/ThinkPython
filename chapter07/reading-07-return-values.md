@@ -752,6 +752,10 @@ Open [`exercises/ex05_gcd.py`](exercises/ex05_gcd.py) and complete the function.
 
 Hint: Use the observation that $gcd(a, b) = gcd(b, r)$, where $r$ is the remainder when $a$ is divided by $b$, with the base case $gcd(a, 0) = a$.
 
+---
+
+← [Chapter 6: Conditionals and Recursion](../chapter06/reading-06-conditionals-and-recursion.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 8: Iteration and Search →](../chapter08/reading-08-iteration-and-search.md)
+
 ## Attribution
 
 Adapted from Chapter 6 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

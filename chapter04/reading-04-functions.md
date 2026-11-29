@@ -727,6 +727,10 @@ Note: The seconds have to end up between 0 and 59! Therefore simply subtracting 
 
 The full guided exercise flow is hosted in the chapter instructions so your agent can coach interactively.
 
+---
+
+← [Chapter 3: Variables and Statements](../chapter03/reading-03-variables-and-statements.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 5: Functions and Interfaces →](../chapter05/reading-05-functions-and-interfaces.md)
+
 ## Attribution
 
 Adapted from Chapter 3 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

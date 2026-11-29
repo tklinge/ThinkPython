@@ -99,6 +99,10 @@ If Copilot does not respond, check that you are signed in to your GitHub account
 - [ ] Ran `test_setup.py` and saw the turtle window
 - [ ] Asked Copilot a question and got an answer
 
+---
+
+[Chapter guide](../README.md#chapter-guide) · [Next: Chapter 2: Programming as a Way of Thinking →](../chapter02/reading-02-programming-as-a-way-of-thinking.md)
+
 ## Attribution
 
 This chapter was written for this edition and is not derived from the original book.

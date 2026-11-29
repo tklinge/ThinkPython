@@ -757,6 +757,10 @@ clean_file('pg1184.txt', 'pg1184_cleaned.txt')
 
 After cleaning the file, run the doctest in the exercise file to count the number of lines that match your regular expression. By this count, these words appear on `223` lines of the book, so Mr. Eco might have a point.
 
+---
+
+← [Chapter 8: Iteration and Search](../chapter08/reading-08-iteration-and-search.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 10: Lists →](../chapter10/reading-10-lists.md)
+
 ## Attribution
 
 Adapted from Chapter 8 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

@@ -591,6 +591,10 @@ Open [`exercises/ex07_uses_all_from_uses_any.py`](exercises/ex07_uses_all_from_u
 
 The file includes a working `uses_any` to build on. Ask your coding assistant how to reuse `uses_any` to check whether a word uses ALL letters from a required set (allowing repeats). Be sure to test the result!
 
+---
+
+← [Chapter 7: Return Values](../chapter07/reading-07-return-values.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 9: Strings and Regular Expressions →](../chapter09/reading-09-strings-and-regular-expressions.md)
+
 ## Attribution
 
 Adapted from Chapter 7 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

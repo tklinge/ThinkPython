@@ -705,6 +705,10 @@ As a closer, try some experiments in the REPL and predict the results before you
 - What does `pop` return, and what does `remove` return?
 - What happens if you write `t = t.append(6)`? Why?
 
+---
+
+← [Chapter 9: Strings and Regular Expressions](../chapter09/reading-09-strings-and-regular-expressions.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 11: Dictionaries →](../chapter11/reading-11-dictionaries.md)
+
 ## Attribution
 
 Adapted from Chapter 9 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).

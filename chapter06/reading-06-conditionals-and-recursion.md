@@ -580,6 +580,10 @@ Ask your coding assistant to generate a program that draws a Sierpinski triangle
 
 Paste the generated program into [`exercises/ex06_sierpinski.py`](exercises/ex06_sierpinski.py) and run it in VS Code. The code is a starting place — you may need to debug it.
 
+---
+
+← [Chapter 5: Functions and Interfaces](../chapter05/reading-05-functions-and-interfaces.md) · [This chapter's exercises](exercises/) · [Examples](examples/) · [Chapter guide](../README.md#chapter-guide) · [Next: Chapter 7: Return Values →](../chapter07/reading-07-return-values.md)
+
 ## Attribution
 
 Adapted from Chapter 5 of *Think Python: How to Think Like a Computer Scientist*, 3rd edition, by [Allen B. Downey](https://allendowney.com) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
