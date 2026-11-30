@@ -523,7 +523,7 @@ An alternative is to use the modulus operator, `%`, which divides two numbers an
 45
 ```
 
-The modulus operator is more useful than it seems. For example, you can check whether one number is divisible by another—if `x % y` is zero, then `x` is divisible by `y`.
+The modulus operator is more useful than it seems. For example, you can check whether one number is divisible by another — if `x % y` is zero, then `x` is divisible by `y`.
 
 Also, you can extract the right-most digit or digits from a number. For example, `x % 10` yields the right-most digit of `x` (in base 10). Similarly `x % 100` yields the last two digits.
 
@@ -608,25 +608,25 @@ Starter prompt you can paste into chat:
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about functions precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about functions precisely.
 
 1. **Spaces vs. tabs.** Ask: "Tell me about spaces and tabs in Python." Follow up until you can explain why mixing tabs and spaces is a pitfall.
-2. **Write a `repeat` function.** Ask the VA to write a function called `repeat` that takes a string and an integer and prints the string that many times. If it uses a `for` loop, ask: "Can you do it without a `for` loop?" Compare the two versions.
-3. **Describe a function precisely.** Pick another function from this chapter and ask the VA to write it from your description. The challenge is describing it precisely enough to get what you want.
-4. **Debug `print_twice`.** Ask the VA what's wrong with a version of `print_twice` that prints `cat` instead of `string` (see the [Tracebacks](#tracebacks) section). Connect the answer to local variables and the stack diagrams.
+2. **Write a `repeat` function.** Ask your coding assistant to write a function called `repeat` that takes a string and an integer and prints the string that many times. If it uses a `for` loop, ask: "Can you do it without a `for` loop?" Compare the two versions.
+3. **Describe a function precisely.** Pick another function from this chapter and ask the assistant to write it from your description. The challenge is describing it precisely enough to get what you want.
+4. **Debug `print_twice`.** Ask the assistant what's wrong with a version of `print_twice` that prints `cat` instead of `string` (see the [Tracebacks](#tracebacks) section). Connect the answer to local variables and the stack diagrams.
 5. **`print`'s optional parameters.** Ask: "What optional parameters does the `print` function take, and what do they do?" Focus on `sep` and `end`, and try them in the REPL.
 
-### Exercise 1: print_right
+### Exercise 1: `print_right`
 
 Open [`exercises/ex01_print_right.py`](exercises/ex01_print_right.py) and complete the function.
 
 Hint: Use the `len` function, the string concatenation operator (`+`) and the string repetition operator (`*`).
 
-### Exercise 2: triangle
+### Exercise 2: `triangle`
 
 Open [`exercises/ex02_triangle.py`](exercises/ex02_triangle.py) and complete the function.
 
-### Exercise 3: rectangle
+### Exercise 3: `rectangle`
 
 Open [`exercises/ex03_rectangle.py`](exercises/ex03_rectangle.py) and complete the function.
 
@@ -712,7 +712,7 @@ d. What do you think happens if you take the `sqrt` of a negative number in Pyth
 >>> x = math.sqrt(-2)
 ```
 
-### Exercise 8: Explore round
+### Exercise 8: Explore `round`
 
 Explore the `round` function.
 

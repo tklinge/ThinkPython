@@ -41,7 +41,7 @@ The recommended extensions include:
 - Python language support and debugging
 - Pylance for fast IntelliSense
 
-Note: In current VS Code builds, GitHub Copilot Chat is bundled, so you usually do not need to install it separately. You'll sign in to it in Step 3.
+> **Note:** In current VS Code builds, GitHub Copilot Chat is bundled, so you usually do not need to install it separately. You'll sign in to it in Step 3.
 
 ## Step 3: Set Up GitHub Copilot
 

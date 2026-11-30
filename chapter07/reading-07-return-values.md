@@ -353,11 +353,11 @@ Code like that is called **scaffolding** because it is helpful for building the 
 This example demonstrates incremental development.
 The key aspects of this process are:
 
-1.  Start with a working program, make small changes, and test after every change.
+1. Start with a working program, make small changes, and test after every change.
 
-2.  Use variables to hold intermediate values so you can display and check them.
+2. Use variables to hold intermediate values so you can display and check them.
 
-3.  Once the program is working, remove the scaffolding.
+3. Once the program is working, remove the scaffolding.
 
 At any point, if there is an error, you should have a good idea where it is.
 Incremental development can save you a lot of debugging time.

@@ -12,7 +12,7 @@ In the previous chapter, we used operators to write expressions that perform ari
 
 In this chapter, you'll learn about variables and statements, the `import` statement, and the `print` function. You'll also encounter more vocabulary used to talk about programs, including "argument" and "module".
 
-**Tip:** Open a Python REPL in VS Code now and follow along — this chapter has many small expressions that are best understood by running them yourself.
+> **Tip:** Open a Python REPL in VS Code now and follow along — this chapter has many small expressions that are best understood by running them yourself.
 
 ## Variables
 
@@ -72,7 +72,7 @@ graph LR
 
 This kind of figure is called a **state diagram** because it shows what state each of the variables is in (think of it as the variable's state of mind). We'll use state diagrams throughout the book to represent a model of how Python stores variables and their values.
 
-**Tip:** If you see "mermaid" code above instead of the visualized diagram, be sure you are viewing the chapter in "Open as Preview" mode instead of looking at the source directly.
+> **Note:** If you see "mermaid" code above instead of the visualized diagram, be sure you are viewing the chapter in "Open as Preview" mode instead of looking at the source directly.
 
 ## Variable names
 
