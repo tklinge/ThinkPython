@@ -29,6 +29,19 @@ Chapter numbers below are **repository** numbers, which run one ahead of the boo
 Added: **Chapter 1 (Setup)** — VS Code, Python, and assistant configuration. It has no
 counterpart in the book; every other reading maps to a book chapter.
 
+**Every reading opens with a contents block.** Immediately under its title, an
+`**In this chapter:**` line links that file's own `## ` headings — H2s only, `## Attribution`
+included, no H3 subsections — to their anchors in the same file. The block is harvested from the
+headings rather than hand-written, which makes a heading rename a two-site edit: contents and
+headings must agree in both directions and in order, and that agreement is checked whenever a
+reading is edited.
+
+**Every reading closes the same way.** One `---`-separated line sits immediately above
+`## Attribution` — the previous chapter, this chapter's `exercises/` and `examples/` folders
+(whichever exist), the [chapter guide](README.md#chapter-guide), and the next chapter — and
+`## Attribution` stays the file's last section. Chapter 1 has no previous link; Chapter 20 has
+no next link and no `exercises/` or `examples/` folder to link.
+
 **Methods are shown in the class they belong to.** A notebook could add a method to an
 existing class with `%%add_method_to`; a markdown reading has no equivalent, and dropping the
 magic left Chapters 17–18 printing bare `def translate(self, ...)` blocks that a reader cannot
@@ -45,8 +58,9 @@ class Point:
         ...
 ```
 
-Chapters 16, 17, and 18 say so out loud ("Following along"): add each method to your own copy of
-the class and run the file — that is how the transcripts in those chapters were produced.
+Chapters 16, 17, and 18 all say so, each in its own words (Chapter 16 labels it "Following
+along"): add each method to your own copy of the class and run the file — that is how the
+transcripts in those chapters were produced.
 
 ## Exercises
 
@@ -77,6 +91,10 @@ The book's exercises are prose prompts with code to be typed in. Here each one i
   Exercise 1), and where a later chapter re-uses an earlier exercise's solution, the reading
   says so and lets you skip (Chapter 16's `is_after`, which displays the Chapter 15 Exercise 2
   answer).
+- Not every numbered exercise has a scaffold file — the numbering skips where the exercise is a
+  REPL or turtle drill rather than a function to write — and the reading says so where the
+  omission could puzzle you: Chapter 8's Exercise 6 states plainly that it has no scaffold,
+  because it is the REPL route to Exercise 5.
 
 ## Worked examples
 
@@ -117,6 +135,13 @@ This is the part with no counterpart in the original, and the reason the edition
   coach may read and may check your work against, but never show or paste. Chapters 4, 5, 6, and
   7 previously had none — Chapter 4's coach could only eyeball your `bottle_verse`; now it
   checks it.
+- **A reference solution has to run.** Several composed an earlier exercise's helper by name,
+  which runs only if something else already defined it; Chapter 9 Exercise 4, Chapter 12
+  Exercise 6, and Chapter 14 Exercise 3 now carry standalone copies of the helpers they call
+  (`check_word`, `word_distance` and `build_anagram_dict`, `md5_digest`) so the coach can run a
+  block on its own before judging your code against it. And a note that had told the coach the
+  Chapter 8 `uses_only` / `uses_all` copies were case-sensitive was wrong — they `.lower()` both
+  sides — so the coaching notes now describe what the shipped code actually does.
 - **Doctests, not the model, render the verdict** on your code.
 - These are prompt-level guardrails, not enforced sandboxing — they shape what a well-behaved
   assistant does. A determined learner can still ask for the answer; the scaffolds just make the
@@ -125,6 +150,9 @@ This is the part with no counterpart in the original, and the reason the edition
   still carried the book's `while`-loop chapter, which this reading does not cover; Chapter 19
   now distinguishes `word_extras.uses_none` (the `any()` version the reading teaches) from
   Exercise 1's set-based answer; Chapter 20 agrees with its reading on the three R's.
+- One word for the tool: the abbreviation `coding agent (the "VA")` is gone from the readings,
+  which now introduce it as a **coding assistant**; Downey's own "virtual assistant" — his name
+  for the same tool in the exercises he wrote — stays as he wrote it.
 
 ## Corrections to the original's listings and claims
 
@@ -137,19 +165,24 @@ current Python prints. The text changed where they disagreed:
   transcripts now quote current messages (`invalid decimal literal` for `76trombones`), with a
   note that the wording after `SyntaxError:` depends on your Python version.
 - **Ch. 4:** `math.sqrt(5)` printed the pre-3.11 17-digit repr (`2.2360679774997898`); current
-  Python shows `2.23606797749979`.
+  Python shows `2.23606797749979`. The block now opens with the `import math` it needs, so it
+  runs as printed.
 - **Ch. 6:** `math.log10(0)` now reports `ValueError: expected a positive input`; the
   `IndentationError` transcript no longer shows a `^` caret or an indented `File` line; and
   "almost 3000 frames" on the stack became the default limit of ~1000.
 - **Ch. 7:** the incremental-development transcripts for `distance` now show the `0.0` a REPL
   displays for the placeholder return value; the original showed the `print` output only, so the
-  session a learner typed did not match the page.
+  session a learner typed did not match the page. The `factorial(3)` transcript now shows the `6`
+  the REPL echoes back once the trace finishes printing, and a note tells the reader that a
+  traceback's `File "..."` line depends on how the code was run.
 - **Ch. 9:** the find-and-replace transcript closes the writer before counting names in the new
   file. Without `writer.close()` the buffer is not flushed and the count that follows is
   unreachable — the page says 207, an unclosed file yields 160. Also `fruit[1.5]` now quotes the
   Python 3.11+ message (`string indices must be integers, not 'float'`).
 - **Ch. 10:** `''.join(reversed('parrot'))` returns `'torrap'`, not the `'torrpa'` the original
   prints.
+- **Ch. 10:** the opening preview linked "objects" to Chapter 9, which has no objects section;
+  the link is gone, since Chapter 10 covers objects and aliasing itself.
 - **Ch. 13:** the `random.choice` transcript on a dictionary now shows a real
   `KeyError: 3341` rather than a bare `KeyError`.
 - **Ch. 14:** the f-string transcript that interpolates a list and a dictionary now shows what
@@ -169,9 +202,14 @@ current Python prints. The text changed where they disagreed:
   with y down) — which is why the raw-coordinate calls draw flipped relative to the diagrams.
 - **Ch. 18:** the Kangaroo exercise had lost the mutable-default bug it exists to teach, an
   casualty of adding annotations. Restored.
-- **Ch. 19:** the failing-`unittest` traceback now shows `File "<stdin>"`, which is what a REPL
-  reports; and the argument-packing `mean` cross-reference points at Chapter 12, where it is
+- **Ch. 19:** the failing-`unittest` traceback shows `File "<stdin>"`, which is what a piped run
+  reports (a current interactive REPL names the input differently — the readings now say so);
+  and the argument-packing `mean` cross-reference points at Chapter 12, where it is
   defined.
+- **Ch. 19:** three back-references named chapters that do not teach what they are cited for —
+  the classic survivor of the book-vs-repository numbering offset. "Chapter 9" stood for the
+  word-list `append` loop, which is Chapter 10's "Making a word list", and twice for `uses_none`,
+  which is Chapter 8 Exercise 1; each now names the chapter that teaches it.
 - **Ch. 6 and Ch. 10:** exercise headings mislabeled relative to their content, and
   `pop_first`'s parameter now annotated `list[str]`.
 - Cross-references corrected throughout (Ch. 19's `subtract` → Ch. 13, Ch. 20's debugging tools →
