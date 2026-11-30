@@ -11,7 +11,7 @@
 · [Exercises](#exercises) · [Attribution](#attribution)
 
 This chapter presents one of Python's most useful built-in types, lists.
-You will also learn more about [objects](../chapter09/reading-09-strings-and-regular-expressions.md) and what can happen when multiple variables refer to the same object.
+You will also learn more about objects and what can happen when multiple variables refer to the same object.
 
 In the exercises at the end of the chapter, we'll make a word list and use it to search for special words like palindromes and anagrams.
 
@@ -634,7 +634,7 @@ These are worked examples, not exercise solutions.
 
 ## Exercises
 
-### Exercise 1: Ask a Virtual Assistant (accuracy reminder)
+### Exercise 1: Ask a virtual assistant (accuracy reminder)
 
 For practice, try asking your coding assistant where the words "contrafibularities" and "anaspeptic" come from. You may get different answers depending on the model. This is a reminder that assistants can be wrong — always check their results. If you get stuck on exercises, ask for help but remember to test the results. Full interactive prompts are in your Copilot instructions.
 

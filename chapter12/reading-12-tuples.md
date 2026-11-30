@@ -654,10 +654,10 @@ These are worked examples, not exercise solutions.
 
 ### Virtual assistant exercises
 
-The exercises in this chapter are more challenging than previous chapters, so it's a good idea to practice getting help from your coding agent (the "VA").
+The exercises in this chapter are more challenging than previous chapters, so it's a good idea to practice getting help from your coding assistant.
 
 1. **Are tuples always hashable?** Ask: "Are Python tuples always hashable?" Push until you can explain *when* a tuple is hashable, then test the answer by trying to use a tuple that contains a list as a dictionary key.
-2. **Strategy for difficult problems.** Ask the VA to help you break a big problem into small functions; test each function, then compose them. This is the incremental development strategy from [Chapter 7](../chapter07/reading-07-return-values.md), applied to the harder problems in this chapter.
+2. **Strategy for difficult problems.** Ask the assistant to help you break a big problem into small functions; test each function, then compose them. This is the incremental development strategy from [Chapter 7](../chapter07/reading-07-return-values.md), applied to the harder problems in this chapter.
 
 You'll find that the assistant may not get everything right on the first try, giving you practice refining prompts.
 
@@ -717,7 +717,7 @@ For example, `'a'` shifted by 2 is `'c'` and `'z'` shifted by 1 is `'a'`.
 
 Open [`exercises/ex02_shift_word.py`](exercises/ex02_shift_word.py) and complete the function.
 
-Hints: Use the modulus operator to wrap around from `'z'` back to `'a'`.
+Hint: Use the modulus operator to wrap around from `'z'` back to `'a'`.
 Loop through the letters of the word, shift each one, and append the result to a list of letters.
 Then use `join` to concatenate the letters into a string.
 

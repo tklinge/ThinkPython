@@ -692,10 +692,10 @@ If you want to see the chapter's concepts as runnable programs, try the three pr
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the topics in this chapter precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the topics in this chapter precisely.
 
 1. **Ephemeral vs persistent programs.** Ask: "What is the difference between an ephemeral program and a persistent program?" Follow up until you can explain where each kind keeps its data.
-2. **Examples of persistent programs.** Ask your VA to name some persistent programs and explain how each one keeps its data. See if you can think of one it missed.
+2. **Examples of persistent programs.** Ask your assistant to name some persistent programs and explain how each one keeps its data. See if you can think of one it missed.
 3. **Relative vs absolute paths.** Ask: "What's the difference between a relative path and an absolute path?" Then run `os.getcwd()` and `os.path.abspath` on a file in this chapter and connect the answer to the output.
 4. **`load` vs `safe_load`.** Ask: "Why does the `yaml` module have both `load` and `safe_load`?" Push until you can explain the security difference.
 5. **Shelf file layout.** Ask: "How does `shelve` store its data on disk?" Compare the answer with what `os.listdir` shows in this chapter, and ask what the legacy `.dat` and `.dir` suffixes meant.

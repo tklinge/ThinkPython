@@ -588,7 +588,7 @@ Hint: There is a similarity between `uses_only` and `uses_all` you can take adva
 
 ### Exercise 6: uses_all from uses_only
 
-If you got stuck on the previous question, try asking your coding assistant how to reuse `uses_only` to write `uses_all`. Swap the arguments to see the connection.
+If you got stuck on the previous question, try asking your coding assistant how to reuse `uses_only` to write `uses_all`. Swap the arguments to see the connection. There's no scaffold for this one — it is the REPL route to Exercise 5.
 
 Use `run_doctests` to check the answer.
 

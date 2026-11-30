@@ -579,7 +579,7 @@ These are worked examples, not exercise solutions.
 
 ## Exercises
 
-**Warm-up (coding assistant):** For practice, ask your coding assistant why dictionary keys must be hashable, and try creating a set from a list of strings. Full interactive prompts are in your Copilot instructions.
+**Warm-up:** For practice, ask your coding assistant why dictionary keys must be hashable, and try creating a set from a list of strings. Full interactive prompts are in your Copilot instructions.
 
 ### Exercise 1: value_counts with get
 

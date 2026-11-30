@@ -824,7 +824,7 @@ If you want to see the chapter's concepts as runnable programs, try the three pr
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the algorithms in this chapter precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the algorithms in this chapter precisely.
 
 1. **Rewrite `add_bigram` with `setdefault`.** Copy the `add_bigram` function and ask: "Can you rewrite this using the `setdefault` method?" Discuss how `d.setdefault(key, []).append(value)` replaces the `if key not in d: d[key] = []` pattern.
 2. **How does Markov generation work?** Ask: "How does Markov chain text generation work?" Connect the answer to this chapter's implementation, and discuss how the algorithms coding assistants use are similar in many ways — at a much larger scale.
