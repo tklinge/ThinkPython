@@ -566,10 +566,10 @@ If you'd like to see the world on screen, run `examples/arcade_screen.py` in the
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
 
 1. **Making objects immutable.** Ask "How do I make a Python object immutable?" and discuss the options (such as `namedtuple` or `dataclasses(frozen=True)`) — they're beyond the book's scope, but good to know.
-2. **Getting help with the Point/Line/Rectangle exercises.** When you ask the VA for help with these exercises, include the class definitions for `Point`, `Line`, and `Rectangle` in your prompt so it generates code that matches your API.
+2. **Getting help with the Point/Line/Rectangle exercises.** When you ask the assistant for help with these exercises, include the class definitions for `Point`, `Line`, and `Rectangle` in your prompt so it generates code that matches your API.
 
 Full interactive prompts are in your Copilot instructions for this chapter.
 

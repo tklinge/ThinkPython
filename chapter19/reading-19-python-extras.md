@@ -920,7 +920,7 @@ If you want to see all the concepts from this chapter in action, run the example
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
 
 1. **Topic exploration.** Ask about any of these topics: set and `Counter` methods/operations, list comprehensions vs generator expressions, `namedtuple` vs classes, packing/unpacking keyword arguments, `unittest` test discovery, common `unittest.TestCase` methods, and doctest vs `unittest` pros and cons.
 2. **Understanding `unittest.main`.** Ask the assistant to explain how `unittest.main(argv=[''], verbosity=0, exit=False)` works — why each of those arguments is there (no `sys.argv` parsing, silent output, and no exiting the script).

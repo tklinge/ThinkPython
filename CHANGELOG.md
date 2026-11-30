@@ -31,10 +31,10 @@ counterpart in the book; every other reading maps to a book chapter.
 
 **Methods are shown in the class they belong to.** A notebook could add a method to an
 existing class with `%%add_method_to`; a markdown reading has no equivalent, and dropping the
-magic left Chapters 17-18 printing bare `def translate(self, ...)` blocks that a reader cannot
+magic left Chapters 17–18 printing bare `def translate(self, ...)` blocks that a reader cannot
 attach to `Point` by typing them in, and Chapter 16 reprinting `class Time:` with one method in
 it — which, typed into a REPL, replaces the class and quietly loses `__str__`. Now every such
-listing in Chapters 16-19 shows the new method indented inside a `class X:` header whose first
+listing in Chapters 16–19 shows the new method indented inside a `class X:` header whose first
 body line is a comment standing in for the code you already have:
 
 ```python

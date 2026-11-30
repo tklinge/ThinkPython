@@ -653,7 +653,7 @@ If you want to see all the concepts from this chapter in action, run the example
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
 
 1. **OOP pros and cons.** Ask about the pros and cons of object-oriented programming, what "favor composition over inheritance" means, the Liskov substitution principle, and whether Python is truly object-oriented.
 2. **Totally ordered sets.** Ask "What are the requirements for a set to be totally ordered?" and connect the answer to the comparison methods you defined on `Card` (`__eq__`, `__lt__`, `__le__`, …).
@@ -661,7 +661,7 @@ These short exercises are best done by talking to your coding agent (the "VA"). 
 
 Full interactive prompts are in your Copilot instructions for this chapter.
 
-### Exercise 1: Trick.find_winner
+### Exercise 1: `Trick.find_winner`
 
 In contract bridge, a "trick" is a round of play in which each of four players plays one card. To represent those cards, we'll define a class that inherits from `Deck`.
 
@@ -689,7 +689,7 @@ Write a `Trick` method called `find_winner` that loops through the cards in the 
 
 Open [`exercises/ex01_find_winner.py`](exercises/ex01_find_winner.py) and complete the method. Its doctests include the example above — the index of the winning card is `2` — plus a trick where no one follows the led suit.
 
-### Exercise 2: PokerHand.has_flush
+### Exercise 2: `PokerHand.has_flush`
 
 The next few exercises ask you to write methods that classify poker hands. We'll use a `PokerHand` class to represent poker hands. It provides two methods that will help with the exercises. `get_suit_counts` loops through the cards in the `PokerHand`, counts the number of cards in each suit, and returns a dictionary that maps from each suit code to the number of times it appears. `get_rank_counts` does the same thing with the ranks of the cards.
 
@@ -697,7 +697,7 @@ Write a method called `has_flush` that checks whether a hand has a "flush" — t
 
 Open [`exercises/ex02_has_flush.py`](exercises/ex02_has_flush.py) and complete the method. The file includes the `PokerHand` class with the two helpers, and its doctests use a hand of five Clubs (which contains a flush) and a hand with three Clubs and two other suits (which doesn't).
 
-### Exercise 3: PokerHand.has_straight
+### Exercise 3: `PokerHand.has_straight`
 
 Write a method called `has_straight` that checks whether a hand contains a straight, which is a set of five cards with consecutive ranks. For example, if a hand contains ranks `5`, `6`, `7`, `8`, and `9`, it contains a straight.
 
@@ -705,7 +705,7 @@ An Ace can come before a two or after a King, so `Ace`, `2`, `3`, `4`, `5` is a 
 
 Open [`exercises/ex03_has_straight.py`](exercises/ex03_has_straight.py) and complete the method. The file starts from an outline with the Ace-counting lines already in place, and its doctests use a 10-to-Ace hand (a straight) and the mixed hand from the previous exercise (not a straight).
 
-### Exercise 4: PokerHand.has_straightflush
+### Exercise 4: `PokerHand.has_straightflush`
 
 A hand has a straight flush if it contains a set of five cards that are both a straight and a flush — that is, five cards of the same suit with consecutive ranks. Write a `PokerHand` method that checks whether a hand has a straight flush.
 
@@ -713,7 +713,7 @@ Open [`exercises/ex04_has_straightflush.py`](exercises/ex04_has_straightflush.py
 
 Note that it is not enough to check whether a hand has a straight and a flush. To see why, consider a hand containing `2 of Clubs`, `3 of Clubs`, `4 of Hearts`, `5 of Spades`, `7 of Clubs`, `6 of Clubs`, and `9 of Clubs`: it contains a straight and a flush, but they are not the same five cards. The file's doctests include this hand, along with the 10-to-Ace Clubs hand (a straight flush) and the mixed hand.
 
-### Exercise 5: PokerHand.check_sets and has_pair
+### Exercise 5: `PokerHand.check_sets` and `has_pair`
 
 A poker hand has a pair if it contains two or more cards with the same rank. We'll start by writing a general-purpose method called `check_sets` that checks whether a hand contains sets of cards with specific sizes. Then we'll use it to write `has_pair`.
 
@@ -721,7 +721,7 @@ A poker hand has a pair if it contains two or more cards with the same rank. We'
 
 Open [`exercises/ex05_check_sets.py`](exercises/ex05_check_sets.py) and complete the method. `has_pair` is already written in the file — it composes `check_sets`. Its doctests use a hand with a pair of 2s, the mixed hand, and the 10-to-Ace hand.
 
-### Exercise 6: PokerHand.has_full_house
+### Exercise 6: `PokerHand.has_full_house`
 
 A hand has a full house if it contains three cards of one rank and two cards of another rank. Write a `PokerHand` method that checks whether a hand has a full house.
 

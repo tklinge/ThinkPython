@@ -524,10 +524,10 @@ The worked examples in [examples/](examples/) combine this chapter's concepts wi
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
 
 1. **Static vs. instance methods.** Ask about the difference between an instance method and a static method, and why static methods are called "static."
-2. **Code transformation.** Ask the VA to rewrite a standalone function — such as `subtract_time` from the previous chapter — as a method of the `Time` class, and discuss how the first parameter becomes `self` (and the `@staticmethod` decorator it may suggest).
+2. **Code transformation.** Ask the assistant to rewrite a standalone function — such as `subtract_time` from the previous chapter — as a method of the `Time` class, and discuss how the first parameter becomes `self` (and the `@staticmethod` decorator it may suggest).
 3. **Decorators (optional exploration).** Ask what a decorator is in Python, and have it explain `@staticmethod`.
 
 Full interactive prompts are in your Copilot instructions for this chapter.

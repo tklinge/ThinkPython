@@ -568,13 +568,13 @@ A way of developing programs with more careful planning than prototype and patch
 
 ## Code Exploration
 
-The worked examples in [examples/](examples/) combine this chapter's concepts with earlier material, framed as the night shift at a bus depot. [`depot_clocks.py`](examples/depot_clocks.py) is a small time-arithmetic library built on the chapter's `Time` class — `make_time`-style construction, `print_time` with f-string formatting, base-60 conversion to and from integers (Chapters 7 and 12 combined), a design-first pure `add_time`, a `check_time` validator that returns error strings, and the `describe_object` debugging helper. [`shared_probe.py`](examples/shared_probe.py) shows aliasing, `copy.copy` (shallow), and `deepcopy` on a class with a nested list attribute — two clerks, one bay's temperature probe — and [`fare_desk.py`](examples/fare_desk.py) pairs a pure and an impure function over one small class, with the impure one labelled as such in its docstring. Run each with `python3 examples/<filename>`.
+The worked examples in [examples/](examples/) combine this chapter's concepts with earlier material, framed as the night shift at a bus depot. [`depot_clocks.py`](examples/depot_clocks.py) is a small time-arithmetic library built on the chapter's `Time` class — `make_time`-style construction, `print_time` with f-string formatting, base-60 conversion to and from integers (Chapters 7 and 12 combined), a design-first pure `add_time`, a `check_time` validator that returns error strings, and the `describe_object` debugging helper. [`shared_probe.py`](examples/shared_probe.py) shows aliasing, `copy.copy` (shallow), and `deepcopy` on a class with a nested list attribute — two clerks, one bay's temperature probe — and [`fare_desk.py`](examples/fare_desk.py) pairs a pure and an impure function over one small class, with the impure one labeled as such in its docstring. Run each with `python3 examples/<filename>`.
 
 ## Exercises
 
 ### Virtual assistant exercises
 
-These short exercises are best done by talking to your coding agent (the "VA"). Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
+These short exercises are best done by talking to your coding assistant. Ask each question, then push back until the answer makes sense — the goal is to practice describing and reasoning about the concepts in this chapter precisely.
 
 1. **OOP vocabulary.** Ask about class vs type, object vs instance, variable vs attribute, and pure vs impure functions. You'll likely see `__init__` methods — if they make sense to you, use them; otherwise, we'll cover them in upcoming chapters.
 2. **f-string format specifiers.** Ask what format specifiers can be used in a Python f-string, and explore examples like `{x:.2f}`, `{x:>10}`, and `{name:^20}` in the REPL.
@@ -582,7 +582,7 @@ These short exercises are best done by talking to your coding agent (the "VA"). 
 
 Full interactive prompts are in your Copilot instructions for this chapter.
 
-### Exercise 1: subtract_time
+### Exercise 1: `subtract_time`
 
 Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds — assuming that they are two times during the same day.
 
@@ -590,7 +590,7 @@ Open [`exercises/ex01_subtract_time.py`](exercises/ex01_subtract_time.py) and co
 
 Hint: You can use `time_to_int` to convert each `Time` to seconds, then subtract.
 
-### Exercise 2: is_after
+### Exercise 2: `is_after`
 
 Write a function called `is_after` that takes two `Time` objects and returns `True` if the first time is later in the day than the second, and `False` otherwise.
 
@@ -612,7 +612,7 @@ Open [`exercises/ex03_date_class.py`](exercises/ex03_date_class.py) and complete
 
 Hint: You might find it useful to write a function called `date_to_tuple` that takes a `Date` object and returns a tuple that contains its attributes in year, month, day order.
 
-### Exercise 4: make_copy and add_seconds
+### Exercise 4: `make_copy` and `add_seconds`
 
 1. Write a function called `make_copy` that takes a `Time` object and returns a copy of it — a different object with the same attribute values — using `copy.copy`.
 
