@@ -14,7 +14,7 @@ Or sometimes I put the second one into an exercise.
 Now I want to go back for some of the good bits that got left behind.
 Python provides a number of features that are not really necessary — you can write good code without them — but with them you can write code that's more concise, readable, or efficient, and sometimes all three.
 
-Here are versions of the `Card`, `Deck`, and `Hand` classes from Chapter 18, which we will use in some examples in this chapter.
+Here are versions of the `Card`, `Deck`, and `Hand` classes from [Chapter 18](../chapter18/reading-18-inheritance.md), which we will use in some examples in this chapter.
 
 ```python
 class Card:
@@ -71,7 +71,7 @@ class Hand(Deck):
         self.cards = []
 ```
 
-Note that `Hand` overrides `Deck.__init__` — it doesn't require a `cards` argument and starts with an empty hand. Also note that this edition renames Chapter 18's `take_card` and `put_card` to `pop_card` and `add_card` — same behavior, new names.
+Note that `Hand` overrides `Deck.__init__` — it doesn't require a `cards` argument and starts with an empty hand. Also note that this edition renames [Chapter 18](../chapter18/reading-18-inheritance.md)'s `take_card` and `put_card` to `pop_card` and `add_card` — same behavior, new names.
 
 ## Sets
 
@@ -120,7 +120,7 @@ Or if you create a set with a sequence that contains duplicates, the result cont
 ```
 
 Some of the exercises in this book can be done concisely and efficiently with sets.
-For example, here is a solution to an exercise in Chapter 11 that uses a dictionary to check whether there are any duplicate elements in a sequence.
+For example, here is a solution to an exercise in [Chapter 11](../chapter11/reading-11-dictionaries.md) that uses a dictionary to check whether there are any duplicate elements in a sequence.
 
 ```python
 def has_duplicates(t: list) -> bool:
@@ -196,7 +196,7 @@ For example, `<=` checks whether one set is a subset of another, including the p
 True
 ```
 
-With these operators, we can use sets to do some of the exercises in Chapter 8.
+With these operators, we can use sets to do some of the exercises in [Chapter 8](../chapter08/reading-08-iteration-and-search.md).
 For example, here's a version of `uses_only` that uses a loop.
 
 ```python
@@ -251,7 +251,7 @@ Instead, they return `0`.
 0
 ```
 
-We can use `Counter` objects to solve one of the exercises from Chapter 10, which asks for a function that takes two words and checks whether they are anagrams — that is, whether the letters from one can be rearranged to spell the other.
+We can use `Counter` objects to solve one of the exercises from [Chapter 10](../chapter10/reading-10-lists.md), which asks for a function that takes two words and checks whether they are anagrams — that is, whether the letters from one can be rearranged to spell the other.
 
 Here's a solution using `Counter` objects.
 
@@ -464,7 +464,7 @@ The expression inside the brackets specifies the elements of the list, and the `
 The syntax of a list comprehension might seem strange, because the loop variable — `word` in this example — appears in the expression before we get to its definition.
 But you get used to it.
 
-As another example, in [Chapter 9](../chapter09/reading-09-strings-and-regular-expressions.md) we used this loop to read words from a file and append them to a list.
+As another example, in [Chapter 10](../chapter10/reading-10-lists.md) we used this loop to read words from a file and append them to a list.
 
 ```text
 >>> word_list = []
@@ -552,7 +552,7 @@ True
 ```
 
 That example isn't very useful because it does the same thing as the `in` operator.
-But we could use `any` to write concise solutions to some of the exercises in [Chapter 9](../chapter09/reading-09-strings-and-regular-expressions.md). For example, we can write `uses_none` like this.
+But we could use `any` to write concise solutions to some of the exercises in [Chapter 8](../chapter08/reading-08-iteration-and-search.md). For example, we can write `uses_none` like this.
 
 ```python
 def uses_none(word: str, forbidden: str) -> bool:
@@ -929,7 +929,7 @@ Full interactive prompts are in your Copilot instructions for this chapter.
 
 ### Exercise 1: Set-based `uses_none`
 
-One of the exercises in Chapter 9 asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
+One of the exercises in [Chapter 8](../chapter08/reading-08-iteration-and-search.md) asks for a function called `uses_none` that takes a word and a string of forbidden letters, and returns `True` if the word does not use any of the letters. Here's a solution.
 
 ```python
 def uses_none(word: str, forbidden: str) -> bool:
@@ -979,7 +979,7 @@ If you invoke `partition` and print the results, each hand should contain cards 
 
 ### Exercise 4: Fibonacci with conditional expressions
 
-Here's the function from Chapter 11 that computes Fibonacci numbers.
+Here's the function from [Chapter 11](../chapter11/reading-11-dictionaries.md) that computes Fibonacci numbers.
 
 ```python
 def fibonacci(n: int) -> int:

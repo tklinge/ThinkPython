@@ -11,7 +11,7 @@
 · [Additional Resources](#additional-resources) · [Summary Checklist](#summary-checklist)
 · [Attribution](#attribution)
 
-This chapter gets your machine, editor, and coding assistant ready. After it, you'll start writing your first Python in Chapter 2.
+This chapter gets your machine, editor, and coding assistant ready. After it, you'll start writing your first Python in [Chapter 2](../chapter02/reading-02-programming-as-a-way-of-thinking.md).
 
 ## Prerequisites
 

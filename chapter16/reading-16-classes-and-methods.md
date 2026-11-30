@@ -208,7 +208,7 @@ To invoke it, we need a `Time` instance.
 
 As one more example, let's write `is_after` as a method.
 Here's the `is_after` function, which is a solution to an exercise in the previous chapter.
-If you solved Chapter 15's Exercise 2, you already have this function — skip ahead to the method version below. Otherwise, use it as a reference and try the exercise before reading on.
+If you solved [Chapter 15](../chapter15/reading-15-classes-and-functions.md)'s Exercise 2, you already have this function — skip ahead to the method version below. Otherwise, use it as a reference and try the exercise before reading on.
 
 ```python
 def is_after(t1: Time, t2: Time) -> bool:
