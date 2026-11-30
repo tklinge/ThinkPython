@@ -410,6 +410,7 @@ golden = (math.sqrt(5) + 1) / 2
 When you call a function in interactive mode, Python displays the result:
 
 ```text
+>>> import math
 >>> math.sqrt(5)
 2.23606797749979
 ```

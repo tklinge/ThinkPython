@@ -98,6 +98,8 @@ Traceback (most recent call last):
 NameError: name 'area' is not defined
 ```
 
+The `File "..."` line in a traceback names where Python read the code from, so it depends on how you ran it — a saved file shows its own name, a piped run and Python before 3.13 say `<stdin>`, and a current interactive REPL says `<python-input-0>` — but the line worth reading is always the last one.
+
 `area` is a local variable in a function, so we can't access it from outside the function.
 
 ## And some have None
@@ -665,6 +667,7 @@ the output. Here is the result of `factorial(3)`:
      returning 1
          returning 2
              returning 6
+6
 ```
 
 If you are confused about the flow of execution, this kind of output can be helpful.
