@@ -510,13 +510,13 @@ Open [`exercises/ex01_modulus_time.py`](exercises/ex01_modulus_time.py) and comp
 
 You can read more about the `time` module at <https://docs.python.org/3/library/time.html>.
 
-### Exercise 2: Triangle test (is_triangle)
+### Exercise 2: Triangle test (`is_triangle`)
 
 Open [`exercises/ex02_is_triangle.py`](exercises/ex02_is_triangle.py) and complete the function.
 
 Hint: Use a chained conditional.
 
-### Exercise 3: Stack diagram for recurse
+### Exercise 3: Stack diagram for `recurse`
 
 What is the output of the following program? Draw a stack diagram that
 shows the state of the program when it prints the result.
@@ -552,7 +552,7 @@ __main__
 Each recursive call decrements `n` by 1 and adds the current `n` to `s`. So `s` accumulates 3 + 2 + 1 = 6.
 </details>
 
-### Exercise 4: Fractal tree (fractal_tree)
+### Exercise 4: Fractal tree (`fractal_tree`)
 
 The following exercises use the `turtle` module, described in [Chapter 5](../chapter05/reading-05-functions-and-interfaces.md).
 

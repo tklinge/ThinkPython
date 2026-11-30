@@ -79,7 +79,7 @@ File: `exercises/ex04_pie_chart.py`. Guide the learner to design `triangle(radiu
 ### Exercise 5: Flower
 File: `exercises/ex05_flower.py`. Guide the learner to build `petal(radius, angle)` from two `arc` calls, then loop petals in `flower`. Encourage experimentation with the parameters until the drawing resembles the example image. The file includes the chapter's `arc` helper.
 
-### Exercise 6: Ask a Virtual Assistant
+### Exercise 6: Ask a virtual assistant
 
 See VA Exercises above. Guide the learner through VA 1 (writing a spiral) as the primary interactive task.
 

@@ -573,7 +573,7 @@ These short exercises are best done by talking to your coding assistant. Ask eac
 
 Full interactive prompts are in your Copilot instructions for this chapter.
 
-### Exercise 1: Line.__eq__
+### Exercise 1: `Line.__eq__`
 
 Write an `__eq__` method for the `Line` class that returns `True` if the `Line` objects refer to `Point` objects that are equivalent, in either order.
 
@@ -581,19 +581,19 @@ Open [`exercises/ex01_line_eq.py`](exercises/ex01_line_eq.py) and complete the m
 
 Equivalence should always be transitive — that is, if `line_a` and `line_b` are equivalent, and `line_a` and `line_c` are equivalent, then `line_b` and `line_c` should also be equivalent.
 
-### Exercise 2: Line.midpoint
+### Exercise 2: `Line.midpoint`
 
 Write a `Line` method called `midpoint` that computes the midpoint of a line segment and returns the result as a `Point` object.
 
 Open [`exercises/ex02_line_midpoint.py`](exercises/ex02_line_midpoint.py) and complete the method. Its doctests encode the reading's test examples: the midpoint of `(0, 0)` to `(300, 0)` is `Point(150.0, 0.0)`, and of `(0, 0)` to `(0, 150)` is `Point(0.0, 75.0)`.
 
-### Exercise 3: Rectangle.midpoint
+### Exercise 3: `Rectangle.midpoint`
 
 Write a `Rectangle` method called `midpoint` that finds the point in the center of a rectangle and returns the result as a `Point` object.
 
 Open [`exercises/ex03_rectangle_midpoint.py`](exercises/ex03_rectangle_midpoint.py) and complete the method. Its doctest encodes the reading's example: the center of a 100×80 rectangle at corner `(30, 20)`.
 
-### Exercise 4: Rectangle.make_cross
+### Exercise 4: `Rectangle.make_cross`
 
 Write a `Rectangle` method called `make_cross` that:
 

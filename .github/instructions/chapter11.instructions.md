@@ -63,7 +63,7 @@ Tone: patient, practical, and encouraging.
 - Prompt: "How do I make a Python set from a list of strings and check whether a string is an element of the set?"
 - Coach: `word_set = set(word_list)` and `word in word_set`. Connect to the reading's section that stores words as dictionary keys for an efficient `in` check — a set does the same job directly.
 
-### Exercise 1: value_counts with get
+### Exercise 1: `value_counts` with `get`
 File: `exercises/ex01_value_counts_get.py`. Guide the learner to replace the if statement with a single assignment built with `get(letter, 0)` (the exact line is in the Reference Solutions). Note the doctest expects keys in first-seen order (same as the reading's value_counts).
 
 ### Exercise 2: Words with no repeated letters
@@ -97,7 +97,7 @@ If the learner asks about topics beyond this chapter (tuples, classes, file I/O,
 
 None of these solutions depends on helper functions from the reading, so no helpers are included.
 
-### Exercise 1: `value_counts_get` (`exercises/ex01_value_counts_get.py`)
+### Exercise 1: `value_counts` with `get` (`exercises/ex01_value_counts_get.py`)
 
 ```python
 def value_counts_get(string: str) -> dict[str, int]:
@@ -114,7 +114,7 @@ def value_counts_get(string: str) -> dict[str, int]:
     return counter
 ```
 
-### Exercise 2: `has_duplicates` (`exercises/ex02_has_duplicates.py`)
+### Exercise 2: Words with no repeated letters (`exercises/ex02_has_duplicates.py`)
 
 ```python
 def has_duplicates(t: list) -> bool:
@@ -139,7 +139,7 @@ def has_duplicates(t: list) -> bool:
 
 Capstone: the reading's loop finds words longer than 12 letters with no repeated letters (compare with the `unpredictably` guess).
 
-### Exercise 3: `find_repeats` (`exercises/ex03_find_repeats.py`)
+### Exercise 3: Find repeats (`exercises/ex03_find_repeats.py`)
 
 ```python
 def find_repeats(counter: dict) -> list:
@@ -161,7 +161,7 @@ def find_repeats(counter: dict) -> list:
     return repeats
 ```
 
-### Exercise 4: `add_counters` (`exercises/ex04_add_counters.py`)
+### Exercise 4: Add counters (`exercises/ex04_add_counters.py`)
 
 ```python
 def add_counters(counter1: dict, counter2: dict) -> dict:
@@ -180,7 +180,7 @@ def add_counters(counter1: dict, counter2: dict) -> dict:
     return result
 ```
 
-### Exercise 5: `is_interlocking` (`exercises/ex05_is_interlocking.py`)
+### Exercise 5: Interlocking words (`exercises/ex05_is_interlocking.py`)
 
 ```python
 def is_interlocking(word: str, word_set: dict[str, int]) -> bool:

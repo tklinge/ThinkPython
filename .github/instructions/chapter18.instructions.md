@@ -88,7 +88,7 @@ File: `exercises/ex07_kangaroo.py`. Have the learner run it first — both pouch
 
 ## Common Pitfalls
 
-- **Mutable default arguments**: `def __init__(self, contents=[])` creates the list ONCE at function definition time. All instances share it. Fix: `contents=None`, then `self.contents = contents or []`.
+- **Mutable default arguments**: `def __init__(self, contents=[])` creates the list ONCE at function definition time. All instances share it. Have the learner demonstrate the sharing with two instances (put something in one pouch, look in the other). The concrete fix is the Exercise 7 entry of `## Reference Solutions` — don't reveal it before the learner has found the bug themselves.
 - **MRO confusion**: When multiple parents are involved, Python uses C3 linearization. Guide toward `type(obj).mro()` to see the order.
 - **`super()` not covered**: The reading doesn't cover `super()`. If learners ask, note it's a follow-up topic.
 - **Override vs extend**: Overriding a parent method completely replaces it. Extending calls the parent version first. Clarify the difference.
@@ -195,7 +195,9 @@ The scaffold pre-fills the Ace bookkeeping (note it stores `0` for absent Ace po
         return False
 ```
 
-### Exercise 5: `PokerHand.check_sets` (`has_pair` is pre-written in the scaffold)
+### Exercise 5: `PokerHand.check_sets` and `has_pair`
+
+(`has_pair` is pre-written in the scaffold — it composes `check_sets`.)
 
 ```python
     def check_sets(self, *need_list: int) -> bool:
@@ -222,7 +224,7 @@ The scaffold pre-fills the Ace bookkeeping (note it stores `0` for absent Ace po
         return self.check_sets(3, 2)
 ```
 
-### Exercise 7: Kangaroo (the fix)
+### Exercise 7: Kangaroo (cautionary tale) — `Kangaroo.__init__`
 
 The bug is the mutable default argument `contents=[]` (created once at function-definition time and shared by every instance). The fix:
 

@@ -82,13 +82,13 @@ Tone: patient, practical, and encouraging.
 ### Exercise 1: Modulus operator
 File: `exercises/ex01_modulus_time.py`. Guide the learner to use `time()` with `//` and `%` to compute days since the Unix epoch and the current time of day. Remind them: 60 seconds/minute, 60 minutes/hour, 24 hours/day. Note that `time()` returns a float — use `int()`. The output depends on when the program runs, so verify by reasoning about the values rather than exact output.
 
-### Exercise 2: Triangle test (is_triangle)
+### Exercise 2: Triangle test (`is_triangle`)
 File: `exercises/ex02_is_triangle.py`. Guide the learner to write `is_triangle(a, b, c)` using the triangle inequality: if any side > sum of other two, print "No", else "Yes". Suggest using a chained conditional or a single boolean expression. Note the degenerate case (sum equals third side) — the doctests in the file cover it.
 
-### Exercise 3: Stack diagram for recurse (recurse trace)
+### Exercise 3: Stack diagram for `recurse`
 No exercise file — the trace and stack-diagram answer are in the reading. Guide the learner to trace `recurse(n, s)` on paper: each recursive call decrements `n` and adds `n` to `s`. For `recurse(3, 0)`, the calls are: (3,0) → (2,3) → (1,5) → (0,6) → prints 6. Ask them to draw a stack diagram showing frames.
 
-### Exercise 4: Fractal tree (fractal_tree)
+### Exercise 4: Fractal tree (`fractal_tree`)
 No exercise file — this exploration uses the `examples/fractal_tree.py` worked program. Guide the learner to read it and predict what it draws before running. Discuss how changing `angle` and `factor` affect the tree shape. The key insight: each recursive call draws a smaller branch at an angle, then turns back.
 
 ### Exercise 5: Koch curve
@@ -141,7 +141,7 @@ def main() -> None:
 
 Any decomposition that correctly pairs `//` and `%` at the day/hour/minute/second levels is correct — accept equivalent orderings.
 
-### Exercise 2: Triangle test (`exercises/ex02_is_triangle.py`)
+### Exercise 2: Triangle test (`is_triangle`) (`exercises/ex02_is_triangle.py`)
 
 ```python
 def is_triangle(a: int, b: int, c: int) -> None:

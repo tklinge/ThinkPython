@@ -127,7 +127,7 @@ def can_spell(letters: str, word: str) -> bool:
 
 Dependency: `Counter` is already imported in the scaffold. A presence-only check fails the `beet` doctest (needs two E's).
 
-### Exercise 3: `PokerHand.partition` (`exercises/ex03_partition.py`)
+### Exercise 3: Partition with `defaultdict` — `PokerHand.partition` (`exercises/ex03_partition.py`)
 
 ```python
     def partition(self) -> dict:
@@ -139,7 +139,7 @@ Dependency: `Counter` is already imported in the scaffold. A presence-only check
 
 Dependency: builds on the reading's `Card`/`Deck`/`Hand` — the scaffold ships working helpers (including `Deck.shuffle`); `defaultdict` is already imported. The method goes inside the scaffold's `PokerHand` class, replacing the stub body only.
 
-### Exercise 4: `fibonacci` with conditional expressions (`exercises/ex04_fibonacci.py`)
+### Exercise 4: Fibonacci with conditional expressions (`exercises/ex04_fibonacci.py`)
 
 ```python
 def fibonacci(n: int) -> int:
@@ -148,7 +148,7 @@ def fibonacci(n: int) -> int:
 
 Dependency: pure function, no imports; single `return`, one conditional expression nested in the other's `else` branch.
 
-### Exercise 5: Memoized `binomial_coeff` (`exercises/ex05_binomial_coeff.py`)
+### Exercise 5: Memoized binomial coefficient (`exercises/ex05_binomial_coeff.py`)
 
 ```python
 def binomial_coeff(n: int, k: int, memo: dict | None = None) -> int:
@@ -164,11 +164,11 @@ def binomial_coeff(n: int, k: int, memo: dict | None = None) -> int:
 
 Dependency: the scaffold's signature is `(n, k)`; the default-parameter `memo` dict keeps the doctests working unchanged. A module-level `memo = {}` dict is an equally valid memoization, as the exercise allows.
 
-### Exercise 6: `Deck.__str__` with a generator expression (`exercises/ex06_deck_str.py`)
+### Exercise 6: Deck `__str__` with list comprehension — `Deck.__str__` (`exercises/ex06_deck_str.py`)
 
 ```python
     def __str__(self) -> str:
         return '\n'.join(str(card) for card in self.cards)
 ```
 
-Dependency: replaces only the stub body of `__str__` in the scaffold's working `Deck` helper; a list comprehension (`[str(card) for card in self.cards]`) works identically.
+Dependency: replaces only the stub body of `__str__` in the scaffold's working `Deck` helper; the exercise allows a list comprehension or a generator expression, and they work identically.

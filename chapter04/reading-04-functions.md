@@ -645,7 +645,7 @@ for n in range(99, 0, -1):
 
 You don't have to completely understand this example — we'll learn more about `for` loops and the `range` function later.
 
-### Exercise 5: Explore // and %
+### Exercise 5: Explore `//` and `%`
 
 Explore the floor division and modulus operators.
 

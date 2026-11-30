@@ -90,7 +90,7 @@ If the learner asks about topics beyond this chapter (`__init__`, `__repr__`, op
 
 Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-### Exercise 1: Subtract time (`exercises/ex01_subtract_time.py`)
+### Exercise 1: `subtract_time` (`exercises/ex01_subtract_time.py`)
 
 Uses the scaffold's reading helpers (`Time`, `make_time`, `time_to_int`):
 
@@ -101,7 +101,7 @@ def subtract_time(t1: Time, t2: Time) -> int:
 
 Capstone: `subtract_time(make_time(11, 12, 0), make_time(9, 40, 0))` is `5520`.
 
-### Exercise 2: is_after (`exercises/ex02_is_after.py`)
+### Exercise 2: `is_after` (`exercises/ex02_is_after.py`)
 
 Same helpers as Exercise 1:
 
@@ -139,7 +139,7 @@ def is_after(date1: Date, date2: Date) -> bool:
 
 Capstone: `print_date(make_date(1933, 6, 22))` prints `1933-06-22`; `is_after(make_date(1933, 9, 17), make_date(1933, 6, 22))` is `True`.
 
-### Exercise 4: make_copy and add_seconds (`exercises/ex04_make_copy_add_seconds.py`)
+### Exercise 4: `make_copy` and `add_seconds` (`exercises/ex04_make_copy_add_seconds.py`)
 
 The scaffold provides `Time`, `make_time`, `time_to_int`, `int_to_time`, and `from copy import copy`:
 

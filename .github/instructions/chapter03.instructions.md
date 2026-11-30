@@ -166,11 +166,11 @@ If the learner asks about topics beyond this chapter (functions, loops, conditio
 
 > **Agent-only reference.** Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-### Exercise 3: script-mode bug (`exercises/ex03_script_print.py`)
+### Exercise 3: Script mode and `print` behavior (`exercises/ex03_script_print.py`)
 
 The arithmetic line `(5 + 25) / 2` is a bare expression, so in script mode it is evaluated but never displayed. One-line fix: wrap it in `print` → `print((5 + 25) / 2)`.
 
-### Exercise 4: `input` type bug (`exercises/ex04_input_types.py`)
+### Exercise 4: `input`, types, and fixing a bug (`exercises/ex04_input_types.py`)
 
 `input(...)` returns a string, so `x + y` concatenates the two strings instead of adding them. One-line fix: convert before adding → `print("The sum of the numbers is ", float(x) + float(y))` (or `int(x) + int(y)`).
 

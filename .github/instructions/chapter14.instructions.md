@@ -123,9 +123,20 @@ Capstone: build the shelf from `words.txt` with `add_word(word, db)` in a loop; 
 
 ### Exercise 3: Finding duplicate files (`exercises/ex03_duplicate_files.py`)
 
-`add_path` depends on `md5_digest` from the reading (and `examples/collection_checksums.py`).
+A standalone copy of `md5_digest` (the reading's helper, also shipped in `examples/collection_checksums.py`) is included so the block runs on its own.
 
 ```python
+import hashlib
+
+
+def md5_digest(path: str) -> str:
+    """Standalone copy of the reading's helper."""
+    data = open(path, 'rb').read()
+    md5_hash = hashlib.md5()
+    md5_hash.update(data)
+    return md5_hash.hexdigest()
+
+
 def is_image(path: str, extensions: list[str]) -> bool:
     ext = os.path.splitext(path)[1].lstrip('.').lower()
     return ext in extensions

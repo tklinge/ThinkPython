@@ -62,7 +62,7 @@ Tone: patient, practical, and encouraging.
 - Prompt: "Role: Basic Python Programming Tutor" then ask a coding question.
 - Coach: If the response uses unfamiliar features, follow up: "Can you write that using only basic Python features?" This teaches prompt engineering.
 
-### Exercise 1: Ask a Virtual Assistant
+### Exercise 1: Ask a virtual assistant
 
 See VA Exercises above. Guide the learner through VA 1 (accuracy check with fake words).
 
@@ -101,7 +101,7 @@ If the learner asks about topics beyond this chapter (dictionaries, tuples, clas
 
 None of these solutions depends on helper functions from the reading, so no helpers are included.
 
-### Exercise 2: `is_anagram` (`exercises/ex02_anagrams.py`)
+### Exercise 2: Anagrams (`exercises/ex02_anagrams.py`)
 
 ```python
 def is_anagram(word1: str, word2: str) -> bool:
@@ -121,7 +121,7 @@ def is_anagram(word1: str, word2: str) -> bool:
 
 Capstone: the anagrams of `takes` in the word list are `skate`, `stake`, `steak`, `takes`, `teaks`.
 
-### Exercise 3: `is_palindrome` (`exercises/ex03_palindromes.py`)
+### Exercise 3: Palindromes (`exercises/ex03_palindromes.py`)
 
 ```python
 def is_palindrome(word: str) -> bool:
@@ -141,7 +141,7 @@ def is_palindrome(word: str) -> bool:
 
 Capstone: the reading's loop finds 7 palindromes with at least 7 letters in the word list.
 
-### Exercise 4: `reverse_sentence` (`exercises/ex04_reverse_sentence.py`)
+### Exercise 4: Reverse a sentence (`exercises/ex04_reverse_sentence.py`)
 
 ```python
 def reverse_sentence(input_string: str) -> str:
@@ -168,7 +168,7 @@ def reverse_sentence(input_string: str) -> str:
     return ' '.join(words)
 ```
 
-### Exercise 5: `total_length` (`exercises/ex05_total_length.py`)
+### Exercise 5: Total length (`exercises/ex05_total_length.py`)
 
 ```python
 def total_length(str_list: list[str]) -> int:

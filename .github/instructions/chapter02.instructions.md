@@ -93,7 +93,7 @@ Interaction requirements:
 - Ask learner to run and share output before any full solution is shown.
 - Give feedback on approach first; show model solution only if needed.
 
-### Exercise 3: Explore `mission_control.py`
+### Exercise 3: Explore a complete program (`mission_control.py`)
 
 Guide the learner through reading and running the complete program in `chapter02/examples/mission_control.py`. It is a small "space launch" preview that touches every ingredient the chapter lists (values, operations, variables, conditionals, repetition, functions, I/O).
 

@@ -102,7 +102,7 @@ If the learner asks about topics beyond this chapter (lists, dictionaries, file 
 
 Extracted from the chapter's former demo script.
 
-### Exercise 2: `head` (`exercises/ex02_head.py`)
+### Exercise 2: `head` function (`exercises/ex02_head.py`)
 
 No doctests — check against the test examples in the module docstring (`head('pg345_cleaned.txt', 10)` and the variant writing 100 lines to a new file). Respect the exercise's no-`with`/no-`try` constraint:
 
@@ -125,7 +125,7 @@ def head(filename: str, n: int, out: str | None = None) -> None:
 
 Equally valid: an explicit line counter instead of `enumerate`.
 
-### Exercise 3: `check_word` (`exercises/ex03_wordle_check_word.py`)
+### Exercise 3: Wordle `check_word` (`exercises/ex03_wordle_check_word.py`)
 
 ```python
 def check_word(word: str) -> bool:
@@ -161,11 +161,33 @@ def check_word(word: str) -> bool:
     return True
 ```
 
-### Exercise 4: `check_word2` (`exercises/ex04_wordle_check_word2.py`)
+### Exercise 4: Wordle `check_word2` (`exercises/ex04_wordle_check_word2.py`)
 
-Note: `check_word2` composes the Exercise 3 solution, so `check_word` must be in scope for verification (include the version above when checking).
+`check_word2` composes the Exercise 3 solution, so a standalone copy of `check_word` is included below and the block runs on its own (the scaffold already ships the `uses_any` helper that copy needs).
 
 ```python
+def check_word(word: str) -> bool:
+    """Standalone copy of the Exercise 3 solution."""
+    if len(word) != 5:
+        return False
+
+    lowercase = word.lower()
+
+    # Must contain 'e'
+    if 'e' not in lowercase:
+        return False
+
+    # E cannot be at index 2 (CLERK) or index 4 (SPADE)
+    if lowercase[2] == 'e' or lowercase[4] == 'e':
+        return False
+
+    # None of the other guessed letters appear in the word
+    if uses_any(word, 'spadclrk'):
+        return False
+
+    return True
+
+
 def check_word2(word: str) -> bool:
     """Return True if the five-letter word could be the target word,
     given the SPADE, CLERK, and TOTEM guesses.
@@ -199,6 +221,6 @@ def check_word2(word: str) -> bool:
     return True
 ```
 
-### Exercise 5: _The Count of Monte Cristo_ (`exercises/ex05_monte_cristo.py`)
+### Exercise 5: _The Count of Monte Cristo_ — counting repetition (`exercises/ex05_monte_cristo.py`)
 
 Project-style exercise — the reference is the approach, not code. A single alternation pattern with word boundaries, e.g. `r'\bpale(s|d|ness)?\b|\bpallor\b'` (case-sensitive), used with `re.search` in a loop over the lines of `pg1184_cleaned.txt` (the counting pattern from the reading's regex section). With a case-sensitive pattern the count is **223** lines; with `re.IGNORECASE` it is 226. The `\b` boundaries are what keep `impale` out.

@@ -58,16 +58,16 @@ Tone: patient, practical, and encouraging.
 **VA 2: Getting help with Point/Line/Rectangle exercises**
 - Coach: Remind the learner to include class definitions in any prompt to the assistant, so it generates code matching their API.
 
-### Exercise 1: Line.__eq__
+### Exercise 1: `Line.__eq__`
 File: `exercises/ex01_line_eq.py`. The file includes the chapter's `Point` (with `__eq__`) and `Line` classes. Capstone: the doctests — same order, reverse order, and transitivity all `True`; non-equivalent points `False`.
 
-### Exercise 2: Line.midpoint
+### Exercise 2: `Line.midpoint`
 File: `exercises/ex02_line_midpoint.py`. Capstone: the doctests — `(0, 0)` to `(300, 0)` gives `Point(150.0, 0.0)`; `(0, 0)` to `(0, 150)` gives `Point(0.0, 75.0)`.
 
-### Exercise 3: Rectangle.midpoint
+### Exercise 3: `Rectangle.midpoint`
 File: `exercises/ex03_rectangle_midpoint.py`. Capstone: the doctest — the center of a 100×80 rectangle at corner `(30, 20)`.
 
-### Exercise 4: Rectangle.make_cross
+### Exercise 4: `Rectangle.make_cross`
 File: `exercises/ex04_rectangle_make_cross.py` (includes a working `Line.midpoint` from Exercise 2). Capstone: the doctests — two `Line` objects connecting opposite midpoints.
 
 ### Exercise 5: Circle class
@@ -88,7 +88,7 @@ If the learner asks about topics beyond this chapter (inheritance, MRO, abstract
 
 Agent-only reference. Check learner work against these; NEVER show or paste them to the learner. Scaffold doctests are the executable spec. Keep in sync with the scaffolds.
 
-### Exercise 1: Line.__eq__ (`exercises/ex01_line_eq.py`)
+### Exercise 1: `Line.__eq__` (`exercises/ex01_line_eq.py`)
 
 The scaffold provides `Point` (with the reading's `__eq__`) and a `Line` class missing `__eq__`. The method must accept the endpoints in either order, and it is transitive because it leans on `Point.__eq__`:
 
@@ -100,7 +100,7 @@ The scaffold provides `Point` (with the reading's `__eq__`) and a `Line` class m
                (self.p1 == other.p2 and self.p2 == other.p1)
 ```
 
-### Exercise 2: Line.midpoint (`exercises/ex02_line_midpoint.py`)
+### Exercise 2: `Line.midpoint` (`exercises/ex02_line_midpoint.py`)
 
 The scaffold provides `Point` and a `Line` class missing `midpoint`. True division — the doctests expect float coordinates (`Point(150.0, 0.0)`, `Point(0.0, 75.0)`):
 
@@ -111,7 +111,7 @@ The scaffold provides `Point` and a `Line` class missing `midpoint`. True divisi
         return Point(x, y)
 ```
 
-### Exercise 3: Rectangle.midpoint (`exercises/ex03_rectangle_midpoint.py`)
+### Exercise 3: `Rectangle.midpoint` (`exercises/ex03_rectangle_midpoint.py`)
 
 The scaffold provides `Point` and a `Rectangle` class (width, height, corner) missing `midpoint`. The center is the corner offset by half the width and half the height:
 
@@ -122,7 +122,7 @@ The scaffold provides `Point` and a `Rectangle` class (width, height, corner) mi
         return Point(x, y)
 ```
 
-### Exercise 4: Rectangle.make_cross (`exercises/ex04_rectangle_make_cross.py`)
+### Exercise 4: `Rectangle.make_cross` (`exercises/ex04_rectangle_make_cross.py`)
 
 The scaffold provides `Point`, `Line` (with a working `midpoint` from Exercise 2), and `Rectangle` with `make_points`/`make_lines`, missing `make_cross`. Compose: make_lines → each line's midpoint → pair opposite midpoints (make_lines runs top, right, bottom, left, so pair 0 with 2 and 1 with 3):
 

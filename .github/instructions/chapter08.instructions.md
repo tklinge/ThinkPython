@@ -57,13 +57,13 @@ Tone: patient, practical, and encouraging.
 - Prompt: "How can I reuse uses_any to check whether a word uses ALL letters from a required set (allowing repeats)?"
 - Coach: This supports Exercise 7 in the reading. A correct solution must return False if ANY required letter is missing — have the learner test with a word that is missing the last required letter (the classic bug is returning True too early).
 
-### Exercise 1: uses_none
+### Exercise 1: `uses_none`
 File: `exercises/ex01_uses_none.py`. Guide the learner to loop through the letters of `word` and return `False` as soon as a forbidden letter is found, `True` after the loop. Remind them the doctests are in the file and to add one more of their own.
 
-### Exercise 2: uses_only
+### Exercise 2: `uses_only`
 File: `exercises/ex02_uses_only.py`. Guide the learner to return `False` when a letter is NOT in `available`, `True` after the loop. Contrast the early-return direction with `uses_none`.
 
-### Exercise 3: uses_all
+### Exercise 3: `uses_all`
 File: `exercises/ex03_uses_all.py`. Guide the learner to loop through the REQUIRED letters (not the word) and check each one appears in the word. Note the loop is over a different collection than Exercises 1-2.
 
 ### Exercise 4: Spelling Bee
@@ -72,10 +72,10 @@ File: `exercises/ex04_spelling_bee.py` (two functions). Guide the learner to wri
 ### Exercise 5: Composing functions
 File: `exercises/ex05_composing_functions.py`. The reading shows `uses_none` written as `not uses_any(word, forbidden)`. The task: write `uses_all` that calls `uses_only` (a working `uses_only` is in the file). Nudge toward swapping the arguments: every letter of `required` appears in `word` is the same as `required` using only letters available in `word`.
 
-### Exercise 6: uses_all from uses_only
+### Exercise 6: `uses_all` from `uses_only`
 No exercise file — this is the fallback for Exercise 5. If the learner is stuck, guide them to ask their coding assistant how to reuse `uses_only` for `uses_all` (swap the arguments to see the connection), and check the answer by running the doctests in the ex05 file (or `run_doctests` in the REPL).
 
-### Exercise 7: uses_all from uses_any
+### Exercise 7: `uses_all` from `uses_any`
 File: `exercises/ex07_uses_all_from_uses_any.py`. A working `uses_any` is in the file. The learner asks their coding assistant how to reuse `uses_any` for `uses_all` (check each required letter), then tests the result. Coach: a correct solution must return False if ANY required letter is missing — test with a word missing the last required letter.
 
 ## Common Pitfalls
@@ -94,7 +94,7 @@ If the learner asks about topics beyond this chapter (strings in depth, lists, f
 
 `check_word` and `word_score` (Exercise 4) call the `uses_only` and `uses_all` the learner wrote in Exercises 2-3. Standalone copies of both appear with Exercise 4, so that block runs on its own.
 
-### Exercise 1: uses_none (`exercises/ex01_uses_none.py`)
+### Exercise 1: `uses_none` (`exercises/ex01_uses_none.py`)
 
 ```python
 def uses_none(word: str, forbidden: str) -> bool:
@@ -115,7 +115,7 @@ def uses_none(word: str, forbidden: str) -> bool:
 
 Equally valid (composed, as shown in Exercise 5 of the reading): `return not uses_any(word, forbidden)` once `uses_any` exists.
 
-### Exercise 2: uses_only (`exercises/ex02_uses_only.py`)
+### Exercise 2: `uses_only` (`exercises/ex02_uses_only.py`)
 
 ```python
 def uses_only(word: str, available: str) -> bool:
@@ -132,7 +132,7 @@ def uses_only(word: str, available: str) -> bool:
     return True
 ```
 
-### Exercise 3: uses_all (`exercises/ex03_uses_all.py`)
+### Exercise 3: `uses_all` (`exercises/ex03_uses_all.py`)
 
 ```python
 def uses_all(word: str, required: str) -> bool:
@@ -221,9 +221,9 @@ def word_score(word: str, available: str) -> int:
     return score
 ```
 
-Assumes `uses_only` (Exercise 2) and `uses_all` (Exercise 3) are in scope; both are case-sensitive here, which works because the available/required strings are uppercase in the puzzle context.
+Both helper copies above are case-insensitive (they `.lower()` both sides, like the Exercise 1-3 references); the block ships standalone copies of `uses_only` and `uses_all`, so nothing else must be in scope for it to run.
 
-### Exercise 5: Composing functions — `uses_all` from `uses_only` (`exercises/ex05_composing_functions.py`)
+### Exercise 5: Composing functions (`exercises/ex05_composing_functions.py`)
 
 This is also the answer to Exercise 6 ("uses_all from uses_only"), which has no scaffold of its own — it is the fallback route to the same function, checked with this file's doctests.
 
@@ -241,7 +241,7 @@ def uses_all(word: str, required: str) -> bool:
 
 Every letter of `required` is a letter available in `word` — the arguments swap.
 
-### Exercise 7: uses_all from uses_any (`exercises/ex07_uses_all_from_uses_any.py`)
+### Exercise 7: `uses_all` from `uses_any` (`exercises/ex07_uses_all_from_uses_any.py`)
 
 ```python
 def uses_all(word: str, required: str) -> bool:

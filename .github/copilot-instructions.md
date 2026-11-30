@@ -14,9 +14,11 @@ Structure:
 
 ## Repository Status
 
-All 20 chapters are complete: reading, example programs, exercise scaffolds, and coaching
-instructions. [CHANGELOG.md](../CHANGELOG.md) describes what this edition changes in Downey's
-original; the git log is the record of the work itself.
+All 20 chapters are complete: coaching instructions for every chapter, with readings and,
+where the chapter has them, example programs and exercise scaffolds (ch01–02 and ch20 have
+no numbered exercise scaffolds — setup and essay chapters). [CHANGELOG.md](../CHANGELOG.md)
+describes what this edition changes in Downey's original; the git log is the record of the
+work itself.
 
 ## Core Response Style (Required)
 
@@ -83,6 +85,8 @@ Default interaction shape:
 - Keep Python style consistent with the repository (typed, snake_case, straightforward functions)
 - Keep explanations and comments concise and instructional
 - Cross-chapter references should use relative links: `[Chapter X](../chapterXX/reading-XX-topic.md)`
+- Every reading opens with an `**In this chapter:**` contents block immediately under its H1, harvested from that file's own `## ` headings — an edit that adds, removes, or renames an H2 updates the contents block in the same edit
+- Every reading closes with a `---`-separated navigation line (previous chapter, this chapter's `exercises/` and `examples/`, chapter guide, next chapter) immediately above `## Attribution`, which stays the file's last section
 - Never reference `chapXX.ipynb` files or `thinkpython/` package
 
 ## Project Constraints

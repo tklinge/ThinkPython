@@ -549,7 +549,7 @@ Hint: You might find it useful to write a method called `to_tuple` that returns 
 
 Open [`exercises/ex01_date_class_with_methods.py`](exercises/ex01_date_class_with_methods.py) and complete the class (the file's docstring includes the test examples as doctests).
 
-### Exercise 2: add_time as a method
+### Exercise 2: `add_time` as a method
 
 In the "Static methods" and "Operator overloading" sections of the reading, `add_time` was rewritten as a method and `__add__` made the `+` operator work on `Time` objects.
 Now write them yourself from scratch.

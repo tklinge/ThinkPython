@@ -508,19 +508,19 @@ The Collatz example (and the input-validation loops) use `while`, the loop Pytho
 ## Exercises
 
 
-### Exercise 1: uses_none
+### Exercise 1: `uses_none`
 
 Open [`exercises/ex01_uses_none.py`](exercises/ex01_uses_none.py) and complete the function.
 
 Note: the outline in the file includes two doctests — add at least one more of your own.
 
-### Exercise 2: uses_only
+### Exercise 2: `uses_only`
 
 Open [`exercises/ex02_uses_only.py`](exercises/ex02_uses_only.py) and complete the function.
 
 Note: the outline in the file includes two doctests — add at least one more of your own.
 
-### Exercise 3: uses_all
+### Exercise 3: `uses_all`
 
 Open [`exercises/ex03_uses_all.py`](exercises/ex03_uses_all.py) and complete the function.
 
@@ -586,13 +586,13 @@ Open [`exercises/ex05_composing_functions.py`](exercises/ex05_composing_function
 
 Hint: There is a similarity between `uses_only` and `uses_all` you can take advantage of. The file includes a working `uses_only` to build on — see if you can write a version of `uses_all` that calls it.
 
-### Exercise 6: uses_all from uses_only
+### Exercise 6: `uses_all` from `uses_only`
 
 If you got stuck on the previous question, try asking your coding assistant how to reuse `uses_only` to write `uses_all`. Swap the arguments to see the connection. There's no scaffold for this one — it is the REPL route to Exercise 5.
 
 Use `run_doctests` to check the answer.
 
-### Exercise 7: uses_all from uses_any
+### Exercise 7: `uses_all` from `uses_any`
 
 Open [`exercises/ex07_uses_all_from_uses_any.py`](exercises/ex07_uses_all_from_uses_any.py) and complete the function.
 

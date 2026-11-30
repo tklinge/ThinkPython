@@ -83,13 +83,13 @@ Default interaction shape:
 ### Exercise 1: `print_right`
 File: `exercises/ex01_print_right.py`. Guide the learner to right-align text to column 40 using `len()` and string repetition.
 
-### Exercise 2: `triangle` (pyramid)
+### Exercise 2: `triangle`
 File: `exercises/ex02_triangle.py`. Guide the learner to write a pyramid function with a `for` loop and leading spaces.
 
-### Exercise 3: `rectangle` (character rectangle)
+### Exercise 3: `rectangle`
 File: `exercises/ex03_rectangle.py`. Guide the learner to draw a rectangle from repeated characters using nested string multiplication.
 
-### Exercise 4: `bottle_verse`
+### Exercise 4: 99 Bottles of Beer
 File: `exercises/ex04_bottle_verse.py`. Guide the learner through the 99 Bottles verse. Discuss the edge case for n=1.
 
 ### Exercise 5: Explore `//` and `%`
@@ -151,7 +151,7 @@ Build the row once, then print it `height` times. The bare `_` is the
 conventional name for a loop variable the body never reads; a learner may
 legibly write `for i in range(height)` instead.
 
-### Exercise 4: `bottle_verse` (`exercises/ex04_bottle_verse.py`)
+### Exercise 4: 99 Bottles of Beer (`exercises/ex04_bottle_verse.py`)
 
 ```python
 def bottle_verse(n: int) -> None:
@@ -185,7 +185,7 @@ verse into `first_line(n)` / `middle_lines(n)` / `last_line(n)` helpers is the
 Chapter 4 skill this exercise is really practicing, and it is worth praising
 even in the plural-only version.
 
-### Exercise 6: Change dispensing (`exercises/ex06_change_dispensing.py`)
+### Exercise 6: Change dispensing program (`exercises/ex06_change_dispensing.py`)
 
 ```python
 def compute_change(cents: int) -> None:
@@ -207,7 +207,7 @@ The pattern is `//` to take the coins and `%` to keep what is left, reusing
 dimes." is grammatically wrong on purpose, so a learner who "fixes" the
 singular has broken the spec.
 
-### Exercise 9: Elapsed time (`exercises/ex09_elapsed_time.py`)
+### Exercise 9: Elapsed time program (`exercises/ex09_elapsed_time.py`)
 
 ```python
 def compute_elapsed(start_min: int, start_sec: int,

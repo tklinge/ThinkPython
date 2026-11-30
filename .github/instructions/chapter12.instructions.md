@@ -158,7 +158,7 @@ def most_frequent_letters(string: str) -> None:
 
 Note: `sorted` is a stable sort even with `reverse=True`, and the dictionary preserves first-appearance order — so ties keep first-seen order, which is exactly what the doctest encodes.
 
-### Exercise 4: `build_anagram_dict` (`exercises/ex04_anagram_groups.py`)
+### Exercise 4: Finding anagram groups (`exercises/ex04_anagram_groups.py`)
 
 `sort_word` is provided in the reading; the program part (printing groups) uses the reading's `value_length` sort key on the learner's dictionary.
 
@@ -231,11 +231,20 @@ def word_distance(word1: str, word2: str) -> int:
     return count
 ```
 
-### Exercise 6: `is_metathesis` (`exercises/ex06_metathesis.py`)
+### Exercise 6: Metathesis pairs (`exercises/ex06_metathesis.py`)
 
-Uses `word_distance` from Exercise 5. The anagram check is required: two words that are *not* anagrams can still differ in exactly two places.
+Standalone copies of the helpers from Exercises 4-5 (`build_anagram_dict` with its `sort_word`, and `word_distance`) are included so these blocks run on their own. The anagram check is required: two words that are *not* anagrams can still differ in exactly two places.
 
 ```python
+def word_distance(word1: str, word2: str) -> int:
+    """Standalone copy of the Exercise 5 solution."""
+    count = 0
+    for c1, c2 in zip(word1, word2):
+        if c1 != c2:
+            count += 1
+    return count
+
+
 def is_metathesis(word1: str, word2: str) -> bool:
     """Return True if word2 can be made from word1 by swapping exactly
     two letters.
@@ -257,6 +266,26 @@ def is_metathesis(word1: str, word2: str) -> bool:
 A version that scans the whole word list calls it like this:
 
 ```python
+def sort_word(word: str) -> str:
+    """Standalone copy of the Exercise 4 helper."""
+    return ''.join(sorted(word))
+
+
+def build_anagram_dict(word_list: list[str] | None = None) -> dict[str, list[str]]:
+    """Standalone copy of the Exercise 4 solution."""
+    if word_list is None:
+        with open('words.txt') as f:
+            word_list = f.read().split()
+    anagram_dict: dict[str, list[str]] = {}
+    for word in word_list:
+        key = sort_word(word)
+        if key not in anagram_dict:
+            anagram_dict[key] = [word]
+        else:
+            anagram_dict[key].append(word)
+    return anagram_dict
+
+
 def find_metathesis_pairs(word_list: list[str] | None = None) -> list[tuple[str, str]]:
     """Return all metathesis pairs in the word list as (word1, word2) tuples."""
     anagram_dict = build_anagram_dict(word_list)

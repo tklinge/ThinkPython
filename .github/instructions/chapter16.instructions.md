@@ -66,7 +66,7 @@ Tone: patient, practical, and encouraging.
 ### Exercise 1: Date class with methods
 File: `exercises/ex01_date_class_with_methods.py`. Four subtasks in order: `Date` class definition, `__init__(year, month, day)`, `__str__` (must print `1933-06-22`), and the `is_after` method. The `to_tuple` hint makes `is_after` a one-liner. Capstone: the doctests in the file's docstring (the reading's birthday1/birthday2 examples).
 
-### Exercise 2: add_time as a method
+### Exercise 2: `add_time` as a method
 File: `exercises/ex02_add_time_as_method.py`. Two subtasks on the provided `Time` helpers: `add_time(self, hours, minutes, seconds)` (new Time = self plus the duration — suggest the `time_to_int`/`int_to_time` round trip) and `__add__(self, other)` (the `+` overload; note that `__add__` can delegate to the same total-seconds logic). Capstone: the doctests in the file's docstring (the reading's `11:12:00` examples).
 
 ## Common Pitfalls
@@ -110,7 +110,7 @@ class Date:
 
 Capstone: `print(birthday1)` shows `1933-06-22`; `birthday2.is_after(birthday1)` is `True` (strictly after — equal dates give `False`).
 
-### Exercise 2: `Time.add_time` and `Time.__add__` (`exercises/ex02_add_time_as_method.py`)
+### Exercise 2: `add_time` as a method — `Time.add_time` and `Time.__add__` (`exercises/ex02_add_time_as_method.py`)
 
 Builds on the scaffold's working `Time` helpers from the reading (`__init__`, `__str__`, `time_to_int`, static `int_to_time`); design-first total-seconds round trip. These must be added as indented methods inside the scaffold's `Time` class:
 
