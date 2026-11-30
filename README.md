@@ -86,13 +86,13 @@ sense: not a project built to show the tool off, but the real work the tool had
 to supervise.
 
 The models are open-weight Qwen 3.8 checkpoints served locally on self-hosted
-hardware, with no cloud API in the loop. No single model wrote this: the log
-records the split. All 221 commits of this edition's own work carry a
-`Co-Authored-By:` trailer naming the model that did that commit's work — at the
-time of writing, 198 name `Qwen 3.8 27b` and 23 name `Qwen 3.8 Flash Next`, the
-model doing the current pass. The 149 commits inherited from upstream carry no
-such trailer, because they are Downey's. Recount them yourself:
-`git log --format=%b | grep Co-Authored-By | sort | uniq -c`.
+hardware, with no cloud API in the loop. No single model wrote this, and the log
+says so: every commit of this edition's own work carries a `Co-Authored-By:`
+trailer naming the model that did that commit's work — most of the adaptation was
+done by `Qwen 3.8 27b`, recent passes by `Qwen 3.8 Flash Next` — while the
+commits inherited from upstream carry no such trailer, because they are Downey's.
+Count them yourself rather than trusting any number this file might quote:
+`git log --format=%b | grep '^Co-Authored-By:' | sort | uniq -c`.
 
 The division of labor: the assistant drafted most of the edition's own material —
 the added sections of the readings, the example programs, the exercise scaffolds
