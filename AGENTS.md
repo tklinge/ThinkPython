@@ -12,18 +12,18 @@ sweeps, decisions — is the git log.
 
 - `chapterXX/reading-XX-topic.md` — chapter readings (canonical content)
 - `chapterXX/examples/` — 1–3 practical, production-style example programs (a chapter's `unittest` test suite may be an additional file, e.g. `chapter19/examples/test_word_extras.py`); **never contain exercise solutions**
-- `chapterXX/exercises/exNN_name.py` — exercise scaffold files: doctests + `# YOUR CODE HERE` stubs; the learner's working files
+- `chapterXX/exercises/exNN_name.py` — exercise scaffold files: doctests + `# YOUR CODE HERE` stubs
 - `chapterXX/*.txt`, `chapterXX/images/`, `chapterXX/photos/` — data files and figures, **localized in the chapter that uses them**, present only where a chapter needs them (e.g. `chapter05/images/`, `chapter14/photos/`); bare filenames in code, e.g. `words.txt`
 - `.github/copilot-instructions.md` — global agent instructions
-- `.github/instructions/chapterXX.instructions.md` — per-chapter coaching flows (Socratic; exercise lists map 1:1 to the reading's numbered exercises with `File:` refs)
+- `.github/instructions/chapterXX.instructions.md` — per-chapter editing and maintenance notes (exercise lists map 1:1 to the reading's numbered exercises with `File:` refs)
 
 ## Key Conventions
 
 - **Numbering offset:** repo chapter N = book chapter N−1 (e.g., `chapter02` = book Ch. 1). Cross-chapter references use repo numbering: `[Chapter X](../chapterXX/reading-XX-topic.md)`
 - **Code fences:** `python` for scripts and doctests, `text` for REPL transcripts (`>>>`), `bash` for shell. Never `python` fencing with `>>>` prompts (exception: doctests inside function docstrings)
 - **Type annotations:** full, modern syntax (`list[str]`, `-> None`)
-- **Examples:** each chapter's `examples/` holds 1–3 practical, production-style programs bounded to that chapter's concepts (the chapter and earlier ones only; a chapter's `unittest` test suite may be an additional file): docstrings, type annotations, small functions, `if __name__ == "__main__":` guards. Examples never contain exercise solutions; when coaching, work in the learner's scaffold file and give hints, not solutions
-- **Reference Solutions:** exercise solutions live in an agent-only `## Reference Solutions` section of each chapter's `.github/instructions/chapterXX.instructions.md`; the coach may check learner work against them but never show or paste them. Scaffold doctests are the executable spec, and reference solutions must be kept in sync with the scaffolds
+- **Examples:** each chapter's `examples/` holds 1–3 practical, production-style programs bounded to that chapter's concepts (the chapter and earlier ones only; a chapter's `unittest` test suite may be an additional file): docstrings, type annotations, small functions, `if __name__ == "__main__":` guards. Examples never contain exercise solutions
+- **Reference Solutions:** exercise solutions live in the `## Reference Solutions` section of each chapter's `.github/instructions/chapterXX.instructions.md`; they are kept in sync with the scaffolds and never copied into scaffold files
 - **Scaffold shape:** module docstring = exercise text; optional working helpers marked `# ---- Working helpers from the chapter's reading (not part of the exercise) ----`; doctests are the spec; `doctest.testmod(verbose=True)` runner (turtle/program exercises use a visual `__main__` block instead)
 - **Doctest state reset:** mutate shared state (`.clear()`), never rebind — doctests run in a copy of the module globals
 - **End-of-chapter nav block:** every reading carries one `---`-separated line immediately before `## Attribution`, which stays the file's **last** section, linking the previous chapter, this chapter's `exercises/` and `examples/` folders (omit a link when the folder doesn't exist), `../README.md#chapter-guide`, and the next chapter. Links are relative to the reading's own folder; prev/next labels are taken from the target chapter's own H1, never invented
@@ -31,7 +31,7 @@ sweeps, decisions — is the git log.
 - **Attribution:** every chapter reading ends with a standard `## Attribution` section — preserve it. Book-derived chapters (ch02–20) carry the adaptation notice "Adapted from Chapter N−1 of *Think Python …*, 3rd edition, by Allen B. Downey (CC BY-NC-SA 4.0)" in that trailing Attribution section (the readings open with only the top-of-chapter contents block before their content — never add opening attribution lines); ch01 (written for this edition) carries only the adaptation copyright/license + code license
 - **`CHANGELOG.md` describes the edition, not the project.** It is the delta from Downey's
   original, organized by topic. A substantive edit to the material (readings, examples,
-  exercises, coaching files) updates the relevant section of that description — it does not add a
+  exercises, instruction files) updates the relevant section of that description — it does not add a
   dated entry. Dated entries appear only when a release is cut. Process records — review passes,
   verification tallies, internal task IDs, repo housekeeping — belong in commit messages
 - **Commits:** imperative subject under ~72 characters, body explaining *why*, and a

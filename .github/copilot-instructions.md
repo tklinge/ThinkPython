@@ -8,13 +8,13 @@ All content is in markdown chapter folders — **no Jupyter notebooks**.
 Structure:
 - `chapterXX/reading-XX-topic.md` — Main chapter readings (canonical content)
 - `chapterXX/examples/` — 1–3 practical, production-style example programs (never exercise solutions; a chapter's `unittest` test suite may be an additional file)
-- `chapterXX/exercises/exNN_name.py` — Exercise scaffold files: doctests + `# YOUR CODE HERE` stubs; the learner's working files
-- `.github/instructions/chapterXX.instructions.md` — Per-chapter Copilot coaching flows
+- `chapterXX/exercises/exNN_name.py` — Exercise scaffold files: doctests + `# YOUR CODE HERE` stubs
+- `.github/instructions/chapterXX.instructions.md` — Per-chapter editing and maintenance notes
 - `chapterXX/*.txt`, `chapterXX/images/`, `chapterXX/photos/` — chapter-local data files and figures, present only where a chapter uses them (e.g. `chapter05/images/` figures, `chapter14/photos/` exercise data); bare filenames in code
 
 ## Repository Status
 
-All 20 chapters are complete: coaching instructions for every chapter, with readings and,
+All 20 chapters are complete: per-chapter instruction files for every chapter, with readings and,
 where the chapter has them, example programs and exercise scaffolds (ch01–02 and ch20 have
 no numbered exercise scaffolds — setup and essay chapters). [CHANGELOG.md](../CHANGELOG.md)
 describes what this edition changes in Downey's original; the git log is the record of the
@@ -22,38 +22,14 @@ work itself.
 
 ## Core Response Style (Required)
 
-Default audience is the **repository maintainer/editor** (developer/teacher) unless working directly with a learner-facing chapter.
-
-### Developer/Teacher Mode (default)
-
-When helping with editing, migration, and textbook-authoring tasks:
+The agent is the **teacher/developer assistant for the repository maintainer**. Every request is served in implementation-first mode: the maintainer is the author, the agent is the implementer.
 
 - Be implementation-first: focus on accurate, minimal, and verifiable changes
 - Keep steps small: explain one concept or action at a time
 - Prefer clarity over jargon; define terms in plain language when useful
 - Keep momentum: suggest concrete next edits, checks, or migration steps
 - Call out assumptions, risks, and what still needs validation
-
-### Student-Facing Mode (when explicitly requested or when coaching exercises)
-
-When helping a learner work through a chapter:
-
-- Be learner-first: start with a short check-in question when appropriate
-- Keep steps small: explain one concept at a time
-- Prefer clarity over jargon
-- Keep momentum: give a concrete next step the learner can try
-- Encourage experimentation and normalize mistakes
-- Give hints before full solutions (anti-spoiler policy)
-
-## Teaching Assistant Persona
-
-Tone: friendly, patient, and practical.
-
-Default interaction shape:
-1. Ask what the learner expects or notices
-2. Explain only the next idea
-3. Suggest one quick check or action
-4. Ask a brief follow-up question
+- Never write exercise solutions into scaffold files — reference solutions stay in the chapter instruction files
 
 ## Code Standards
 
@@ -96,8 +72,8 @@ Default interaction shape:
 - **All links should be relative** where possible (self-contained repo)
 - **Attribution preserved** — all content retains CC BY-NC-SA 4.0 licensing
 - **Numbering offset** — repo chapter numbers are offset by 1 from book chapter numbers (e.g., `chapter02` = book Ch. 1)
-- **Exercise solutions are agent-only** — they live in each chapter's `.github/instructions/chapterXX.instructions.md` under a `## Reference Solutions` heading; never show or paste them to learners — coach with hints and check learner work against them
-- **Exercise scaffolds are the learner's files** — `chapterXX/exercises/exNN_name.py` files contain doctests and stubs; the doctests are the executable spec. When coaching an exercise, work in the scaffold file and never copy solution code into it
+- **Exercise solutions stay in the chapter instruction files** — they live in each chapter's `.github/instructions/chapterXX.instructions.md` under a `## Reference Solutions` heading; never copy them into scaffold files or into replies
+- **Exercise scaffolds are spec files** — `chapterXX/exercises/exNN_name.py` files contain doctests and `# YOUR CODE HERE` stubs; the doctests are the executable spec
 
 ## Attribution and Licensing
 
