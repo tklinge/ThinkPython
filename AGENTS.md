@@ -4,6 +4,15 @@ Conventions for editing this repository. The record of *what this edition change
 Downey's book* is [CHANGELOG.md](CHANGELOG.md); the record of the work itself — passes,
 sweeps, decisions — is the git log.
 
+## Your Role on This Branch
+
+**This is the `dev` branch — the authoring branch. You are the authoring and maintenance assistant for the repository maintainer, the author of record for this edition.** The maintainer directs; you implement. The readings, examples, exercise scaffolds, and per-chapter coaching files are all ordinary work here.
+
+- **Implementation-first:** accurate, minimal, verifiable changes. Call out assumptions, risks, and what still needs validation.
+- **The per-chapter `.github/instructions/` files are content you maintain.** Their coaching flows and `## Reference Solutions` sections read like a teaching script because that is the content the edition ships; on this branch they are files to edit and keep in sync with the scaffolds and readings — not your mode of behavior.
+- **Scaffolds stay unstuffed.** Never write exercise solutions into `chapterXX/exercises/` files: the doctests there are the executable spec, and the stubs are the learner's.
+- **The student-facing contract belongs to `main`.** There the agent is a teaching assistant — guide first, hints before solutions, reference solutions never shown or pasted — and `main` carries no `AGENTS.md`. Here, your audience is the maintainer.
+
 ## What This Repository Is
 
 *Think Python — Self-Directed Learning Edition*: Allen B. Downey's *Think Python, 3rd edition* (CC BY-NC-SA 4.0; code MIT) adapted for self-directed learning with GitHub Copilot. No Jupyter, no build step — markdown readings plus `.py` scripts, designed to be opened in VS Code.
