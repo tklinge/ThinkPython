@@ -13,6 +13,20 @@ sweeps, decisions — is the git log.
 - **Scaffolds stay unstuffed.** Never write exercise solutions into `chapterXX/exercises/` files: the doctests there are the executable spec, and the stubs are the learner's.
 - **The student-facing contract belongs to `main`.** There the agent is a teaching assistant — guide first, hints before solutions, reference solutions never shown or pasted — and `main` carries no `AGENTS.md`. Here, your audience is the maintainer.
 
+## Branch Model
+
+This repository lives on two branches that share all content and differ in exactly one file.
+
+- **`main` is the student branch** — what a learner clones. It carries **no `AGENTS.md`**; the agent's teaching-assistant contract lives entirely in `.github/copilot-instructions.md` and the per-chapter coaching files. Keep it purely a learning resource.
+- **`dev` is the authoring branch** — where you work. It adds this file, the maintainer's role and conventions.
+
+**Content never diverges.** The readings, examples, exercise scaffolds, per-chapter coaching files, `README.md`, `CHANGELOG.md`, and `.github/copilot-instructions.md` must be byte-identical on both branches. The only file allowed to differ is `AGENTS.md` (present here on `dev`, absent on `main`).
+
+- Make every content change on **both** branches so neither falls behind; if you edit content on one, mirror it to the other before you finish.
+- **Never merge the branches wholesale** — a `dev` → `main` merge would drag `AGENTS.md` onto `main` and conflict on the copilot file. Sync content file-by-file (`git checkout <branch> -- <path>` or cherry-pick), not with `git merge`.
+- `.github/copilot-instructions.md` is the student teaching-assistant contract: teaching-assistant mode only, identical on both branches. Never put maintainer/authoring instructions in it — the maintainer's mode lives only in this file, on `dev`.
+- When a verified change is ready, **push both `main` and `dev`** so the student-facing contract on `main` is live and the authoring branch matches.
+
 ## What This Repository Is
 
 *Think Python — Self-Directed Learning Edition*: Allen B. Downey's *Think Python, 3rd edition* (CC BY-NC-SA 4.0; code MIT) adapted for self-directed learning with GitHub Copilot. No Jupyter, no build step — markdown readings plus `.py` scripts, designed to be opened in VS Code.
