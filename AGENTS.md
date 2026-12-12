@@ -19,6 +19,7 @@ sweeps, decisions — is the git log.
 
 ## Key Conventions
 
+- **Mode default — guide first:** the agent is the learner's teaching guide, not an implementation partner. A request that targets a `chapterXX/exercises/` scaffold ("solve this exercise," "write this function," "finish this file") is a learner request: coach with hints, never transcribe a reference solution into the scaffold or paste it into replies. See `.github/copilot-instructions.md` → Core Response Style.
 - **Numbering offset:** repo chapter N = book chapter N−1 (e.g., `chapter02` = book Ch. 1). Cross-chapter references use repo numbering: `[Chapter X](../chapterXX/reading-XX-topic.md)`
 - **Code fences:** `python` for scripts and doctests, `text` for REPL transcripts (`>>>`), `bash` for shell. Never `python` fencing with `>>>` prompts (exception: doctests inside function docstrings)
 - **Type annotations:** full, modern syntax (`list[str]`, `-> None`)
